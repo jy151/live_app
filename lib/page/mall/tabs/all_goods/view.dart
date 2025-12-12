@@ -1,0 +1,366 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:from_css_color/from_css_color.dart';
+import 'package:get/get.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:live/wigets/category_tag_list.dart';
+import 'package:live/wigets/search_input.dart';
+
+import 'controller.dart';
+
+class AllGoodsView extends GetView<AllGoodsController> {
+  const AllGoodsView({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: fromCssColor("#F5F5F5"),
+      body: Column(
+        children: [
+          Container(
+            color: Colors.white,
+            child: Column(
+              children: [
+                //搜索框
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 10,
+                    ),
+                    child: SearchInput(hintText: "搜索商品、品牌",readOnly: true,tap: () {
+                      Get.toNamed(AppRouters.search);
+                    },)
+                  ),
+                ),
+                //商品分类
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: SizedBox(
+                    height: 76,
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            itemCount: 10,
+                            itemBuilder: (index, context) => Padding(
+                              padding: const EdgeInsets.only(right: 16),
+                              child: Column(
+                                children: [
+                                  Image.asset(
+                                    Assets.images.allGoods.hot.path,
+                                    width: 46,
+                                    height: 46,
+                                  ),
+                                  SizedBox(height: 6),
+                                  Container(
+                                    decoration: BoxDecoration(
+                                      color: fromCssColor("#C66518"),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                      vertical: 2,
+                                    ),
+                                    child: Text(
+                                      "推荐热销",
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        Container(
+                          decoration: BoxDecoration(color: Colors.white),
+                          child: Row(
+                            children: [
+                              Image.asset(Assets.images.allGoods.bubble.path),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    width: 14,
+                                    child: Text(
+                                      "全部",
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ),
+                                  Icon(Icons.arrow_drop_down_sharp),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: 16),
+              ],
+            ),
+          ),
+          SizedBox(height: 8),
+
+          ///商品列表部分
+          Expanded(
+            child: Stack(
+              children: [
+                Container(
+                  color: Colors.white,
+                  child: Row(
+                    children: [
+                      Container(
+                        color: fromCssColor("#F7F7F7"),
+                        width: 94,
+                        child: ListView.builder(
+                          padding: const EdgeInsets.only(left: 12,right: 12,bottom: 80,top: 12),
+                          itemCount: 10,
+                          itemBuilder: (index, context) => Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Center(
+                              child: Text(
+                                "商品分类",
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w400,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            SizedBox(height: 12),
+                            ///二级 分类
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                height: 20,
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: CategoryTagList()
+                                    ),
+                                    Icon(Icons.keyboard_arrow_down, size: 18),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            //===========商品列表
+                            Expanded(
+                              child: ListView.builder(
+                                padding: EdgeInsets.only(bottom: 80),
+                                itemCount: 10,
+                                itemBuilder: (index, context) => Container(
+                                  margin: EdgeInsets.only(bottom: 16),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,                                ),
+                                  height: 104,
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Container(
+                                        height: 104,
+                                        clipBehavior: Clip.hardEdge,
+                                        decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: CachedNetworkImage(
+                                          imageUrl:
+                                              "https://picsum.photos/200/300.jpg",
+                                          width: 104,
+                                          height: 104,
+                                          fit: BoxFit.cover,
+                                        ),
+                                      ),
+                                      SizedBox(width: 12),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              "望驼有机全脂驼粉12312312313123",
+                                              style: TextStyle(
+                                                fontSize: 16,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                            SizedBox(height: 4),
+                                            Text(
+                                              "已售1234件",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: fromCssColor("#999999"),
+                                              ),
+                                            ),
+                                            SizedBox(height: 4),
+                                            Row(
+                                              children: [
+                                                Container(
+                                                  padding: EdgeInsets.symmetric(
+                                                    horizontal: 8,
+                                                    vertical: 2,
+                                                  ),
+                                                  decoration: BoxDecoration(
+                                                    color: fromCssColor("#FFEEE4"),
+                                                    borderRadius: BorderRadius.all(
+                                                      Radius.circular(2),
+                                                    ),
+                                                  ),
+                                                  child: Text(
+                                                    "热卖单品",
+                                                    style: TextStyle(
+                                                      fontSize: 10,
+                                                      color: fromCssColor(
+                                                        "#F77924",
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            Spacer(),
+
+                                            Row(
+                                              children: [
+                                                Text.rich(
+                                                  TextSpan(
+                                                    children: [
+                                                      TextSpan(text: "¥"),
+                                                      TextSpan(
+                                                        text: "17.55",
+                                                        style: TextStyle(
+                                                          fontWeight: FontWeight.w600,
+                                                          fontSize: 20,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: fromCssColor("#F15D39"),
+                                                  ),
+                                                ),
+                                                Spacer(),
+                                                Image.asset(
+                                                  Assets.images.common.car.path,
+                                                  width: 28,
+                                                  height: 28,
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                //购物车
+                Positioned.fill(
+                    bottom: 16,
+                    child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 16),
+                    padding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 10,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.all(Radius.circular(31)),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Color.fromRGBO(191, 191, 191, 0.25),
+                          blurRadius: 8,
+                          spreadRadius: 0,
+                          offset: Offset(0, 0),
+                        ),
+                      ],
+                    ),
+                    child: Row(
+
+                      children: [
+                        Image.asset(Assets.images.common.car2.path,height: 32,width: 32,),
+                        SizedBox(width: 25),
+                        SizedBox(
+                          height: 40,
+                          child: Column(
+                            children: [
+                              Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(text: "¥"),
+                                    TextSpan(
+                                      text: "17",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 20,
+                                      ),
+                                    ),
+                                    TextSpan(text: ".00"),
+                                  ],
+                                ),
+                                style: TextStyle(
+                                  color: fromCssColor("#F15D39"),
+                                ),
+                              ),
+                              Spacer(),
+                              Text("查看明细",style: TextStyle(fontSize: 12,color: Colors.grey))
+
+                            ],
+                          ),
+                        ),
+                        Spacer(),
+                        SizedBox(
+                          height: 36,
+                          child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: fromCssColor("#C66518"),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(21),
+                                ),
+                                shadowColor: Colors.transparent,
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+
+                                ),
+                              ),
+                              onPressed: (){}, child: Text("去结算（10）")),
+                        )
+                      ]
+                    )
+                  )
+                ))
+
+
+
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

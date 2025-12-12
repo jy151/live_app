@@ -1,0 +1,272 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/config/app_config.dart';
+import 'package:logger/logger.dart';
+
+class BaseResponse<T> {
+  final int status;
+  final String msg;
+  final T? data;
+
+  BaseResponse({required this.status, required this.msg, this.data});
+
+  factory BaseResponse.fromJson(Map<String, dynamic> json, T Function(dynamic)? fromData) {
+    return BaseResponse<T>(
+      status: json['code'] ?? -1,
+      msg: json['msg'] ?? '',
+      data: json['data'] != null && fromData != null ? fromData(json['data']) : json['data'],
+    );
+  }
+}
+
+// class PageData<T> {
+//   final List<T> list;
+//   final int total;
+//
+//   PageData({required this.list, required this.total});
+//
+//   factory PageData.fromJson(Map<String, dynamic> json, T Function(dynamic) fromItem) {
+//     final items = (json['list'] as List?) ?? [];
+//     return PageData<T>(
+//       list: items.map((e) => fromItem(e)).toList(),
+//       total: json['total'] ?? 0,
+//     );
+//   }
+// }
+
+class HttpService {
+  static final HttpService _instance = HttpService._internal();
+  factory HttpService() => _instance;
+
+  late final Dio dio;
+  final Logger _logger = Logger();
+
+  HttpService._internal() {
+    dio = Dio(BaseOptions(
+      baseUrl: AppConfig.baseApi,
+      connectTimeout: const Duration(seconds: 120),
+      receiveTimeout: const Duration(seconds: 120),
+      headers: {'Content-Type': 'application/json'},
+    ));
+
+    dio.interceptors.add(InterceptorsWrapper(
+      onRequest: _onRequest,
+      onResponse: _onResponse,
+      onError: _onError,
+    ));
+  }
+
+  void _onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
+    //TODO 写入token
+    // final token = await AuthStorage.getToken();
+    // if (token != null) {
+    //   options.headers['authorization'] = 'Bearer $token';
+    // }
+    handler.next(options);
+  }
+
+  void _onResponse(Response response, ResponseInterceptorHandler handler) async {
+    try {
+      if (response.data is Map<String, dynamic>) {
+        final base = BaseResponse.fromJson(response.data, (data) => data);
+        if (base.status == 200) {
+          _logger.i("请求地址:${response.requestOptions.path}\n请求参数Param:${response.requestOptions.queryParameters}\n请求体:${response.requestOptions.data}\n返回结果:${response.data}");
+          response.data = base.data;
+          handler.next(response);
+        } else {
+          _logError(response, base.msg);
+          _handleBusinessError(handler,response,base);
+        }
+      } else {
+        handler.next(response);
+      }
+    } catch (e) {
+      handler.next(response);
+    }
+  }
+
+  void _onError(DioException error, ErrorInterceptorHandler handler) {
+    if (error.response?.statusCode == 401) {
+      _handleAuthError();
+    }
+    handler.next(error);
+  }
+
+  void _logError(Response response, String message) {
+    _logger.e("请求失败❌\n"
+        "请求地址: ${response.requestOptions.path}\n"
+        "QueryParameters: ${response.requestOptions.queryParameters}\n"
+        "请求体: ${response.requestOptions.data}\n"
+        "返回数据: ${response.data}");
+  }
+
+  void _handleBusinessError(ResponseInterceptorHandler handler,Response response,BaseResponse base) {
+    //请求失败
+    handler.reject(DioException(requestOptions: response.requestOptions,type: DioExceptionType.unknown,message:base.msg ));
+    EasyLoading.showError(base.msg);
+  }
+
+  void _handleAuthError() {
+    _logger.w("认证失败，执行登出操作");
+  }
+
+  Future<T?> get<T>(String path, {
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onReceiveProgress,
+    T Function(dynamic)? fromData,
+  }) async {
+    return _request<T>('GET', path,
+      queryParameters: queryParameters,
+      options: options,
+      cancelToken: cancelToken,
+      onReceiveProgress: onReceiveProgress,
+      fromData: fromData,
+    );
+  }
+
+  Future<T?> post<T>(String path, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+    T Function(dynamic)? fromData,
+  }) async {
+    return _request<T>('POST', path,
+      data: data,
+      queryParameters: queryParameters,
+      options: options,
+      cancelToken: cancelToken,
+      onSendProgress: onSendProgress,
+      onReceiveProgress: onReceiveProgress,
+      fromData: fromData,
+    );
+  }
+
+  Future<T?> put<T>(String path, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    T Function(dynamic)? fromData,
+  }) async {
+    return _request<T>('PUT', path,
+      data: data,
+      queryParameters: queryParameters,
+      options: options,
+      cancelToken: cancelToken,
+      fromData: fromData,
+    );
+  }
+
+  Future<T?> delete<T>(String path, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    T Function(dynamic)? fromData,
+  }) async {
+    return _request<T>('DELETE', path,
+      data: data,
+      queryParameters: queryParameters,
+      options: options,
+      cancelToken: cancelToken,
+      fromData: fromData,
+    );
+  }
+
+  Future<T?> _request<T>(String method, String path, {
+    data,
+    Map<String, dynamic>? queryParameters,
+    Options? options,
+    CancelToken? cancelToken,
+    ProgressCallback? onSendProgress,
+    ProgressCallback? onReceiveProgress,
+    T Function(dynamic)? fromData,
+  }) async {
+    options ??= Options();
+    if (fromData != null) {
+      options = options.copyWith(extra: {...?options.extra, 'fromData': fromData});
+    }
+
+    try {
+      Response response;
+      switch (method) {
+        case 'GET':
+          response = await dio.get(path,
+            queryParameters: queryParameters,
+            options: options,
+            cancelToken: cancelToken,
+            onReceiveProgress: onReceiveProgress,
+          );
+          break;
+        case 'POST':
+          response = await dio.post(path,
+            data: data,
+            queryParameters: queryParameters,
+            options: options,
+            cancelToken: cancelToken,
+            onSendProgress: onSendProgress,
+            onReceiveProgress: onReceiveProgress,
+          );
+          break;
+        case 'PUT':
+          response = await dio.put(path,
+            data: data,
+            queryParameters: queryParameters,
+            options: options,
+            cancelToken: cancelToken,
+          );
+          break;
+        case 'DELETE':
+          response = await dio.delete(path,
+            data: data,
+            queryParameters: queryParameters,
+            options: options,
+            cancelToken: cancelToken,
+          );
+          break;
+        default:
+          throw UnsupportedError('Unsupported HTTP method: $method');
+      }
+      return _processResponseData<T>(response.data, fromData);
+    } catch (e) {
+      _logger.e("${method}请求失败: $path, 错误: $e");
+      rethrow;
+    }
+  }
+
+  T? _processResponseData<T>(dynamic responseData, T Function(dynamic)? fromData) {
+    try {
+      if (fromData != null) {
+        if (responseData is Map<String, dynamic> && responseData.containsKey('data')) {
+          return fromData(responseData['data']);
+        }
+        return fromData(responseData);
+      }
+
+      if (responseData is T) {
+        return responseData;
+      } else if (responseData is Map<String, dynamic> && responseData.containsKey('data')) {
+        final wrappedData = responseData['data'];
+        if (wrappedData is T) {
+          return wrappedData;
+        }
+      }
+      return responseData as T?;
+    } catch (e) {
+      if (e is FormatException) {
+        _logger.e("JSON格式错误 - 位置: ${e.offset}, 源: ${e.source}");
+      }
+      rethrow;
+    }
+  }
+}
+
+/// 全局HTTP服务实例
+final httpService = HttpService();

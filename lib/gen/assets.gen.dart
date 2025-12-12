@@ -1,0 +1,463 @@
+// dart format width=80
+
+/// GENERATED CODE - DO NOT MODIFY BY HAND
+/// *****************************************************
+///  FlutterGen
+/// *****************************************************
+
+// coverage:ignore-file
+// ignore_for_file: type=lint
+// ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
+
+import 'package:flutter/widgets.dart';
+
+class $AssetsImagesGen {
+  const $AssetsImagesGen();
+
+  /// Directory path: assets/images/all_goods
+  $AssetsImagesAllGoodsGen get allGoods => const $AssetsImagesAllGoodsGen();
+
+  /// Directory path: assets/images/common
+  $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
+
+  /// Directory path: assets/images/home
+  $AssetsImagesHomeGen get home => const $AssetsImagesHomeGen();
+
+  /// Directory path: assets/images/shopping_cart
+  $AssetsImagesShoppingCartGen get shoppingCart =>
+      const $AssetsImagesShoppingCartGen();
+
+  /// Directory path: assets/images/tabs
+  $AssetsImagesTabsGen get tabs => const $AssetsImagesTabsGen();
+
+  /// Directory path: assets/images/user
+  $AssetsImagesUserGen get user => const $AssetsImagesUserGen();
+}
+
+class $AssetsImagesAllGoodsGen {
+  const $AssetsImagesAllGoodsGen();
+
+  /// File path: assets/images/all_goods/bubble.png
+  AssetGenImage get bubble =>
+      const AssetGenImage('assets/images/all_goods/bubble.png');
+
+  /// File path: assets/images/all_goods/hot.png
+  AssetGenImage get hot =>
+      const AssetGenImage('assets/images/all_goods/hot.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bubble, hot];
+}
+
+class $AssetsImagesCommonGen {
+  const $AssetsImagesCommonGen();
+
+  /// File path: assets/images/common/add.png
+  AssetGenImage get add => const AssetGenImage('assets/images/common/add.png');
+
+  /// File path: assets/images/common/car.png
+  AssetGenImage get car => const AssetGenImage('assets/images/common/car.png');
+
+  /// File path: assets/images/common/car2.png
+  AssetGenImage get car2 =>
+      const AssetGenImage('assets/images/common/car2.png');
+
+  /// File path: assets/images/common/edit.png
+  AssetGenImage get edit =>
+      const AssetGenImage('assets/images/common/edit.png');
+
+  /// File path: assets/images/common/edit2.png
+  AssetGenImage get edit2 =>
+      const AssetGenImage('assets/images/common/edit2.png');
+
+  /// File path: assets/images/common/hot.png
+  AssetGenImage get hot => const AssetGenImage('assets/images/common/hot.png');
+
+  /// File path: assets/images/common/hot2.png
+  AssetGenImage get hot2 =>
+      const AssetGenImage('assets/images/common/hot2.png');
+
+  /// File path: assets/images/common/logo.png
+  AssetGenImage get logo =>
+      const AssetGenImage('assets/images/common/logo.png');
+
+  /// File path: assets/images/common/minus.png
+  AssetGenImage get minus =>
+      const AssetGenImage('assets/images/common/minus.png');
+
+  /// File path: assets/images/common/on_select.png
+  AssetGenImage get onSelect =>
+      const AssetGenImage('assets/images/common/on_select.png');
+
+  /// File path: assets/images/common/search.png
+  AssetGenImage get search =>
+      const AssetGenImage('assets/images/common/search.png');
+
+  /// File path: assets/images/common/select.png
+  AssetGenImage get select =>
+      const AssetGenImage('assets/images/common/select.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    add,
+    car,
+    car2,
+    edit,
+    edit2,
+    hot,
+    hot2,
+    logo,
+    minus,
+    onSelect,
+    search,
+    select,
+  ];
+}
+
+class $AssetsImagesHomeGen {
+  const $AssetsImagesHomeGen();
+
+  /// File path: assets/images/home/flashSaleBg.png
+  AssetGenImage get flashSaleBg =>
+      const AssetGenImage('assets/images/home/flashSaleBg.png');
+
+  /// File path: assets/images/home/liveing.png
+  AssetGenImage get liveing =>
+      const AssetGenImage('assets/images/home/liveing.png');
+
+  /// File path: assets/images/home/logo.png
+  AssetGenImage get logo => const AssetGenImage('assets/images/home/logo.png');
+
+  /// File path: assets/images/home/menu1.png
+  AssetGenImage get menu1 =>
+      const AssetGenImage('assets/images/home/menu1.png');
+
+  /// File path: assets/images/home/menu2.png
+  AssetGenImage get menu2 =>
+      const AssetGenImage('assets/images/home/menu2.png');
+
+  /// File path: assets/images/home/menu3.png
+  AssetGenImage get menu3 =>
+      const AssetGenImage('assets/images/home/menu3.png');
+
+  /// File path: assets/images/home/menu4.png
+  AssetGenImage get menu4 =>
+      const AssetGenImage('assets/images/home/menu4.png');
+
+  /// File path: assets/images/home/menu5.png
+  AssetGenImage get menu5 =>
+      const AssetGenImage('assets/images/home/menu5.png');
+
+  /// File path: assets/images/home/more.png
+  AssetGenImage get more => const AssetGenImage('assets/images/home/more.png');
+
+  /// File path: assets/images/home/seckillTime.png
+  AssetGenImage get seckillTime =>
+      const AssetGenImage('assets/images/home/seckillTime.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    flashSaleBg,
+    liveing,
+    logo,
+    menu1,
+    menu2,
+    menu3,
+    menu4,
+    menu5,
+    more,
+    seckillTime,
+  ];
+}
+
+class $AssetsImagesShoppingCartGen {
+  const $AssetsImagesShoppingCartGen();
+
+  /// File path: assets/images/shopping_cart/coupon.png
+  AssetGenImage get coupon =>
+      const AssetGenImage('assets/images/shopping_cart/coupon.png');
+
+  /// File path: assets/images/shopping_cart/like.png
+  AssetGenImage get like =>
+      const AssetGenImage('assets/images/shopping_cart/like.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [coupon, like];
+}
+
+class $AssetsImagesTabsGen {
+  const $AssetsImagesTabsGen();
+
+  /// File path: assets/images/tabs/all_goods.png
+  AssetGenImage get allGoods =>
+      const AssetGenImage('assets/images/tabs/all_goods.png');
+
+  /// File path: assets/images/tabs/all_goods_select.png
+  AssetGenImage get allGoodsSelect =>
+      const AssetGenImage('assets/images/tabs/all_goods_select.png');
+
+  /// File path: assets/images/tabs/cart.png
+  AssetGenImage get cart => const AssetGenImage('assets/images/tabs/cart.png');
+
+  /// File path: assets/images/tabs/cart_select.png
+  AssetGenImage get cartSelect =>
+      const AssetGenImage('assets/images/tabs/cart_select.png');
+
+  /// File path: assets/images/tabs/home.png
+  AssetGenImage get home => const AssetGenImage('assets/images/tabs/home.png');
+
+  /// File path: assets/images/tabs/home_select.png
+  AssetGenImage get homeSelect =>
+      const AssetGenImage('assets/images/tabs/home_select.png');
+
+  /// File path: assets/images/tabs/live.png
+  AssetGenImage get live => const AssetGenImage('assets/images/tabs/live.png');
+
+  /// File path: assets/images/tabs/live_select.png
+  AssetGenImage get liveSelect =>
+      const AssetGenImage('assets/images/tabs/live_select.png');
+
+  /// File path: assets/images/tabs/user.png
+  AssetGenImage get user => const AssetGenImage('assets/images/tabs/user.png');
+
+  /// File path: assets/images/tabs/user_select.png
+  AssetGenImage get userSelect =>
+      const AssetGenImage('assets/images/tabs/user_select.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    allGoods,
+    allGoodsSelect,
+    cart,
+    cartSelect,
+    home,
+    homeSelect,
+    live,
+    liveSelect,
+    user,
+    userSelect,
+  ];
+}
+
+class $AssetsImagesUserGen {
+  const $AssetsImagesUserGen();
+
+  /// File path: assets/images/user/evaluate.png
+  AssetGenImage get evaluate =>
+      const AssetGenImage('assets/images/user/evaluate.png');
+
+  /// File path: assets/images/user/info_bg.png
+  AssetGenImage get infoBg =>
+      const AssetGenImage('assets/images/user/info_bg.png');
+
+  /// File path: assets/images/user/item1.png
+  AssetGenImage get item1 =>
+      const AssetGenImage('assets/images/user/item1.png');
+
+  /// File path: assets/images/user/item10.png
+  AssetGenImage get item10 =>
+      const AssetGenImage('assets/images/user/item10.png');
+
+  /// File path: assets/images/user/item11.png
+  AssetGenImage get item11 =>
+      const AssetGenImage('assets/images/user/item11.png');
+
+  /// File path: assets/images/user/item12.png
+  AssetGenImage get item12 =>
+      const AssetGenImage('assets/images/user/item12.png');
+
+  /// File path: assets/images/user/item2.png
+  AssetGenImage get item2 =>
+      const AssetGenImage('assets/images/user/item2.png');
+
+  /// File path: assets/images/user/item3.png
+  AssetGenImage get item3 =>
+      const AssetGenImage('assets/images/user/item3.png');
+
+  /// File path: assets/images/user/item4.png
+  AssetGenImage get item4 =>
+      const AssetGenImage('assets/images/user/item4.png');
+
+  /// File path: assets/images/user/item5.png
+  AssetGenImage get item5 =>
+      const AssetGenImage('assets/images/user/item5.png');
+
+  /// File path: assets/images/user/item6.png
+  AssetGenImage get item6 =>
+      const AssetGenImage('assets/images/user/item6.png');
+
+  /// File path: assets/images/user/item7.png
+  AssetGenImage get item7 =>
+      const AssetGenImage('assets/images/user/item7.png');
+
+  /// File path: assets/images/user/item8.png
+  AssetGenImage get item8 =>
+      const AssetGenImage('assets/images/user/item8.png');
+
+  /// File path: assets/images/user/item9.png
+  AssetGenImage get item9 =>
+      const AssetGenImage('assets/images/user/item9.png');
+
+  /// File path: assets/images/user/message_notif.png
+  AssetGenImage get messageNotif =>
+      const AssetGenImage('assets/images/user/message_notif.png');
+
+  /// File path: assets/images/user/pendingPayment.png
+  AssetGenImage get pendingPayment =>
+      const AssetGenImage('assets/images/user/pendingPayment.png');
+
+  /// File path: assets/images/user/points_bg.png
+  AssetGenImage get pointsBg =>
+      const AssetGenImage('assets/images/user/points_bg.png');
+
+  /// File path: assets/images/user/qrCode.png
+  AssetGenImage get qrCode =>
+      const AssetGenImage('assets/images/user/qrCode.png');
+
+  /// File path: assets/images/user/refund.png
+  AssetGenImage get refund =>
+      const AssetGenImage('assets/images/user/refund.png');
+
+  /// File path: assets/images/user/setting.png
+  AssetGenImage get setting =>
+      const AssetGenImage('assets/images/user/setting.png');
+
+  /// File path: assets/images/user/toBeShipp.png
+  AssetGenImage get toBeShipp =>
+      const AssetGenImage('assets/images/user/toBeShipp.png');
+
+  /// File path: assets/images/user/vip_bg.png
+  AssetGenImage get vipBg =>
+      const AssetGenImage('assets/images/user/vip_bg.png');
+
+  /// File path: assets/images/user/writeOff.png
+  AssetGenImage get writeOff =>
+      const AssetGenImage('assets/images/user/writeOff.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    evaluate,
+    infoBg,
+    item1,
+    item10,
+    item11,
+    item12,
+    item2,
+    item3,
+    item4,
+    item5,
+    item6,
+    item7,
+    item8,
+    item9,
+    messageNotif,
+    pendingPayment,
+    pointsBg,
+    qrCode,
+    refund,
+    setting,
+    toBeShipp,
+    vipBg,
+    writeOff,
+  ];
+}
+
+class Assets {
+  const Assets._();
+
+  static const String aEnv = '.env';
+  static const String aEnvDev = '.env-dev';
+  static const String aEnvProd = '.env-prod';
+  static const $AssetsImagesGen images = $AssetsImagesGen();
+
+  /// List of all assets
+  static List<String> get values => [aEnv, aEnvDev, aEnvProd];
+}
+
+class AssetGenImage {
+  const AssetGenImage(
+    this._assetName, {
+    this.size,
+    this.flavors = const {},
+    this.animation,
+  });
+
+  final String _assetName;
+
+  final Size? size;
+  final Set<String> flavors;
+  final AssetGenImageAnimation? animation;
+
+  Image image({
+    Key? key,
+    AssetBundle? bundle,
+    ImageFrameBuilder? frameBuilder,
+    ImageErrorWidgetBuilder? errorBuilder,
+    String? semanticLabel,
+    bool excludeFromSemantics = false,
+    double? scale,
+    double? width,
+    double? height,
+    Color? color,
+    Animation<double>? opacity,
+    BlendMode? colorBlendMode,
+    BoxFit? fit,
+    AlignmentGeometry alignment = Alignment.center,
+    ImageRepeat repeat = ImageRepeat.noRepeat,
+    Rect? centerSlice,
+    bool matchTextDirection = false,
+    bool gaplessPlayback = true,
+    bool isAntiAlias = false,
+    String? package,
+    FilterQuality filterQuality = FilterQuality.medium,
+    int? cacheWidth,
+    int? cacheHeight,
+  }) {
+    return Image.asset(
+      _assetName,
+      key: key,
+      bundle: bundle,
+      frameBuilder: frameBuilder,
+      errorBuilder: errorBuilder,
+      semanticLabel: semanticLabel,
+      excludeFromSemantics: excludeFromSemantics,
+      scale: scale,
+      width: width,
+      height: height,
+      color: color,
+      opacity: opacity,
+      colorBlendMode: colorBlendMode,
+      fit: fit,
+      alignment: alignment,
+      repeat: repeat,
+      centerSlice: centerSlice,
+      matchTextDirection: matchTextDirection,
+      gaplessPlayback: gaplessPlayback,
+      isAntiAlias: isAntiAlias,
+      package: package,
+      filterQuality: filterQuality,
+      cacheWidth: cacheWidth,
+      cacheHeight: cacheHeight,
+    );
+  }
+
+  ImageProvider provider({AssetBundle? bundle, String? package}) {
+    return AssetImage(_assetName, bundle: bundle, package: package);
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
+}
+
+class AssetGenImageAnimation {
+  const AssetGenImageAnimation({
+    required this.isAnimation,
+    required this.duration,
+    required this.frames,
+  });
+
+  final bool isAnimation;
+  final Duration duration;
+  final int frames;
+}
