@@ -450,7 +450,9 @@ class UserView extends GetView<UserController> {
                               _buildMenuItem(iconPath: Assets.images.user.item1.path, title: "我的关注",onTap: (){
                                 Get.toNamed(AppRouters.live_follow);
                               }),
-                              _buildMenuItem(iconPath: Assets.images.user.item2.path, title: "意见反馈"),
+                              _buildMenuItem(iconPath: Assets.images.user.item2.path, title: "意见反馈",onTap: (){
+                                Get.toNamed(AppRouters.setting_comments);
+                              }),
                               _buildMenuItem(iconPath: Assets.images.user.item3.path, title: "地址管理",onTap: (){
                                 Get.toNamed(AppRouters.setting_address);
                               }),

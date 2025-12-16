@@ -26,6 +26,8 @@ import 'package:live/page/setting/address/detail/view.dart';
 import 'package:live/page/setting/address/view.dart';
 import 'package:live/page/setting/bind_phone/controller.dart';
 import 'package:live/page/setting/bind_phone/view.dart';
+import 'package:live/page/setting/comments/controller.dart';
+import 'package:live/page/setting/comments/view.dart';
 import 'package:live/page/setting/info/controller.dart';
 import 'package:live/page/setting/info/view.dart';
 import 'package:live/page/setting/update_password/controller.dart';
@@ -157,10 +159,17 @@ class AppPages {
         )
       ]
     ),
+    /// 意见反馈
+    GetPage(name: AppRouters.setting_comments, page: ()=>CommentsView(),binding: BindingsBuilder(() {
+      Get.lazyPut(() => CommentsController());
+    }),),
+    ///关注页面
     GetPage(name: AppRouters.live_follow, page: ()=>FollowView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => FollowController());
       }),
     )
+
+
   ];
 }
