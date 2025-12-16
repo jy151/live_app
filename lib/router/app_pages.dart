@@ -8,6 +8,8 @@ import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/auth/reset_password/view.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
+import 'package:live/page/live/follow/controller.dart';
+import 'package:live/page/live/follow/view.dart';
 import 'package:live/page/mall/search/result/controller.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/mall/search/view.dart';
@@ -18,6 +20,10 @@ import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/setting/about/controller.dart';
 import 'package:live/page/setting/about/view.dart';
+import 'package:live/page/setting/address/controller.dart';
+import 'package:live/page/setting/address/detail/controller.dart';
+import 'package:live/page/setting/address/detail/view.dart';
+import 'package:live/page/setting/address/view.dart';
 import 'package:live/page/setting/bind_phone/controller.dart';
 import 'package:live/page/setting/bind_phone/view.dart';
 import 'package:live/page/setting/info/controller.dart';
@@ -132,7 +138,29 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => BindPhoneController());
       }),
-
     ),
+    ///地址管理
+    GetPage(
+      name: AppRouters.setting_address,
+      page: ()=>AddressView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => AddressController());
+      }),
+      children: [
+        ///地址详情
+        GetPage(
+            name: "/detail",
+            page: ()=>AddressDetailView(),
+            binding: BindingsBuilder(() {
+              Get.lazyPut(() => AddressDetailController());
+            }),
+        )
+      ]
+    ),
+    GetPage(name: AppRouters.live_follow, page: ()=>FollowView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => FollowController());
+      }),
+    )
   ];
 }

@@ -1,0 +1,58 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import 'controller.dart';
+
+class FollowView extends GetView<FollowController> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.white,
+      appBar: _buildAppBar(),
+      body: ListView.builder(
+        itemBuilder: (BuildContext context, int index) {
+          return Container(
+            padding: EdgeInsets.symmetric(vertical: 10,horizontal: 16),
+            color: Colors.transparent,
+            child: Row(
+              children: [
+                CircleAvatar(radius: 23, backgroundColor: Colors.grey),
+                SizedBox(width: 8),
+                Text(
+                  "xxx的直播间",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
+                Spacer(),
+                Container(
+                  width: 66,
+                  height: 30,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(6),
+                    color: Color(0xffD9D9D9),
+                  ),
+                  child: Center(
+
+                    child: Text("已关注",style: TextStyle(color: Color(0xff666666)),),
+                  ),
+                ),
+                SizedBox(width: 14,),
+
+                Icon(Icons.more_horiz)
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  PreferredSizeWidget _buildAppBar() {
+    return AppBar(
+      title: Text("我的关注", style: TextStyle(color: Colors.black)),
+      backgroundColor: Colors.white,
+      elevation: 0,
+      centerTitle: true,
+      iconTheme: IconThemeData(color: Colors.black),
+    );
+  }
+}

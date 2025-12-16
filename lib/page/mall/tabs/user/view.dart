@@ -447,62 +447,18 @@ class UserView extends GetView<UserController> {
                               mainAxisExtent: 65,
                             ),
                             children: [
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item1.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("我的关注"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item2.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("意见反馈"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item3.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("地址管理"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item4.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("我的余额"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item5.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("新人专享"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item6.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("任务大厅"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item7.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("领劵中心"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item8.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("售后/退款"),
-                                ],
-                              ),
+                              _buildMenuItem(iconPath: Assets.images.user.item1.path, title: "我的关注",onTap: (){
+                                Get.toNamed(AppRouters.live_follow);
+                              }),
+                              _buildMenuItem(iconPath: Assets.images.user.item2.path, title: "意见反馈"),
+                              _buildMenuItem(iconPath: Assets.images.user.item3.path, title: "地址管理",onTap: (){
+                                Get.toNamed(AppRouters.setting_address);
+                              }),
+                              _buildMenuItem(iconPath: Assets.images.user.item4.path, title: "我的余额"),
+                              _buildMenuItem(iconPath: Assets.images.user.item5.path, title: "新人专享"),
+                              _buildMenuItem(iconPath: Assets.images.user.item6.path, title: "任务大厅"),
+                              _buildMenuItem(iconPath: Assets.images.user.item7.path, title: "领劵中心"),
+                              _buildMenuItem(iconPath: Assets.images.user.item8.path, title: "售后/退款"),
                             ],
                           ),
                         ),
@@ -543,34 +499,10 @@ class UserView extends GetView<UserController> {
                               mainAxisExtent: 60,
                             ),
                             children: [
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item9.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("我的关注"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item10.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("意见反馈"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item11.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("地址管理"),
-                                ],
-                              ),
-                              Column(
-                                children: [
-                                  Image.asset(Assets.images.user.item12.path,width:  24, height: 24,),
-                                  SizedBox(height: 2),
-                                  Text("我的余额"),
-                                ],
-                              ),
+                              _buildMenuItem(iconPath: Assets.images.user.item9.path, title: "我的关注"),
+                              _buildMenuItem(iconPath:Assets.images.user.item10.path, title: "意见反馈"),
+                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "地址管理"),
+                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "我的余额"),
                             ],
                           ),
                         ),
@@ -581,6 +513,21 @@ class UserView extends GetView<UserController> {
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+  Widget _buildMenuItem({required String iconPath,required String title,Function()? onTap}){
+    return  GestureDetector(
+      onTap: ()=>onTap?.call(),
+      child: Container(
+        color: Colors.transparent,
+        child: Column(
+          children: [
+            Image.asset(iconPath,width:  24, height: 24,),
+            SizedBox(height: 2),
+            Text(title),
           ],
         ),
       ),
@@ -610,4 +557,7 @@ class AdjustableBottomArcClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+
+
+
 }

@@ -25,7 +25,7 @@ class AppRouters {
 
 
 
-  //设置页面
+  ///===============设置页面
 
   static final String setting = '/setting';
   static final String setting_info = '/setting/info';
@@ -33,6 +33,14 @@ class AppRouters {
   static final String setting_update_password = '/setting/update_password';
   static final String setting_about = '/setting/about';
   static final String setting_bind_phone = '/setting/bind_phone';
+  //地址管理
+  static final String setting_address = '/setting/address';
+
+
+
+  ///=============直播
+  //关注
+  static final String live_follow = '/live/follow';
 
 
 }

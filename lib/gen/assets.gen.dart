@@ -14,6 +14,9 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/address
+  $AssetsImagesAddressGen get address => const $AssetsImagesAddressGen();
+
   /// Directory path: assets/images/all_goods
   $AssetsImagesAllGoodsGen get allGoods => const $AssetsImagesAllGoodsGen();
 
@@ -32,6 +35,14 @@ class $AssetsImagesGen {
 
   /// Directory path: assets/images/user
   $AssetsImagesUserGen get user => const $AssetsImagesUserGen();
+}
+
+class $AssetsImagesAddressGen {
+  const $AssetsImagesAddressGen();
+
+  /// Directory path: assets/images/address/detail
+  $AssetsImagesAddressDetailGen get detail =>
+      const $AssetsImagesAddressDetailGen();
 }
 
 class $AssetsImagesAllGoodsGen {
@@ -360,6 +371,17 @@ class $AssetsImagesUserGen {
     vipBg,
     writeOff,
   ];
+}
+
+class $AssetsImagesAddressDetailGen {
+  const $AssetsImagesAddressDetailGen();
+
+  /// File path: assets/images/address/detail/text.png
+  AssetGenImage get text =>
+      const AssetGenImage('assets/images/address/detail/text.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [text];
 }
 
 class Assets {
