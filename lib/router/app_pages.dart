@@ -29,6 +29,7 @@ import 'package:live/page/user/address/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/user/address/detail/view.dart';
 import 'package:live/page/user/address/view.dart';
+import 'package:live/page/user/balance/consumption_history/view.dart';
 import 'package:live/page/user/balance/controller.dart';
 import 'package:live/page/user/balance/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart'
@@ -166,10 +167,25 @@ class AppPages {
         ),
       ],
     ),
+
     ///余额
-    GetPage(name: AppRouters.user_balance, page: ()=>BalanceView(),binding: BindingsBuilder((){
-      Get.lazyPut(() => BalanceController());
-    })),
+    GetPage(
+      name: AppRouters.user_balance,
+      page: () => BalanceView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => BalanceController());
+      }),
+      children: [
+        GetPage(
+          name: "/consumption_history",
+          page: () => ConsumptionHistoryView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => ConsumptionHistoryView());
+          }),
+        ),
+      ]
+    ),
+
     /// 意见反馈
     GetPage(
       name: AppRouters.setting_comments,
