@@ -126,6 +126,14 @@ class $AssetsImagesCommonGen {
   AssetGenImage get select =>
       const AssetGenImage('assets/images/common/select.png');
 
+  /// File path: assets/images/common/success.png
+  AssetGenImage get success =>
+      const AssetGenImage('assets/images/common/success.png');
+
+  /// File path: assets/images/common/wechat.png
+  AssetGenImage get wechat =>
+      const AssetGenImage('assets/images/common/wechat.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     add,
@@ -140,6 +148,8 @@ class $AssetsImagesCommonGen {
     onSelect,
     search,
     select,
+    success,
+    wechat,
   ];
 }
 
