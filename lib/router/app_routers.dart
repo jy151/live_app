@@ -28,23 +28,29 @@ class AppRouters {
   ///===============设置页面
 
   static final String setting = '/setting';
-  //个人信息
-  static final String setting_info = '/setting/info';
+
   //修改密码页面
   static final String setting_update_password = '/setting/update_password';
   static final String setting_about = '/setting/about';
-  //绑定手机号
-  static final String setting_bind_phone = '/setting/bind_phone';
-  //地址管理
-  static final String setting_address = '/setting/address';
   //意见反馈
   static final String setting_comments = '/setting/comments';
+
 
 
 
   ///=============直播
   //关注
   static final String live_follow = '/live/follow';
+
+  /// 用户模块
+  //个人信息
+  static final String user_info = '/user/info';
+  //绑定手机号
+  static final String user_bind_phone = '/user/bind_phone';
+  //地址管理
+  static final String user_address = '/user/address';
+  //余额页面
+  static final String user_balance = '/user/balance';
 
 
 }

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/page/setting/address/controller.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/checkbox.dart';
+
+import 'controller.dart';
 
 class AddressView extends GetView<AddressController> {
   const AddressView({super.key});
@@ -103,7 +104,7 @@ class AddressView extends GetView<AddressController> {
                 shadowColor: WidgetStateColor.transparent,
               ),
               onPressed: (){
-                Get.toNamed("${AppRouters.setting_address}/detail");
+                Get.toNamed("${AppRouters.user_address}/detail");
               },
               child: Text(
                 "新增收货地址",

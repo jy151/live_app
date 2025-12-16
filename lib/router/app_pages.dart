@@ -20,21 +20,27 @@ import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/setting/about/controller.dart';
 import 'package:live/page/setting/about/view.dart';
-import 'package:live/page/setting/address/controller.dart';
-import 'package:live/page/setting/address/detail/controller.dart';
-import 'package:live/page/setting/address/detail/view.dart';
-import 'package:live/page/setting/address/view.dart';
-import 'package:live/page/setting/bind_phone/controller.dart';
-import 'package:live/page/setting/bind_phone/view.dart';
+
 import 'package:live/page/setting/comments/controller.dart';
 import 'package:live/page/setting/comments/view.dart';
-import 'package:live/page/setting/info/controller.dart';
-import 'package:live/page/setting/info/view.dart';
-import 'package:live/page/setting/update_password/controller.dart';
-import 'package:live/page/setting/update_password/view.dart';
+
 import 'package:live/page/setting/view.dart';
+import 'package:live/page/user/address/controller.dart';
+import 'package:live/page/user/address/detail/controller.dart';
+import 'package:live/page/user/address/detail/view.dart';
+import 'package:live/page/user/address/view.dart';
+import 'package:live/page/user/balance/controller.dart';
+import 'package:live/page/user/balance/view.dart';
+import 'package:live/page/user/bind_phone/controller.dart'
+    show BindPhoneController;
+import 'package:live/page/user/bind_phone/view.dart';
+import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/user/update_password/controller.dart';
 
 import 'package:live/router/app_routers.dart';
+
+import '../page/user/info/view.dart';
+import '../page/user/update_password/view.dart';
 
 class AppPages {
   static final pages = [
@@ -108,7 +114,7 @@ class AppPages {
 
     ///个人信息
     GetPage(
-      name: AppRouters.setting_info,
+      name: AppRouters.user_info,
       page: () => SettingInfoView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => SettingInfoController());
@@ -135,41 +141,51 @@ class AppPages {
 
     ///绑定手机号
     GetPage(
-      name: AppRouters.setting_bind_phone,
+      name: AppRouters.user_bind_phone,
       page: () => BindPhoneView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => BindPhoneController());
       }),
     ),
+
     ///地址管理
     GetPage(
-      name: AppRouters.setting_address,
-      page: ()=>AddressView(),
+      name: AppRouters.user_address,
+      page: () => AddressView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => AddressController());
       }),
       children: [
         ///地址详情
         GetPage(
-            name: "/detail",
-            page: ()=>AddressDetailView(),
-            binding: BindingsBuilder(() {
-              Get.lazyPut(() => AddressDetailController());
-            }),
-        )
-      ]
+          name: "/detail",
+          page: () => AddressDetailView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => AddressDetailController());
+          }),
+        ),
+      ],
     ),
+    ///余额
+    GetPage(name: AppRouters.user_balance, page: ()=>BalanceView(),binding: BindingsBuilder((){
+      Get.lazyPut(() => BalanceController());
+    })),
     /// 意见反馈
-    GetPage(name: AppRouters.setting_comments, page: ()=>CommentsView(),binding: BindingsBuilder(() {
-      Get.lazyPut(() => CommentsController());
-    }),),
+    GetPage(
+      name: AppRouters.setting_comments,
+      page: () => CommentsView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => CommentsController());
+      }),
+    ),
+
     ///关注页面
-    GetPage(name: AppRouters.live_follow, page: ()=>FollowView(),
+    GetPage(
+      name: AppRouters.live_follow,
+      page: () => FollowView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => FollowController());
       }),
-    )
-
-
+    ),
   ];
 }

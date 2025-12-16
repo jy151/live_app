@@ -92,6 +92,7 @@ flutter:
     - assets/images/shopping_cart/
     - assets/images/user/
     - assets/images/tabs/
+    - assets/images/balance/
     - assets/images/address/detail/
     - .env
     - .env-dev

@@ -81,23 +81,20 @@ class UserView extends GetView<UserController> {
                                           crossAxisAlignment: CrossAxisAlignment.start,
                                           mainAxisAlignment: MainAxisAlignment.start,
                                           children: [
-
                                             SizedBox(height: 8,),
                                             Row(
                                               crossAxisAlignment: CrossAxisAlignment.start,
                                               mainAxisAlignment: MainAxisAlignment.start,
                                               children: [
-
                                                 Text("156****8888",style: TextStyle(color: Colors.white,fontSize: 14)),
                                                 SizedBox(width: 8),
                                                 GestureDetector(
                                                     onTap: () {
-                                                      Get.toNamed(AppRouters.setting_bind_phone);
+                                                      Get.toNamed(AppRouters.user_bind_phone);
                                                     },
                                                     child: Image.asset(Assets.images.common.edit.path,width: 14,height: 14,)),
                                             ],),
                                             Text("ID 292982",style: TextStyle(color: Colors.white,fontSize: 14)),
-                                            
                                           ],
                                         )
                                       ],
@@ -454,9 +451,11 @@ class UserView extends GetView<UserController> {
                                 Get.toNamed(AppRouters.setting_comments);
                               }),
                               _buildMenuItem(iconPath: Assets.images.user.item3.path, title: "地址管理",onTap: (){
-                                Get.toNamed(AppRouters.setting_address);
+                                Get.toNamed(AppRouters.user_address);
                               }),
-                              _buildMenuItem(iconPath: Assets.images.user.item4.path, title: "我的余额"),
+                              _buildMenuItem(iconPath: Assets.images.user.item4.path, title: "我的余额",onTap: (){
+                                Get.toNamed(AppRouters.user_balance);
+                              }),
                               _buildMenuItem(iconPath: Assets.images.user.item5.path, title: "新人专享"),
                               _buildMenuItem(iconPath: Assets.images.user.item6.path, title: "任务大厅"),
                               _buildMenuItem(iconPath: Assets.images.user.item7.path, title: "领劵中心"),

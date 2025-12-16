@@ -2,7 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:live/gen/assets.gen.dart';
-import 'package:live/page/setting/address/detail/controller.dart';
+
+import 'controller.dart';
 
 class AddressDetailView extends GetView<AddressDetailController> {
   const AddressDetailView({super.key});

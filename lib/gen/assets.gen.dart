@@ -20,6 +20,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/all_goods
   $AssetsImagesAllGoodsGen get allGoods => const $AssetsImagesAllGoodsGen();
 
+  /// Directory path: assets/images/balance
+  $AssetsImagesBalanceGen get balance => const $AssetsImagesBalanceGen();
+
   /// Directory path: assets/images/common
   $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
 
@@ -58,6 +61,21 @@ class $AssetsImagesAllGoodsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bubble, hot];
+}
+
+class $AssetsImagesBalanceGen {
+  const $AssetsImagesBalanceGen();
+
+  /// File path: assets/images/balance/consumption.png
+  AssetGenImage get consumption =>
+      const AssetGenImage('assets/images/balance/consumption.png');
+
+  /// File path: assets/images/balance/more.png
+  AssetGenImage get more =>
+      const AssetGenImage('assets/images/balance/more.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [consumption, more];
 }
 
 class $AssetsImagesCommonGen {

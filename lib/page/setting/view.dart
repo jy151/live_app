@@ -19,7 +19,7 @@ class SettingView extends GetView<SettingController> {
             children: [
               InkWell(
                 onTap: () {
-                  Get.toNamed(AppRouters.setting_info);
+                  Get.toNamed(AppRouters.user_info);
                 },
                 child: Container(
                   padding: const EdgeInsets.all(16),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/page/setting/update_password/controller.dart';
+
+import 'controller.dart';
 
 class UpdatePasswordView extends GetView<UpdatePasswordController> {
   @override
