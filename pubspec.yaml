@@ -46,6 +46,7 @@ dependencies:
   card_swiper: ^3.0.1
   cached_network_image: ^3.4.1
   waterfall_flow: ^3.1.1
+  group_button: ^5.3.4
 #  flutter_livepush_plugin: ^7.0.0
 
 

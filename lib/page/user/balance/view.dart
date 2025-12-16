@@ -255,8 +255,9 @@ class BalanceView extends GetView<BalanceController> {
                       padding: EdgeInsets.zero,
                       elevation: 0,
                     ),
-                    onPressed: () {},
-
+                    onPressed: () {
+                      Get.toNamed("${AppRouters.user_balance}/withdrawal");
+                    },
                     child: Text("提现", style: TextStyle(fontSize: 12)),
                   ),
                 ),
@@ -273,8 +274,9 @@ class BalanceView extends GetView<BalanceController> {
                       padding: EdgeInsets.zero,
                       elevation: 0,
                     ),
-                    onPressed: () {},
-
+                    onPressed: () {
+                      Get.toNamed("${AppRouters.user_balance}/recharge");
+                    },
                     child: Text("充值", style: TextStyle(fontSize: 12)),
                   ),
                 ),

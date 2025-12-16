@@ -8,6 +8,8 @@ import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/auth/reset_password/view.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
+import 'package:live/page/common/success/controller.dart';
+import 'package:live/page/common/success/view.dart';
 import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/live/follow/view.dart';
 import 'package:live/page/mall/search/result/controller.dart';
@@ -29,9 +31,14 @@ import 'package:live/page/user/address/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/user/address/detail/view.dart';
 import 'package:live/page/user/address/view.dart';
+import 'package:live/page/user/balance/consumption_history/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
 import 'package:live/page/user/balance/controller.dart';
+import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/user/balance/recharge/view.dart';
 import 'package:live/page/user/balance/view.dart';
+import 'package:live/page/user/balance/withdrawal/controller.dart';
+import 'package:live/page/user/balance/withdrawal/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart'
     show BindPhoneController;
 import 'package:live/page/user/bind_phone/view.dart';
@@ -176,14 +183,32 @@ class AppPages {
         Get.lazyPut(() => BalanceController());
       }),
       children: [
+        /// 消费记录
         GetPage(
           name: "/consumption_history",
           page: () => ConsumptionHistoryView(),
           binding: BindingsBuilder(() {
-            Get.lazyPut(() => ConsumptionHistoryView());
+            Get.lazyPut(() => ConsumptionHistoryController());
           }),
         ),
-      ]
+        /// 充值
+        GetPage(
+          name: "/recharge",
+          page: () => RechargeView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => RechargeController());
+          }),
+        ),
+        /// 提现
+        GetPage(
+          name: "/withdrawal",
+          page: () => WithdrawalView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => WithdrawalController());
+          }),
+        ),
+
+      ],
     ),
 
     /// 意见反馈
@@ -201,6 +226,14 @@ class AppPages {
       page: () => FollowView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => FollowController());
+      }),
+    ),
+    /// 成功页面
+    GetPage(
+      name: AppRouters.common_success,
+      page: () => SuccessView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => SuccessController());
       }),
     ),
   ];

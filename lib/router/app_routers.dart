@@ -53,4 +53,8 @@ class AppRouters {
   static final String user_balance = '/user/balance';
 
 
+
+  ///=============通用
+  static final String common_success = '/common/success';
+
 }
