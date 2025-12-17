@@ -505,7 +505,9 @@ class UserView extends GetView<UserController> {
                               mainAxisExtent: 60,
                             ),
                             children: [
-                              _buildMenuItem(iconPath: Assets.images.user.item9.path, title: "我的优惠卷"),
+                              _buildMenuItem(iconPath: Assets.images.user.item9.path, title: "我的优惠券",onTap: (){
+                                Get.toNamed(AppRouters.user_coupon);
+                              }),
                               _buildMenuItem(iconPath:Assets.images.user.item10.path, title: "门店电话"),
                               _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "门店管理"),
                               _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "平台电话"),

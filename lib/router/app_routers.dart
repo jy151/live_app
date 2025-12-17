@@ -56,7 +56,11 @@ class AppRouters {
 
   // 会员页面
   static final String user_member = '/user/member';
+
+  // 新人专享
   static final String user_new_user = '/user/new_user';
+  //我的优惠券
+  static final String user_coupon = '/user/coupon';
 
 
 

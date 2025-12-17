@@ -40,7 +40,7 @@ class _CategoryItemState extends State<CategoryItem> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Text(widget.label, style: widget.labelStyle??TextStyle(fontSize: 16,fontWeight: widget.select ? FontWeight.bold : FontWeight.w400)),
+        Text(widget.label, style: widget.labelStyle??TextStyle(fontSize: 16,color: widget.select ? Colors.black: Colors.grey, fontWeight: widget.select ? FontWeight.bold : FontWeight.w400)),
         Positioned.fill(
           child: Align(
             alignment: Alignment.bottomCenter,

@@ -46,6 +46,8 @@ import 'package:live/page/user/balance/withdrawal/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart'
     show BindPhoneController;
 import 'package:live/page/user/bind_phone/view.dart';
+import 'package:live/page/user/coupon/controller.dart';
+import 'package:live/page/user/coupon/view.dart';
 import 'package:live/page/user/info/controller.dart';
 import 'package:live/page/user/member/controller.dart';
 import 'package:live/page/user/member/view.dart';
@@ -270,6 +272,12 @@ class AppPages {
     GetPage(name: AppRouters.user_new_user, page: ()=>NewUserView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => NewUserController());
+      }),
+    ),
+    /// 我的优惠券
+    GetPage(name: AppRouters.user_coupon, page: ()=>CouponView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => CouponController());
       }),
     ),
   ];
