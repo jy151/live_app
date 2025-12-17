@@ -58,7 +58,7 @@ class RechargeView extends GetView<RechargeController> {
                   shadowColor: WidgetStateColor.transparent,
                 ),
                 onPressed: (){
-
+                  Get.toNamed("${Get.currentRoute}/method");
                 },
                 child: Text(
                   "立即充值",

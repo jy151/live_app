@@ -162,16 +162,13 @@ class _MemberViewState extends State<MemberView> {
                         child: AspectRatio(
                           key: ValueKey(index), // 每次 index 变化都会触发切换
                           aspectRatio: 375 / 25,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 16),
-                            child: CustomPaint(
-                              painter: ArcLinePainter(
-                                leftNodeVisible: true,
-                                rightNodeVisible: true,
-                                curveHeight: 60,
-                                color:
-                                    controller.state.vipStyles[index]['color'],
-                              ),
+                          child: CustomPaint(
+                            painter: ArcLinePainter(
+                              leftNodeVisible: true,
+                              rightNodeVisible: true,
+                              curveHeight: 60,
+                              color:
+                                  controller.state.vipStyles[index]['color'],
                             ),
                           ),
                         ),

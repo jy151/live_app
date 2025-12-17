@@ -37,6 +37,8 @@ import 'package:live/page/user/balance/consumption_history/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
 import 'package:live/page/user/balance/controller.dart';
 import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/user/balance/recharge/method/controller.dart';
+import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/user/balance/recharge/view.dart';
 import 'package:live/page/user/balance/view.dart';
 import 'package:live/page/user/balance/withdrawal/controller.dart';
@@ -202,6 +204,15 @@ class AppPages {
           binding: BindingsBuilder(() {
             Get.lazyPut(() => RechargeController());
           }),
+          children: [
+            GetPage(
+              name: "/method",
+              page: () => RechargeMethodView(),
+              binding: BindingsBuilder(() {
+                Get.lazyPut(() => RechargeMethodController());
+              }),
+            ),
+          ]
         ),
         /// 提现
         GetPage(
