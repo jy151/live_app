@@ -33,6 +33,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/home
   $AssetsImagesHomeGen get home => const $AssetsImagesHomeGen();
 
+  /// Directory path: assets/images/member
+  $AssetsImagesMemberGen get member => const $AssetsImagesMemberGen();
+
   /// Directory path: assets/images/shopping_cart
   $AssetsImagesShoppingCartGen get shoppingCart =>
       const $AssetsImagesShoppingCartGen();
@@ -239,6 +242,37 @@ class $AssetsImagesHomeGen {
     more,
     seckillTime,
   ];
+}
+
+class $AssetsImagesMemberGen {
+  const $AssetsImagesMemberGen();
+
+  /// File path: assets/images/member/bg.png
+  AssetGenImage get bg => const AssetGenImage('assets/images/member/bg.png');
+
+  /// File path: assets/images/member/bg2.png
+  AssetGenImage get bg2 => const AssetGenImage('assets/images/member/bg2.png');
+
+  /// File path: assets/images/member/card.png
+  AssetGenImage get card =>
+      const AssetGenImage('assets/images/member/card.png');
+
+  /// File path: assets/images/member/card_v1.png
+  AssetGenImage get cardV1 =>
+      const AssetGenImage('assets/images/member/card_v1.png');
+
+  /// File path: assets/images/member/card_v2.png
+  AssetGenImage get cardV2 =>
+      const AssetGenImage('assets/images/member/card_v2.png');
+
+  /// File path: assets/images/member/v1.png
+  AssetGenImage get v1 => const AssetGenImage('assets/images/member/v1.png');
+
+  /// File path: assets/images/member/v2.png
+  AssetGenImage get v2 => const AssetGenImage('assets/images/member/v2.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bg, bg2, card, cardV1, cardV2, v1, v2];
 }
 
 class $AssetsImagesShoppingCartGen {

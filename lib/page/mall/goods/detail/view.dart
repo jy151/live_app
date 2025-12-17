@@ -29,8 +29,9 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
               width: Get.width,
               color: Colors.white,
               child: SafeArea(
+                top: false,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 16),
                   child: Row(
                     children: [
                       Column(

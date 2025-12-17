@@ -10,6 +10,7 @@ class WithdrawalView extends GetView<WithdrawalController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false, // 默认就是 true
       backgroundColor: Colors.white,
       appBar: _buildAppBar(),
       body: Column(

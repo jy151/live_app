@@ -10,6 +10,7 @@ class RechargeView extends GetView<RechargeController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false, // 默认就是 true
       backgroundColor: Colors.white,
       appBar: _buildAppBar(),
       body: Padding(
@@ -33,6 +34,7 @@ class RechargeView extends GetView<RechargeController> {
             SizedBox(height: 16,),
             //充值套餐
             _buildRechargePackage(),
+            SizedBox(height: 16,),
             //自定义输入
             _buildBaseInput(),
             //充值说明

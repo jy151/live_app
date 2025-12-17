@@ -1,42 +1,424 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/user/member/controller.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 
-class MemberView extends GetView<MemberController> {
+class MemberView extends StatefulWidget {
   const MemberView({super.key});
 
   @override
+  State<MemberView> createState() => _MemberViewState();
+}
+
+class _MemberViewState extends State<MemberView> {
+  MemberController controller = Get.find();
+  final ScrollController _scrollController = ScrollController();
+  double _appBarOpacity = 0.0;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      double offset = _scrollController.offset;
+      setState(() {
+        _appBarOpacity = (offset / 30).clamp(0, 1); // 下拉 30px 透明度满
+      });
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return  Scaffold(
-
-      body: SingleChildScrollView(
-        child: Column(children: [
-          Container(),
-          AspectRatio(aspectRatio: 1,
-          child: Swiper(itemCount: 2)),
-          //商品列表
-          WaterfallFlow.builder(
-            //cacheExtent: 0.0,
-            padding: EdgeInsets.zero,
-            shrinkWrap: true,
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: 10,
-            gridDelegate:
-            SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 5.0,
-              mainAxisSpacing: 5.0,
-            ),
-            itemBuilder: (BuildContext context, int index) {
-              return GoodsItem();
-
-            },
+    return Scaffold(
+      backgroundColor: Color(0xff14141c),
+      body: Stack(
+        children: [
+          CustomScrollView(
+            controller: _scrollController,
+            slivers: [
+              SliverToBoxAdapter(child: _buildLevelCard()),
+              SliverToBoxAdapter(
+                child: Container(
+                  width: Get.width,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(10),
+                      topRight: Radius.circular(10),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Padding(
+                        padding: EdgeInsets.all(12),
+                        child: Text(
+                          "精选好物",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      WaterfallFlow.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: 10,
+                        gridDelegate:
+                            const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              crossAxisSpacing: 5.0,
+                              mainAxisSpacing: 5.0,
+                            ),
+                        itemBuilder: (BuildContext context, int index) {
+                          return GoodsItem();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],),
+
+          // ===== 独立 AppBar =====
+          _buildAppBar(),
+        ],
       ),
     );
+  }
+
+  /// ===== 抽离 AppBar 方法 =====
+  Widget _buildAppBar() {
+    return Container(
+      height: kToolbarHeight + MediaQuery.of(context).padding.top,
+      padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
+      color: Colors.white.withOpacity(_appBarOpacity),
+      child: Stack(
+        children: [
+          // 返回按钮
+          Positioned(
+            left: 0,
+            top: 0,
+            bottom: 0,
+            child: IconButton(
+              icon: Icon(
+                Icons.arrow_back,
+                color: Color.lerp(Colors.white, Colors.black, _appBarOpacity),
+              ),
+              onPressed: () => Navigator.of(context).pop(),
+            ),
+          ),
+          // 标题
+          Center(
+            child: Text(
+              "会员中心",
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Color.lerp(Colors.white, Colors.black, _appBarOpacity),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// ===== 头图卡片 =====
+  Widget _buildLevelCard() {
+    return Stack(
+      children: [
+        SizedBox(
+          width: Get.width,
+          child: Container(
+            padding: EdgeInsets.only(top: 120, left: 16, right: 16, bottom: 16),
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(Assets.images.member.bg2.path),
+                alignment: Alignment.topCenter,
+                fit: BoxFit.fitWidth,
+              ),
+            ),
+            child: Column(
+              children: [
+                SafeArea(
+                  bottom: false,
+                  child: GetBuilder<MemberController>(
+                    builder: (context) {
+                      var index = controller.state.currentIndex;
+                      return AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 500), // 动画时长，可调
+                        transitionBuilder: (child, animation) {
+                          // 使用 FadeTransition 实现淡入淡出
+                          return FadeTransition(
+                            opacity: animation,
+                            child: child,
+                          );
+                        },
+                        child: AspectRatio(
+                          key: ValueKey(index), // 每次 index 变化都会触发切换
+                          aspectRatio: 375 / 25,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: CustomPaint(
+                              painter: ArcLinePainter(
+                                leftNodeVisible: true,
+                                rightNodeVisible: true,
+                                curveHeight: 60,
+                                color:
+                                    controller.state.vipStyles[index]['color'],
+                              ),
+                            ),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                AspectRatio(
+                  aspectRatio: 341 / 165,
+                  child: Swiper(
+                    itemCount: controller.state.vipStyles.length,
+                    onIndexChanged: controller.onIndexChanged,
+                    itemBuilder: (BuildContext context, int index) => Container(
+                      padding: EdgeInsets.only(top: 32, left: 16, bottom: 16),
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          fit: BoxFit.fitWidth,
+                          image: AssetImage(
+                            controller.state.vipStyles[index]['path'],
+                          ),
+                        ),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+
+                        children: [
+                          Row(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: Colors.grey,
+                                radius: 18,
+                              ),
+                              SizedBox(width: 8),
+                              DefaultTextStyle(
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [Text("用户名"), Text("白银会员")],
+                                ),
+                              ),
+                            ],
+                          ),
+                          Spacer(),
+                          SizedBox(
+                            height: 32,
+                            width: 117,
+                            child: ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.white,
+                                elevation: 0,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadiusGeometry.circular(
+                                    20,
+                                  ),
+                                ),
+                              ),
+                              onPressed: () {},
+                              child: Text(
+                                "带解锁",
+                                style: TextStyle(
+                                  color: controller
+                                      .state
+                                      .vipStyles[index]['color'],
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class ArcLinePainter extends CustomPainter {
+  final double curveHeight;
+  final Color color;
+  final double strokeWidth;
+
+  /// 节点显示控制
+  final bool leftNodeVisible;
+  final bool centerNodeVisible;
+  final bool rightNodeVisible;
+
+  /// 圆点配置
+  final double dotRadius;
+  final double haloRadius;
+  final double haloOpacity;
+
+  /// 节点文字
+  final List<String> nodeLabels;
+
+  ArcLinePainter({
+    required this.curveHeight,
+    required this.color,
+    this.strokeWidth = 2,
+    this.leftNodeVisible = true,
+    this.centerNodeVisible = true,
+    this.rightNodeVisible = true,
+    this.dotRadius = 4,
+    this.haloRadius = 8,
+    this.haloOpacity = 0.5,
+    this.nodeLabels = const ['V2', 'V3（未达到）', 'V3'],
+  }) : assert(nodeLabels.length == 3, 'nodeLabels must have exactly 3 items');
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final centerY = size.height / 2;
+
+    /// ===== 弧线 =====
+    final linePaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = strokeWidth
+      ..strokeCap = StrokeCap.round
+      ..shader = LinearGradient(
+        begin: Alignment.centerLeft,
+        end: Alignment.centerRight,
+        colors: [color.withOpacity(0), color, color.withOpacity(0)],
+      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
+
+    final path = Path()
+      ..moveTo(0, centerY)
+      ..quadraticBezierTo(
+        size.width / 2,
+        centerY - curveHeight,
+        size.width,
+        centerY,
+      );
+
+    canvas.drawPath(path, linePaint);
+
+    /// ===== 贝塞尔点 =====
+    final p0 = Offset(0, centerY);
+    final p1 = Offset(size.width / 2, centerY - curveHeight);
+    final p2 = Offset(size.width, centerY);
+
+    Offset getPoint(double t) {
+      final x =
+          (1 - t) * (1 - t) * p0.dx + 2 * (1 - t) * t * p1.dx + t * t * p2.dx;
+      final y =
+          (1 - t) * (1 - t) * p0.dy + 2 * (1 - t) * t * p1.dy + t * t * p2.dy;
+      return Offset(x, y);
+    }
+
+    final points = [
+      getPoint(0.15), // 左节点
+      getPoint(0.5), // 中节点
+      getPoint(0.85), // 右节点
+    ];
+
+    /// ===== 圆点 + 文字 =====
+    final visibilities = [leftNodeVisible, centerNodeVisible, rightNodeVisible];
+
+    for (int i = 0; i < points.length; i++) {
+      final point = points[i];
+      final isVisible = visibilities[i];
+      final isCenter = i == 1;
+
+      if (!isVisible) continue; // 不显示跳过
+
+      final opacity = _calcOpacity(point.dx, size.width);
+
+      // 圆点（内 + 外）
+      _drawDot(canvas, point, opacity);
+
+      // 文字（全部在圆点正上方）
+      _drawText(canvas, nodeLabels[i], point, opacity, isCenter: isCenter);
+    }
+  }
+
+  /// ===== 画圆点 =====
+  void _drawDot(Canvas canvas, Offset center, double opacity) {
+    // 外圈
+    canvas.drawCircle(
+      center,
+      haloRadius,
+      Paint()..color = color.withOpacity(opacity * haloOpacity),
+    );
+
+    // 内圆
+    canvas.drawCircle(
+      center,
+      dotRadius,
+      Paint()..color = color.withOpacity(opacity),
+    );
+  }
+
+  /// ===== 文字 =====
+  void _drawText(
+    Canvas canvas,
+    String text,
+    Offset point,
+    double opacity, {
+    required bool isCenter,
+  }) {
+    final textPainter = TextPainter(
+      text: TextSpan(
+        text: text,
+        style: TextStyle(
+          fontSize: isCenter ? 14 : 12,
+          fontWeight: isCenter ? FontWeight.bold : FontWeight.normal,
+          color: (isCenter ? color : Colors.grey).withOpacity(opacity),
+        ),
+      ),
+      textAlign: TextAlign.center,
+      textDirection: TextDirection.ltr,
+    )..layout();
+
+    // 垂直间距 = 外圆半径 + 4
+    final verticalOffset = haloRadius + 4;
+
+    textPainter.paint(
+      canvas,
+      Offset(
+        point.dx - textPainter.width / 2, // 水平居中
+        point.dy - verticalOffset - textPainter.height, // 正上方
+      ),
+    );
+  }
+
+  double _calcOpacity(double dx, double width) {
+    final center = width / 2;
+    final distance = (dx - center).abs();
+    final maxDistance = center;
+    return (1 - distance / maxDistance).clamp(0.0, 1.0);
+  }
+
+  @override
+  bool shouldRepaint(covariant ArcLinePainter oldDelegate) {
+    return oldDelegate.curveHeight != curveHeight ||
+        oldDelegate.color != color ||
+        oldDelegate.dotRadius != dotRadius ||
+        oldDelegate.haloRadius != haloRadius ||
+        oldDelegate.haloOpacity != haloOpacity ||
+        oldDelegate.leftNodeVisible != leftNodeVisible ||
+        oldDelegate.centerNodeVisible != centerNodeVisible ||
+        oldDelegate.rightNodeVisible != rightNodeVisible ||
+        oldDelegate.nodeLabels != nodeLabels;
   }
 }

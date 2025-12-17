@@ -46,7 +46,7 @@ class UserView extends GetView<UserController> {
                               ),
                               Builder(
                                 builder: (context) {
-                                  if (false) {
+                                  if (true) {
                                     return GestureDetector(
                                       onTap: ()=>Get.toNamed(AppRouters.auth_login),
                                       child: Padding(
@@ -256,7 +256,7 @@ class UserView extends GetView<UserController> {
                                   Spacer(),
                                   Container(
                                     height: 24,
-                                    width: 84,
+                                    width:80,
                                     decoration: BoxDecoration(
                                       color: fromCssColor("#FCDABE"),
                                       borderRadius: BorderRadius.circular(16),
@@ -269,7 +269,7 @@ class UserView extends GetView<UserController> {
                                           style: TextStyle(fontSize: 12),
                                         ),
                                         SizedBox(width: 4),
-                                        Icon(Icons.arrow_forward_ios, size: 12),
+                                        Icon(Icons.arrow_forward_ios, size: 8),
                                       ],
                                     ),
                                   ),

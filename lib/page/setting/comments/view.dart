@@ -10,6 +10,7 @@ class CommentsView extends GetView<CommentsController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false, // 默认就是 true
       backgroundColor: Color(0xfff9f9f9),
       appBar: _buildAppBar(),
       body: Padding(

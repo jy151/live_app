@@ -82,9 +82,15 @@ class HomeView extends GetView<HomeController> {
                             ),
                           ),
                           SizedBox(height: 8),
-                          SearchInput(hintText: '这些地方你来过吗',backgroundColor: Colors.transparent,borderColor: Colors.black26,readOnly: true,tap: () {
-                            Get.toNamed(AppRouters.search);
-                          },)
+                          SearchInput(
+                            hintText: '这些地方你来过吗',
+                            backgroundColor: Colors.transparent,
+                            borderColor: Colors.black26,
+                            readOnly: true,
+                            tap: () {
+                              Get.toNamed(AppRouters.search);
+                            },
+                          ),
                         ],
                       ),
                     ),
@@ -181,14 +187,14 @@ class HomeView extends GetView<HomeController> {
                                 Text(
                                   "先领券 再购物",
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 12,
                                     color: Colors.white,
                                   ),
                                 ),
                                 Text(
                                   "领取下单·享购物优惠",
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 11,
                                     color: Colors.white,
                                   ),
                                 ),
@@ -401,7 +407,14 @@ class HomeView extends GetView<HomeController> {
                                 Expanded(
                                   child: Row(
                                     children: [
-                                      Text("精油直播间"),
+                                      SizedBox(
+                                        width: 60,
+                                        child: Text(
+                                          "精油直播间",
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
                                       Spacer(),
                                       Image.asset(
                                         Assets.images.common.hot.path,
@@ -430,9 +443,7 @@ class HomeView extends GetView<HomeController> {
                     height: 22,
                     child: Row(
                       children: [
-                        Expanded(
-                          child: CategoryList()
-                        ),
+                        Expanded(child: CategoryList()),
                         Image.asset(
                           Assets.images.home.more.path,
                           width: 20,
@@ -457,7 +468,6 @@ class HomeView extends GetView<HomeController> {
                         ),
                     itemBuilder: (BuildContext context, int index) {
                       return GoodsItem();
-
                     },
                   ),
                 ],
@@ -554,15 +564,23 @@ class HomeView extends GetView<HomeController> {
                         color: Color.fromRGBO(243, 105, 105, 1),
                         borderRadius: BorderRadius.circular(100),
                       ),
-                      padding: EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+
                       child: Row(
                         children: [
-                          Text("￥10.9", style: TextStyle(color: Colors.white)),
                           Spacer(),
-                          CircleAvatar(
-                            radius: 10,
-                            backgroundColor: Color.fromRGBO(255, 190, 84, 1),
-                            child: Text("抢", style: TextStyle(fontSize: 12)),
+                          Text(
+                            "￥10.9",
+                            style: TextStyle(color: Colors.white, fontSize: 12),
+                          ),
+                          Spacer(),
+                          Container(
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(255, 190, 84, 1),
+                              borderRadius: BorderRadius.circular(20)
+                            ),
+                            child: Center(child: Text("抢", style: TextStyle(fontSize: 12))),
                           ),
                         ],
                       ),
@@ -638,8 +656,8 @@ class HomeView extends GetView<HomeController> {
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
+                          horizontal: 3,
+                          vertical: 1,
                         ),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -654,7 +672,7 @@ class HomeView extends GetView<HomeController> {
                         ),
                         child: Text(
                           "领取",
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: Colors.white,fontSize: 12),
                         ),
                       ),
                     ],

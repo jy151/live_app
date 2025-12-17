@@ -12,60 +12,62 @@ class AddressDetailView extends GetView<AddressDetailController> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            _buildIdentifyAddressInput(),
-            SizedBox(height: 10),
-            _buildBaseInput(label: "收货人：", hitText: "请输入收货人姓名"),
-            _buildBaseInput(label: "联系手机：", hitText: "请填写联系人手机号"),
-            _buildBaseInput(
-              label: "地区：",
-              hitText: "请选择地区",
-              readOnly: true,
-              suffix: Icon(Icons.chevron_right, color: Colors.grey),
-            ),
-            SizedBox(height: 12),
-            _buildDetailAddressInput(),
-            SizedBox(height: 12,),
-            Row(
-              children: [
-                Text("设为默认地址："),
-                Spacer(),
-                SizedBox(
-                  height: 24,
-                  child: CupertinoSwitch(
-                    value: true,
-                    onChanged: (value) {},
-                    activeTrackColor: Color(0xffFE6F09),
-                  ),
-                ),
-              ],
-            ),
-            SizedBox(height: 90,),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              width: Get.width,
-              height: 54,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10), // 圆角大小
-                  ),
-                  backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                  shadowColor: WidgetStateColor.transparent,
-                ),
-                onPressed: (){
-
-                },
-                child: Text(
-                  "保存",
-                  style: TextStyle(fontSize: 18, color: Colors.white),
-                ),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            children: [
+              _buildIdentifyAddressInput(),
+              SizedBox(height: 10),
+              _buildBaseInput(label: "收货人：", hitText: "请输入收货人姓名"),
+              _buildBaseInput(label: "联系手机：", hitText: "请填写联系人手机号"),
+              _buildBaseInput(
+                label: "地区：",
+                hitText: "请选择地区",
+                readOnly: true,
+                suffix: Icon(Icons.chevron_right, color: Colors.grey),
               ),
-            )
-          ],
+              SizedBox(height: 12),
+              _buildDetailAddressInput(),
+              SizedBox(height: 12,),
+              Row(
+                children: [
+                  Text("设为默认地址："),
+                  Spacer(),
+                  SizedBox(
+                    height: 24,
+                    child: CupertinoSwitch(
+                      value: true,
+                      onChanged: (value) {},
+                      activeTrackColor: Color(0xffFE6F09),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 90,),
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                width: Get.width,
+                height: 54,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10), // 圆角大小
+                    ),
+                    backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                    shadowColor: WidgetStateColor.transparent,
+                  ),
+                  onPressed: (){
+
+                  },
+                  child: Text(
+                    "保存",
+                    style: TextStyle(fontSize: 18, color: Colors.white),
+                  ),
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );
