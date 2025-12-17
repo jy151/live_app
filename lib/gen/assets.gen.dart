@@ -26,6 +26,10 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/common
   $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
 
+  /// Directory path: assets/images/goods_detail
+  $AssetsImagesGoodsDetailGen get goodsDetail =>
+      const $AssetsImagesGoodsDetailGen();
+
   /// Directory path: assets/images/home
   $AssetsImagesHomeGen get home => const $AssetsImagesHomeGen();
 
@@ -118,6 +122,10 @@ class $AssetsImagesCommonGen {
   AssetGenImage get onSelect =>
       const AssetGenImage('assets/images/common/on_select.png');
 
+  /// File path: assets/images/common/right.png
+  AssetGenImage get right =>
+      const AssetGenImage('assets/images/common/right.png');
+
   /// File path: assets/images/common/search.png
   AssetGenImage get search =>
       const AssetGenImage('assets/images/common/search.png');
@@ -146,11 +154,35 @@ class $AssetsImagesCommonGen {
     logo,
     minus,
     onSelect,
+    right,
     search,
     select,
     success,
     wechat,
   ];
+}
+
+class $AssetsImagesGoodsDetailGen {
+  const $AssetsImagesGoodsDetailGen();
+
+  /// File path: assets/images/goods_detail/back.png
+  AssetGenImage get back =>
+      const AssetGenImage('assets/images/goods_detail/back.png');
+
+  /// File path: assets/images/goods_detail/cart.png
+  AssetGenImage get cart =>
+      const AssetGenImage('assets/images/goods_detail/cart.png');
+
+  /// File path: assets/images/goods_detail/customerService.png
+  AssetGenImage get customerService =>
+      const AssetGenImage('assets/images/goods_detail/customerService.png');
+
+  /// File path: assets/images/goods_detail/share.png
+  AssetGenImage get share =>
+      const AssetGenImage('assets/images/goods_detail/share.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [back, cart, customerService, share];
 }
 
 class $AssetsImagesHomeGen {

@@ -12,6 +12,8 @@ import 'package:live/page/common/success/controller.dart';
 import 'package:live/page/common/success/view.dart';
 import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/live/follow/view.dart';
+import 'package:live/page/mall/goods/detail/controller.dart';
+import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/mall/search/result/controller.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/mall/search/view.dart';
@@ -43,6 +45,8 @@ import 'package:live/page/user/bind_phone/controller.dart'
     show BindPhoneController;
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/user/member/controller.dart';
+import 'package:live/page/user/member/view.dart';
 import 'package:live/page/user/update_password/controller.dart';
 
 import 'package:live/router/app_routers.dart';
@@ -234,6 +238,18 @@ class AppPages {
       page: () => SuccessView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => SuccessController());
+      }),
+    ),
+    ///商品详情
+    GetPage(name: AppRouters.mall_goods_detail, page: ()=>GoodsDetailView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => GoodsDetailController());
+      }),
+    ),
+    ///会员中心
+    GetPage(name: AppRouters.user_member, page: ()=>MemberView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MemberController());
       }),
     ),
   ];

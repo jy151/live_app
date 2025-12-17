@@ -14,13 +14,15 @@ class AppRouters {
   //商城主页面
   static final String mall_tabs = '/mall/tabs';
 
-
+  // 商品详情
+  static final String mall_goods_detail = '/mall/goods/detail';
 
   //搜索页面
   static final String search = '/search';
-
   //搜搜结果页面
   static final String search_result = '/search/result';
+
+
 
 
 
@@ -51,6 +53,9 @@ class AppRouters {
   static final String user_address = '/user/address';
   //余额页面
   static final String user_balance = '/user/balance';
+
+  // 会员页面
+  static final String user_member = '/user/member';
 
 
 

@@ -205,73 +205,76 @@ class UserView extends GetView<UserController> {
                     bottom: 0,
                     child: Align(
                       alignment: Alignment.bottomCenter,
-                      child: AspectRatio(
-                        aspectRatio: 350 / 62,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
-                            height: 30,
-                            decoration: BoxDecoration(
-                              image: DecorationImage(
-                                image: AssetImage(Assets.images.user.vipBg.path),
-                                fit: BoxFit.cover,
+                      child: GestureDetector(
+                        onTap: ()=>Get.toNamed(AppRouters.user_member),
+                        child: AspectRatio(
+                          aspectRatio: 350 / 62,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
                               ),
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(16),
-                                topRight: Radius.circular(16),
+                              height: 30,
+                              decoration: BoxDecoration(
+                                image: DecorationImage(
+                                  image: AssetImage(Assets.images.user.vipBg.path),
+                                  fit: BoxFit.cover,
+                                ),
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(16),
+                                  topRight: Radius.circular(16),
+                                ),
                               ),
-                            ),
-                            child: Row(
-                              children: [
-                                Text(
-                                  "VIP",
-                                  style: TextStyle(
-                                    color: fromCssColor("#FCDABE"),
-                                    fontSize: 24,
-                                    fontWeight: FontWeight.normal,
+                              child: Row(
+                                children: [
+                                  Text(
+                                    "VIP",
+                                    style: TextStyle(
+                                      color: fromCssColor("#FCDABE"),
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.normal,
+                                    ),
                                   ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    vertical: 20,
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 20,
+                                    ),
+                                    child: VerticalDivider(
+                                      width: 30,
+                                      color: fromCssColor("#FCDABE"),
+                                    ),
                                   ),
-                                  child: VerticalDivider(
-                                    width: 30,
-                                    color: fromCssColor("#FCDABE"),
-                                  ),
-                                ),
 
-                                Text(
-                                  "会员中心 查看会员权益 ",
-                                  style: TextStyle(
-                                    color: fromCssColor("#FCDABE"),
+                                  Text(
+                                    "会员中心 查看会员权益 ",
+                                    style: TextStyle(
+                                      color: fromCssColor("#FCDABE"),
+                                    ),
                                   ),
-                                ),
-                                Spacer(),
-                                Container(
-                                  height: 24,
-                                  width: 84,
-                                  decoration: BoxDecoration(
-                                    color: fromCssColor("#FCDABE"),
-                                    borderRadius: BorderRadius.circular(16),
+                                  Spacer(),
+                                  Container(
+                                    height: 24,
+                                    width: 84,
+                                    decoration: BoxDecoration(
+                                      color: fromCssColor("#FCDABE"),
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          "查看详情",
+                                          style: TextStyle(fontSize: 12),
+                                        ),
+                                        SizedBox(width: 4),
+                                        Icon(Icons.arrow_forward_ios, size: 12),
+                                      ],
+                                    ),
                                   ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        "查看详情",
-                                        style: TextStyle(fontSize: 12),
-                                      ),
-                                      SizedBox(width: 4),
-                                      Icon(Icons.arrow_forward_ios, size: 12),
-                                    ],
-                                  ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ),
@@ -500,10 +503,10 @@ class UserView extends GetView<UserController> {
                               mainAxisExtent: 60,
                             ),
                             children: [
-                              _buildMenuItem(iconPath: Assets.images.user.item9.path, title: "我的关注"),
-                              _buildMenuItem(iconPath:Assets.images.user.item10.path, title: "意见反馈"),
-                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "地址管理"),
-                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "我的余额"),
+                              _buildMenuItem(iconPath: Assets.images.user.item9.path, title: "我的优惠卷"),
+                              _buildMenuItem(iconPath:Assets.images.user.item10.path, title: "门店电话"),
+                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "门店管理"),
+                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "平台电话"),
                             ],
                           ),
                         ),
