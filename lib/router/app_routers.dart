@@ -56,6 +56,7 @@ class AppRouters {
 
   // 会员页面
   static final String user_member = '/user/member';
+  static final String user_new_user = '/user/new_user';
 
 
 

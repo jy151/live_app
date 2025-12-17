@@ -49,6 +49,8 @@ import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
 import 'package:live/page/user/member/controller.dart';
 import 'package:live/page/user/member/view.dart';
+import 'package:live/page/user/new_user/controller.dart';
+import 'package:live/page/user/new_user/view.dart';
 import 'package:live/page/user/update_password/controller.dart';
 
 import 'package:live/router/app_routers.dart';
@@ -261,6 +263,13 @@ class AppPages {
     GetPage(name: AppRouters.user_member, page: ()=>MemberView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => MemberController());
+      }),
+    ),
+
+    /// 新人专享
+    GetPage(name: AppRouters.user_new_user, page: ()=>NewUserView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => NewUserController());
       }),
     ),
   ];
