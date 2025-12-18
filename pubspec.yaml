@@ -99,6 +99,7 @@ flutter:
     - assets/images/goods_detail/
     - assets/images/member/
     - assets/images/new_user/
+    - assets/images/order/
     - assets/images/address/detail/
     - .env
     - .env-dev

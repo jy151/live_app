@@ -39,6 +39,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/new_user
   $AssetsImagesNewUserGen get newUser => const $AssetsImagesNewUserGen();
 
+  /// Directory path: assets/images/order
+  $AssetsImagesOrderGen get order => const $AssetsImagesOrderGen();
+
   /// Directory path: assets/images/shopping_cart
   $AssetsImagesShoppingCartGen get shoppingCart =>
       const $AssetsImagesShoppingCartGen();
@@ -299,6 +302,16 @@ class $AssetsImagesNewUserGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesOrderGen {
+  const $AssetsImagesOrderGen();
+
+  /// File path: assets/images/order/shop.png
+  AssetGenImage get shop => const AssetGenImage('assets/images/order/shop.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [shop];
 }
 
 class $AssetsImagesShoppingCartGen {

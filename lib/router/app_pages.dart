@@ -16,6 +16,8 @@ import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
+import 'package:live/page/mall/order/confirm/controller.dart';
+import 'package:live/page/mall/order/confirm/view.dart';
 import 'package:live/page/mall/search/result/controller.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/mall/search/view.dart';
@@ -264,7 +266,13 @@ class AppPages {
         Get.lazyPut(() => SkuController());
       }),
     ),
-    /// 商品SKU弹窗
+    /// 订单确认
+    GetPage(name: AppRouters.mall_order_confirm, page: ()=>OrderConfirmView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderConfirmController());
+
+      }),
+    ),
 
     ///会员中心
     GetPage(name: AppRouters.user_member, page: ()=>MemberView(),
@@ -285,5 +293,9 @@ class AppPages {
         Get.lazyPut(() => CouponController());
       }),
     ),
+
+
+
+
   ];
 }

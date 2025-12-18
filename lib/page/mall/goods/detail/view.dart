@@ -82,14 +82,17 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                             ),
                           ),
                           GestureDetector(
-                            onTap: (){
+                            onTap: () async {
 
-                              showMaterialModalBottomSheet(
+                             await showMaterialModalBottomSheet(
                                   shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.only(
                                     topRight: Radius.circular(20),
                                     topLeft: Radius.circular(20),
                                   )),
                                   context: context,builder: (context)=>SkuView());
+                             //进入订单确认页面
+                              Get.toNamed(AppRouters.mall_order_confirm);
+
                             },
                             child: Container(
                               padding: EdgeInsets.symmetric(

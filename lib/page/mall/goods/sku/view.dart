@@ -127,7 +127,9 @@ class SkuView extends GetView<SkuController> {
                   backgroundColor: Color.fromRGBO(198, 101, 24, 1),
                   shadowColor: WidgetStateColor.transparent,
                 ),
-                onPressed: (){},
+                onPressed: (){
+                  Get.back();
+                },
                 child: Text(
                   "确认",
                   style: TextStyle(fontSize: 18, color: Colors.white),
