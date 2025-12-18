@@ -26,12 +26,13 @@ class ExplosiveGoodsView extends GetView<ExplosiveGoodsController> {
             // 头图
             Image.asset(
               Assets.images.explosiveGoods.bg.path,
-              fit: BoxFit.cover,
+              fit: BoxFit.fitWidth,
               width: double.infinity,
               alignment: Alignment.topCenter,
             ),
             // 白色内容区
             Container(
+              constraints: BoxConstraints(minHeight: Get.height - 232),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),

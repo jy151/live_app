@@ -24,21 +24,19 @@ class NewProductsView extends GetView<NewProductsController> {
             // 头图
             Image.asset(
               Assets.images.newProducts.bg.path,
-              fit: BoxFit.cover,
+              fit: BoxFit.fitWidth,
               width: double.infinity,
               alignment: Alignment.topCenter,
             ),
             // 白色内容区
             Container(
+              constraints: BoxConstraints(minHeight: Get.height - 232),
               decoration: const BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: const Column(
-                children: [
-                  SizedBox(height: 8),
-                  HorizontalGoodsItem()
-                ],
+                children: [SizedBox(height: 8), HorizontalGoodsItem()],
               ),
             ),
           ],

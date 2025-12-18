@@ -28,6 +28,7 @@ import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/user/coupon/controller.dart';
 import 'package:live/page/user/member/controller.dart';
+import 'package:live/page/mall/order/history/view.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/user/address/controller.dart';
 import 'package:live/page/user/balance/controller.dart';
@@ -53,6 +54,7 @@ import 'package:live/page/setting/comments/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
 import 'package:live/page/user/balance/withdrawal/view.dart';
+import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
@@ -369,6 +371,13 @@ class AppPages {
           }),
         ),
       ],
+    ),
+    GetPage(
+      name: AppRouters.mall_order_history,
+      page: () => OrderHistoryView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderHistoryController());
+      }),
     ),
   ];
 }

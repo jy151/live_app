@@ -1,12 +1,11 @@
-import 'package:flutter/material.dart';
+import 'controller.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
 
-import 'controller.dart';
 ///注册
-class RegisterView extends GetView<RegisterController>{
+class RegisterView extends GetView<RegisterController> {
   const RegisterView({super.key});
-
 
   @override
   Widget build(BuildContext context) {
@@ -31,64 +30,92 @@ class RegisterView extends GetView<RegisterController>{
               label: "手机号",
               suffix: Icon(Icons.phone_android, color: Colors.grey),
             ),
-            SizedBox(height: 32,),
+            SizedBox(height: 32),
             buildTextField(
               initValue: controller.state.captcha,
               onChanged: (value) => controller.state.captcha = value,
               hitText: "请输入验证码",
               label: "验证码",
-              suffix: Text(
-                "获取验证码",
-                style: TextStyle(color: Color.fromRGBO(244, 130, 103, 1)),
+              suffix: GestureDetector(
+                onTap: controller.sendCaptcha,
+                child: GetBuilder<RegisterController>(
+                  builder: (context) {
+                    if (controller.state.isTimerRunning) {
+                      return Text(
+                        "${controller.state.timerSeconds}s",
+                        style: TextStyle(
+                          color: Color.fromRGBO(244, 130, 103, 1),
+                        ),
+                      );
+                    }
+                    return Text(
+                      "获取验证码",
+                      style: TextStyle(color: Color.fromRGBO(244, 130, 103, 1)),
+                    );
+                  },
+                ),
               ),
             ),
-            SizedBox(height: 32,),
+            SizedBox(height: 32),
             GetBuilder<RegisterController>(
               builder: (context) {
                 return buildTextField(
-                    initValue: controller.state.password,
-                    onChanged: (value) => controller.state.password = value,
-                    hitText: "请输入密码",
-                    obscureText:controller.state.showPassword,
-                    keyboardType: TextInputType.visiblePassword,
-                    label: "密码",
-                    suffix:GestureDetector(
-                      onTap: controller.changeShowPassword,
-                      child: GetBuilder<RegisterController>(
-                        builder: (context) {
-                          if(controller.state.showPassword){
-                            return Icon(Icons.visibility_off, color: Colors.grey);
-                          }
-                          return Icon(Icons.visibility, color: Colors.grey);
+                  initValue: controller.state.password,
+                  onChanged: (value) => controller.state.password = value,
+                  hitText: "请输入密码",
+                  obscureText: controller.state.showPassword,
+                  keyboardType: TextInputType.visiblePassword,
+                  label: "密码",
+                  suffix: GestureDetector(
+                    onTap: controller.changeShowPassword,
+                    child: GetBuilder<RegisterController>(
+                      builder: (context) {
+                        if (controller.state.showPassword) {
+                          return Icon(Icons.visibility_off, color: Colors.grey);
                         }
-                      ),
-                    )
+                        return Icon(Icons.visibility, color: Colors.grey);
+                      },
+                    ),
+                  ),
                 );
-              }
+              },
             ),
-            SizedBox(height: 32,),
+            SizedBox(height: 32),
             GetBuilder<RegisterController>(
               builder: (context) {
                 return buildTextField(
-                    initValue: controller.state.confirmPassword,
-                    onChanged: (value) => controller.state.confirmPassword = value,
-                    hitText: "请确认密码",
-                    obscureText:controller.state.showConfirmPassword,
-                    keyboardType: TextInputType.visiblePassword,
-                    label: "确认密码",
-                    suffix:GestureDetector(
-                      onTap: controller.changeShowConfirmPassword,
-                      child: GetBuilder<RegisterController>(
-                          builder: (context) {
-                            if(controller.state.showConfirmPassword){
-                              return Icon(Icons.visibility_off, color: Colors.grey);
-                            }
-                            return Icon(Icons.visibility, color: Colors.grey);
-                          }
-                      ),
-                    )
+                  initValue: controller.state.confirmPassword,
+                  onChanged: (value) =>
+                      controller.state.confirmPassword = value,
+                  hitText: "请确认密码",
+                  obscureText: controller.state.showConfirmPassword,
+                  keyboardType: TextInputType.visiblePassword,
+                  label: "确认密码",
+                  suffix: GestureDetector(
+                    onTap: controller.changeShowConfirmPassword,
+                    child: GetBuilder<RegisterController>(
+                      builder: (context) {
+                        if (controller.state.showConfirmPassword) {
+                          return Icon(Icons.visibility_off, color: Colors.grey);
+                        }
+                        return Icon(Icons.visibility, color: Colors.grey);
+                      },
+                    ),
+                  ),
                 );
-              }
+              },
+            ),
+            SizedBox(height: 32),
+            GetBuilder<RegisterController>(
+              builder: (context) {
+                return buildTextField(
+                  initValue: controller.state.spread,
+                  onChanged: (value) => controller.state.spread = value,
+                  hitText: "邀请码（选填）",
+                  keyboardType: TextInputType.text,
+                  label: "邀请码（选填）",
+                );
+              },
             ),
             Spacer(),
             SizedBox(
@@ -107,10 +134,9 @@ class RegisterView extends GetView<RegisterController>{
                   "同意协议并注册",
                   style: TextStyle(fontSize: 18, color: Colors.white),
                 ),
-
               ),
             ),
-            SizedBox(height: 16,),
+            SizedBox(height: 16),
             GetBuilder<RegisterController>(
               builder: (controller) => buildAgreement(
                 value: controller.state.agree,
@@ -118,12 +144,11 @@ class RegisterView extends GetView<RegisterController>{
               ),
             ),
             Spacer(),
-        ],),
+          ],
+        ),
       ),
     );
   }
-
-
 
   PreferredSizeWidget _buildAppBar() {
     return AppBar(

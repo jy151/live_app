@@ -515,6 +515,9 @@ class $AssetsImagesUserGen {
   AssetGenImage get pointsBg =>
       const AssetGenImage('assets/images/user/points_bg.png');
 
+  /// File path: assets/images/user/qq.png
+  AssetGenImage get qq => const AssetGenImage('assets/images/user/qq.png');
+
   /// File path: assets/images/user/qrCode.png
   AssetGenImage get qrCode =>
       const AssetGenImage('assets/images/user/qrCode.png');
@@ -539,6 +542,12 @@ class $AssetsImagesUserGen {
   AssetGenImage get writeOff =>
       const AssetGenImage('assets/images/user/writeOff.png');
 
+  /// File path: assets/images/user/wx.png
+  AssetGenImage get wx => const AssetGenImage('assets/images/user/wx.png');
+
+  /// File path: assets/images/user/zfb.png
+  AssetGenImage get zfb => const AssetGenImage('assets/images/user/zfb.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     evaluate,
@@ -558,12 +567,15 @@ class $AssetsImagesUserGen {
     messageNotif,
     pendingPayment,
     pointsBg,
+    qq,
     qrCode,
     refund,
     setting,
     toBeShipp,
     vipBg,
     writeOff,
+    wx,
+    zfb,
   ];
 }
 

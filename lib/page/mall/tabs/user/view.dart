@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
+import 'controller.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
-
-import 'controller.dart';
+import 'package:from_css_color/from_css_color.dart';
 
 class UserView extends GetView<UserController> {
   @override
@@ -46,11 +45,14 @@ class UserView extends GetView<UserController> {
                               ),
                               Builder(
                                 builder: (context) {
-                                  if (false) {
+                                  if (true) {
                                     return GestureDetector(
-                                      onTap: ()=>Get.toNamed(AppRouters.auth_login),
+                                      onTap: () =>
+                                          Get.toNamed(AppRouters.auth_login),
                                       child: Padding(
-                                        padding: const EdgeInsets.only(left: 16),
+                                        padding: const EdgeInsets.only(
+                                          left: 16,
+                                        ),
                                         child: Text(
                                           "未登录",
                                           style: TextStyle(
@@ -63,11 +65,12 @@ class UserView extends GetView<UserController> {
                                     );
                                   }
                                   return Padding(
-                                    padding: const EdgeInsets.only(left: 16 ),
+                                    padding: const EdgeInsets.only(left: 16),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
-                                        SizedBox(height: 16,),
+                                        SizedBox(height: 16),
                                         Text(
                                           "Sooyaa",
                                           style: TextStyle(
@@ -78,25 +81,54 @@ class UserView extends GetView<UserController> {
                                         ),
 
                                         Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
-                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
                                           children: [
-                                            SizedBox(height: 8,),
+                                            SizedBox(height: 8),
                                             Row(
-                                              crossAxisAlignment: CrossAxisAlignment.start,
-                                              mainAxisAlignment: MainAxisAlignment.start,
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.start,
                                               children: [
-                                                Text("156****8888",style: TextStyle(color: Colors.white,fontSize: 14)),
+                                                Text(
+                                                  "156****8888",
+                                                  style: TextStyle(
+                                                    color: Colors.white,
+                                                    fontSize: 14,
+                                                  ),
+                                                ),
                                                 SizedBox(width: 8),
                                                 GestureDetector(
-                                                    onTap: () {
-                                                      Get.toNamed(AppRouters.user_bind_phone);
-                                                    },
-                                                    child: Image.asset(Assets.images.common.edit.path,width: 14,height: 14,)),
-                                            ],),
-                                            Text("ID 292982",style: TextStyle(color: Colors.white,fontSize: 14)),
+                                                  onTap: () {
+                                                    Get.toNamed(
+                                                      AppRouters
+                                                          .user_bind_phone,
+                                                    );
+                                                  },
+                                                  child: Image.asset(
+                                                    Assets
+                                                        .images
+                                                        .common
+                                                        .edit
+                                                        .path,
+                                                    width: 14,
+                                                    height: 14,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                            Text(
+                                              "ID 292982",
+                                              style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 14,
+                                              ),
+                                            ),
                                           ],
-                                        )
+                                        ),
                                       ],
                                     ),
                                   );
@@ -206,7 +238,7 @@ class UserView extends GetView<UserController> {
                     child: Align(
                       alignment: Alignment.bottomCenter,
                       child: GestureDetector(
-                        onTap: ()=>Get.toNamed(AppRouters.user_member),
+                        onTap: () => Get.toNamed(AppRouters.user_member),
                         child: AspectRatio(
                           aspectRatio: 350 / 62,
                           child: Padding(
@@ -219,7 +251,9 @@ class UserView extends GetView<UserController> {
                               height: 30,
                               decoration: BoxDecoration(
                                 image: DecorationImage(
-                                  image: AssetImage(Assets.images.user.vipBg.path),
+                                  image: AssetImage(
+                                    Assets.images.user.vipBg.path,
+                                  ),
                                   fit: BoxFit.cover,
                                 ),
                                 borderRadius: BorderRadius.only(
@@ -256,13 +290,14 @@ class UserView extends GetView<UserController> {
                                   Spacer(),
                                   Container(
                                     height: 24,
-                                    width:80,
+                                    width: 80,
                                     decoration: BoxDecoration(
                                       color: fromCssColor("#FCDABE"),
                                       borderRadius: BorderRadius.circular(16),
                                     ),
                                     child: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
                                       children: [
                                         Text(
                                           "查看详情",
@@ -336,60 +371,40 @@ class UserView extends GetView<UserController> {
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.user.pendingPayment.path,
-                                width: 24,
-                                height: 24,
-                              ),
-                              SizedBox(height: 2),
-                              Text("待付款"),
-                            ],
+                          _buildOrderMenuItem(
+                            iconPath: Assets.images.user.pendingPayment.path,
+                            title: "待付款",
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_order_history);
+                            },
                           ),
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.user.toBeShipp.path,
-                                width: 24,
-                                height: 24,
-                              ),
-                              SizedBox(height: 2),
-                              Text("待发货"),
-                            ],
+                          _buildOrderMenuItem(
+                            iconPath: Assets.images.user.toBeShipp.path,
+                            title: "待发货",
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_order_history);
+                            },
                           ),
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.user.writeOff.path,
-                                width: 24,
-                                height: 24,
-                              ),
-                              SizedBox(height: 2),
-                              Text("待收货/核销"),
-                            ],
+                          _buildOrderMenuItem(
+                            iconPath: Assets.images.user.writeOff.path,
+                            title: "待收货/核销",
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_order_history);
+                            },
                           ),
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.user.evaluate.path,
-                                width: 24,
-                                height: 24,
-                              ),
-                              SizedBox(height: 2),
-                              Text("待评价"),
-                            ],
+                          _buildOrderMenuItem(
+                            iconPath: Assets.images.user.evaluate.path,
+                            title: "待评价",
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_order_history);
+                            },
                           ),
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.user.refund.path,
-                                width: 24,
-                                height: 24,
-                              ),
-                              SizedBox(height: 2),
-                              Text("售后/退款"),
-                            ],
+                          _buildOrderMenuItem(
+                            iconPath: Assets.images.user.refund.path,
+                            title: "售后/退款",
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_order_history);
+                            },
                           ),
                         ],
                       ),
@@ -439,32 +454,62 @@ class UserView extends GetView<UserController> {
                             shrinkWrap: true,
                             padding: EdgeInsets.zero,
                             physics: NeverScrollableScrollPhysics(),
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 4,
-                              crossAxisSpacing: 0,
-                              mainAxisSpacing: 1,
-                              childAspectRatio: 1.2,
-                              mainAxisExtent: 65,
-                            ),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 4,
+                                  crossAxisSpacing: 0,
+                                  mainAxisSpacing: 1,
+                                  childAspectRatio: 1.2,
+                                  mainAxisExtent: 65,
+                                ),
                             children: [
-                              _buildMenuItem(iconPath: Assets.images.user.item1.path, title: "我的关注",onTap: (){
-                                Get.toNamed(AppRouters.live_follow);
-                              }),
-                              _buildMenuItem(iconPath: Assets.images.user.item2.path, title: "意见反馈",onTap: (){
-                                Get.toNamed(AppRouters.setting_comments);
-                              }),
-                              _buildMenuItem(iconPath: Assets.images.user.item3.path, title: "地址管理",onTap: (){
-                                Get.toNamed(AppRouters.user_address);
-                              }),
-                              _buildMenuItem(iconPath: Assets.images.user.item4.path, title: "我的余额",onTap: (){
-                                Get.toNamed(AppRouters.user_balance);
-                              }),
-                              _buildMenuItem(iconPath: Assets.images.user.item5.path, title: "新人专享",onTap: (){
-                                Get.toNamed(AppRouters.user_new_user);
-                              }),
-                              _buildMenuItem(iconPath: Assets.images.user.item6.path, title: "任务大厅"),
-                              _buildMenuItem(iconPath: Assets.images.user.item7.path, title: "领劵中心"),
-                              _buildMenuItem(iconPath: Assets.images.user.item8.path, title: "售后/退款"),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item1.path,
+                                title: "我的关注",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.live_follow);
+                                },
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item2.path,
+                                title: "意见反馈",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.setting_comments);
+                                },
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item3.path,
+                                title: "地址管理",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_address);
+                                },
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item4.path,
+                                title: "我的余额",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_balance);
+                                },
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item5.path,
+                                title: "新人专享",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_new_user);
+                                },
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item6.path,
+                                title: "任务大厅",
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item7.path,
+                                title: "领劵中心",
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item8.path,
+                                title: "售后/退款",
+                              ),
                             ],
                           ),
                         ),
@@ -497,20 +542,34 @@ class UserView extends GetView<UserController> {
                             shrinkWrap: true,
                             padding: EdgeInsets.zero,
                             physics: NeverScrollableScrollPhysics(),
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 4,
-                              crossAxisSpacing: 0,
-                              mainAxisSpacing: 1,
-                              childAspectRatio: 1.2,
-                              mainAxisExtent: 60,
-                            ),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 4,
+                                  crossAxisSpacing: 0,
+                                  mainAxisSpacing: 1,
+                                  childAspectRatio: 1.2,
+                                  mainAxisExtent: 60,
+                                ),
                             children: [
-                              _buildMenuItem(iconPath: Assets.images.user.item9.path, title: "我的优惠券",onTap: (){
-                                Get.toNamed(AppRouters.user_coupon);
-                              }),
-                              _buildMenuItem(iconPath:Assets.images.user.item10.path, title: "门店电话"),
-                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "门店管理"),
-                              _buildMenuItem(iconPath:Assets.images.user.item11.path, title: "平台电话"),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item9.path,
+                                title: "我的优惠券",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_coupon);
+                                },
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item10.path,
+                                title: "门店电话",
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item11.path,
+                                title: "门店管理",
+                              ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item11.path,
+                                title: "平台电话",
+                              ),
                             ],
                           ),
                         ),
@@ -526,14 +585,36 @@ class UserView extends GetView<UserController> {
       ),
     );
   }
-  Widget _buildMenuItem({required String iconPath,required String title,Function()? onTap}){
-    return  GestureDetector(
-      onTap: ()=>onTap?.call(),
+
+  Widget _buildOrderMenuItem({
+    required String iconPath,
+    required String title,
+    Function()? onTap,
+  }) {
+    return GestureDetector(
+      onTap: () => onTap?.call(),
+      child: Column(
+        children: [
+          Image.asset(iconPath, width: 24, height: 24),
+          SizedBox(height: 2),
+          Text(title),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildMenuItem({
+    required String iconPath,
+    required String title,
+    Function()? onTap,
+  }) {
+    return GestureDetector(
+      onTap: () => onTap?.call(),
       child: Container(
         color: Colors.transparent,
         child: Column(
           children: [
-            Image.asset(iconPath,width:  24, height: 24,),
+            Image.asset(iconPath, width: 24, height: 24),
             SizedBox(height: 2),
             Text(title),
           ],
@@ -565,7 +646,4 @@ class AdjustableBottomArcClipper extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
-
-
-
 }

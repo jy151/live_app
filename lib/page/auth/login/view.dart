@@ -1,12 +1,13 @@
+import 'package:get/get.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/config/app_config.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:from_css_color/from_css_color.dart';
-import 'package:get/get.dart';
-import 'package:live/config/app_config.dart';
-import 'package:live/page/auth/login/controller.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
-import 'package:live/router/app_routers.dart';
+import 'package:live/page/auth/login/controller.dart';
 
 class LoginView extends GetView<LoginController> {
   @override
@@ -44,10 +45,10 @@ class LoginView extends GetView<LoginController> {
                     initValue: controller.state.password,
                     onChanged: (value) => controller.state.password = value,
                     hitText: "请输入密码",
-                    obscureText:true,
+                    obscureText: true,
                     keyboardType: TextInputType.visiblePassword,
                     label: "密码",
-                      suffix:Icon(Icons.lock_outline, color: Colors.grey)
+                    suffix: Icon(Icons.lock_outline, color: Colors.grey),
                   );
                 }
                 return buildTextField(
@@ -125,10 +126,6 @@ class LoginView extends GetView<LoginController> {
     );
   }
 
-
-
-
-
   ///其他登录或注册
   Widget _buildOtherAuth() {
     return Row(
@@ -136,15 +133,18 @@ class LoginView extends GetView<LoginController> {
       children: [
         CircleAvatar(
           radius: 22,
+          backgroundImage: Assets.images.user.wx.provider(),
           backgroundColor: Color.fromRGBO(245, 246, 249, 1),
         ),
         SizedBox(width: 8),
         CircleAvatar(
+          backgroundImage: Assets.images.user.qq.provider(),
           radius: 22,
           backgroundColor: Color.fromRGBO(245, 246, 249, 1),
         ),
         SizedBox(width: 8),
         CircleAvatar(
+          backgroundImage: Assets.images.user.zfb.provider(),
           radius: 22,
           backgroundColor: Color.fromRGBO(245, 246, 249, 1),
         ),
@@ -161,11 +161,10 @@ class LoginView extends GetView<LoginController> {
             style: TextStyle(color: Colors.grey),
           ),
           TextSpan(
-     
             text: "前去注册",
             style: TextStyle(color: Color.fromRGBO(198, 101, 20, 1)),
             recognizer: TapGestureRecognizer()
-              ..onTap = ()=>Get.toNamed(AppRouters.auth_register),
+              ..onTap = () => Get.toNamed(AppRouters.auth_register),
           ),
         ],
       ),
