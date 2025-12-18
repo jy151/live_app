@@ -305,7 +305,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
                         Image.asset(Assets.images.common.car2.path,height: 32,width: 32,),
                         SizedBox(width: 25),
                         SizedBox(
-                          height: 40,
+                          height: 43,
                           child: Column(
                             children: [
                               Text.rich(

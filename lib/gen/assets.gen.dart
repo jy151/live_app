@@ -26,6 +26,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/common
   $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
 
+  /// Directory path: assets/images/coupon
+  $AssetsImagesCouponGen get coupon => const $AssetsImagesCouponGen();
+
   /// Directory path: assets/images/explosive_goods
   $AssetsImagesExplosiveGoodsGen get explosiveGoods =>
       const $AssetsImagesExplosiveGoodsGen();
@@ -193,6 +196,21 @@ class $AssetsImagesCommonGen {
     success,
     wechat,
   ];
+}
+
+class $AssetsImagesCouponGen {
+  const $AssetsImagesCouponGen();
+
+  /// File path: assets/images/coupon/select.png
+  AssetGenImage get select =>
+      const AssetGenImage('assets/images/coupon/select.png');
+
+  /// File path: assets/images/coupon/un_select.png
+  AssetGenImage get unSelect =>
+      const AssetGenImage('assets/images/coupon/un_select.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [select, unSelect];
 }
 
 class $AssetsImagesExplosiveGoodsGen {

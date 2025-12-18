@@ -1,13 +1,14 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/gen/assets.gen.dart';
-import 'package:live/page/mall/goods/detail/controller.dart';
-import 'package:live/page/mall/goods/sku/view.dart';
-import 'package:live/router/app_routers.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/goods.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:live/page/mall/goods/detail/controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class GoodsDetailView extends GetView<GoodsDetailController> {
   @override
@@ -35,7 +36,10 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
               child: SafeArea(
                 top: false,
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12,vertical: 16),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 16,
+                  ),
                   child: Row(
                     children: [
                       Column(
@@ -83,16 +87,9 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                           ),
                           GestureDetector(
                             onTap: () async {
-
-                             await showMaterialModalBottomSheet(
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.only(
-                                    topRight: Radius.circular(20),
-                                    topLeft: Radius.circular(20),
-                                  )),
-                                  context: context,builder: (context)=>SkuView());
-                             //进入订单确认页面
+                              await showAppBottomSheet(context, SkuView());
+                              //进入订单确认页面
                               Get.toNamed(AppRouters.mall_order_confirm);
-
                             },
                             child: Container(
                               padding: EdgeInsets.symmetric(

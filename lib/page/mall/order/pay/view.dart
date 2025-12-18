@@ -1,0 +1,160 @@
+import 'controller.dart';
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/checkbox.dart';
+import 'package:flutter/src/widgets/framework.dart';
+
+class PayView extends GetView<PayController> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      resizeToAvoidBottomInset: false, // 默认就是 true
+      appBar: _buildAppBar(),
+      backgroundColor: Color(0xfff6f6f6),
+      body: SizedBox(
+        width: Get.width,
+        child: Column(
+          children: [
+            SizedBox(height: 63),
+            Text(
+              "￥ 32.00",
+              style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600),
+            ),
+            SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text("剩余支付时间：", style: TextStyle(fontSize: 16)),
+                buildTimeOut(),
+              ],
+            ),
+            SizedBox(height: 30),
+            Padding(
+              padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
+              child: Container(
+                padding: EdgeInsets.all(5),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadiusGeometry.circular(10),
+                ),
+                child: Column(
+                  children: [
+                    _buildMethodItem(
+                      iconPath: Assets.images.balance.wechat.path,
+                      title: "微信支付",
+                      remark: "使用微信快捷支付",
+                    ),
+                    Divider(),
+                    _buildMethodItem(
+                      iconPath: Assets.images.balance.wallet.path,
+                      title: "余额支付",
+                      remark: "可用余额¥200",
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
+            Spacer(),
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              width: Get.width,
+              height: 54,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10), // 圆角大小
+                  ),
+                  backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                  shadowColor: WidgetStateColor.transparent,
+                ),
+                onPressed: () {
+                  Get.toNamed("${Get.currentRoute}/method");
+                },
+                child: Text(
+                  "确认付款",
+                  style: TextStyle(fontSize: 18, color: Colors.white),
+                ),
+              ),
+            ),
+            SizedBox(height: 32),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMethodItem({
+    required String iconPath,
+    required String title,
+    required String remark,
+  }) {
+    return Row(
+      children: [
+        Image.asset(iconPath, height: 48, width: 48),
+        SizedBox(width: 16),
+
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+            Text(remark, style: TextStyle(fontSize: 12, color: Colors.grey)),
+          ],
+        ),
+        Spacer(),
+        AppCheckbox(value: true),
+      ],
+    );
+  }
+
+  Widget buildTimeOut() {
+    return DefaultTextStyle(
+      style: TextStyle(color: Colors.white, fontSize: 12),
+      child: Row(
+        children: [
+          Container(
+            padding: EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadiusGeometry.circular(2),
+            ),
+            child: Text("22"),
+          ),
+          Text(" : ", style: TextStyle(color: Colors.black)),
+          Container(
+            padding: EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadiusGeometry.circular(2),
+            ),
+            child: Text("22"),
+          ),
+          Text(" : ", style: TextStyle(color: Colors.black)),
+          Container(
+            padding: EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadiusGeometry.circular(2),
+            ),
+            child: Text("22"),
+          ),
+        ],
+      ),
+    );
+  }
+
+  PreferredSizeWidget _buildAppBar() {
+    return AppBar(
+      title: Text("支付", style: TextStyle(color: Colors.black)),
+      centerTitle: true,
+      backgroundColor: Colors.white,
+      elevation: 0,
+      shadowColor: Colors.transparent,
+      iconTheme: IconThemeData(color: Colors.black),
+    );
+  }
+}

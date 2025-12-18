@@ -39,9 +39,8 @@ class GoodsItem extends StatelessWidget {
                     ),
                   ),
                   child: CachedNetworkImage(
-                    imageUrl: Random().nextInt(3) % 2 == 0
-                        ? "https://picsum.photos/100/100?random=1"
-                        : "https://picsum.photos/200/300.jpg",
+                    imageUrl:
+               "https://picsum.photos/200/300.jpg",
                     fit: BoxFit.fitWidth,
                   ),
                 ),

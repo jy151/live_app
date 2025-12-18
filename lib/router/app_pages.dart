@@ -1,77 +1,74 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/page/auth/login/controller.dart';
+import 'package:flutter/material.dart';
+import 'package:live/page/setting/view.dart';
+import 'package:live/router/app_routers.dart';
+import '../page/mall/order/confirm/view.dart';
+import 'package:live/page/mall/tabs/view.dart';
+import 'package:live/page/user/info/view.dart';
 import 'package:live/page/auth/login/view.dart';
-import 'package:live/page/auth/register/controller.dart';
-import 'package:live/page/auth/register/view.dart';
-import 'package:live/page/auth/reset_password/controller.dart';
-import 'package:live/page/auth/reset_password/view.dart';
-import 'package:live/page/auth/setting_password/controller.dart';
-import 'package:live/page/auth/setting_password/view.dart';
-import 'package:live/page/common/success/controller.dart';
-import 'package:live/page/common/success/view.dart';
-import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/live/follow/view.dart';
-import 'package:live/page/mall/goods/detail/controller.dart';
+import 'package:live/page/mall/search/view.dart';
+import 'package:live/page/user/coupon/view.dart';
+import 'package:live/page/user/member/view.dart';
+import 'package:live/page/user/address/view.dart';
+import 'package:live/page/user/balance/view.dart';
+import 'package:live/page/auth/register/view.dart';
+import 'package:live/page/setting/about/view.dart';
+import 'package:live/page/user/new_user/view.dart';
+import 'package:live/page/common/success/view.dart';
+import 'package:live/page/mall/order/pay/view.dart';
+import 'package:live/page/mall/sale/todo/view.dart';
+import 'package:live/page/mall/tabs/controller.dart';
+import 'package:live/page/user/bind_phone/view.dart';
+import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/auth/login/controller.dart';
+import 'package:live/page/mall/sale/points/view.dart';
+import 'package:live/page/setting/comments/view.dart';
+import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
-import 'package:live/page/mall/goods/explosive_goods/controller.dart';
+import 'package:live/page/user/coupon/controller.dart';
+import 'package:live/page/user/member/controller.dart';
+import 'package:live/page/mall/search/result/view.dart';
+import 'package:live/page/user/address/controller.dart';
+import 'package:live/page/user/balance/controller.dart';
+import 'package:live/page/auth/register/controller.dart';
+import 'package:live/page/auth/reset_password/view.dart';
+import 'package:live/page/mall/tabs/live_list/view.dart';
+import 'package:live/page/setting/about/controller.dart';
+import 'package:live/page/user/address/detail/view.dart';
+import 'package:live/page/user/new_user/controller.dart';
+import 'package:live/page/common/success/controller.dart';
+import 'package:live/page/mall/goods/hot_goods/view.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:live/page/mall/order/pay/controller.dart';
+import 'package:live/page/mall/sale/todo/controller.dart';
+import 'package:live/page/mall/tabs/home/controller.dart';
+import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/user/bind_phone/controller.dart';
+import 'package:live/page/auth/setting_password/view.dart';
+import 'package:live/page/user/balance/recharge/view.dart';
+import 'package:live/page/mall/sale/points/controller.dart';
+import 'package:live/page/setting/comments/controller.dart';
+import 'package:live/page/mall/goods/detail/controller.dart';
+import 'package:live/page/mall/goods/new_products/view.dart';
+import 'package:live/page/user/balance/withdrawal/view.dart';
+import 'package:live/page/mall/order/confirm/controller.dart';
+import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/auth/reset_password/controller.dart';
+import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
-import 'package:live/page/mall/goods/hot_goods/view.dart';
-import 'package:live/page/mall/goods/new_products/controller.dart';
-import 'package:live/page/mall/goods/new_products/view.dart';
-import 'package:live/page/mall/goods/sku/controller.dart';
-import 'package:live/page/mall/order/confirm/controller.dart';
-import 'package:live/page/mall/sale/points/controller.dart';
-import 'package:live/page/mall/sale/points/view.dart';
-import 'package:live/page/mall/sale/todo/controller.dart';
-import 'package:live/page/mall/sale/todo/view.dart';
-import 'package:live/page/mall/search/result/controller.dart';
-import 'package:live/page/mall/search/result/view.dart';
-import 'package:live/page/mall/search/view.dart';
-import 'package:live/page/mall/tabs/controller.dart';
-import 'package:live/page/mall/tabs/home/controller.dart';
-import 'package:live/page/mall/tabs/live_list/view.dart';
-import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
-import 'package:live/page/mall/tabs/view.dart';
-import 'package:live/page/setting/about/controller.dart';
-import 'package:live/page/setting/about/view.dart';
-
-import 'package:live/page/setting/comments/controller.dart';
-import 'package:live/page/setting/comments/view.dart';
-
-import 'package:live/page/setting/view.dart';
-import 'package:live/page/user/address/controller.dart';
-import 'package:live/page/user/address/detail/controller.dart';
-import 'package:live/page/user/address/detail/view.dart';
-import 'package:live/page/user/address/view.dart';
-import 'package:live/page/user/balance/consumption_history/controller.dart';
-import 'package:live/page/user/balance/consumption_history/view.dart';
-import 'package:live/page/user/balance/controller.dart';
-import 'package:live/page/user/balance/recharge/controller.dart';
-import 'package:live/page/user/balance/recharge/method/controller.dart';
-import 'package:live/page/user/balance/recharge/method/view.dart';
-import 'package:live/page/user/balance/recharge/view.dart';
-import 'package:live/page/user/balance/view.dart';
-import 'package:live/page/user/balance/withdrawal/controller.dart';
-import 'package:live/page/user/balance/withdrawal/view.dart';
-import 'package:live/page/user/bind_phone/controller.dart'
-    show BindPhoneController;
-import 'package:live/page/user/bind_phone/view.dart';
-import 'package:live/page/user/coupon/controller.dart';
-import 'package:live/page/user/coupon/view.dart';
-import 'package:live/page/user/info/controller.dart';
-import 'package:live/page/user/info/view.dart';
-import 'package:live/page/user/member/controller.dart';
-import 'package:live/page/user/member/view.dart';
-import 'package:live/page/user/new_user/controller.dart';
-import 'package:live/page/user/new_user/view.dart';
 import 'package:live/page/user/update_password/controller.dart';
-import 'package:live/page/user/update_password/view.dart';
-
-import 'package:live/router/app_routers.dart';
-
-import '../page/mall/order/confirm/view.dart';
+import 'package:live/page/auth/setting_password/controller.dart';
+import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/user/balance/recharge/method/view.dart';
+import 'package:live/page/mall/goods/new_products/controller.dart';
+import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
+import 'package:live/page/user/balance/withdrawal/controller.dart';
+import 'package:live/page/mall/goods/explosive_goods/controller.dart';
+import 'package:live/page/user/balance/consumption_history/view.dart';
+import 'package:live/page/user/balance/recharge/method/controller.dart';
+import 'package:live/page/user/balance/consumption_history/controller.dart';
 
 class AppPages {
   static final pages = [
@@ -214,6 +211,7 @@ class AppPages {
             Get.lazyPut(() => ConsumptionHistoryController());
           }),
         ),
+
         /// 充值
         GetPage(
           name: "/recharge",
@@ -229,8 +227,9 @@ class AppPages {
                 Get.lazyPut(() => RechargeMethodController());
               }),
             ),
-          ]
+          ],
         ),
+
         /// 提现
         GetPage(
           name: "/withdrawal",
@@ -239,7 +238,6 @@ class AppPages {
             Get.lazyPut(() => WithdrawalController());
           }),
         ),
-
       ],
     ),
 
@@ -260,6 +258,7 @@ class AppPages {
         Get.lazyPut(() => FollowController());
       }),
     ),
+
     /// 成功页面
     GetPage(
       name: AppRouters.common_success,
@@ -268,20 +267,26 @@ class AppPages {
         Get.lazyPut(() => SuccessController());
       }),
     ),
+
     ///商品详情
-    GetPage(name: AppRouters.mall_goods_detail, page: ()=>GoodsDetailView(),
+    GetPage(
+      name: AppRouters.mall_goods_detail,
+      page: () => GoodsDetailView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => GoodsDetailController());
         Get.lazyPut(() => SkuController());
       }),
     ),
+
     /// 订单确认
-    GetPage(name: AppRouters.mall_order_confirm, page: ()=>OrderConfirmView(),
+    GetPage(
+      name: AppRouters.mall_order_confirm,
+      page: () => OrderConfirmView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderConfirmController());
-
       }),
     ),
+
     ///商品页面
     GetPage(
       name: AppRouters.mall_goods_explosive_goods,
@@ -320,27 +325,39 @@ class AppPages {
     ),
 
     ///会员中心
-    GetPage(name: AppRouters.user_member, page: ()=>MemberView(),
+    GetPage(
+      name: AppRouters.user_member,
+      page: () => MemberView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => MemberController());
       }),
     ),
 
     /// 新人专享
-    GetPage(name: AppRouters.user_new_user, page: ()=>NewUserView(),
+    GetPage(
+      name: AppRouters.user_new_user,
+      page: () => NewUserView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => NewUserController());
       }),
     ),
+
     /// 我的优惠券
-    GetPage(name: AppRouters.user_coupon, page: ()=>CouponView(),
+    GetPage(
+      name: AppRouters.user_coupon,
+      page: () => CouponView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => CouponController());
       }),
     ),
 
-
-
-
+    /// 支付
+    GetPage(
+      name: AppRouters.mall_order_pay,
+      page: () => PayView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PayController());
+      }),
+    ),
   ];
 }

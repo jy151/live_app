@@ -1,10 +1,11 @@
-import 'package:card_swiper/card_swiper.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/gen/assets.gen.dart';
-import 'package:live/page/user/member/controller.dart';
+import 'package:flutter/material.dart';
 import 'package:live/wigets/goods.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
+import 'package:live/page/user/member/controller.dart';
+import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 
 class MemberView extends StatefulWidget {
   const MemberView({super.key});
@@ -14,112 +15,61 @@ class MemberView extends StatefulWidget {
 }
 
 class _MemberViewState extends State<MemberView> {
-  MemberController controller = Get.find();
-  final ScrollController _scrollController = ScrollController();
-  double _appBarOpacity = 0.0;
-
-  @override
-  void initState() {
-    super.initState();
-    _scrollController.addListener(() {
-      double offset = _scrollController.offset;
-      setState(() {
-        _appBarOpacity = (offset / 30).clamp(0, 1); // 下拉 30px 透明度满
-      });
-    });
-  }
+  final MemberController controller = Get.find();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xff14141c),
-      body: Stack(
-        children: [
-          CustomScrollView(
-            controller: _scrollController,
-            slivers: [
-              SliverToBoxAdapter(child: _buildLevelCard()),
-              SliverToBoxAdapter(
-                child: Container(
-                  width: Get.width,
-                  decoration: const BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.only(
-                      topLeft: Radius.circular(10),
-                      topRight: Radius.circular(10),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Padding(
-                        padding: EdgeInsets.all(12),
-                        child: Text(
-                          "精选好物",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      WaterfallFlow.builder(
-                        padding: EdgeInsets.zero,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: 10,
-                        gridDelegate:
-                            const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              crossAxisSpacing: 5.0,
-                              mainAxisSpacing: 5.0,
-                            ),
-                        itemBuilder: (BuildContext context, int index) {
-                          return GoodsItem();
-                        },
-                      ),
-                    ],
-                  ),
+    return ScrollFadeHeaderScaffold(
+      title: '会员中心',
+      backgroundColor: const Color(0xff14141c),
+      appBarInitialColor: Colors.transparent,
+      appBarCollapsedColor: Colors.white,
+      leadingInitialColor: Colors.white,
+      leadingCollapsedColor: Colors.black,
+      titleInitialColor: Colors.white,
+      titleCollapsedColor: Colors.black,
+      body: CustomScrollView(
+        slivers: [
+          SliverToBoxAdapter(child: _buildLevelCard()),
+          SliverToBoxAdapter(
+            child: Container(
+              width: Get.width,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(10),
+                  topRight: Radius.circular(10),
                 ),
               ),
-            ],
-          ),
-
-          // ===== 独立 AppBar =====
-          _buildAppBar(),
-        ],
-      ),
-    );
-  }
-
-  /// ===== 抽离 AppBar 方法 =====
-  Widget _buildAppBar() {
-    return Container(
-      height: kToolbarHeight + MediaQuery.of(context).padding.top,
-      padding: EdgeInsets.only(top: MediaQuery.of(context).padding.top),
-      color: Colors.white.withOpacity(_appBarOpacity),
-      child: Stack(
-        children: [
-          // 返回按钮
-          Positioned(
-            left: 0,
-            top: 0,
-            bottom: 0,
-            child: IconButton(
-              icon: Icon(
-                Icons.arrow_back,
-                color: Color.lerp(Colors.white, Colors.black, _appBarOpacity),
-              ),
-              onPressed: () => Navigator.of(context).pop(),
-            ),
-          ),
-          // 标题
-          Center(
-            child: Text(
-              "会员中心",
-              style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-                color: Color.lerp(Colors.white, Colors.black, _appBarOpacity),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Padding(
+                    padding: EdgeInsets.all(12),
+                    child: Text(
+                      "精选好物",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                  WaterfallFlow.builder(
+                    padding: EdgeInsets.zero,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: 10,
+                    gridDelegate:
+                        const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 5.0,
+                          mainAxisSpacing: 5.0,
+                        ),
+                    itemBuilder: (BuildContext context, int index) {
+                      return GoodsItem();
+                    },
+                  ),
+                ],
               ),
             ),
           ),
@@ -167,8 +117,7 @@ class _MemberViewState extends State<MemberView> {
                               leftNodeVisible: true,
                               rightNodeVisible: true,
                               curveHeight: 60,
-                              color:
-                                  controller.state.vipStyles[index]['color'],
+                              color: controller.state.vipStyles[index]['color'],
                             ),
                           ),
                         ),

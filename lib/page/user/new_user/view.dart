@@ -1,54 +1,110 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:live/gen/assets.gen.dart';
-import 'package:live/wigets/fade_header_scaffold.dart';
-
 import 'controller.dart';
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/scroll_fade_header_scaffold.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class NewUserView extends GetView<NewUserController> {
   @override
   Widget build(BuildContext context) {
-    return FadeHeaderScaffold(
+    return ScrollFadeHeaderScaffold(
       title: '新人专享',
-      headerHeight: 226,
       appBarInitialColor: Colors.transparent,
       appBarCollapsedColor: Colors.white,
       leadingInitialColor: Colors.white,
       leadingCollapsedColor: Colors.black,
       titleInitialColor: Colors.white,
       titleCollapsedColor: Colors.black,
-      header: Stack(
-        children: [
-          Image.asset(
-            Assets.images.newUser.bg.path,
-            fit: BoxFit.fitWidth,
-            height: 300,
-            width: Get.width,
-          ),
-          Positioned(
-            top: 10,
-            right: 16,
-            child: SafeArea(
-              child: Container(
-                width: 36,
-                height: 36,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadiusGeometry.circular(100),
-                  color: Colors.white.withOpacity(0.3),
+      body: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            // 头图放在 body 里面，和下面内容一起滚动
+            Stack(
+              children: [
+                AspectRatio(
+                  aspectRatio: 375 / 226,
+                  child: Container(
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage(Assets.images.newUser.bg.path),
+                        fit: BoxFit.fitWidth,
+                      ),
+                    ),
+                  ),
                 ),
-                child: Center(child: Text("规则", style: TextStyle(color: Colors.white))),
+                Positioned(
+                  top: 10,
+                  right: 16,
+                  child: SafeArea(
+                    child: Container(
+                      width: 36,
+                      height: 36,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadiusGeometry.circular(100),
+                        color: Colors.white.withOpacity(0.3),
+                      ),
+                      child: const Center(
+                        child: Text(
+                          "规则",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  _buildCouponItem(),
+                  _buildGoodsItem(),
+                  _buildGoodsItem(),
+                  _buildGoodsItem(),
+                  _buildGoodsItem(),
+                  _buildGoodsItem(),
+                ],
               ),
             ),
-          ),
-        ],
-      ),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(children: [_buildCouponItem(), _buildGoodsItem()]),
+          ],
+        ),
       ),
     );
   }
+
+  // @override
+  // Widget build(BuildContext context) {
+  //  return CustomScrollView(
+  //     slivers: [
+  //       SliverAppBarBuilder(
+  //         barHeight: 60,
+  //         pinned: true,
+  //         leadingActions: [
+  //               (context, expandRatio, barHeight, overlapsContent) {
+  //             return SizedBox(
+  //               height: barHeight,
+  //               child: const BackButton(),
+  //             );
+  //           }
+  //         ],
+  //         initialContentHeight: 150,
+  //         contentBuilder: (BuildContext context,
+  //         double expandRatio,
+  //         double contentHeight,
+  //         EdgeInsets centerPadding,
+  //             // ignore: avoid_positional_boolean_parameters, prefer-named-boolean-parameters, used in typedef
+  //             bool overlapsContent,)=>Container(
+  //           height: 300,
+  //           width: Get.width,
+  //           color: Colors.red,
+  //         )
+  //       ),
+  //     ],
+  //   );
+  // }
 
   /// 构建优惠券
   Widget _buildCouponItem() {

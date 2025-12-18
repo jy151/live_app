@@ -1,10 +1,13 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
-import 'package:live/page/mall/order/confirm/controller.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/checkbox.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:from_css_color/from_css_color.dart';
+import 'package:live/page/user/coupon/select/view.dart';
+import 'package:live/page/mall/order/confirm/controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class OrderConfirmView extends GetView<OrderConfirmController> {
   const OrderConfirmView({super.key});
@@ -40,7 +43,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                 _buildComment(),
                 //价格明细
                 SizedBox(height: 12),
-                _buildPriceDetail(),
+                _buildPriceDetail(context),
                 SizedBox(height: 120),
               ],
             ),
@@ -54,26 +57,48 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
   Widget _buildConfirm() {
     return Container(
       width: Get.width,
-      padding: EdgeInsets.symmetric(horizontal: 12,vertical: 16),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 16),
       color: Colors.white,
-      child: SafeArea(top: false, child: Row(children: [
-        Text(
-          "￥300.00",
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w500,
-            color: Color(0xffFF6700),
-          ),
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: [
+            Text(
+              "￥300.00",
+              style: TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.w500,
+                color: Color(0xffFF6700),
+              ),
+            ),
+            Spacer(),
+            SizedBox(
+              height: 31,
+              width: 90,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  elevation: 0,
+                  backgroundColor: Color(0xffFF6700),
+                  padding: EdgeInsets.zero,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                ),
+                onPressed: () {
+                  Get.toNamed(AppRouters.mall_order_pay);
+                },
+                child: Center(
+                  child: Text("提交订单", style: TextStyle(color: Colors.white)),
+                ),
+              ),
+            ),
+          ],
         ),
-        Spacer(),
-        SizedBox(height: 31,width: 80,child: ElevatedButton(
-
-            onPressed: (){}, child: Text("提交订单")),)
-      ])),
+      ),
     );
   }
 
-  Widget _buildPriceDetail() {
+  Widget _buildPriceDetail(BuildContext context) {
     return Container(
       width: Get.width,
       padding: EdgeInsets.all(12),
@@ -91,7 +116,12 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
               children: [
                 Text("优惠劵"),
                 Spacer(),
-                Text("请选择", style: TextStyle(color: Colors.grey)),
+                GestureDetector(
+                  onTap: () {
+                    showAppBottomSheet(context, CouponSelectView());
+                  },
+                  child: Text("请选择", style: TextStyle(color: Colors.grey)),
+                ),
                 ImageIcon(
                   AssetImage(Assets.images.common.right.path),
                   size: 18,
