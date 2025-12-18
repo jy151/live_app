@@ -8,6 +8,16 @@ import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/auth/reset_password/view.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
+import 'package:live/page/mall/goods/explosive_goods/controller.dart';
+import 'package:live/page/mall/goods/explosive_goods/view.dart';
+import 'package:live/page/mall/goods/hot_goods/controller.dart';
+import 'package:live/page/mall/goods/hot_goods/view.dart';
+import 'package:live/page/mall/goods/new_products/controller.dart';
+import 'package:live/page/mall/goods/new_products/view.dart';
+import 'package:live/page/mall/sale/points/controller.dart';
+import 'package:live/page/mall/sale/points/view.dart';
+import 'package:live/page/mall/sale/todo/controller.dart';
+import 'package:live/page/mall/sale/todo/view.dart';
 import 'package:live/page/mall/search/result/controller.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/mall/search/view.dart';
@@ -134,5 +144,41 @@ class AppPages {
       }),
 
     ),
+    ///商品页面
+    GetPage(
+      name: AppRouters.mall_goods_explosive_goods,
+      page: () => ExplosiveGoodsView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ExplosiveGoodsController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_goods_hot_goods,
+      page: () => HotGoodsView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => HotGoodsController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_goods_new_products,
+      page: () => NewProductsView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => NewProductsController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_sale_points,
+      page: () => PointsView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PointsController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_sale_todo,
+      page: () => TodoView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => TodoController());
+      }),
+    ),  
   ];
 }

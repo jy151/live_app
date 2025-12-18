@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:get/get.dart';
@@ -37,6 +38,7 @@ class UserView extends GetView<UserController> {
                                 height: 54,
                                 width: 54,
                                 decoration: BoxDecoration(
+                                  image: DecorationImage(image: CachedNetworkImageProvider("https://picsum.photos/300/300?random=2")),
                                   shape: BoxShape.circle,
                                   border: Border.all(
                                     color: Colors.white,
@@ -547,28 +549,28 @@ class UserView extends GetView<UserController> {
                                 children: [
                                   Image.asset(Assets.images.user.item9.path,width:  24, height: 24,),
                                   SizedBox(height: 2),
-                                  Text("我的关注"),
+                                  Text("我的优惠卷"),
                                 ],
                               ),
                               Column(
                                 children: [
                                   Image.asset(Assets.images.user.item10.path,width:  24, height: 24,),
                                   SizedBox(height: 2),
-                                  Text("意见反馈"),
+                                  Text("门店电话"),
                                 ],
                               ),
                               Column(
                                 children: [
                                   Image.asset(Assets.images.user.item11.path,width:  24, height: 24,),
                                   SizedBox(height: 2),
-                                  Text("地址管理"),
+                                  Text("门店管理"),
                                 ],
                               ),
                               Column(
                                 children: [
                                   Image.asset(Assets.images.user.item12.path,width:  24, height: 24,),
                                   SizedBox(height: 2),
-                                  Text("我的余额"),
+                                  Text("平台电话"),
                                 ],
                               ),
                             ],

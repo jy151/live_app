@@ -20,8 +20,19 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/common
   $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
 
+  /// Directory path: assets/images/explosive_goods
+  $AssetsImagesExplosiveGoodsGen get explosiveGoods =>
+      const $AssetsImagesExplosiveGoodsGen();
+
   /// Directory path: assets/images/home
   $AssetsImagesHomeGen get home => const $AssetsImagesHomeGen();
+
+  /// Directory path: assets/images/hot_goods
+  $AssetsImagesHotGoodsGen get hotGoods => const $AssetsImagesHotGoodsGen();
+
+  /// Directory path: assets/images/new_products
+  $AssetsImagesNewProductsGen get newProducts =>
+      const $AssetsImagesNewProductsGen();
 
   /// Directory path: assets/images/shopping_cart
   $AssetsImagesShoppingCartGen get shoppingCart =>
@@ -114,6 +125,17 @@ class $AssetsImagesCommonGen {
   ];
 }
 
+class $AssetsImagesExplosiveGoodsGen {
+  const $AssetsImagesExplosiveGoodsGen();
+
+  /// File path: assets/images/explosive_goods/bg.png
+  AssetGenImage get bg =>
+      const AssetGenImage('assets/images/explosive_goods/bg.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bg];
+}
+
 class $AssetsImagesHomeGen {
   const $AssetsImagesHomeGen();
 
@@ -168,6 +190,27 @@ class $AssetsImagesHomeGen {
     more,
     seckillTime,
   ];
+}
+
+class $AssetsImagesHotGoodsGen {
+  const $AssetsImagesHotGoodsGen();
+
+  /// File path: assets/images/hot_goods/bg.png
+  AssetGenImage get bg => const AssetGenImage('assets/images/hot_goods/bg.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesNewProductsGen {
+  const $AssetsImagesNewProductsGen();
+
+  /// File path: assets/images/new_products/bg.png
+  AssetGenImage get bg =>
+      const AssetGenImage('assets/images/new_products/bg.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bg];
 }
 
 class $AssetsImagesShoppingCartGen {

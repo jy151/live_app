@@ -92,6 +92,9 @@ flutter:
     - assets/images/shopping_cart/
     - assets/images/user/
     - assets/images/tabs/
+    - assets/images/explosive_goods/
+    - assets/images/hot_goods/
+    - assets/images/new_products/
     - .env
     - .env-dev
     - .env-prod

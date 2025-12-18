@@ -11,8 +11,6 @@ class AppRouters {
   //设置密码
   static final String auth_setting_password = '/auth/setting_password';
 
-  //商城主页面
-  static final String mall_tabs = '/mall/tabs';
 
 
 
@@ -33,6 +31,19 @@ class AppRouters {
   static final String setting_update_password = '/setting/update_password';
   static final String setting_about = '/setting/about';
   static final String setting_bind_phone = '/setting/bind_phone';
+
+
+  //商城主页面
+  static final String mall_tabs = '/mall/tabs';
+  
+
+  //商品页面
+  static final String mall_goods_explosive_goods = '/mall/goods/explosive_goods';
+  static final String mall_goods_hot_goods = '/mall/goods/hot_goods';
+  static final String mall_goods_new_products = '/mall/goods/new_products';
+  //营销
+  static final String mall_sale_points = '/mall/sale/points';
+  static final String mall_sale_todo = '/mall/sale/todo';
 
 
 }

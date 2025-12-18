@@ -1,13 +1,12 @@
-import 'package:live/router/app_routers.dart';
-import 'package:live/wigets/category_list.dart';
-import 'package:live/wigets/search_input.dart';
-import 'package:waterfall_flow/waterfall_flow.dart';
-
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
+import 'package:live/wigets/search_input.dart';
+import 'package:live/wigets/category_list.dart';
+import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -81,9 +80,15 @@ class HomeView extends GetView<HomeController> {
                             ),
                           ),
                           SizedBox(height: 8),
-                          SearchInput(hintText: '这些地方你来过吗',backgroundColor: Colors.transparent,borderColor: Colors.black26,readOnly: true,tap: () {
-                            Get.toNamed(AppRouters.search);
-                          },)
+                          SearchInput(
+                            hintText: '这些地方你来过吗',
+                            backgroundColor: Colors.transparent,
+                            borderColor: Colors.black26,
+                            readOnly: true,
+                            tap: () {
+                              Get.toNamed(AppRouters.search);
+                            },
+                          ),
                         ],
                       ),
                     ),
@@ -128,22 +133,37 @@ class HomeView extends GetView<HomeController> {
                           _buildSwiperMenuItem(
                             label: "爆款商品",
                             imagePath: Assets.images.home.menu1.path,
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_goods_explosive_goods);
+                            },
                           ),
                           _buildSwiperMenuItem(
                             label: "热门商品",
                             imagePath: Assets.images.home.menu2.path,
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_goods_hot_goods);
+                            },
                           ),
                           _buildSwiperMenuItem(
                             label: "新品商品",
                             imagePath: Assets.images.home.menu3.path,
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_goods_new_products);
+                            },
                           ),
                           _buildSwiperMenuItem(
                             label: "任务大厅",
                             imagePath: Assets.images.home.menu4.path,
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_sale_todo);
+                            },
                           ),
                           _buildSwiperMenuItem(
                             label: "积分商城",
                             imagePath: Assets.images.home.menu5.path,
+                            onTap: () {
+                              Get.toNamed(AppRouters.mall_sale_points);
+                            },
                           ),
                         ],
                       ),
@@ -429,9 +449,7 @@ class HomeView extends GetView<HomeController> {
                     height: 22,
                     child: Row(
                       children: [
-                        Expanded(
-                          child: CategoryList()
-                        ),
+                        Expanded(child: CategoryList()),
                         Image.asset(
                           Assets.images.home.more.path,
                           width: 20,
@@ -461,7 +479,9 @@ class HomeView extends GetView<HomeController> {
                             padding: EdgeInsets.all(9),
                             decoration: BoxDecoration(
                               color: Colors.white,
-                              borderRadius: BorderRadius.all(Radius.circular(9)),
+                              borderRadius: BorderRadius.all(
+                                Radius.circular(9),
+                              ),
                             ),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -554,10 +574,18 @@ class HomeView extends GetView<HomeController> {
                                   TextSpan(
                                     children: [
                                       TextSpan(text: "折后价"),
-                                      TextSpan(text: "¥ 17.55",style: TextStyle(fontWeight: FontWeight.w600,fontSize: 20)),
+                                      TextSpan(
+                                        text: "¥ 17.55",
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 20,
+                                        ),
+                                      ),
                                     ],
                                   ),
-                                  style: TextStyle(color: fromCssColor("#F15D39")),
+                                  style: TextStyle(
+                                    color: fromCssColor("#F15D39"),
+                                  ),
                                 ),
                               ],
                             ),
@@ -565,8 +593,12 @@ class HomeView extends GetView<HomeController> {
                           Positioned(
                             bottom: 8,
                             right: 9,
-                            child: Image.asset(Assets.images.common.car.path,width: 28,height: 28,)
-                          )
+                            child: Image.asset(
+                              Assets.images.common.car.path,
+                              width: 28,
+                              height: 28,
+                            ),
+                          ),
                         ],
                       );
                     },
@@ -621,20 +653,27 @@ class HomeView extends GetView<HomeController> {
   Widget _buildSwiperMenuItem({
     required String label,
     required String imagePath,
+    Function()? onTap,
   }) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          height: 45,
-          width: 45,
-          decoration: BoxDecoration(
-            image: DecorationImage(image: AssetImage(imagePath)),
-          ),
+    return GestureDetector(
+      onTap: ()=>onTap?.call(),
+      child: Container(
+        color: Colors.transparent,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 45,
+              width: 45,
+              decoration: BoxDecoration(
+                image: DecorationImage(image: AssetImage(imagePath)),
+              ),
+            ),
+            SizedBox(height: 2),
+            Text(label, style: TextStyle(fontSize: 12)),
+          ],
         ),
-        SizedBox(height: 2),
-        Text(label, style: TextStyle(fontSize: 12)),
-      ],
+      ),
     );
   }
 
