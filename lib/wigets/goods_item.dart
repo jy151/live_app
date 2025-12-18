@@ -1,15 +1,14 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:from_css_color/from_css_color.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
-class GoodsItem extends StatelessWidget {
-  const GoodsItem({Key? key}) : super(key: key);
+class HorizontalGoodsItem extends StatelessWidget {
+  const HorizontalGoodsItem({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       height: 120,
-
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
@@ -17,11 +16,9 @@ class GoodsItem extends StatelessWidget {
             height: 104,
             width: 104,
             clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(6)
-            ), 
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(6)),
             child: CachedNetworkImage(
-              imageUrl: "https://picsum.photos/300/300?random=2",
+              imageUrl: "https://picsum.photos/300/400?random=2",
             ),
           ),
           SizedBox(width: 8),

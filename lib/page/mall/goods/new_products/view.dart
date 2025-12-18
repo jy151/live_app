@@ -37,14 +37,7 @@ class NewProductsView extends GetView<NewProductsController> {
               child: const Column(
                 children: [
                   SizedBox(height: 8),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
+                  HorizontalGoodsItem()
                 ],
               ),
             ),

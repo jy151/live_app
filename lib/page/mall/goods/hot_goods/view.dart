@@ -41,17 +41,7 @@ class HotGoodsView extends GetView<HotGoodsController> {
                 borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
               ),
               child: const Column(
-                children: [
-                  SizedBox(height: 8),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                  GoodsItem(),
-                ],
+                children: [SizedBox(height: 8), HorizontalGoodsItem()],
               ),
             ),
           ],

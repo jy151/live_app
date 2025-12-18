@@ -70,7 +70,7 @@ class PayView extends GetView<PayController> {
                   shadowColor: WidgetStateColor.transparent,
                 ),
                 onPressed: () {
-                  Get.toNamed("${Get.currentRoute}/method");
+                  Get.toNamed("${Get.currentRoute}/status");
                 },
                 child: Text(
                   "确认付款",

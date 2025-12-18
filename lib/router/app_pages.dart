@@ -44,6 +44,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
 import 'package:live/page/user/balance/recharge/view.dart';
@@ -59,6 +60,7 @@ import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
 import 'package:live/page/user/update_password/controller.dart';
+import 'package:live/page/mall/order/pay/status/controller.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/user/balance/recharge/controller.dart';
 import 'package:live/page/user/balance/recharge/method/view.dart';
@@ -358,6 +360,15 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => PayController());
       }),
+      children: [
+        GetPage(
+          name: '/status',
+          page: () => PayStatusView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => PayStatusController());
+          }),
+        ),
+      ],
     ),
   ];
 }
