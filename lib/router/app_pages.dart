@@ -14,6 +14,8 @@ import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/live/follow/view.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/search/result/controller.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/mall/search/view.dart';
@@ -259,8 +261,11 @@ class AppPages {
     GetPage(name: AppRouters.mall_goods_detail, page: ()=>GoodsDetailView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => GoodsDetailController());
+        Get.lazyPut(() => SkuController());
       }),
     ),
+    /// 商品SKU弹窗
+
     ///会员中心
     GetPage(name: AppRouters.user_member, page: ()=>MemberView(),
       binding: BindingsBuilder(() {

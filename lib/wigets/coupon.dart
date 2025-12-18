@@ -2,19 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CouponItem extends StatelessWidget {
-  const CouponItem({super.key});
+   CouponItem({super.key, this.invalid = true});
+   bool invalid;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         DefaultTextStyle(
-          style: TextStyle(color: Colors.white),
+          style: TextStyle(color:invalid? Color(0xff999999) : Colors.white),
           child: Container(
             margin: EdgeInsets.only(bottom: 12),
             padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
             decoration: BoxDecoration(
-              color: Color(0xffFF9A6E),
+              border: Border.all(color: Color(0xffDADADA)),
+              color: invalid ? Color(0xffF8F8F8) : Color(0xffFF9A6E),
               borderRadius: BorderRadiusGeometry.circular(10),
             ),
             width: Get.width,
@@ -53,21 +55,21 @@ class CouponItem extends StatelessWidget {
             ),
           ),
         ),
-        Positioned(
-          top: 16,
-          right: 16,
-          child: SizedBox(
-            height: 24,
-            width: 80,
-            child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(24)),
-                  backgroundColor: Color(0xffFF0000)
-                ),
-                onPressed: () {}, child: Text("去使用")),
-          ),
-        ),
+        // Positioned(
+        //   top: 16,
+        //   right: 16,
+        //   child: SizedBox(
+        //     height: 24,
+        //     width: 80,
+        //     child: ElevatedButton(
+        //         style: ElevatedButton.styleFrom(
+        //           elevation: 0,
+        //           shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.circular(24)),
+        //           backgroundColor: invalid? Color(0xff9A9A9A) : Color(0xffFF0000)
+        //         ),
+        //         onPressed: () {}, child: invalid? Text("已过期") : Text("去使用")),
+        //   ),
+        // ),
       ],
     );
   }

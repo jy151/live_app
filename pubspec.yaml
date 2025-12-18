@@ -48,6 +48,7 @@ dependencies:
   waterfall_flow: ^3.1.1
   group_button: ^5.3.4
   pull_to_refresh_flutter3: ^2.0.2
+  modal_bottom_sheet: ^3.0.0
 #  flutter_livepush_plugin: ^7.0.0
 
 

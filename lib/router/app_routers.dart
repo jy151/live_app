@@ -16,6 +16,8 @@ class AppRouters {
 
   // 商品详情
   static final String mall_goods_detail = '/mall/goods/detail';
+  // 商品sku弹窗
+  static final String mall_goods_sku = '/mall/goods/sku';
 
   //搜索页面
   static final String search = '/search';

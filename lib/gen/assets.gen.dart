@@ -124,6 +124,10 @@ class $AssetsImagesCommonGen {
   AssetGenImage get hot2 =>
       const AssetGenImage('assets/images/common/hot2.png');
 
+  /// File path: assets/images/common/local.png
+  AssetGenImage get local =>
+      const AssetGenImage('assets/images/common/local.png');
+
   /// File path: assets/images/common/logo.png
   AssetGenImage get logo =>
       const AssetGenImage('assets/images/common/logo.png');
@@ -165,6 +169,7 @@ class $AssetsImagesCommonGen {
     edit2,
     hot,
     hot2,
+    local,
     logo,
     minus,
     onSelect,

@@ -1,9 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/goods.dart';
+import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 
 class GoodsDetailView extends GetView<GoodsDetailController> {
   @override
@@ -77,22 +81,33 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                               ),
                             ),
                           ),
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 32,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                topRight: Radius.circular(10),
-                                bottomRight: Radius.circular(10),
+                          GestureDetector(
+                            onTap: (){
+
+                              showMaterialModalBottomSheet(
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadiusGeometry.only(
+                                    topRight: Radius.circular(20),
+                                    topLeft: Radius.circular(20),
+                                  )),
+                                  context: context,builder: (context)=>SkuView());
+                            },
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 32,
+                                vertical: 8,
                               ),
-                              color: Color(0xffff3366),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "立即购买",
-                                style: TextStyle(color: Colors.white),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.only(
+                                  topRight: Radius.circular(10),
+                                  bottomRight: Radius.circular(10),
+                                ),
+                                color: Color(0xffff3366),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "立即购买",
+                                  style: TextStyle(color: Colors.white),
+                                ),
                               ),
                             ),
                           ),
