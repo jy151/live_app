@@ -14,7 +14,7 @@ class SearchInput extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 42,
+      height: 43,
       padding: EdgeInsets.symmetric(
         horizontal: 16,
       ),
@@ -27,26 +27,26 @@ class SearchInput extends StatelessWidget {
         ),
       ),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          Image.asset(Assets.images.common.search.path,height: 16,width: 16,),
+          Image.asset(Assets.images.common.search.path,height: 16,width: 16,fit: BoxFit.fill,),
           SizedBox(width: 5),
           Expanded(
-            child: Center(
-              child: TextField(
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
+            child: TextField(
+              scrollPadding:EdgeInsets.zero,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w400,
 
-                ),
-                onTap: ()=>tap?.call(),
-                readOnly: readOnly,
-                decoration: InputDecoration(
-                  hintText: hintText,
-
-                  border: InputBorder.none,
-                ),
+              ),
+              onTap: ()=>tap?.call(),
+              readOnly: readOnly,
+              decoration: InputDecoration(
+                contentPadding: EdgeInsets.zero,
+                hintText: hintText,
+                isCollapsed: true, // 去掉默认高度
+                border: InputBorder.none,
               ),
             ),
           ),

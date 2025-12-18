@@ -1,3 +1,9 @@
+import 'package:live/router/app_routers.dart';
+import 'package:live/wigets/category_list.dart';
+import 'package:live/wigets/goods.dart';
+import 'package:live/wigets/search_input.dart';
+import 'package:waterfall_flow/waterfall_flow.dart';
+
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -200,14 +206,14 @@ class HomeView extends GetView<HomeController> {
                                 Text(
                                   "先领券 再购物",
                                   style: TextStyle(
-                                    fontSize: 16,
+                                    fontSize: 12,
                                     color: Colors.white,
                                   ),
                                 ),
                                 Text(
                                   "领取下单·享购物优惠",
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 11,
                                     color: Colors.white,
                                   ),
                                 ),
@@ -420,7 +426,14 @@ class HomeView extends GetView<HomeController> {
                                 Expanded(
                                   child: Row(
                                     children: [
-                                      Text("精油直播间"),
+                                      SizedBox(
+                                        width: 60,
+                                        child: Text(
+                                          "精油直播间",
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
                                       Spacer(),
                                       Image.asset(
                                         Assets.images.common.hot.path,
@@ -473,134 +486,7 @@ class HomeView extends GetView<HomeController> {
                           mainAxisSpacing: 5.0,
                         ),
                     itemBuilder: (BuildContext context, int index) {
-                      return Stack(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.all(9),
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.all(
-                                Radius.circular(9),
-                              ),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  width: double.infinity,
-                                  clipBehavior: Clip.hardEdge,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(9),
-                                    ),
-                                  ),
-                                  child: CachedNetworkImage(
-                                    imageUrl: index % 2 == 0
-                                        ? "https://picsum.photos/100/100?random=1"
-                                        : "https://picsum.photos/200/300.jpg",
-                                    fit: BoxFit.fitWidth,
-                                  ),
-                                ),
-                                SizedBox(height: 2),
-                                Container(
-                                  padding: EdgeInsets.all(2),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.all(
-                                      Radius.circular(2),
-                                    ),
-                                    color: fromCssColor("#59CE32"),
-                                  ),
-                                  child: Text(
-                                    "新品",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ),
-                                SizedBox(height: 2),
-
-                                Text(
-                                  "韩国X-5夹心巧克力代餐能量棒原味144g糖果送123123123123123",
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                SizedBox(height: 16),
-                                Row(
-                                  children: [
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: fromCssColor("#FFEEE4"),
-                                        borderRadius: BorderRadius.all(
-                                          Radius.circular(2),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        "热卖单品",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          color: fromCssColor("#F77924"),
-                                        ),
-                                      ),
-                                    ),
-                                    SizedBox(width: 4),
-                                    Container(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: 8,
-                                        vertical: 2,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: fromCssColor("#FFEEE4"),
-                                        borderRadius: BorderRadius.all(
-                                          Radius.circular(2),
-                                        ),
-                                      ),
-                                      child: Text(
-                                        "热卖单品",
-                                        style: TextStyle(
-                                          fontSize: 10,
-                                          color: fromCssColor("#F77924"),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                SizedBox(height: 16),
-                                Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(text: "折后价"),
-                                      TextSpan(
-                                        text: "¥ 17.55",
-                                        style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 20,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  style: TextStyle(
-                                    color: fromCssColor("#F15D39"),
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Positioned(
-                            bottom: 8,
-                            right: 9,
-                            child: Image.asset(
-                              Assets.images.common.car.path,
-                              width: 28,
-                              height: 28,
-                            ),
-                          ),
-                        ],
-                      );
+                      return GoodsItem();
                     },
                   ),
                 ],
@@ -704,15 +590,23 @@ class HomeView extends GetView<HomeController> {
                         color: Color.fromRGBO(243, 105, 105, 1),
                         borderRadius: BorderRadius.circular(100),
                       ),
-                      padding: EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+
                       child: Row(
                         children: [
-                          Text("￥10.9", style: TextStyle(color: Colors.white)),
                           Spacer(),
-                          CircleAvatar(
-                            radius: 10,
-                            backgroundColor: Color.fromRGBO(255, 190, 84, 1),
-                            child: Text("抢", style: TextStyle(fontSize: 12)),
+                          Text(
+                            "￥10.9",
+                            style: TextStyle(color: Colors.white, fontSize: 12),
+                          ),
+                          Spacer(),
+                          Container(
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(255, 190, 84, 1),
+                              borderRadius: BorderRadius.circular(20)
+                            ),
+                            child: Center(child: Text("抢", style: TextStyle(fontSize: 12))),
                           ),
                         ],
                       ),
@@ -788,8 +682,8 @@ class HomeView extends GetView<HomeController> {
                       ),
                       Container(
                         padding: EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
+                          horizontal: 3,
+                          vertical: 1,
                         ),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -804,7 +698,7 @@ class HomeView extends GetView<HomeController> {
                         ),
                         child: Text(
                           "领取",
-                          style: TextStyle(color: Colors.white),
+                          style: TextStyle(color: Colors.white,fontSize: 12),
                         ),
                       ),
                     ],

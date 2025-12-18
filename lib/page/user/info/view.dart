@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/setting/controller.dart';
-import 'package:live/page/setting/info/controller.dart';
+import 'package:live/page/user/info/controller.dart';
 import 'package:live/router/app_routers.dart';
 
 class SettingInfoView extends GetView<SettingInfoController>{
@@ -34,7 +34,7 @@ class SettingInfoView extends GetView<SettingInfoController>{
                 child: Column(children: [
                   _buildInput(label: "昵称"),
                   _buildInput(label: "手机号",readOnly: true,onTap: (){
-                    Get.toNamed(AppRouters.setting_bind_phone);
+                    Get.toNamed(AppRouters.user_bind_phone);
                   },suffix:Icon(Icons.chevron_right,size: 32,color: Colors.grey,)),
                   _buildInput(label: "地区",suffix:Icon(Icons.chevron_right,size: 32,color: Colors.grey,)),
                   _buildInput(label: " ID"),

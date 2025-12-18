@@ -26,9 +26,10 @@ class _CategoryListState extends State<CategoryList> {
 
 ///分类选项
 class CategoryItem extends StatefulWidget {
-   CategoryItem({super.key,this.select = false,required this.label});
+   CategoryItem({super.key,this.select = false,required this.label,this.labelStyle});
    bool select = false;
    String label;
+   TextStyle? labelStyle;
 
   @override
   State<CategoryItem> createState() => _CategoryItemState();
@@ -39,7 +40,7 @@ class _CategoryItemState extends State<CategoryItem> {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Text(widget.label, style: TextStyle(fontSize: 16,fontWeight: widget.select ? FontWeight.bold : FontWeight.w400)),
+        Text(widget.label, style: widget.labelStyle??TextStyle(fontSize: 16,color: widget.select ? Colors.black: Colors.grey, fontWeight: widget.select ? FontWeight.bold : FontWeight.w400)),
         Positioned.fill(
           child: Align(
             alignment: Alignment.bottomCenter,

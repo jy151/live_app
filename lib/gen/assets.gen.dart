@@ -14,8 +14,14 @@ import 'package:flutter/widgets.dart';
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/address
+  $AssetsImagesAddressGen get address => const $AssetsImagesAddressGen();
+
   /// Directory path: assets/images/all_goods
   $AssetsImagesAllGoodsGen get allGoods => const $AssetsImagesAllGoodsGen();
+
+  /// Directory path: assets/images/balance
+  $AssetsImagesBalanceGen get balance => const $AssetsImagesBalanceGen();
 
   /// Directory path: assets/images/common
   $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
@@ -24,15 +30,28 @@ class $AssetsImagesGen {
   $AssetsImagesExplosiveGoodsGen get explosiveGoods =>
       const $AssetsImagesExplosiveGoodsGen();
 
+  /// Directory path: assets/images/goods_detail
+  $AssetsImagesGoodsDetailGen get goodsDetail =>
+      const $AssetsImagesGoodsDetailGen();
+
   /// Directory path: assets/images/home
   $AssetsImagesHomeGen get home => const $AssetsImagesHomeGen();
 
   /// Directory path: assets/images/hot_goods
   $AssetsImagesHotGoodsGen get hotGoods => const $AssetsImagesHotGoodsGen();
 
+  /// Directory path: assets/images/member
+  $AssetsImagesMemberGen get member => const $AssetsImagesMemberGen();
+
   /// Directory path: assets/images/new_products
   $AssetsImagesNewProductsGen get newProducts =>
       const $AssetsImagesNewProductsGen();
+
+  /// Directory path: assets/images/new_user
+  $AssetsImagesNewUserGen get newUser => const $AssetsImagesNewUserGen();
+
+  /// Directory path: assets/images/order
+  $AssetsImagesOrderGen get order => const $AssetsImagesOrderGen();
 
   /// Directory path: assets/images/shopping_cart
   $AssetsImagesShoppingCartGen get shoppingCart =>
@@ -43,6 +62,14 @@ class $AssetsImagesGen {
 
   /// Directory path: assets/images/user
   $AssetsImagesUserGen get user => const $AssetsImagesUserGen();
+}
+
+class $AssetsImagesAddressGen {
+  const $AssetsImagesAddressGen();
+
+  /// Directory path: assets/images/address/detail
+  $AssetsImagesAddressDetailGen get detail =>
+      const $AssetsImagesAddressDetailGen();
 }
 
 class $AssetsImagesAllGoodsGen {
@@ -58,6 +85,29 @@ class $AssetsImagesAllGoodsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bubble, hot];
+}
+
+class $AssetsImagesBalanceGen {
+  const $AssetsImagesBalanceGen();
+
+  /// File path: assets/images/balance/consumption.png
+  AssetGenImage get consumption =>
+      const AssetGenImage('assets/images/balance/consumption.png');
+
+  /// File path: assets/images/balance/more.png
+  AssetGenImage get more =>
+      const AssetGenImage('assets/images/balance/more.png');
+
+  /// File path: assets/images/balance/wallet.png
+  AssetGenImage get wallet =>
+      const AssetGenImage('assets/images/balance/wallet.png');
+
+  /// File path: assets/images/balance/wechat.png
+  AssetGenImage get wechat =>
+      const AssetGenImage('assets/images/balance/wechat.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [consumption, more, wallet, wechat];
 }
 
 class $AssetsImagesCommonGen {
@@ -88,6 +138,10 @@ class $AssetsImagesCommonGen {
   AssetGenImage get hot2 =>
       const AssetGenImage('assets/images/common/hot2.png');
 
+  /// File path: assets/images/common/local.png
+  AssetGenImage get local =>
+      const AssetGenImage('assets/images/common/local.png');
+
   /// File path: assets/images/common/logo.png
   AssetGenImage get logo =>
       const AssetGenImage('assets/images/common/logo.png');
@@ -100,6 +154,10 @@ class $AssetsImagesCommonGen {
   AssetGenImage get onSelect =>
       const AssetGenImage('assets/images/common/on_select.png');
 
+  /// File path: assets/images/common/right.png
+  AssetGenImage get right =>
+      const AssetGenImage('assets/images/common/right.png');
+
   /// File path: assets/images/common/search.png
   AssetGenImage get search =>
       const AssetGenImage('assets/images/common/search.png');
@@ -107,6 +165,14 @@ class $AssetsImagesCommonGen {
   /// File path: assets/images/common/select.png
   AssetGenImage get select =>
       const AssetGenImage('assets/images/common/select.png');
+
+  /// File path: assets/images/common/success.png
+  AssetGenImage get success =>
+      const AssetGenImage('assets/images/common/success.png');
+
+  /// File path: assets/images/common/wechat.png
+  AssetGenImage get wechat =>
+      const AssetGenImage('assets/images/common/wechat.png');
 
   /// List of all assets
   List<AssetGenImage> get values => [
@@ -117,11 +183,15 @@ class $AssetsImagesCommonGen {
     edit2,
     hot,
     hot2,
+    local,
     logo,
     minus,
     onSelect,
+    right,
     search,
     select,
+    success,
+    wechat,
   ];
 }
 
@@ -134,6 +204,29 @@ class $AssetsImagesExplosiveGoodsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesGoodsDetailGen {
+  const $AssetsImagesGoodsDetailGen();
+
+  /// File path: assets/images/goods_detail/back.png
+  AssetGenImage get back =>
+      const AssetGenImage('assets/images/goods_detail/back.png');
+
+  /// File path: assets/images/goods_detail/cart.png
+  AssetGenImage get cart =>
+      const AssetGenImage('assets/images/goods_detail/cart.png');
+
+  /// File path: assets/images/goods_detail/customerService.png
+  AssetGenImage get customerService =>
+      const AssetGenImage('assets/images/goods_detail/customerService.png');
+
+  /// File path: assets/images/goods_detail/share.png
+  AssetGenImage get share =>
+      const AssetGenImage('assets/images/goods_detail/share.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [back, cart, customerService, share];
 }
 
 class $AssetsImagesHomeGen {
@@ -202,6 +295,37 @@ class $AssetsImagesHotGoodsGen {
   List<AssetGenImage> get values => [bg];
 }
 
+class $AssetsImagesMemberGen {
+  const $AssetsImagesMemberGen();
+
+  /// File path: assets/images/member/bg.png
+  AssetGenImage get bg => const AssetGenImage('assets/images/member/bg.png');
+
+  /// File path: assets/images/member/bg2.png
+  AssetGenImage get bg2 => const AssetGenImage('assets/images/member/bg2.png');
+
+  /// File path: assets/images/member/card.png
+  AssetGenImage get card =>
+      const AssetGenImage('assets/images/member/card.png');
+
+  /// File path: assets/images/member/card_v1.png
+  AssetGenImage get cardV1 =>
+      const AssetGenImage('assets/images/member/card_v1.png');
+
+  /// File path: assets/images/member/card_v2.png
+  AssetGenImage get cardV2 =>
+      const AssetGenImage('assets/images/member/card_v2.png');
+
+  /// File path: assets/images/member/v1.png
+  AssetGenImage get v1 => const AssetGenImage('assets/images/member/v1.png');
+
+  /// File path: assets/images/member/v2.png
+  AssetGenImage get v2 => const AssetGenImage('assets/images/member/v2.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bg, bg2, card, cardV1, cardV2, v1, v2];
+}
+
 class $AssetsImagesNewProductsGen {
   const $AssetsImagesNewProductsGen();
 
@@ -211,6 +335,26 @@ class $AssetsImagesNewProductsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesNewUserGen {
+  const $AssetsImagesNewUserGen();
+
+  /// File path: assets/images/new_user/bg.png
+  AssetGenImage get bg => const AssetGenImage('assets/images/new_user/bg.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesOrderGen {
+  const $AssetsImagesOrderGen();
+
+  /// File path: assets/images/order/shop.png
+  AssetGenImage get shop => const AssetGenImage('assets/images/order/shop.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [shop];
 }
 
 class $AssetsImagesShoppingCartGen {
@@ -403,6 +547,17 @@ class $AssetsImagesUserGen {
     vipBg,
     writeOff,
   ];
+}
+
+class $AssetsImagesAddressDetailGen {
+  const $AssetsImagesAddressDetailGen();
+
+  /// File path: assets/images/address/detail/text.png
+  AssetGenImage get text =>
+      const AssetGenImage('assets/images/address/detail/text.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [text];
 }
 
 class Assets {

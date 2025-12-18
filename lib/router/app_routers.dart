@@ -12,7 +12,12 @@ class AppRouters {
   static final String auth_setting_password = '/auth/setting_password';
 
 
-
+  // 商品详情
+  static final String mall_goods_detail = '/mall/goods/detail';
+  // 商品sku弹窗
+  static final String mall_goods_sku = '/mall/goods/sku';
+  // 订单确认
+  static final String mall_order_confirm = '/mall/order/confirm';
 
   //搜索页面
   static final String search = '/search';
@@ -23,19 +28,51 @@ class AppRouters {
 
 
 
-  //设置页面
+
+
+  ///===============设置页面
 
   static final String setting = '/setting';
-  static final String setting_info = '/setting/info';
+
   //修改密码页面
   static final String setting_update_password = '/setting/update_password';
   static final String setting_about = '/setting/about';
-  static final String setting_bind_phone = '/setting/bind_phone';
+  //意见反馈
+  static final String setting_comments = '/setting/comments';
 
+
+
+
+  ///=============直播
+  //关注
+  static final String live_follow = '/live/follow';
+
+  ///================ 用户模块
+  //个人信息
+  static final String user_info = '/user/info';
+  //绑定手机号
+  static final String user_bind_phone = '/user/bind_phone';
+  //地址管理
+  static final String user_address = '/user/address';
+  //余额页面
+  static final String user_balance = '/user/balance';
+
+  // 会员页面
+  static final String user_member = '/user/member';
+
+  // 新人专享
+  static final String user_new_user = '/user/new_user';
+  //我的优惠券
+  static final String user_coupon = '/user/coupon';
+
+
+
+  ///=============通用
+  static final String common_success = '/common/success';
 
   //商城主页面
   static final String mall_tabs = '/mall/tabs';
-  
+
 
   //商品页面
   static final String mall_goods_explosive_goods = '/mall/goods/explosive_goods';

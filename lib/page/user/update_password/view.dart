@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/page/setting/update_password/controller.dart';
+
+import 'controller.dart';
 
 class UpdatePasswordView extends GetView<UpdatePasswordController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false, // 默认就是 true
       backgroundColor: Colors.white,
       appBar: _buildAppBar(),
       body: Padding(

@@ -46,6 +46,7 @@ dependencies:
   card_swiper: ^3.0.1
   cached_network_image: ^3.4.1
   waterfall_flow: ^3.1.1
+  modal_bottom_sheet: ^3.0.0
 #  flutter_livepush_plugin: ^7.0.0
 
 
@@ -95,6 +96,12 @@ flutter:
     - assets/images/explosive_goods/
     - assets/images/hot_goods/
     - assets/images/new_products/
+    - assets/images/balance/
+    - assets/images/goods_detail/
+    - assets/images/member/
+    - assets/images/new_user/
+    - assets/images/order/
+    - assets/images/address/detail/
     - .env
     - .env-dev
     - .env-prod
