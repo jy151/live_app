@@ -63,7 +63,7 @@ class RegisterView extends GetView<RegisterController> {
                   initValue: controller.state.password,
                   onChanged: (value) => controller.state.password = value,
                   hitText: "请输入密码",
-                  obscureText: controller.state.showPassword,
+                  obscureText: !controller.state.showPassword,
                   keyboardType: TextInputType.visiblePassword,
                   label: "密码",
                   suffix: GestureDetector(
@@ -88,7 +88,7 @@ class RegisterView extends GetView<RegisterController> {
                   onChanged: (value) =>
                       controller.state.confirmPassword = value,
                   hitText: "请确认密码",
-                  obscureText: controller.state.showConfirmPassword,
+                  obscureText: !controller.state.showConfirmPassword,
                   keyboardType: TextInputType.visiblePassword,
                   label: "确认密码",
                   suffix: GestureDetector(

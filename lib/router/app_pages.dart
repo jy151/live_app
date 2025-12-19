@@ -5,6 +5,7 @@ import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/user/info/view.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:live/page/auth/login/view.dart';
 import 'package:live/page/live/follow/view.dart';
 import 'package:live/page/mall/search/view.dart';
@@ -12,6 +13,7 @@ import 'package:live/page/user/coupon/view.dart';
 import 'package:live/page/user/member/view.dart';
 import 'package:live/page/user/address/view.dart';
 import 'package:live/page/user/balance/view.dart';
+import 'package:live/page/setting/controller.dart';
 import 'package:live/page/auth/register/view.dart';
 import 'package:live/page/setting/about/view.dart';
 import 'package:live/page/user/new_user/view.dart';
@@ -38,6 +40,7 @@ import 'package:live/page/mall/tabs/live_list/view.dart';
 import 'package:live/page/setting/about/controller.dart';
 import 'package:live/page/user/address/detail/view.dart';
 import 'package:live/page/user/new_user/controller.dart';
+import 'package:live/page/mall/tabs/user/controller.dart';
 import 'package:live/page/common/success/controller.dart';
 import 'package:live/page/mall/goods/hot_goods/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
@@ -57,6 +60,7 @@ import 'package:live/page/user/balance/withdrawal/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/mall/tabs/live_list/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
@@ -115,6 +119,7 @@ class AppPages {
         Get.lazyPut(() => LiveListView());
         Get.lazyPut(() => ShoppingCartController());
         Get.lazyPut(() => HomeController());
+        Get.lazyPut(() => UserController());
       }),
     ),
 
@@ -140,8 +145,9 @@ class AppPages {
       name: AppRouters.setting,
       page: () => SettingView(),
       binding: BindingsBuilder(() {
-        Get.lazyPut(() => SettingView());
+        Get.lazyPut(() => SettingController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     ///个人信息
@@ -380,4 +386,15 @@ class AppPages {
       }),
     ),
   ];
+}
+
+class AuthMiddleware extends GetMiddleware {
+  @override
+  RouteSettings? redirect(String? route) {
+    final auth = Get.find<AuthService>();
+    if (!auth.isLogin.value) {
+      return RouteSettings(name: AppRouters.auth_login);
+    }
+    return null; // 放行
+  }
 }

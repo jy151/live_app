@@ -1,17 +1,17 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
+import 'controller.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
-import 'package:live/wigets/category_tag_list.dart';
 import 'package:live/wigets/search_input.dart';
-
-import 'controller.dart';
+import 'package:from_css_color/from_css_color.dart';
+import 'package:live/wigets/category_tag_list.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class AllGoodsView extends GetView<AllGoodsController> {
-  const AllGoodsView({super.key});
+  AllGoodsView({super.key});
 
+  AllGoodsController controller = Get.put(AllGoodsController());
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -29,49 +29,38 @@ class AllGoodsView extends GetView<AllGoodsController> {
                       horizontal: 16,
                       vertical: 10,
                     ),
-                    child: SearchInput(hintText: "搜索商品、品牌",readOnly: true,tap: () {
-                      Get.toNamed(AppRouters.search);
-                    },)
+                    child: SearchInput(
+                      hintText: "搜索商品、品牌",
+                      readOnly: true,
+                      tap: () {
+                        Get.toNamed(AppRouters.search);
+                      },
+                    ),
                   ),
                 ),
                 //商品分类
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: SizedBox(
-                    height: 76,
+                    height: 80,
                     child: Row(
                       children: [
                         Expanded(
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: 10,
-                            itemBuilder: (index, context) => Padding(
-                              padding: const EdgeInsets.only(right: 16),
-                              child: Column(
-                                children: [
-                                  Image.asset(
-                                    Assets.images.allGoods.hot.path,
-                                    width: 46,
-                                    height: 46,
-                                  ),
-                                  SizedBox(height: 6),
-                                  Container(
-                                    decoration: BoxDecoration(
-                                      color: fromCssColor("#C66518"),
-                                      borderRadius: BorderRadius.circular(12),
-                                    ),
-                                    padding: EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                      vertical: 2,
-                                    ),
-                                    child: Text(
-                                      "推荐热销",
-                                      style: TextStyle(color: Colors.white),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                          child: GetBuilder<AllGoodsController>(
+                            builder: (_) {
+                              return ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                itemCount:
+                                    controller.state.goodsCategory.length,
+                                itemBuilder: (context, index) {
+                                  return GestureDetector(
+                                    onTap: () =>
+                                        controller.changeCategory(index),
+                                    child: _buildGoodsCategory(index),
+                                  );
+                                },
+                              );
+                            },
                           ),
                         ),
                         Container(
@@ -120,38 +109,37 @@ class AllGoodsView extends GetView<AllGoodsController> {
                       Container(
                         color: fromCssColor("#F7F7F7"),
                         width: 94,
-                        child: ListView.builder(
-                          padding: const EdgeInsets.only(left: 12,right: 12,bottom: 80,top: 12),
-                          itemCount: 10,
-                          itemBuilder: (index, context) => Padding(
-                            padding: const EdgeInsets.only(bottom: 8),
-                            child: Center(
-                              child: Text(
-                                "商品分类",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w400,
-                                ),
+                        child: GetBuilder<AllGoodsController>(
+                          builder: (controller) {
+                            return ListView.builder(
+                              padding: EdgeInsets.only(bottom: 80),
+                              itemCount:
+                                  controller.state.subCategoryList.length,
+                              itemBuilder: (context, index) => GestureDetector(
+                                onTap: () =>
+                                    controller.changeSubCategory(index),
+                                child: _buildSubCategory(index),
                               ),
-                            ),
-                          ),
+                            );
+                          },
                         ),
                       ),
                       Expanded(
                         child: Column(
                           children: [
                             SizedBox(height: 12),
+
                             ///二级 分类
                             Padding(
                               padding: const EdgeInsets.only(bottom: 16),
                               child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12),
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                ),
                                 height: 20,
                                 child: Row(
                                   children: [
-                                    Expanded(
-                                      child: CategoryTagList()
-                                    ),
+                                    Expanded(child: CategoryTagList()),
                                     Icon(Icons.keyboard_arrow_down, size: 18),
                                   ],
                                 ),
@@ -165,16 +153,20 @@ class AllGoodsView extends GetView<AllGoodsController> {
                                 itemBuilder: (index, context) => Container(
                                   margin: EdgeInsets.only(bottom: 16),
                                   padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,                                ),
+                                    horizontal: 16,
+                                  ),
                                   height: 104,
                                   child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Container(
                                         height: 104,
                                         clipBehavior: Clip.hardEdge,
                                         decoration: BoxDecoration(
-                                          borderRadius: BorderRadius.circular(8),
+                                          borderRadius: BorderRadius.circular(
+                                            8,
+                                          ),
                                         ),
                                         child: CachedNetworkImage(
                                           imageUrl:
@@ -216,10 +208,13 @@ class AllGoodsView extends GetView<AllGoodsController> {
                                                     vertical: 2,
                                                   ),
                                                   decoration: BoxDecoration(
-                                                    color: fromCssColor("#FFEEE4"),
-                                                    borderRadius: BorderRadius.all(
-                                                      Radius.circular(2),
+                                                    color: fromCssColor(
+                                                      "#FFEEE4",
                                                     ),
+                                                    borderRadius:
+                                                        BorderRadius.all(
+                                                          Radius.circular(2),
+                                                        ),
                                                   ),
                                                   child: Text(
                                                     "热卖单品",
@@ -244,14 +239,17 @@ class AllGoodsView extends GetView<AllGoodsController> {
                                                       TextSpan(
                                                         text: "17.55",
                                                         style: TextStyle(
-                                                          fontWeight: FontWeight.w600,
+                                                          fontWeight:
+                                                              FontWeight.w600,
                                                           fontSize: 20,
                                                         ),
                                                       ),
                                                     ],
                                                   ),
                                                   style: TextStyle(
-                                                    color: fromCssColor("#F15D39"),
+                                                    color: fromCssColor(
+                                                      "#F15D39",
+                                                    ),
                                                   ),
                                                 ),
                                                 Spacer(),
@@ -278,89 +276,183 @@ class AllGoodsView extends GetView<AllGoodsController> {
                 ),
                 //购物车
                 Positioned.fill(
-                    bottom: 16,
-                    child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 16),
-                    padding: EdgeInsets.symmetric(
-                      horizontal: 20,
-                      vertical: 10,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.all(Radius.circular(31)),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Color.fromRGBO(191, 191, 191, 0.25),
-                          blurRadius: 8,
-                          spreadRadius: 0,
-                          offset: Offset(0, 0),
-                        ),
-                      ],
-                    ),
-                    child: Row(
-
-                      children: [
-                        Image.asset(Assets.images.common.car2.path,height: 32,width: 32,),
-                        SizedBox(width: 25),
-                        SizedBox(
-                          height: 43,
-                          child: Column(
-                            children: [
-                              Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(text: "¥"),
-                                    TextSpan(
-                                      text: "17",
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                    TextSpan(text: ".00"),
-                                  ],
-                                ),
-                                style: TextStyle(
-                                  color: fromCssColor("#F15D39"),
-                                ),
-                              ),
-                              Spacer(),
-                              Text("查看明细",style: TextStyle(fontSize: 12,color: Colors.grey))
-
-                            ],
+                  bottom: 16,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      margin: EdgeInsets.symmetric(horizontal: 16),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.all(Radius.circular(31)),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Color.fromRGBO(191, 191, 191, 0.25),
+                            blurRadius: 8,
+                            spreadRadius: 0,
+                            offset: Offset(0, 0),
                           ),
-                        ),
-                        Spacer(),
-                        SizedBox(
-                          height: 36,
-                          child: ElevatedButton(
+                        ],
+                      ),
+                      child: Row(
+                        children: [
+                          Image.asset(
+                            Assets.images.common.car2.path,
+                            height: 32,
+                            width: 32,
+                          ),
+                          SizedBox(width: 25),
+                          SizedBox(
+                            height: 43,
+                            child: Column(
+                              children: [
+                                Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(text: "¥"),
+                                      TextSpan(
+                                        text: "17",
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      TextSpan(text: ".00"),
+                                    ],
+                                  ),
+                                  style: TextStyle(
+                                    color: fromCssColor("#F15D39"),
+                                  ),
+                                ),
+                                Spacer(),
+                                Text(
+                                  "查看明细",
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: Colors.grey,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Spacer(),
+                          SizedBox(
+                            height: 36,
+                            child: ElevatedButton(
                               style: ElevatedButton.styleFrom(
                                 backgroundColor: fromCssColor("#C66518"),
                                 shape: RoundedRectangleBorder(
                                   borderRadius: BorderRadius.circular(21),
                                 ),
                                 shadowColor: Colors.transparent,
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: 16,
-
-                                ),
+                                padding: EdgeInsets.symmetric(horizontal: 16),
                               ),
-                              onPressed: (){}, child: Text("去结算（10）")),
-                        )
-                      ]
-                    )
-                  )
-                ))
-
-
-
+                              onPressed: () {},
+                              child: Text("去结算（10）"),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildSubCategory(int index) {
+    var item = controller.state.subCategoryList[index];
+    var label = item['cate_name'] ?? "暂无分类名称";
+    var selected = item['id'] == controller.state.currentSubCategoryId;
+
+    var selectStatus = {
+      "selected": {
+        'textStyle': TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+        'bgColor': fromCssColor("#ffffff"),
+      },
+      "unselected": {
+        'textStyle': TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
+        'bgColor': fromCssColor("#f5f5f5"),
+      },
+    };
+
+    var status = selected
+        ? selectStatus['selected']
+        : selectStatus['unselected'];
+
+    return Container(
+      decoration: BoxDecoration(color: status?['bgColor']! as Color),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        child: Center(
+          child: Text(label, style: status?['textStyle']! as TextStyle),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildGoodsCategory(int index) {
+    return GetBuilder<AllGoodsController>(
+      builder: (controller) {
+        var selectStatus = {
+          "selected": {
+            'labelColor': fromCssColor("#FFFFFF"),
+            'labelBgColor': fromCssColor("#C66518"),
+            'borderColor': fromCssColor("#C66518"),
+          },
+          "unselected": {
+            'labelColor': fromCssColor("#999999"),
+            'labelBgColor': Colors.transparent,
+            'borderColor': Colors.transparent,
+          },
+        };
+        var item = controller.state.goodsCategory[index];
+        var selected = item['id'] == controller.state.currentCategoryId;
+        var label = item['cate_name'] ?? "暂无分类名称";
+        Map<String, Color>? status = selected
+            ? selectStatus['selected']
+            : selectStatus['unselected'];
+
+        return Padding(
+          padding: const EdgeInsets.only(right: 16),
+          child: Column(
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: status!['borderColor']!, width: 1),
+                  borderRadius: BorderRadius.circular(1000),
+                ),
+                child: Center(
+                  child: CachedNetworkImage(
+                    imageUrl: item['big_pic'] ?? "",
+                    width: 46,
+                    height: 46,
+                  ),
+                ),
+              ),
+              SizedBox(height: 6),
+              Container(
+                decoration: BoxDecoration(
+                  color: status['labelBgColor']!,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                child: Text(
+                  label ?? "",
+                  style: TextStyle(color: status['labelColor']!),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }

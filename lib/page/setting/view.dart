@@ -1,12 +1,13 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:live/page/setting/controller.dart';
+import 'package:flutter/material.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
+import 'package:live/page/setting/controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class SettingView extends GetView<SettingController> {
-  const SettingView({super.key});
-
+  SettingView({super.key});
+  final UserService userService = Get.find();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -24,45 +25,48 @@ class SettingView extends GetView<SettingController> {
                 child: Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(color: Colors.white),
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 33,
-                        backgroundImage: CachedNetworkImageProvider(
-                          "https://picsum.photos/200/200.jpg",
+                  child: Obx(() {
+                    var user = userService.user.value;
+                    return Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 33,
+                          backgroundImage: CachedNetworkImageProvider(
+                            user.avatar ?? "",
+                          ),
                         ),
-                      ),
-                      SizedBox(width: 10),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "不爱吃香菇",
-                            style: TextStyle(
-                              fontSize: 16,
-                              fontWeight: FontWeight.w500,
+                        SizedBox(width: 10),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              user.nickname ?? "暂无昵称",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
-                          ),
-                          SizedBox(height: 5),
-                          Text(
-                            "16756766676",
-                            style: TextStyle(color: Colors.grey),
-                          ),
-                          SizedBox(height: 5),
-                          Text(
-                            "ID：24556",
-                            style: TextStyle(color: Colors.grey),
-                          ),
-                        ],
-                      ),
-                      Spacer(),
-                      Icon(
-                        Icons.keyboard_arrow_right,
-                        size: 30,
-                        color: Colors.grey,
-                      ),
-                    ],
-                  ),
+                            SizedBox(height: 5),
+                            Text(
+                              user.phone ?? "暂无手机号",
+                              style: TextStyle(color: Colors.grey),
+                            ),
+                            SizedBox(height: 5),
+                            Text(
+                              "ID：${user.uid?.toString() ?? "暂无ID"}",
+                              style: TextStyle(color: Colors.grey),
+                            ),
+                          ],
+                        ),
+                        Spacer(),
+                        Icon(
+                          Icons.keyboard_arrow_right,
+                          size: 30,
+                          color: Colors.grey,
+                        ),
+                      ],
+                    );
+                  }),
                 ),
               ),
               SizedBox(height: 10),
@@ -101,9 +105,12 @@ class SettingView extends GetView<SettingController> {
                 ),
               ),
               SizedBox(height: 10),
-              Container(
-                decoration: BoxDecoration(color: Colors.white),
-                child: Column(children: [_buildSettingItem("退出登录")]),
+              GestureDetector(
+                onTap: () => controller.logout(),
+                child: Container(
+                  decoration: BoxDecoration(color: Colors.white),
+                  child: Column(children: [_buildSettingItem("退出登录")]),
+                ),
               ),
             ],
           ),

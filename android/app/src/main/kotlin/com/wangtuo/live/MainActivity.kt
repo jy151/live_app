@@ -1,4 +1,4 @@
-package com.song.live
+package com.wangtuo.mall
 
 import io.flutter.embedding.android.FlutterActivity
 

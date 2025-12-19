@@ -1,15 +1,12 @@
-import 'dart:io';
 import 'package:get/get.dart';
-import 'router/app_pages.dart';
 import 'package:hive/hive.dart';
 import 'config/app_config.dart';
-import 'router/app_routers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:live/service/app_service.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:path_provider/path_provider.dart';
-import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 // WebViewEnvironment? webViewEnvironment;
@@ -45,4 +42,5 @@ Future<void> appBootstrap({required String env}) async {
 Future<void> initService() async {
   await Get.putAsync<AuthService>(() async => AuthService().init());
   await Get.putAsync<AppService>(() async => AppService().init());
+  await Get.putAsync<UserService>(() async => UserService().init());
 }

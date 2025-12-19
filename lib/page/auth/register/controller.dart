@@ -1,20 +1,47 @@
 import 'dart:async';
+import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/auth.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class RegisterController extends GetxController {
   RegisterState state = RegisterState();
   final Logger _logger = Logger();
 
-  void register() {
-    StoreAuthApi.register(
-      state.account!,
-      state.password!,
-      state.captcha!,
-      state.spread!,
-    );
+  /// 注册
+  void register() async {
+    if (!state.agree) {
+      EasyLoading.showError("请先同意用户协议");
+      return;
+    }
+    if (state.password != state.confirmPassword) {
+      EasyLoading.showError("密码不一致");
+      return;
+    }
+    if (state.captcha == null || state.captcha!.isEmpty) {
+      EasyLoading.showError("请输入验证码");
+      return;
+    }
+
+    try {
+      EasyLoading.show(status: "注册中...");
+      await StoreAuthApi.register(
+        state.account!,
+        state.password!,
+        state.captcha!,
+        state.spread,
+      );
+      EasyLoading.dismiss();
+      Get.back();
+    } catch (e) {
+      if (e is DioException) {
+        EasyLoading.showError(e.response?.data['msg']);
+      } else {
+        EasyLoading.showError("注册失败");
+      }
+    }
   }
 
   void changeAgree(bool value) {
@@ -32,6 +59,7 @@ class RegisterController extends GetxController {
     update();
   }
 
+  /// 发送验证码
   void sendCaptcha() async {
     if (state.isTimerRunning) {
       return;
@@ -43,8 +71,6 @@ class RegisterController extends GetxController {
     try {
       //获取验证码key
       var key = await StoreAuthApi.verifyCode();
-      _logger.d(key);
-
       EasyLoading.show(status: "发送验证码中...");
       _logger.d("发送验证码: ${state.account}");
       await StoreAuthApi.verify(state.account!, "register", key['key']);
@@ -54,18 +80,20 @@ class RegisterController extends GetxController {
         state.timerSeconds--;
         update();
         if (state.timerSeconds == 0) {
-          state.isTimerRunning = false;
-          state.timer?.cancel();
-          update();
+          cancelTimer();
         }
       });
       EasyLoading.dismiss();
     } catch (e) {
-      print(e);
-      EasyLoading.showError("发送验证码失败");
+      if (e is DioException) {
+        EasyLoading.showError(e.response?.data['msg']);
+      } else {
+        EasyLoading.showError("发送验证码失败");
+      }
     }
   }
 
+  /// 取消定时器
   void cancelTimer() {
     state.isTimerRunning = false;
     state.timer?.cancel();

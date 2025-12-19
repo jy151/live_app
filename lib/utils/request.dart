@@ -1,7 +1,10 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
 import 'package:logger/logger.dart';
+import 'package:get/get.dart' hide Response;
 import 'package:live/config/app_config.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
 
@@ -47,6 +50,7 @@ class HttpService {
 
   late final Dio dio;
   final Logger _logger = Logger();
+  final AuthService authService = Get.find();
 
   HttpService._internal() {
     dio = Dio(
@@ -71,11 +75,10 @@ class HttpService {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    //TODO 写入token
-    // final token = await AuthStorage.getToken();
-    // if (token != null) {
-    //   options.headers['authorization'] = 'Bearer $token';
-    // }
+    final token = await authService.getToken();
+    if (token != null) {
+      options.headers['authori-zation'] = 'Bearer $token';
+    }
     handler.next(options);
   }
 
@@ -88,7 +91,7 @@ class HttpService {
         final base = BaseResponse.fromJson(response.data, (data) => data);
         if (base.status == 200) {
           _logger.i(
-            "请求地址:${AppConfig.baseApi}${response.requestOptions.path}\n请求参数Param:${response.requestOptions.queryParameters}\n请求体:${response.requestOptions.data}\n返回结果:${response.data}",
+            "请求地址:${AppConfig.baseApi}${response.requestOptions.path}\n请求方法:${response.requestOptions.method}\n 请求 token :${response.requestOptions.headers['authori-zation']}\n请求参数Param:${response.requestOptions.queryParameters}\n请求体:${response.requestOptions.data}\n返回结果:${response.data}",
           );
           response.data = base.data;
           handler.next(response);
@@ -126,6 +129,9 @@ class HttpService {
     Response response,
     BaseResponse base,
   ) {
+    if (base.status == 410000) {
+      _handleAuthError();
+    }
     //请求失败
     handler.reject(
       DioException(
@@ -139,6 +145,8 @@ class HttpService {
 
   void _handleAuthError() {
     _logger.w("认证失败，执行登出操作");
+    authService.logout();
+    Get.offAllNamed(AppRouters.auth_login);
   }
 
   Future<T?> get<T>(

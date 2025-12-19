@@ -2,10 +2,8 @@ import 'package:get/get.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
-import 'package:live/config/app_config.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:flutter/src/widgets/framework.dart';
-import 'package:from_css_color/from_css_color.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
 import 'package:live/page/auth/login/controller.dart';
 
@@ -56,9 +54,20 @@ class LoginView extends GetView<LoginController> {
                   onChanged: (value) => controller.state.captcha = value,
                   hitText: "请输入验证码",
                   label: "验证码",
-                  suffix: Text(
-                    "获取验证码",
-                    style: TextStyle(color: Color.fromRGBO(244, 130, 103, 1)),
+                  suffix: GestureDetector(
+                    onTap: () => controller.sendCaptcha(),
+                    child: GetBuilder<LoginController>(
+                      builder: (controller) {
+                        return Text(
+                          controller.state.isTimerRunning
+                              ? "${controller.state.timerSeconds}s"
+                              : "获取验证码",
+                          style: TextStyle(
+                            color: Color.fromRGBO(244, 130, 103, 1),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 );
               },
