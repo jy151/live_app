@@ -5,6 +5,8 @@ import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/common/success/controller.dart';
 
 class SuccessView extends GetView<SuccessController> {
+  const SuccessView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SuccessController>(

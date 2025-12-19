@@ -18,6 +18,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 ///商城首页
 class HomeView extends GetView<HomeController> {
+  const HomeView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

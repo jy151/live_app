@@ -6,6 +6,8 @@ import 'package:live/wigets/checkbox.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
 class PayView extends GetView<PayController> {
+  const PayView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

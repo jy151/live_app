@@ -6,6 +6,8 @@ import 'package:get/get.dart';
 import 'controller.dart';
 
 class RechargeView extends GetView<RechargeController> {
+  const RechargeView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

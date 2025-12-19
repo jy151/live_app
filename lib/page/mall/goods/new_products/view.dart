@@ -6,6 +6,8 @@ import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 
 class NewProductsView extends GetView<NewProductsController> {
+  const NewProductsView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return ScrollFadeHeaderScaffold(

@@ -1,12 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart' hide SearchController;
-import 'package:from_css_color/from_css_color.dart';
 import 'package:get/get.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/mall/search/controller.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/search_input.dart';
-import 'package:waterfall_flow/waterfall_flow.dart';
 
 class SearchView extends GetView<SearchController> {
   const SearchView({super.key});

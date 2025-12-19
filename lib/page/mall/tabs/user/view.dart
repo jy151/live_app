@@ -8,6 +8,7 @@ import 'package:from_css_color/from_css_color.dart';
 
 class UserView extends GetView<UserController> {
   UserView({super.key});
+  @override
   final UserController controller = Get.put(UserController());
 
   @override
@@ -179,6 +180,8 @@ class UserView extends GetView<UserController> {
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item10.path,
                                 title: "门店电话",
+                                onTap: () =>
+                                    Get.toNamed(AppRouters.setting_store_phone),
                               ),
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item11.path,

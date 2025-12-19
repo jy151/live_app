@@ -6,6 +6,8 @@ import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class NewUserView extends GetView<NewUserController> {
+  const NewUserView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return ScrollFadeHeaderScaffold(

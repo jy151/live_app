@@ -7,6 +7,8 @@ import 'package:live/wigets/checkbox.dart';
 import 'controller.dart';
 
 class WithdrawalView extends GetView<WithdrawalController> {
+  const WithdrawalView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -1,5 +1,9 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/page/setting/platform_phone/controller.dart';
+import 'package:live/page/setting/platform_phone/view.dart';
+import 'package:live/page/setting/store_phone/controller.dart';
+import 'package:live/page/setting/store_phone/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
@@ -60,7 +64,6 @@ import 'package:live/page/user/balance/withdrawal/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
-import 'package:live/page/mall/tabs/live_list/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
@@ -174,6 +177,22 @@ class AppPages {
       page: () => AboutView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => AboutController());
+      }),
+    ),
+    // 门店电话
+    GetPage(
+      name: AppRouters.setting_store_phone,
+      page: () => StorePhoneView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => StorePhoneController());
+      }),
+    ),
+    //平台电话
+    GetPage(
+      name: AppRouters.setting_platform_phone,
+      page: () => PlatformPhoneView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => PlatformPhoneController());
       }),
     ),
 

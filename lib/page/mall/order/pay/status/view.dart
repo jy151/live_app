@@ -7,6 +7,8 @@ import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
 
 class PayStatusView extends GetView<PayStatusController> {
+  const PayStatusView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return GetBuilder<PayStatusController>(

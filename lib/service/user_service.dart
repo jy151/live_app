@@ -1,5 +1,4 @@
 import 'package:get/get.dart';
-import 'package:hive/hive.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/user.dart';
 import 'package:live/utils/app_util.dart';

@@ -7,6 +7,8 @@ import 'controller.dart';
 
 /// 优惠券
 class CouponView extends GetView<CouponController> {
+  const CouponView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

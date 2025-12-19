@@ -4,6 +4,8 @@ import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/setting/about/controller.dart';
 
 class AboutView extends GetView<AboutController> {
+  const AboutView({super.key});
+
 
   @override
   Widget build(BuildContext context) {

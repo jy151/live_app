@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'controller.dart';
 
 class BindPhoneView extends GetView<BindPhoneController>{
+  const BindPhoneView({super.key});
+
 
 
   @override

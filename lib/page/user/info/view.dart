@@ -7,6 +7,8 @@ import 'package:live/page/user/info/controller.dart';
 import 'package:live/router/app_routers.dart';
 
 class SettingInfoView extends GetView<SettingInfoController>{
+  const SettingInfoView({super.key});
+
 
   @override
   Widget build(BuildContext context) {

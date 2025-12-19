@@ -36,6 +36,11 @@ class AppRouters {
   static final String setting_about = '/setting/about';
   //意见反馈
   static final String setting_comments = '/setting/comments';
+  // 门店电话
+  static final String setting_store_phone = '/setting/store_phone';
+  //平台电话
+  static final String setting_platform_phone = '/setting/platform_phone';
+
 
   ///=============直播
   //关注

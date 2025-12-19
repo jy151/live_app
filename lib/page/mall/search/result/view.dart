@@ -9,6 +9,8 @@ import 'package:live/wigets/search_input.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 
 class SearchResultView extends GetView<SearchResultController>{
+  const SearchResultView({super.key});
+
 
   @override
   Widget build(BuildContext context) {

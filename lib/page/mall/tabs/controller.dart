@@ -1,6 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:live/service/auth_service.dart';
 import 'package:live/page/mall/tabs/user/controller.dart';
 
 class TabsController extends GetxController {

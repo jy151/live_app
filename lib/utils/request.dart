@@ -75,7 +75,7 @@ class HttpService {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = await authService.getToken();
+    final token = authService.getToken();
     if (token != null) {
       options.headers['authori-zation'] = 'Bearer $token';
     }
@@ -294,7 +294,7 @@ class HttpService {
       return _processResponseData<T>(response.data, fromData);
     } catch (e) {
       e.printError();
-      _logger.e("${method}请求失败: $path, 错误: $e");
+      _logger.e("$method请求失败: $path, 错误: $e");
       rethrow;
     }
   }

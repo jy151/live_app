@@ -11,6 +11,8 @@ import 'package:live/page/mall/tabs/all_goods/view.dart';
 
 ///首页导航页面
 class TabsView extends GetView<TabsController> {
+  const TabsView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

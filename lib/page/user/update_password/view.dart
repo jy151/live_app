@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'controller.dart';
 
 class UpdatePasswordView extends GetView<UpdatePasswordController> {
+  const UpdatePasswordView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -3,7 +3,7 @@ import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class HorizontalGoodsItem extends StatelessWidget {
-  const HorizontalGoodsItem({Key? key}) : super(key: key);
+  const HorizontalGoodsItem({super.key});
 
   @override
   Widget build(BuildContext context) {

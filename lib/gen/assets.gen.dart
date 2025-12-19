@@ -157,6 +157,10 @@ class $AssetsImagesCommonGen {
   AssetGenImage get onSelect =>
       const AssetGenImage('assets/images/common/on_select.png');
 
+  /// File path: assets/images/common/phone.png
+  AssetGenImage get phone =>
+      const AssetGenImage('assets/images/common/phone.png');
+
   /// File path: assets/images/common/right.png
   AssetGenImage get right =>
       const AssetGenImage('assets/images/common/right.png');
@@ -190,6 +194,7 @@ class $AssetsImagesCommonGen {
     logo,
     minus,
     onSelect,
+    phone,
     right,
     search,
     select,

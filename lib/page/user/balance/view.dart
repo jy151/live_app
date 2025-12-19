@@ -9,6 +9,8 @@ import 'package:live/router/app_routers.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 
 class BalanceView extends GetView<BalanceController> {
+  const BalanceView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

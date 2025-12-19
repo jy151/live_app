@@ -2,7 +2,6 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
-import 'package:live/wigets/checkbox.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:live/page/user/coupon/select/view.dart';

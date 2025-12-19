@@ -11,6 +11,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 class LiveListView extends GetView<LiveListController> {
   LiveListView({super.key});
+  @override
   final LiveListController controller = Get.put(LiveListController());
 
   @override

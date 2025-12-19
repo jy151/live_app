@@ -7,6 +7,8 @@ import 'package:live/wigets/checkbox.dart';
 import 'controller.dart';
 
 class CommentsView extends GetView<CommentsController> {
+  const CommentsView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

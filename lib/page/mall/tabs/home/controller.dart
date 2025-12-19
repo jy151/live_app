@@ -8,12 +8,8 @@ class HomeController extends GetxController {
   HomeState state = HomeState();
 
   RefreshController refreshController = RefreshController(initialRefresh: true);
-  Logger _logger = Logger();
+  final Logger _logger = Logger();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   void onSwiperIndexChanged(int index) {
     state.swiperIndex = index;

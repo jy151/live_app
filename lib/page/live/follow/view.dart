@@ -4,6 +4,8 @@ import 'package:get/get.dart';
 import 'controller.dart';
 
 class FollowView extends GetView<FollowController> {
+  const FollowView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -31,13 +33,15 @@ class FollowView extends GetView<FollowController> {
                     color: Color(0xffD9D9D9),
                   ),
                   child: Center(
-
-                    child: Text("已关注",style: TextStyle(color: Color(0xff666666)),),
+                    child: Text(
+                      "已关注",
+                      style: TextStyle(color: Color(0xff666666)),
+                    ),
                   ),
                 ),
-                SizedBox(width: 14,),
+                SizedBox(width: 14),
 
-                Icon(Icons.more_horiz)
+                Icon(Icons.more_horiz),
               ],
             ),
           );

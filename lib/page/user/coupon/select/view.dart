@@ -8,6 +8,8 @@ import 'package:live/router/app_routers.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
 class CouponSelectView extends GetView<CouponSelectController> {
+  const CouponSelectView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Container(

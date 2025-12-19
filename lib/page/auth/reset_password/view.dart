@@ -5,6 +5,8 @@ import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
 
 class ResetPasswordView extends GetView<ResetPasswordController> {
+  const ResetPasswordView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

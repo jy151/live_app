@@ -11,6 +11,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 class AllGoodsView extends GetView<AllGoodsController> {
   AllGoodsView({super.key});
 
+  @override
   AllGoodsController controller = Get.put(AllGoodsController());
   @override
   Widget build(BuildContext context) {

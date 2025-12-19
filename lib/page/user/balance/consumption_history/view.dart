@@ -6,7 +6,7 @@ import 'package:live/wigets/category_list.dart';
 import 'controller.dart';
 
 class ConsumptionHistoryView extends GetView<ConsumptionHistoryController> {
-  ConsumptionHistoryView({super.key});
+  const ConsumptionHistoryView({super.key});
 
   @override
   Widget build(BuildContext context) {

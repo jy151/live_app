@@ -7,6 +7,8 @@ import 'package:live/wigets/checkbox.dart';
 import 'controller.dart';
 
 class RechargeMethodView extends GetView<RechargeMethodController> {
+  const RechargeMethodView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

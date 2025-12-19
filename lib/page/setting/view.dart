@@ -119,7 +119,7 @@ class SettingView extends GetView<SettingController> {
     );
   }
 
-  _buildSettingItem(String title) {
+  Container _buildSettingItem(String title) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(color: Colors.white),
@@ -140,7 +140,7 @@ class SettingView extends GetView<SettingController> {
     );
   }
 
-  _buildDivider() {
+  Container _buildDivider() {
     return Container(
       width: Get.width,
       height: 1,

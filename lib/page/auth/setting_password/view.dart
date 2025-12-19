@@ -5,6 +5,8 @@ import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
 
 class SettingPasswordView extends GetView<SettingPasswordController>{
+  const SettingPasswordView({super.key});
+
 
   @override
   Widget build(BuildContext context) {

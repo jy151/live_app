@@ -8,6 +8,8 @@ import 'package:live/page/auth/widgets/widgets.dart';
 import 'package:live/page/auth/login/controller.dart';
 
 class LoginView extends GetView<LoginController> {
+  const LoginView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(

@@ -8,6 +8,8 @@ import 'package:live/gen/assets.gen.dart';
 import 'controller.dart';
 
 class SkuView extends GetView<SkuController> {
+  const SkuView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
