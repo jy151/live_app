@@ -1,0 +1,22 @@
+import 'package:live/utils/request.dart';
+
+class CouponsApi {
+  static HttpService http = HttpService();
+
+  static Future getCoupons(int page, int limit, {int? type}) async {
+    return await http.get(
+      '/api/coupons',
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+        'type': type == -1 ? null : type,
+      },
+    );
+  }
+
+  /// 领取优惠券
+  /// [couponId] 优惠券ID
+  static Future receiveCoupons(int couponId) async {
+    return await http.post('/api/coupon/receive', data: {'couponId': couponId});
+  }
+}

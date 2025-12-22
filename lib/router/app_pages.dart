@@ -79,6 +79,7 @@ import 'package:live/page/user/balance/withdrawal/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
 import 'package:live/page/user/balance/recharge/method/controller.dart';
+import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
 import 'package:live/page/user/balance/consumption_history/controller.dart';
 
 class AppPages {
@@ -124,6 +125,7 @@ class AppPages {
         Get.lazyPut(() => HomeController());
         Get.lazyPut(() => UserController());
         Get.lazyPut(() => SkuController());
+        Get.lazyPut(() => CouponsController());
       }),
     ),
 

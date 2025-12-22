@@ -33,7 +33,7 @@ class CouponSelectView extends GetView<CouponSelectController> {
               itemBuilder: (context, index) {
                 return Stack(
                   children: [
-                    CouponItem(invalid: false),
+                    CouponItem(),
                     Positioned(
                       top: 16,
                       right: 16,

@@ -9,10 +9,10 @@ class CartApi {
   /// @param unique 唯一标识
   /// @param type 类型 1: 购物车 2: 立即购买
   /// @return
-  static Future setCartNum({
+  static Future setCartNumV2({
     required int productId,
     required int num,
-    required String unique,
+    String? unique,
     int type = 1,
   }) async {
     return http.post(
@@ -33,7 +33,28 @@ class CartApi {
   }
 
   /// 获取购物车列表
-  static Future getCartList({int status = 1}) async {
-    return http.get('/api/cart/list', queryParameters: {"status": status});
+  static Future getCartList(page, limit, {int status = 1}) async {
+    return http.get(
+      '/api/cart/list',
+      queryParameters: {"page": page, "limit": limit, "status": status},
+    );
+  }
+
+  /// 计算购物车价格
+  static Future getCartCompute({ids = const []}) async {
+    return http.post('/api/cart/compute', data: {"cartId": ids.join(',')});
+  }
+
+  ///删除购物车选项
+  static Future delCart({ids = const []}) async {
+    return http.post('/api/cart/del', data: {"ids": ids.join(',')});
+  }
+
+  /// 设置购物车数量
+  static Future setCartNum({required id, required num, int type = 1}) async {
+    return http.post(
+      '/api/cart/num',
+      data: {"id": id, "number": num, "type": type},
+    );
   }
 }

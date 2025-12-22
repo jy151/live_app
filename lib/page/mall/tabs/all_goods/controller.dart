@@ -115,7 +115,7 @@ class AllGoodsController extends GetxController {
         var productId = data['product_id'];
         var unique = sku['unique'];
         var num = data['num'] ?? 1;
-        await CartApi.setCartNum(
+        await CartApi.setCartNumV2(
           productId: productId,
           num: num,
           unique: unique,

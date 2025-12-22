@@ -23,6 +23,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/balance
   $AssetsImagesBalanceGen get balance => const $AssetsImagesBalanceGen();
 
+  /// Directory path: assets/images/cart
+  $AssetsImagesCartGen get cart => const $AssetsImagesCartGen();
+
   /// Directory path: assets/images/common
   $AssetsImagesCommonGen get common => const $AssetsImagesCommonGen();
 
@@ -111,6 +114,17 @@ class $AssetsImagesBalanceGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [consumption, more, wallet, wechat];
+}
+
+class $AssetsImagesCartGen {
+  const $AssetsImagesCartGen();
+
+  /// File path: assets/images/cart/empty.png
+  AssetGenImage get empty =>
+      const AssetGenImage('assets/images/cart/empty.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [empty];
 }
 
 class $AssetsImagesCommonGen {

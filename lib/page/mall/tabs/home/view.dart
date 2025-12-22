@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:live/wigets/search_input.dart';
@@ -224,16 +225,19 @@ class HomeView extends GetView<HomeController> {
                               ),
                               SizedBox(width: 4),
                               Expanded(
-                                child: ListView.builder(
-                                  itemCount: 10,
-                                  scrollDirection: Axis.horizontal,
-                                  padding: EdgeInsets.symmetric(vertical: 8),
-                                  itemBuilder: (context, index) =>
-                                      _buildCouponItem(
-                                        price: "￥20",
-                                        remark: "满127可用",
-                                        type: "无门槛",
+                                child: GetBuilder<HomeController>(
+                                  builder: (context) {
+                                    return ListView.builder(
+                                      itemCount:
+                                          controller.state.store_coupon.length,
+                                      scrollDirection: Axis.horizontal,
+                                      padding: EdgeInsets.symmetric(
+                                        vertical: 8,
                                       ),
+                                      itemBuilder: (context, index) =>
+                                          _buildCouponItem(index),
+                                    );
+                                  },
                                 ),
                               ),
                               // Expanded(
@@ -304,14 +308,31 @@ class HomeView extends GetView<HomeController> {
                               ),
                             ],
                           ),
-                          SizedBox(height: 8),
-                          Row(
-                            children: [
-                              _buildFlashSaleGoodsItem(),
-                              _buildFlashSaleGoodsItem(),
-                              _buildFlashSaleGoodsItem(),
-                              _buildFlashSaleGoodsItem(),
-                            ],
+                          // SizedBox(height: 8),
+                          // SizedBox(
+                          //   height: 111,
+                          //   child: Row(
+                          //     children: [
+                          //       _buildFlashSaleGoodsItem(),
+                          //       _buildFlashSaleGoodsItem(),
+                          //       _buildFlashSaleGoodsItem(),
+                          //       _buildFlashSaleGoodsItem(),
+                          //     ],
+                          //   ),
+                          // ),
+
+                          // // ),
+                          SizedBox(
+                            height: 120,
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: controller.state.flashSaleGoods.length,
+                              itemBuilder: (context, index) => SizedBox(
+                                height: 120,
+                                width: 83,
+                                child: _buildFlashSaleGoodsItem(index),
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -380,92 +401,20 @@ class HomeView extends GetView<HomeController> {
                             ],
                           ),
                           SizedBox(height: 6),
-                          GridView.builder(
-                            padding: EdgeInsets.zero,
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 3,
-                                  mainAxisSpacing: 6,
-                                  crossAxisSpacing: 6,
-                                  childAspectRatio: 111 / 156,
+                          GetBuilder<HomeController>(
+                            builder: (controller) {
+                              return SizedBox(
+                                height: 160,
+                                child: ListView.builder(
+                                  scrollDirection: Axis.horizontal,
+                                  padding: EdgeInsets.zero,
+
+                                  itemCount: controller.state.live_data.length,
+                                  itemBuilder: (context, index) =>
+                                      _buildLiveDataItem(index),
                                 ),
-                            itemCount: 3,
-                            itemBuilder: (index, context) => SizedBox(
-                              child: Column(
-                                children: [
-                                  Stack(
-                                    children: [
-                                      AspectRatio(
-                                        aspectRatio: 111 / 130,
-                                        child: Container(
-                                          decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(
-                                              6,
-                                            ),
-                                            image: DecorationImage(
-                                              fit: BoxFit.fill,
-                                              image: CachedNetworkImageProvider(
-                                                "https://picsum.photos/300/200?random=2",
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      Positioned(
-                                        top: 6,
-                                        left: 6,
-                                        child: Container(
-                                          padding: EdgeInsets.only(right: 2),
-                                          alignment: Alignment.centerRight,
-                                          width: 60,
-                                          height: 20,
-                                          decoration: BoxDecoration(
-                                            image: DecorationImage(
-                                              image: AssetImage(
-                                                Assets.images.home.liveing.path,
-                                              ),
-                                            ),
-                                          ),
-                                          child: Text(
-                                            "直播中",
-                                            style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12,
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Expanded(
-                                    child: Row(
-                                      children: [
-                                        SizedBox(
-                                          width: 60,
-                                          child: Text(
-                                            "精油直播间",
-                                            maxLines: 1,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ),
-                                        Spacer(),
-                                        Image.asset(
-                                          Assets.images.common.hot.path,
-                                          width: 16,
-                                          height: 16,
-                                        ),
-                                        Text(
-                                          "123",
-                                          style: TextStyle(fontSize: 12),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
+                              );
+                            },
                           ),
                         ],
                       ),
@@ -481,12 +430,29 @@ class HomeView extends GetView<HomeController> {
                           Expanded(
                             child: GetBuilder<HomeController>(
                               builder: (context) {
-                                return CategoryList(
-                                  categoryList: controller.state.goodsCategory,
-                                  lableKey: 'cate_name',
-                                  selectKey: 'select',
-                                  onChange: (index) =>
-                                      controller.onChangeGoodsCategory(index),
+                                return ListView.builder(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount:
+                                      controller.state.goodsCategory.length,
+                                  itemBuilder: (context, index) {
+                                    var item =
+                                        controller.state.goodsCategory[index];
+                                    return GestureDetector(
+                                      onTap: () => controller
+                                          .onChangeGoodsCategory(index),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(
+                                          right: 16,
+                                        ),
+                                        child: CategoryItem(
+                                          select:
+                                              item['id'] ==
+                                              controller.state.cid,
+                                          label: item['cate_name'],
+                                        ),
+                                      ),
+                                    );
+                                  },
                                 );
                               },
                             ),
@@ -523,6 +489,73 @@ class HomeView extends GetView<HomeController> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  ///主页直播列表
+  Widget _buildLiveDataItem(int index) {
+    var item = controller.state.live_data[index];
+    return SizedBox(
+      width: 111,
+      child: Column(
+        children: [
+          Stack(
+            children: [
+              Container(
+                width: 111,
+                height: 130,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(6),
+                  image: DecorationImage(
+                    fit: BoxFit.fill,
+                    image: CachedNetworkImageProvider(item['cover_img']),
+                  ),
+                ),
+              ),
+              Positioned(
+                top: 6,
+                left: 6,
+                child: Container(
+                  padding: EdgeInsets.only(right: 2),
+                  alignment: Alignment.centerRight,
+                  width: 60,
+                  height: 20,
+                  decoration: BoxDecoration(
+                    image: DecorationImage(
+                      image: AssetImage(Assets.images.home.liveing.path),
+                    ),
+                  ),
+                  child: Text(
+                    "直播中",
+                    style: TextStyle(color: Colors.white, fontSize: 12),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Expanded(
+            child: Row(
+              children: [
+                SizedBox(
+                  width: 60,
+                  child: Text(
+                    item['name'],
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Spacer(),
+                Image.asset(
+                  Assets.images.common.hot.path,
+                  width: 16,
+                  height: 16,
+                ),
+                Text(item['heat'].toString(), style: TextStyle(fontSize: 12)),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -591,87 +624,97 @@ class HomeView extends GetView<HomeController> {
   }
 
   ///构建秒杀商品
-  Widget _buildFlashSaleGoodsItem() {
-    return Expanded(
-      child: Padding(
-        padding: const EdgeInsets.all(4.0),
-        child: Column(
-          children: [
-            Stack(
-              children: [
-                AspectRatio(
-                  aspectRatio: 83 / 111,
-                  child: Center(
-                    child: AspectRatio(
-                      aspectRatio: 65 / 72,
-                      child: Container(color: Colors.blue),
+  Widget _buildFlashSaleGoodsItem(int index) {
+    var item = controller.state.flashSaleGoods[index];
+    return Padding(
+      padding: const EdgeInsets.all(4.0),
+      child: Column(
+        children: [
+          Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Center(
+                child: AspectRatio(
+                  aspectRatio: 65 / 72,
+                  child: CachedNetworkImage(
+                    imageUrl: item['image'],
+                    errorWidget: (context, url, error) => Errorimage(),
+                  ),
+                ),
+              ),
+              Positioned.fill(
+                bottom: -10,
+                child: Align(
+                  alignment: Alignment.bottomCenter,
+                  child: Container(
+                    margin: EdgeInsets.symmetric(horizontal: 8),
+                    decoration: BoxDecoration(
+                      color: Color.fromRGBO(243, 105, 105, 1),
+                      borderRadius: BorderRadius.circular(100),
+                    ),
+
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        SizedBox(width: 4),
+                        Expanded(
+                          child: Text(
+                            "￥${item['price']}",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(color: Colors.white, fontSize: 8),
+                          ),
+                        ),
+
+                        Container(
+                          width: 20,
+                          height: 20,
+                          decoration: BoxDecoration(
+                            color: Color.fromRGBO(255, 190, 84, 1),
+                            borderRadius: BorderRadius.circular(20),
+                          ),
+                          child: Center(
+                            child: Text("抢", style: TextStyle(fontSize: 12)),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
-                Positioned.fill(
-                  child: Align(
-                    alignment: Alignment.bottomCenter,
-                    child: Container(
-                      margin: EdgeInsets.symmetric(horizontal: 8),
-                      decoration: BoxDecoration(
-                        color: Color.fromRGBO(243, 105, 105, 1),
-                        borderRadius: BorderRadius.circular(100),
-                      ),
+              ),
+            ],
+          ),
+          SizedBox(height: 10),
+          Text.rich(
+            TextSpan(
+              children: [
+                TextSpan(
+                  text: "专享价",
+                  style: TextStyle(color: Colors.red, fontSize: 8),
+                  children: [
+                    TextSpan(
+                      text: "${item['ot_price']}",
 
-                      child: Row(
-                        children: [
-                          Spacer(),
-                          Text(
-                            "￥10.9",
-                            style: TextStyle(color: Colors.white, fontSize: 12),
-                          ),
-                          Spacer(),
-                          Container(
-                            width: 20,
-                            height: 20,
-                            decoration: BoxDecoration(
-                              color: Color.fromRGBO(255, 190, 84, 1),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Center(
-                              child: Text("抢", style: TextStyle(fontSize: 12)),
-                            ),
-                          ),
-                        ],
+                      style: TextStyle(
+                        color: Colors.grey,
+                        decoration: TextDecoration.lineThrough,
                       ),
                     ),
-                  ),
+                  ],
                 ),
               ],
             ),
-            Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: "专享价",
-                    style: TextStyle(color: Colors.red, fontSize: 12),
-                    children: [
-                      TextSpan(
-                        text: "19.9",
-                        style: TextStyle(color: Colors.grey),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 
   ///构建优惠券选项
-  Widget _buildCouponItem({
-    required String price,
-    required String remark,
-    required String type,
-  }) {
+  Widget _buildCouponItem(int index) {
+    var item = controller.state.store_coupon[index];
+    var types = {0: '通用券', 1: '品类券', 2: '商品券', 3: '品牌券'};
     return AspectRatio(
       aspectRatio: 109 / 60,
       child: Container(
@@ -682,6 +725,7 @@ class HomeView extends GetView<HomeController> {
         ),
         child: Column(
           children: [
+            SizedBox(height: 4),
             Expanded(
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -692,15 +736,15 @@ class HomeView extends GetView<HomeController> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            price,
+                            "￥${item['coupon_price']}",
                             style: TextStyle(
-                              fontSize: 18,
+                              fontSize: 16,
                               color: fromCssColor("#F25B29"),
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                           Text(
-                            remark,
+                            item['title'],
                             style: TextStyle(
                               fontSize: 11,
                               color: fromCssColor("#F25B29"),
@@ -709,22 +753,28 @@ class HomeView extends GetView<HomeController> {
                         ],
                       ),
                     ),
-                    Container(
-                      padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.centerLeft,
-                          end: Alignment.centerRight,
-                          colors: [
-                            fromCssColor("#F55E29"),
-                            fromCssColor('#E34055'),
-                          ],
+                    GestureDetector(
+                      onTap: () => controller.onReceiveCoupon(index),
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: 3,
+                          vertical: 1,
                         ),
-                        borderRadius: BorderRadius.circular(100),
-                      ),
-                      child: Text(
-                        "领取",
-                        style: TextStyle(color: Colors.white, fontSize: 12),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            begin: Alignment.centerLeft,
+                            end: Alignment.centerRight,
+                            colors: [
+                              fromCssColor("#F55E29"),
+                              fromCssColor('#E34055'),
+                            ],
+                          ),
+                          borderRadius: BorderRadius.circular(100),
+                        ),
+                        child: Text(
+                          "领取",
+                          style: TextStyle(color: Colors.white, fontSize: 12),
+                        ),
                       ),
                     ),
                   ],
@@ -739,7 +789,7 @@ class HomeView extends GetView<HomeController> {
               ),
               child: Center(
                 child: Text(
-                  "无门槛",
+                  types[item['type']] ?? '',
                   style: TextStyle(
                     fontSize: 10,
                     color: fromCssColor("#A8891F"),

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/search_input.dart';
 import 'package:from_css_color/from_css_color.dart';
@@ -317,6 +318,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
             clipBehavior: Clip.hardEdge,
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
             child: CachedNetworkImage(
+              errorWidget: (context, url, error) => Errorimage(),
               imageUrl: item['image'] ?? "",
               width: 104,
               height: 104,
@@ -470,12 +472,14 @@ class AllGoodsView extends GetView<AllGoodsController> {
           child: Column(
             children: [
               Container(
+                clipBehavior: Clip.hardEdge,
                 decoration: BoxDecoration(
                   border: Border.all(color: status!['borderColor']!, width: 1),
                   borderRadius: BorderRadius.circular(1000),
                 ),
                 child: Center(
                   child: CachedNetworkImage(
+                    errorWidget: (context, url, error) => Errorimage(),
                     imageUrl: item['big_pic'] ?? "",
                     width: 46,
                     height: 46,

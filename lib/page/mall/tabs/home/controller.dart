@@ -3,13 +3,20 @@ import 'package:logger/logger.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
+import 'package:live/api/store/coupons.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class HomeController extends GetxController {
   HomeState state = HomeState();
 
   RefreshController refreshController = RefreshController(initialRefresh: true);
   final Logger _logger = Logger();
+
+  @override
+  void onInit() {
+    super.onInit();
+  }
 
   void onSwiperIndexChanged(int index) {
     state.swiperIndex = index;
@@ -22,7 +29,7 @@ class HomeController extends GetxController {
   }
 
   ///刷新
-  void onRefresh() async {
+  Future<void> onRefresh() async {
     try {
       await getHomeData();
       await getGoodsCategory();
@@ -35,26 +42,43 @@ class HomeController extends GetxController {
 
   Future<void> getHomeData() async {
     // 主页轮播
-    state.banner = await CommonApi.getCarouselList(type: '1');
-    state.liveBanner = await CommonApi.getCarouselList(type: '2');
+
+    var indexData = await CommonApi.getIndexData();
+    state.banner = indexData["index_carousel"];
+    state.liveBanner = indexData['live_carousel'];
+    state.store_coupon = indexData['store_coupon'];
+    state.live_data = indexData['live_data'];
+    //秒杀
+    state.flashSaleGoods = indexData['miaosha'];
     update();
   }
 
   Future<void> getGoodsCategory() async {
     state.goodsCategory = await GoodsApi.getGoodsCategory();
-    state.goodsCategory.insert(0, {'cate_name': '全部', 'select': true});
-    // 默认选中第一个
-    state.goodsCategory[0]['select'] = true;
+    state.goodsCategory.insert(0, {'cate_name': '全部', 'id': 0});
     update();
   }
 
   /// 切换商品分类
   void onChangeGoodsCategory(int index) {
-    for (var item in state.goodsCategory) {
-      item['select'] = false;
-    }
-    state.goodsCategory[index]['select'] = true;
+    state.cid = state.goodsCategory[index]['id'];
     update();
+  }
+
+  void onReceiveCoupon(int index) async {
+    try {
+      EasyLoading.show(status: "领取中...");
+      var item = state.store_coupon[index];
+      await CouponsApi.receiveCoupons(item['id']);
+      EasyLoading.showSuccess("领取成功");
+      refreshController.requestRefresh();
+    } catch (e) {
+      showError(e, "领取失败");
+    }
+  }
+
+  void getGoodsLis() async {
+    GoodsApi.getGoodsList(state.page, state.limit, cid: state.cid);
   }
 }
 
@@ -69,4 +93,17 @@ class HomeState {
   List liveBanner = [];
 
   List goodsCategory = [];
+
+  List store_coupon = [];
+
+  List flashSaleGoods = [];
+
+  // 直播数据
+  List live_data = [];
+
+  var page = 1;
+
+  var limit = 10;
+
+  var cid = 0;
 }

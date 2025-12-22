@@ -5,6 +5,8 @@ import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/page/mall/tabs/shopping_cart/coupons/view.dart';
+import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
 
 class ShoppingCartController extends GetxController {
   ShoppingCartState state = ShoppingCartState();
@@ -15,34 +17,38 @@ class ShoppingCartController extends GetxController {
 
   /// 购物车列表
   Future<void> getCartList() async {
-    var data = await CartApi.getCartList();
+    var validdata = await CartApi.getCartList(1, 9999);
     //购物车
 
     /// 有效列表
-    var valid = data['valid'] ?? [];
+    var valid = validdata['valid'] ?? [];
     state.valid = [];
     for (var item in valid) {
       var cart = item['cart'];
       state.valid.addAll(cart);
     }
+    var invaliddata = await CartApi.getCartList(1, 9999, status: 0);
 
     /// 无效列表
-    var invalid = data['invalid'] ?? [];
-    state.invalid = [];
-    for (var item in invalid) {
-      var cart = item['cart'];
-      state.invalid.addAll(cart);
-    }
-    state.promotions = data['promotions'] ?? [];
+    state.invalid = invaliddata['invalid'] ?? [];
+    state.promotions = invaliddata['promotions'] ?? [];
     _logger.d("购物车数据${state.valid}");
+    _logger.d("失效数据${invaliddata['invalid']}");
     update();
   }
 
   Future<void> onRefresh() async {
-    state.page = 1;
-    await getCartList();
-    await getGoodsList();
-    state.refreshController.refreshCompleted();
+    try {
+      state.page = 1;
+      state.goodsList.clear();
+      await getCartList();
+      await getGoodsList();
+      await getCartCompute();
+      state.refreshController.refreshCompleted();
+    } catch (e) {
+      state.refreshController.refreshFailed();
+      showError(e, "刷新失败");
+    }
   }
 
   Future<void> onLoading() async {
@@ -59,21 +65,136 @@ class ShoppingCartController extends GetxController {
         state.refreshController.loadNoData();
         return;
       }
+      update();
       state.refreshController.loadComplete();
     } catch (e) {
       state.refreshController.loadFailed();
     }
   }
 
-  ///
-  void onSelectChanged(int id) {
-    if (state.selectIds.contains(id)) {
+  /// 选择商品
+  Future<void> onSelectChanged(int id) async {
+    try {
+      _logger.d("选择商品${id}");
+      if (state.selectIds.contains(id)) {
+        state.selectIds.remove(id);
+        state.selectAll = false;
+      } else {
+        state.selectIds.add(id);
+        state.selectAll = true;
+      }
+
+      if (state.selectIds.length == state.valid.length) {
+        state.selectAll = true;
+      }
+      await getCartCompute();
+    } catch (e) {
+      //取消选中
       state.selectIds.remove(id);
-    } else {
-      state.selectIds.add(id);
+      state.selectAll = false;
+      showError(e, "取消选中失败");
+    } finally {
+      update();
     }
+  }
+
+  /// 全选
+  Future<void> onAllSelectChanged(bool value) async {
+    try {
+      state.selectIds = [];
+      if (value) {
+        for (var item in state.valid) {
+          state.selectIds.add(item['id']);
+        }
+      }
+      state.selectAll = value;
+      await getCartCompute();
+    } catch (e) {
+      state.selectIds = [];
+
+      state.selectAll = false;
+    } finally {
+      update();
+    }
+  }
+
+  /// 计算购物车价格
+  Future<void> getCartCompute() async {
+    if (state.selectIds.isEmpty) {
+      state.sumPrice = "0.00";
+      update();
+      return;
+    }
+    var data = await CartApi.getCartCompute(ids: state.selectIds);
+    state.sumPrice = data['deduction']?['sum_price']?.toString() ?? "0.00";
     update();
   }
+
+  ///一键删除
+  Future<void> _deleteCartIds(ids) async {
+    await CartApi.delCart(ids: ids);
+    await getCartList();
+  }
+
+  void clearInvalid() {
+    _deleteCartIds(state.invalid.map((e) => e['id']).toList());
+    update();
+  }
+
+  void onManageChanged() {
+    state.isManage = !state.isManage;
+    update();
+  }
+
+  Future<void> sumCartNum(item) async {
+    var cartNum = item['cart_num'] + 1;
+    await CartApi.setCartNum(id: item['id'], num: cartNum);
+    await getCartList();
+    await getCartCompute();
+    update();
+  }
+
+  Future<void> subCartNum(item) async {
+    var cartNum = item['cart_num'] - 1;
+    await CartApi.setCartNum(id: item['id'], num: cartNum);
+    await getCartList();
+    await getCartCompute();
+
+    update();
+  }
+
+  Future<void> onDeleteSelected() async {
+    if (state.selectIds.isEmpty) {
+      EasyLoading.showError("请选择要删除的商品");
+      return;
+    }
+    try {
+      EasyLoading.show(status: "删除中...");
+      await _deleteCartIds(state.selectIds);
+      state.selectIds = [];
+      state.selectAll = false;
+      state.isManage = false;
+      await getCartList();
+      await getCartCompute();
+      EasyLoading.dismiss();
+      update();
+    } catch (e) {
+      showError(e, "删除失败");
+    }
+  }
+
+  /// 显示优惠券列表
+  void onShowCoupons() {
+    showAppBottomSheet(
+      Get.context!,
+      CouponsView(),
+      initController: () async {
+        await Get.find<CouponsController>().init();
+      },
+    );
+  }
+
+  //获取优惠卷列表
 }
 
 class ShoppingCartState {
@@ -92,4 +213,11 @@ class ShoppingCartState {
 
   var page = 1;
   var limit = 10;
+
+  bool isManage = false;
+
+  bool selectAll = false;
+
+  /// 合计价格
+  var sumPrice = "0.00";
 }

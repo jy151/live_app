@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/errorImage.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -36,12 +37,14 @@ class SkuView extends GetView<SkuController> {
                       height: 100,
                       width: 100,
                       decoration: BoxDecoration(
-                        image: DecorationImage(
-                          fit: BoxFit.cover,
-                          image: CachedNetworkImageProvider(
-                            controller.state.storeInfo['image'] ?? '',
-                          ),
-                        ),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: CachedNetworkImage(
+                        errorWidget: (context, url, error) => Errorimage(),
+                        imageUrl: controller.state.storeInfo['image'] ?? '',
+                        width: 100,
+                        height: 100,
+                        fit: BoxFit.cover,
                       ),
                     ),
                     SizedBox(width: 16),
