@@ -7,6 +7,7 @@ import 'package:live/service/app_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 // WebViewEnvironment? webViewEnvironment;
@@ -34,7 +35,7 @@ Future<void> appBootstrap({required String env}) async {
   }
   //初始化应用配置
   await AppConfig.initialization(env);
-
+  configLoading();
   await initService();
 }
 
@@ -43,4 +44,18 @@ Future<void> initService() async {
   await Get.putAsync<AuthService>(() async => AuthService().init());
   await Get.putAsync<AppService>(() async => AppService().init());
   await Get.putAsync<UserService>(() async => UserService().init());
+}
+
+void configLoading() {
+  EasyLoading.instance
+    ..displayDuration = const Duration(milliseconds: 2000)
+    ..indicatorType = EasyLoadingIndicatorType.fadingCircle
+    ..loadingStyle = EasyLoadingStyle.dark
+    ..indicatorSize = 45.0
+    ..radius = 10.0
+    ..backgroundColor = Colors.black12
+    ..maskType = EasyLoadingMaskType.custom
+    ..maskColor = Colors.black.withOpacity(0.3)
+    ..userInteractions = false
+    ..dismissOnTap = false;
 }

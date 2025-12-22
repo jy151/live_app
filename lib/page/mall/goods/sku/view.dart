@@ -1,153 +1,224 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
-import 'package:get/get.dart';
-import 'package:live/gen/assets.gen.dart';
-
 import 'controller.dart';
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:from_css_color/from_css_color.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class SkuView extends GetView<SkuController> {
-  const SkuView({super.key});
+  static final String routeName = '/sku_view';
+
+  SkuView({super.key});
 
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.all(16),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadiusGeometry.only(
-            topRight: Radius.circular(20),
-            topLeft: Radius.circular(20),
-          ),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
+      child: GetBuilder<SkuController>(
+        builder: (controller) {
+          return Container(
+            padding: EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadiusGeometry.only(
+                topRight: Radius.circular(20),
+                topLeft: Radius.circular(20),
+              ),
+            ),
+            child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Container(
-                  height: 100,
-                  width: 100,
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: CachedNetworkImageProvider(
-                        "https://picsum.photos/400/400?random=1",
-                      ),
-                    ),
-                  ),
-                ),
-                SizedBox(width: 16),
-                Column(
+                Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: "¥"),
-                          TextSpan(
-                            text: "17",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
-                            ),
+                    Container(
+                      height: 100,
+                      width: 100,
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: CachedNetworkImageProvider(
+                            controller.state.storeInfo['image'] ?? '',
                           ),
-                          TextSpan(text: ".00"),
-                        ],
+                        ),
                       ),
-                      style: TextStyle(color: fromCssColor("#F15D39")),
                     ),
-                    Text("库存：200", style: TextStyle(color: Colors.grey)),
+                    SizedBox(width: 16),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(text: "¥"),
+                              TextSpan(
+                                text: getPriceUnit(
+                                  controller.state.currentSku['price'] ?? '',
+                                  type: 0,
+                                ),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 20,
+                                ),
+                              ),
+                              TextSpan(
+                                text:
+                                    ".${getPriceUnit(controller.state.currentSku['price'] ?? '', type: 1)}",
+                              ),
+                            ],
+                          ),
+                          style: TextStyle(color: fromCssColor("#F15D39")),
+                        ),
+
+                        Text(
+                          "库存：${controller.state.currentSku['stock'] ?? ''} ${controller.state.storeInfo['unit_name'] ?? '件'}",
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
+                //规格
+                SizedBox(height: 32),
+                ListView.builder(
+                  padding: EdgeInsets.zero,
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: controller.state.productAttr.length,
+                  itemBuilder: (context, index) => _buildProductAttr(index),
+                ),
+                // 地址选择
+                Visibility(
+                  visible: !controller.state.isCart,
+                  child: Column(
+                    children: [
+                      Text(
+                        "收货方式",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                        ),
+                      ),
+                      SizedBox(height: 8),
+                      Wrap(
+                        spacing: 10,
+                        runSpacing: 10,
+                        children: [
+                          _buildTagItem(label: "到店审核"),
+                          _buildTagItem(label: "邮寄"),
+                        ],
+                      ),
+                      SizedBox(height: 12),
+                      _buildAddress(),
+                    ],
+                  ),
+                ),
+                //数量
+                Row(
+                  children: [
+                    Text(
+                      "数量",
+                      style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                    Spacer(),
+                    Visibility(
+                      visible: controller.state.num > 1,
+                      child: GestureDetector(
+                        onTap: () => controller.subNum(),
+                        child: Image.asset(
+                          Assets.images.common.minus.path,
+                          width: 16,
+                          height: 16,
+                        ),
+                      ),
+                    ),
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: Text(
+                        "${controller.state.num}",
+                        style: TextStyle(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+
+                    GestureDetector(
+                      onTap: () => controller.addNum(),
+                      child: Image.asset(
+                        Assets.images.common.add.path,
+                        width: 16,
+                        height: 16,
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: 74),
+                SizedBox(
+                  width: Get.width,
+                  height: 54,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10), // 圆角大小
+                      ),
+                      backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                      shadowColor: WidgetStateColor.transparent,
+                    ),
+                    onPressed: () => controller.confirm(),
+                    child: Text(
+                      "确认",
+                      style: TextStyle(fontSize: 18, color: Colors.white),
+                    ),
+                  ),
+                ),
+
+                SizedBox(height: 32),
               ],
             ),
-            //规格
-            SizedBox(height: 8),
-            ListView.builder(
-              physics: NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              itemCount: 2,
-              itemBuilder: (context, index) => Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "颜色",
-                    style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
-                  ),
-                  SizedBox(height: 8),
-                  //规格列表
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 10,
-                    children: List.generate(3, (i) {
-                      return _buildTagItem(label: "属性");
-                    }),
-                  ),
-                ],
-              ),
-            ),
-            // 地址选择
-            Text(
-              "收货方式",
-              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
-            ),
-            Wrap(
-              spacing: 10,
-              runSpacing: 10,
-              children: [
-                _buildTagItem(label: "到店审核"),
-                _buildTagItem(label: "邮寄"),
-              ],
-            ),
-            SizedBox(height: 12),
-            _buildAddress(),
-            //数量
-            Row(children: [
-              Text("数量",style: TextStyle(fontSize: 16,fontWeight: FontWeight.w600),),
-              Spacer(),
-              Image.asset(Assets.images.common.minus.path, width: 16, height: 16),
-
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text("1",style: TextStyle(fontWeight: FontWeight.w500,fontSize: 16)),
-              ),
-
-              Image.asset(Assets.images.common.add.path, width: 16, height: 16),
-            ],),
-            SizedBox(height: 74,),
-            SizedBox(
-              width: Get.width,
-              height: 54,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10), // 圆角大小
-                  ),
-                  backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                  shadowColor: WidgetStateColor.transparent,
-                ),
-                onPressed: (){
-                  Get.back();
-                },
-                child: Text(
-                  "确认",
-                  style: TextStyle(fontSize: 18, color: Colors.white),
-                ),
-              ),
-            ),
-
-            SizedBox(height: 32,)
-
-
-          ],
-        ),
+          );
+        },
       ),
     );
   }
 
+  //规格列表
+  Widget _buildProductAttr(int index) {
+    var item = controller.state.productAttr[index];
+    var attrValue = item['attr_value'] ?? [];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          "${item['attr_name'] ?? ''}",
+          style: TextStyle(fontWeight: FontWeight.w500, fontSize: 16),
+        ),
+        SizedBox(height: 8),
+        //规格列表
+        Wrap(
+          spacing: 10,
+          runSpacing: 10,
+          children: List.generate(attrValue.length ?? 0, (i) {
+            var attr = attrValue[i]['attr'] ?? '';
+            var select = controller.state.selectSku.contains(attr);
+            return _buildTagItem(
+              label: attr,
+              select: select,
+              onTap: (attr) => controller.selectSku(index, attr),
+            );
+          }),
+        ),
+        SizedBox(height: 16),
+      ],
+    );
+  }
+
+  //收货方式
   Widget _buildAddress() {
     return Container(
       height: 76,
@@ -164,19 +235,30 @@ class SkuView extends GetView<SkuController> {
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [Text("湖南省长沙市岳麓区梅溪湖步步高鑫天气"),
-              Text("张三  12029282938",style: TextStyle(color: Colors.grey),)
+              children: [
+                Text("湖南省长沙市岳麓区梅溪湖步步高鑫天气"),
+                Text("张三  12029282938", style: TextStyle(color: Colors.grey)),
               ],
             ),
           ),
-          Center(child: Image.asset(Assets.images.common.right.path,width: 24,height: 24,),),
-
+          Center(
+            child: Image.asset(
+              Assets.images.common.right.path,
+              width: 24,
+              height: 24,
+            ),
+          ),
         ],
       ),
     );
   }
 
-  Widget _buildTagItem({bool select = false, required String label}) {
+  //标签
+  Widget _buildTagItem({
+    bool select = false,
+    required String label,
+    Function? onTap,
+  }) {
     var statuses = {
       'select': {
         'borderColor': 0xffC66518,
@@ -191,14 +273,22 @@ class SkuView extends GetView<SkuController> {
     };
     var status = select ? statuses['select'] : statuses['unSelect'];
 
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-      decoration: BoxDecoration(
-        color: Color(status!['bgColor']!),
-        border: Border.all(color: Color(status['borderColor']!)),
-        borderRadius: BorderRadius.circular(6),
+    return GestureDetector(
+      onTap: () {
+        onTap?.call(label);
+      },
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+        decoration: BoxDecoration(
+          color: Color(status!['bgColor']!),
+          border: Border.all(color: Color(status['borderColor']!)),
+          borderRadius: BorderRadius.circular(6),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(color: Color(status['labelColor']!)),
+        ),
       ),
-      child: Text(label, style: TextStyle(color: Color(status['labelColor']!))),
     );
   }
 }

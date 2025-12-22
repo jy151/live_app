@@ -1,10 +1,12 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:live/page/mall/tabs/user/controller.dart';
 
 class TabsController extends GetxController {
   TabsState state = TabsState();
   UserController userController = Get.find();
+
   var pageController = PageController(initialPage: 0);
   void changeTab(int index) {
     state.tabIndex = index;
@@ -14,11 +16,6 @@ class TabsController extends GetxController {
 
   void onPageChanged(int index) {
     state.tabIndex = index;
-
-    /// 用户页面初始化
-    // if (index == 4) {
-    //   userController.init();
-    // }
 
     update();
   }

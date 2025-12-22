@@ -2,8 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:from_css_color/from_css_color.dart';
 
 class CategoryTagList extends StatefulWidget {
-  const CategoryTagList({super.key});
-
+  CategoryTagList({
+    super.key,
+    this.categoryList = const [],
+    this.lableKey = 'label',
+    this.selectKey = 'select',
+    this.onChange,
+  });
+  List categoryList;
+  String lableKey;
+  String selectKey;
+  Function(int index)? onChange;
   @override
   State<CategoryTagList> createState() => _CategoryTagListState();
 }
@@ -12,42 +21,16 @@ class _CategoryTagListState extends State<CategoryTagList> {
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
-      itemCount: 10,
+      itemCount: widget.categoryList.length,
       scrollDirection: Axis.horizontal,
       padding: EdgeInsets.zero,
-      itemBuilder: (index, context) => Padding(
+      itemBuilder: (context, index) => Padding(
         padding: EdgeInsets.only(right: 8),
-        child: CategoryTagItem()
-      ),
-    );
-  }
-}
-
-
-class CategoryTagItem extends StatefulWidget {
-  const CategoryTagItem({super.key});
-
-  @override
-  State<CategoryTagItem> createState() => _CategoryTagItemState();
-}
-
-class _CategoryTagItemState extends State<CategoryTagItem> {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: 12,
-      ),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        color: Color.fromRGBO(185,185,185,0.14),
-      ),
-      child: Center(
-        child: Text(
-          "全职驼奶粉",
-          style: TextStyle(
-            color: fromCssColor("#606060"),
-            fontSize: 12,
+        child: GestureDetector(
+          onTap: () => widget.onChange?.call(index),
+          child: CategoryTagItem(
+            label: widget.categoryList[index][widget.lableKey] ?? '',
+            select: widget.categoryList[index][widget.selectKey] ?? false,
           ),
         ),
       ),
@@ -55,3 +38,39 @@ class _CategoryTagItemState extends State<CategoryTagItem> {
   }
 }
 
+class CategoryTagItem extends StatefulWidget {
+  CategoryTagItem({super.key, this.label = '', this.select = false});
+  String label;
+  bool select;
+
+  @override
+  State<CategoryTagItem> createState() => _CategoryTagItemState();
+}
+
+class _CategoryTagItemState extends State<CategoryTagItem> {
+  var statusese = {
+    'select': {
+      'labelStyle': TextStyle(color: fromCssColor("#C66518"), fontSize: 12),
+      'backgroundColor': Color(0xffFF8E34).withOpacity(0.14),
+    },
+    'unselect': {
+      'labelStyle': TextStyle(color: fromCssColor("#606060"), fontSize: 12),
+      'backgroundColor': Color(0xffB9B9B9).withOpacity(0.14),
+    },
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    var status = widget.select ? statusese['select'] : statusese['unselect'];
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 12),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        color: status?['backgroundColor'] as Color,
+      ),
+      child: Center(
+        child: Text(widget.label, style: status?['labelStyle'] as TextStyle),
+      ),
+    );
+  }
+}

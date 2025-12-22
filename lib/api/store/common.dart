@@ -6,4 +6,8 @@ class CommonApi {
   static Future getHomeData() async {
     return await http.get('/api/index');
   }
+
+  static Future getCarouselList({String type = '1'}) async {
+    return await http.get('/api/carouselList/${type}');
+  }
 }

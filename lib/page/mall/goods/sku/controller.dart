@@ -1,5 +1,108 @@
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/goods.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
-class SkuController extends GetxController{
+class SkuController extends GetxController {
+  SkuState state = SkuState();
+  final Logger _logger = Logger();
 
+  @override
+  void onInit() {
+    super.onInit();
+  }
+
+  /// 供非路由方式（如 BottomSheet）手动初始化使用
+  Future<void> initWith(int id, String type, {bool isCart = false}) async {
+    try {
+      state.id = id;
+      state.isCart = isCart;
+      state.type = type;
+      if (state.id == null || state.id == 0) {
+        EasyLoading.showError('商品信息异常');
+        Get.back();
+        return;
+      }
+      await EasyLoading.show(status: "加载中...");
+      await getStoreInfo(state.id!, state.type!);
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "商品信息异常");
+      Get.back();
+    }
+  }
+
+  Future<void> getStoreInfo(int id, String type) async {
+    var data = await GoodsApi.getStoreInfo(id, type);
+    state.storeInfo = data['storeInfo'] ?? {};
+    _logger.d('商品基础信息: ${state.storeInfo}');
+
+    state.productAttr = data['productAttr'] ?? [];
+    state.selectSku = [];
+    //设置默认选中
+    for (var i = 0; i < state.productAttr.length; i++) {
+      var item = state.productAttr[i];
+
+      var attrValues = item['attr_values'] ?? [];
+      state.selectSku.add(attrValues[0]);
+    }
+    _logger.d('默认选中: ${state.selectSku}');
+    state.productValue = data['productValue'] ?? {};
+    update();
+  }
+
+  //选择 sku
+  void selectSku(int index, String attr) {
+    state.selectSku[index] = attr;
+    update();
+  }
+
+  void confirm() {
+    Get.back(
+      result: {
+        "sku": state.currentSku,
+        'num': state.num,
+        'product_id': state.id,
+      },
+    );
+  }
+
+  void addNum() {
+    state.num++;
+    update();
+  }
+
+  void subNum() {
+    state.num--;
+    update();
+  }
+}
+
+class SkuState {
+  int? id = 0;
+  String? type = '';
+
+  bool isCart = false;
+
+  /// 商品基础信息
+  var storeInfo = {};
+
+  /// 规格列表
+  var productAttr = [];
+
+  ///可用 sku
+  var productValue = {};
+
+  //当前选择sku
+  var selectSku = [];
+
+  //数量
+  var num = 1;
+
+  //当前选择sku的索引
+  dynamic get currentSku {
+    var key = selectSku.join(',');
+    return productValue[key] ?? {};
+  }
 }

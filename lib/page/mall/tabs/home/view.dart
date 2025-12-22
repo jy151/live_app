@@ -4,13 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
-import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:live/wigets/search_input.dart';
-import 'package:live/wigets/search_input.dart';
 import 'package:live/wigets/category_list.dart';
-import 'package:live/wigets/category_list.dart';
-import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -115,7 +111,7 @@ class HomeView extends GetView<HomeController> {
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           shrinkWrap: true,
-                          itemCount: 10,
+                          itemCount: controller.state.banner.length,
                           physics: NeverScrollableScrollPhysics(),
                           itemBuilder: _buildIndicator,
                         ),
@@ -357,13 +353,13 @@ class HomeView extends GetView<HomeController> {
                             ],
                           ),
                           SizedBox(height: 8),
+                          // 直播专场轮播图
                           Stack(
                             children: [
-                              SizedBox(
-                                height: 74,
-                                width: double.infinity,
+                              AspectRatio(
+                                aspectRatio: 347 / 74,
                                 child: Swiper(
-                                  itemCount: 10,
+                                  itemCount: controller.state.liveBanner.length,
                                   autoplay: true,
                                   //指示器
                                   onIndexChanged: (value) =>
@@ -374,7 +370,7 @@ class HomeView extends GetView<HomeController> {
                                       image: DecorationImage(
                                         fit: BoxFit.fill,
                                         image: CachedNetworkImageProvider(
-                                          "https://picsum.photos/300/200?random=2",
+                                          controller.state.liveBanner[index],
                                         ),
                                       ),
                                     ),
@@ -482,7 +478,19 @@ class HomeView extends GetView<HomeController> {
                       height: 22,
                       child: Row(
                         children: [
-                          Expanded(child: CategoryList()),
+                          Expanded(
+                            child: GetBuilder<HomeController>(
+                              builder: (context) {
+                                return CategoryList(
+                                  categoryList: controller.state.goodsCategory,
+                                  lableKey: 'cate_name',
+                                  selectKey: 'select',
+                                  onChange: (index) =>
+                                      controller.onChangeGoodsCategory(index),
+                                );
+                              },
+                            ),
+                          ),
                           Image.asset(
                             Assets.images.home.more.path,
                             width: 20,

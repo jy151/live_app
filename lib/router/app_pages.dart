@@ -1,9 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:live/page/setting/platform_phone/controller.dart';
-import 'package:live/page/setting/platform_phone/view.dart';
-import 'package:live/page/setting/store_phone/controller.dart';
-import 'package:live/page/setting/store_phone/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
@@ -38,6 +34,7 @@ import 'package:live/page/mall/order/history/view.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/user/address/controller.dart';
 import 'package:live/page/user/balance/controller.dart';
+import 'package:live/page/setting/store_phone/view.dart';
 import 'package:live/page/auth/register/controller.dart';
 import 'package:live/page/auth/reset_password/view.dart';
 import 'package:live/page/mall/tabs/live_list/view.dart';
@@ -56,6 +53,7 @@ import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
 import 'package:live/page/user/balance/recharge/view.dart';
+import 'package:live/page/setting/platform_phone/view.dart';
 import 'package:live/page/mall/sale/points/controller.dart';
 import 'package:live/page/setting/comments/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
@@ -64,6 +62,7 @@ import 'package:live/page/user/balance/withdrawal/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/setting/store_phone/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
@@ -72,6 +71,7 @@ import 'package:live/page/user/update_password/controller.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/setting/platform_phone/controller.dart';
 import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
@@ -123,6 +123,7 @@ class AppPages {
         Get.lazyPut(() => ShoppingCartController());
         Get.lazyPut(() => HomeController());
         Get.lazyPut(() => UserController());
+        Get.lazyPut(() => SkuController());
       }),
     ),
 

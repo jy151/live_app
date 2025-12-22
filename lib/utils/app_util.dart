@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:flutter/material.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -6,8 +7,10 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 Future<T?> showAppBottomSheet<T extends Object?>(
   BuildContext context,
-  Widget widget,
-) async => await showMaterialModalBottomSheet<T>(
+  Widget widget, {
+  RouteSettings? settings,
+  Function? initController,
+}) async => await showMaterialModalBottomSheet<T>(
   clipBehavior: Clip.hardEdge,
   shape: RoundedRectangleBorder(
     borderRadius: BorderRadiusGeometry.only(
@@ -15,14 +18,34 @@ Future<T?> showAppBottomSheet<T extends Object?>(
       topLeft: Radius.circular(20),
     ),
   ),
+  settings: settings,
   context: context,
-  builder: (context) => widget,
+  builder: (context) {
+    if (initController != null) {
+      initController();
+    }
+    return widget;
+  },
 );
 
 void showError(e, String defaultMessage) {
   if (e is DioException) {
     EasyLoading.showError(e.response?.data['msg']);
   } else {
-    Logger().e(e);
+    EasyLoading.showError(defaultMessage);
+    throw e;
+  }
+}
+
+// 获取价格的分毛 和 元
+// type 1 分毛 0 元
+String getPriceUnit(String? price, {type = 0}) {
+  if (price == null || price.isEmpty) {
+    price = '0.00';
+  }
+  if (type == 0) {
+    return price.split('.')[0];
+  } else {
+    return price.split('.')[1];
   }
 }

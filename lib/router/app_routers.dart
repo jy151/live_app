@@ -41,7 +41,6 @@ class AppRouters {
   //平台电话
   static final String setting_platform_phone = '/setting/platform_phone';
 
-
   ///=============直播
   //关注
   static final String live_follow = '/live/follow';

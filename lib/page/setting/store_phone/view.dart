@@ -1,8 +1,8 @@
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/gen/assets.gen.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:from_css_color/from_css_color.dart';
-import 'package:get/get.dart';
-import 'package:live/gen/assets.gen.dart';
 
 class StorePhoneView extends GetView {
   @override
@@ -22,7 +22,7 @@ class StorePhoneView extends GetView {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(10),
-              ),
+              ), 
               child: Column(
                 crossAxisAlignment: .start,
                 children: [

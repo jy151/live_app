@@ -190,6 +190,9 @@ class UserView extends GetView<UserController> {
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item11.path,
                                 title: "平台电话",
+                                onTap: () => Get.toNamed(
+                                  AppRouters.setting_platform_phone,
+                                ),
                               ),
                             ],
                           ),

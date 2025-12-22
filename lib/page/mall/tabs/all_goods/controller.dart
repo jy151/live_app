@@ -1,8 +1,16 @@
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+import 'package:flutter/widgets.dart';
+import 'package:live/api/store/cart.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class AllGoodsController extends GetxController {
   AllGoodsState state = AllGoodsState();
+  final Logger _logger = Logger();
   @override
   void onInit() async {
     await getGoodsCategory();
@@ -20,7 +28,11 @@ class AllGoodsController extends GetxController {
       if (children.isNotEmpty) {
         state.currentSubCategoryId = children[0]['id'];
         state.subCategoryList = children ?? [];
+        var thirdCategoryList = children[0]['children'] ?? [];
+        //拷贝
+        _initThirdCategoryList(thirdCategoryList);
       }
+      await getGoodsList();
     }
     update();
   }
@@ -29,10 +41,17 @@ class AllGoodsController extends GetxController {
   void changeCategory(int index) {
     state.currentCategoryId = state.goodsCategory[index]['id'];
     var children = state.goodsCategory[index]['children'];
+    state.currentSubCategoryId = 0;
+    state.thirdCategorySelectedId = 0;
     if (children.isNotEmpty) {
       state.currentSubCategoryId = children[0]['id'];
-      state.subCategoryList = children ?? [];
+      _initSubCategoryList(children);
+
+      var thirdCategoryList = children[0]['children'] ?? [];
+      //拷贝
+      _initThirdCategoryList(thirdCategoryList);
     }
+    getGoodsList();
 
     update();
   }
@@ -40,6 +59,82 @@ class AllGoodsController extends GetxController {
   /// 切换二级分类
   void changeSubCategory(int index) {
     state.currentSubCategoryId = state.subCategoryList[index]['id'];
+    var thirdCategoryList = state.subCategoryList[index]['children'] ?? [];
+    //拷贝
+    _initThirdCategoryList(thirdCategoryList);
+    getGoodsList();
+    update();
+  }
+
+  /// 切换三级分类
+  void changeThirdCategory(int index) {
+    state.thirdCategorySelectedId = state.thirdCategoryList[index]['id'];
+    getGoodsList();
+    update();
+  }
+
+  /// 初始化三级分类列表
+  void _initThirdCategoryList(thirdCategoryList) {
+    state.thirdCategoryList = thirdCategoryList.map((e) => e).toList();
+    state.thirdCategoryList.insert(0, {'id': 0, 'cate_name': '全部'});
+    state.thirdCategorySelectedId = 0;
+  }
+
+  ///初始化二级分类列表
+  void _initSubCategoryList(subCategoryList) {
+    state.subCategoryList = subCategoryList.map((e) => e).toList();
+    state.subCategoryList.insert(0, {'id': 0, 'cate_name': '全部'});
+    state.currentSubCategoryId = 0;
+  }
+
+  /// 获取商品列表
+  Future<void> getGoodsList() async {
+    var data = await GoodsApi.getGoodsList(
+      state.page,
+      state.limit,
+      cid: state.currentCategoryId,
+      sid: state.currentSubCategoryId,
+      tid: state.thirdCategorySelectedId,
+    );
+    state.goodsList = data ?? [];
+    update();
+  }
+
+  void addGoodsToCart(int id) async {
+    try {
+      var data = await showAppBottomSheet(
+        Get.context!,
+        SkuView(),
+        initController: () {
+          Get.find<SkuController>().initWith(id, '0', isCart: true);
+        },
+      );
+      EasyLoading.show(status: "添加购物车中...");
+      if (data != null && (data as Map)['sku'] != null) {
+        var sku = data['sku'];
+        var productId = data['product_id'];
+        var unique = sku['unique'];
+        var num = data['num'] ?? 1;
+        await CartApi.setCartNum(
+          productId: productId,
+          num: num,
+          unique: unique,
+        );
+      }
+      await getCartCount();
+
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "添加购物车失败");
+    }
+  }
+
+  /// 获取购物车数量
+  Future<void> getCartCount() async {
+    var data = await CartApi.getCartCount();
+    state.cartCount = data['count'] ?? 0;
+    state.sumPrice = data['sum_price'] ?? "0.00";
+    state.cartListIds = data['ids'] ?? [];
     update();
   }
 }
@@ -54,4 +149,28 @@ class AllGoodsState {
 
   //二级分类列表
   var subCategoryList = [];
+
+  //三级分类列表
+  var thirdCategoryList = [];
+
+  // 三级分类选中索引
+  var thirdCategorySelectedId = 0;
+
+  //商品列表
+  var goodsList = [];
+
+  //当前页码
+  var page = 1;
+
+  //每页条数
+  var limit = 10;
+
+  //购物车数量
+  var cartCount = 0;
+
+  //价格统计
+  var sumPrice = "0.00";
+
+  //购物车列表ids
+  var cartListIds = [];
 }
