@@ -4,11 +4,17 @@ class AppConfig {
   static late String title;
   static late String baseApi; //接口请求地址
   static late String appUrl; //接口请求地址
+  static late String aliLiveMessageAppId; //阿里直播互动消息appId
+  static late String aliLiveMessageAppKey; //阿里直播互动消息appKey
+  static late String aliLiveMessageAppSign; //阿里直播互动消息appSign
 
   static Future<void> initialization(String env) async {
     await dotenv.load(fileName: ".env", overrideWithFiles: [env]);
     AppConfig.title = dotenv.get("TITLE");
     AppConfig.baseApi = dotenv.get("BASE_API");
     AppConfig.appUrl = dotenv.get("APP_URL");
+    AppConfig.aliLiveMessageAppId = dotenv.get("ALI_LIVE_MESSAGE_APP_ID");
+    AppConfig.aliLiveMessageAppKey = dotenv.get("ALI_LIVE_MESSAGE_APP_KEY");
+    AppConfig.aliLiveMessageAppSign = dotenv.get("ALI_LIVE_MESSAGE_APP_SIGN");
   }
 }

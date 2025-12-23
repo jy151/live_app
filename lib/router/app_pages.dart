@@ -295,7 +295,7 @@ class AppPages {
       }),
     ),
     GetPage(
-      name: AppRouters.live_follow,
+      name: AppRouters.live_play,
       page: () => LivePlayView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => LivePlayController());

@@ -21,4 +21,8 @@ class LiveApi {
   static Future getLiveClassList() async {
     return await http.get('/api/live/classList');
   }
+
+  static Future getLiveRoomDetail(int id) async {
+    return await http.get('/api/live/liveRoomDetail/$id');
+  }
 }

@@ -3,11 +3,15 @@ import 'package:logger/logger.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/live_service.dart';
+import 'package:live/service/user_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 
 class LiveListController extends GetxController {
   RefreshController refreshController = RefreshController(initialRefresh: true);
   LiveListState state = LiveListState();
+  final LiveService _liveService = Get.find<LiveService>();
+  final UserService _userService = Get.find<UserService>();
   final Logger _logger = Logger();
 
   void onRefresh() async {
@@ -16,6 +20,10 @@ class LiveListController extends GetxController {
       state.liveList.clear();
       await getLiveList();
       await getLiveClassList();
+      _liveService.login(
+        _userService.user.value.uid?.toString() ?? '',
+        _userService.user.value.nickname ?? '',
+      );
       refreshController.refreshCompleted();
     } catch (e) {
       refreshController.refreshFailed();

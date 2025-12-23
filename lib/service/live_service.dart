@@ -1,0 +1,44 @@
+import 'package:logger/logger.dart';
+import 'package:live/config/app_config.dart';
+import 'package:live/utils/live_message.dart';
+import 'package:live/service/app_service.dart';
+import 'package:live/utils/app_util.dart' as EasyLoading;
+
+class LiveService {
+  Logger _logger = Logger();
+  Future<LiveService> init() async {
+    final isInited = await LiveMessageUtil.isInited();
+    try {
+      if (!isInited) {
+        await LiveMessageUtil.initSdk(
+          appId: AppConfig.aliLiveMessageAppId,
+          appSign: AppConfig.aliLiveMessageAppSign,
+        );
+      }
+      _logger.i('直播消息 SDK 初始化成功');
+    } catch (e) {
+      _logger.e('初始化失败: $e');
+    }
+
+    return this;
+  }
+
+  Future<void> login(String userId, String username) async {
+    if (await LiveMessageUtil.isLogin()) {
+      return;
+    }
+    try {
+      await LiveMessageUtil.login(
+        appId: AppConfig.aliLiveMessageAppId,
+        appKey: AppConfig.aliLiveMessageAppKey,
+        userId: userId,
+        username: username,
+        role: 'user',
+      );
+    } catch (e) {
+      _logger.e('登录失败: $e');
+      rethrow;
+    }
+    _logger.i('登录成功');
+  }
+}

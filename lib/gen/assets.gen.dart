@@ -46,6 +46,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/hot_goods
   $AssetsImagesHotGoodsGen get hotGoods => const $AssetsImagesHotGoodsGen();
 
+  /// Directory path: assets/images/live
+  $AssetsImagesLiveGen get live => const $AssetsImagesLiveGen();
+
   /// Directory path: assets/images/member
   $AssetsImagesMemberGen get member => const $AssetsImagesMemberGen();
 
@@ -330,6 +333,29 @@ class $AssetsImagesHotGoodsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesLiveGen {
+  const $AssetsImagesLiveGen();
+
+  /// File path: assets/images/live/bq.png
+  AssetGenImage get bq => const AssetGenImage('assets/images/live/bq.png');
+
+  /// File path: assets/images/live/cart.png
+  AssetGenImage get cart => const AssetGenImage('assets/images/live/cart.png');
+
+  /// File path: assets/images/live/like.png
+  AssetGenImage get like => const AssetGenImage('assets/images/live/like.png');
+
+  /// File path: assets/images/live/liwu.png
+  AssetGenImage get liwu => const AssetGenImage('assets/images/live/liwu.png');
+
+  /// File path: assets/images/live/share.png
+  AssetGenImage get share =>
+      const AssetGenImage('assets/images/live/share.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [bq, cart, like, liwu, share];
 }
 
 class $AssetsImagesMemberGen {

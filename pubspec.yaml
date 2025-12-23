@@ -52,6 +52,8 @@ dependencies:
   hive_flutter: ^1.1.0
   path_provider: ^2.1.5
   overlay_popup_dialog: ^2.0.2
+  video_player: ^2.10.1
+  flutter_keyboard_visibility: ^6.0.0
 #  flutter_livepush_plugin: ^7.0.0
 
 
@@ -107,6 +109,7 @@ flutter:
     - assets/images/new_user/
     - assets/images/cart/
     - assets/images/coupon/
+    - assets/images/live/
     - assets/images/order/
     - assets/images/address/detail/
     - .env
