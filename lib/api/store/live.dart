@@ -17,4 +17,8 @@ class LiveApi {
       },
     );
   }
+
+  static Future getLiveClassList() async {
+    return await http.get('/api/live/classList');
+  }
 }

@@ -1,0 +1,85 @@
+import 'package:get/get.dart';
+import 'package:live/api/store/cart.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+
+class AllGoodsCartController extends GetxController {
+  final state = AllGoodsCartState();
+
+  void init() {
+    state.valid = [];
+    getValid();
+  }
+
+  Future<void> getValid() async {
+    state.valid.clear();
+    var validdata = await CartApi.getCartList(1, 9999);
+    //购物车
+    /// 有效列表
+
+    var valid = validdata['valid'] ?? [];
+    for (var item in valid) {
+      var cart = item['cart'];
+      state.valid.addAll(cart);
+    }
+    update();
+  }
+
+  ///一键删除
+  void deleteCartIds() async {
+    try {
+      EasyLoading.show(status: "清空中...");
+      await CartApi.delCart(ids: state.valid.map((e) => e['id']).toList());
+      await getValid();
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "清空购物车失败");
+    }
+  }
+
+  Future<void> sumCartNum(item) async {
+    try {
+      EasyLoading.show(status: "增加购物车数量中...");
+      var cartNum = item['cart_num'] + 1;
+      await CartApi.setCartNum(id: item['id'], num: cartNum);
+
+      await getCartCount();
+
+      item['cart_num'] = cartNum;
+      EasyLoading.dismiss();
+      update();
+    } catch (e) {
+      showError(e, "增加购物车数量失败");
+    }
+  }
+
+  Future<void> subCartNum(item) async {
+    try {
+      EasyLoading.show(status: "减少购物车数量中...");
+      var cartNum = item['cart_num'] - 1;
+      await CartApi.setCartNum(id: item['id'], num: cartNum);
+      await getCartCount();
+      item['cart_num'] = cartNum;
+      EasyLoading.dismiss();
+      update();
+    } catch (e) {
+      showError(e, "减少购物车数量失败");
+    }
+  }
+
+  /// 获取购物车数量
+  Future<void> getCartCount() async {
+    var data = await CartApi.getCartCount();
+    state.cartCount = data['count'] ?? 0;
+    state.sumPrice = data['sum_price'].toString();
+    state.cartListIds = data['ids'] ?? [];
+    update();
+  }
+}
+
+class AllGoodsCartState {
+  List valid = [];
+  int cartCount = 0;
+  String sumPrice = '0.00';
+  List cartListIds = [];
+}

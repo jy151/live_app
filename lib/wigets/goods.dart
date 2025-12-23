@@ -8,9 +8,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 ///商品选项
 class GoodsItem extends StatelessWidget {
-  GoodsItem({super.key, this.item = const {}, this.storeLabel = const []});
+  GoodsItem({super.key, this.item = const {}});
   var item = {};
-  var storeLabel = [];
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +62,7 @@ class GoodsItem extends StatelessWidget {
 
                 Builder(
                   builder: (context) {
-                    if (storeLabel.isEmpty) {
+                    if (item['store_label']?.isEmpty ?? true) {
                       return SizedBox.shrink();
                     }
                     return Column(
@@ -73,9 +72,9 @@ class GoodsItem extends StatelessWidget {
                           height: 20,
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
-                            itemCount: storeLabel.length,
+                            itemCount: item['store_label']?.length ?? 0,
                             itemBuilder: (context, index) {
-                              var label = storeLabel[index];
+                              var label = item['store_label'][index];
 
                               return GoodsTag(text: label['label_name'] ?? "");
                             },

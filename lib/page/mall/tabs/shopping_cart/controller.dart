@@ -3,6 +3,7 @@ import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/page/mall/tabs/shopping_cart/coupons/view.dart';
@@ -11,6 +12,7 @@ import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
 class ShoppingCartController extends GetxController {
   ShoppingCartState state = ShoppingCartState();
   final Logger _logger = Logger();
+  final AuthService authService = Get.find<AuthService>();
   void init() {
     state.refreshController.requestRefresh();
   }
@@ -34,16 +36,20 @@ class ShoppingCartController extends GetxController {
     state.promotions = invaliddata['promotions'] ?? [];
     _logger.d("购物车数据${state.valid}");
     _logger.d("失效数据${invaliddata['invalid']}");
-    update();
+    update(["goods_list", "invalid_list", "valid_list"]);
   }
 
   Future<void> onRefresh() async {
     try {
       state.page = 1;
-      state.goodsList.clear();
-      await getCartList();
+      state.goodsList = [];
+      if (authService.isLogin.value) {
+        await getCartList();
+        await getCartCompute();
+      }
+
       await getGoodsList();
-      await getCartCompute();
+
       state.refreshController.refreshCompleted();
     } catch (e) {
       state.refreshController.refreshFailed();
@@ -63,12 +69,13 @@ class ShoppingCartController extends GetxController {
       state.goodsList.addAll(data ?? []);
       if (data.length < state.limit) {
         state.refreshController.loadNoData();
-        return;
+      } else {
+        state.refreshController.loadComplete();
       }
       update();
-      state.refreshController.loadComplete();
     } catch (e) {
       state.refreshController.loadFailed();
+      update();
     }
   }
 

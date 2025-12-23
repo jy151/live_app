@@ -225,6 +225,7 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
   /// 商品列表
   Widget _buildGoodsList() {
     return GetBuilder<ShoppingCartController>(
+      key: Key("goods_list"),
       builder: (controller) {
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -241,10 +242,7 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
             ),
             itemBuilder: (BuildContext context, int index) {
               var item = controller.state.goodsList[index];
-              return GoodsItem(
-                item: item,
-                storeLabel: item['store_label'] ?? [],
-              );
+              return GoodsItem(item: item);
             },
           ),
         );
@@ -255,6 +253,7 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
   /// 失效列表
   Widget _buildInvalidList() {
     return GetBuilder<ShoppingCartController>(
+      key: Key("invalid_list"),
       builder: (controller) {
         return ListView.builder(
           padding: EdgeInsets.zero,
@@ -326,6 +325,7 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
     /// 获取商品列表
 
     return GetBuilder<ShoppingCartController>(
+      key: Key("valid_list"),
       builder: (controller) {
         return ListView.builder(
           shrinkWrap: true,
@@ -555,6 +555,4 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
   }
 
   /// 优惠券
-  
-  
 }

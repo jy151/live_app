@@ -31,8 +31,11 @@ class HomeController extends GetxController {
   ///刷新
   Future<void> onRefresh() async {
     try {
+      state.page = 1;
+      state.goodsList = [];
       await getHomeData();
       await getGoodsCategory();
+      await getGoodsList();
       refreshController.refreshCompleted();
     } catch (e) {
       refreshController.refreshFailed();
@@ -62,6 +65,9 @@ class HomeController extends GetxController {
   /// 切换商品分类
   void onChangeGoodsCategory(int index) {
     state.cid = state.goodsCategory[index]['id'];
+    state.page = 1;
+    state.goodsList = [];
+    getGoodsList();
     update();
   }
 
@@ -77,8 +83,14 @@ class HomeController extends GetxController {
     }
   }
 
-  void getGoodsLis() async {
-    GoodsApi.getGoodsList(state.page, state.limit, cid: state.cid);
+  Future<void> getGoodsList() async {
+    var data = await GoodsApi.getGoodsList(
+      state.page,
+      state.limit,
+      cid: state.cid,
+    );
+    state.goodsList.addAll(data);
+    update();
   }
 }
 
@@ -100,6 +112,8 @@ class HomeState {
 
   // 直播数据
   List live_data = [];
+
+  List goodsList = [];
 
   var page = 1;
 

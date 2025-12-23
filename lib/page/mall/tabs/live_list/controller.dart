@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 
 class LiveListController extends GetxController {
@@ -14,6 +15,7 @@ class LiveListController extends GetxController {
       state.page = 1;
       state.liveList.clear();
       await getLiveList();
+      await getLiveClassList();
       refreshController.refreshCompleted();
     } catch (e) {
       refreshController.refreshFailed();
@@ -50,10 +52,32 @@ class LiveListController extends GetxController {
     }
   }
 
+  Future<void> getLiveClassList() async {
+    try {
+      var data = await LiveApi.getLiveClassList();
+
+      state.liveClassList = data;
+      state.liveClassList.insert(0, {'id': 100, 'name': '全部'});
+      update();
+    } catch (e) {
+      showError(e, "获取直播分类失败");
+    }
+  }
+
   void changeStatus(int id) async {
     state.status = id;
     await refreshController.requestRefresh();
     update();
+  }
+
+  void changeLiveClass(int index) {
+    state.liveClassId = state.liveClassList[index]['id'];
+    refreshController.requestRefresh();
+    update();
+  }
+
+  void toLivePlay(item) {
+    Get.toNamed(AppRouters.live_play, arguments: {'id': item['id']});
   }
 }
 
@@ -64,4 +88,7 @@ class LiveListState {
 
   /// 直播状态
   int status = 100; // 100:全部直播, 101:正在直播, 102:即将开播, 103:直播回放
+
+  List liveClassList = [];
+  int liveClassId = 100;
 }

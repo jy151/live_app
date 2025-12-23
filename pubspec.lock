@@ -624,6 +624,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.1.0"
+  overlay_popup_dialog:
+    dependency: "direct main"
+    description:
+      name: overlay_popup_dialog
+      sha256: fc70338d8834735e4e673e27e38d9b40e144a88ca7919d61948324e9a97ce67c
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.0.2"
   package_config:
     dependency: transitive
     description:

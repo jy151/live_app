@@ -25,468 +25,514 @@ class HomeView extends GetView<HomeController> {
         controller: controller.refreshController,
         onRefresh: () => controller.onRefresh(),
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Stack(
+          child: GetBuilder<HomeController>(
+            builder: (controller) {
+              return Column(
                 children: [
-                  SizedBox(
-                    height: 335,
-                    width: Get.width,
-                    child: Align(
-                      alignment: Alignment.topCenter,
-                      child: SizedBox(
-                        height: 255,
+                  Stack(
+                    children: [
+                      SizedBox(
+                        height: 335,
                         width: Get.width,
-                        child: Swiper(
-                          onIndexChanged: controller.onSwiperIndexChanged,
-                          autoplay: true,
-                          itemCount: controller.state.banner.length,
-                          itemBuilder: _buildSwiperItem,
-                        ),
-                      ),
-                    ),
-                  ),
-                  //顶部搜索
-                  Positioned(
-                    top: 0,
-                    child: Container(
-                      width: Get.width,
-                      padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: SafeArea(
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsGeometry.only(top: 8),
-                              child: Row(
-                                children: [
-                                  Container(
-                                    height: 21,
-                                    width: 30,
-                                    decoration: BoxDecoration(
-                                      image: DecorationImage(
-                                        image: AssetImage(
-                                          Assets.images.home.logo.path,
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    "望驼商城",
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                      color: Colors.white,
-                                    ),
-                                  ),
-                                  SizedBox(width: 4),
-                                  Text(
-                                    "快递直发,省钱更省心",
-                                    style: TextStyle(color: Colors.white),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: 8),
-                            SearchInput(
-                              hintText: '这些地方你来过吗',
-                              backgroundColor: Colors.transparent,
-                              borderColor: Colors.black26,
-                              readOnly: true,
-                              tap: () {
-                                Get.toNamed(AppRouters.search);
-                              },
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  //轮播图指示点
-                  Positioned(
-                    bottom: 120,
-                    child: SizedBox(
-                      width: Get.width,
-                      height: 8,
-                      child: Center(
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          shrinkWrap: true,
-                          itemCount: controller.state.banner.length,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemBuilder: _buildIndicator,
-                        ),
-                      ),
-                    ),
-                  ),
-                  //轮播菜单
-                  Positioned(
-                    bottom: 0,
-                    child: Container(
-                      width: Get.width,
-                      padding: EdgeInsets.symmetric(horizontal: 16),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          vertical: 16,
-                          horizontal: 24,
-                        ),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            _buildSwiperMenuItem(
-                              label: "爆款商品",
-                              imagePath: Assets.images.home.menu1.path,
-                              onTap: () {
-                                Get.toNamed(
-                                  AppRouters.mall_goods_explosive_goods,
+                        child: Align(
+                          alignment: Alignment.topCenter,
+                          child: SizedBox(
+                            height: 255,
+                            width: Get.width,
+                            child: Builder(
+                              builder: (context) {
+                                if (controller.state.banner.isEmpty) {
+                                  return SizedBox.shrink();
+                                }
+                                return Swiper(
+                                  onIndexChanged:
+                                      controller.onSwiperIndexChanged,
+                                  autoplay: true,
+                                  itemCount: controller.state.banner.length,
+                                  itemBuilder: _buildSwiperItem,
                                 );
                               },
                             ),
-                            _buildSwiperMenuItem(
-                              label: "热门商品",
-                              imagePath: Assets.images.home.menu2.path,
-                              onTap: () {
-                                Get.toNamed(AppRouters.mall_goods_hot_goods);
-                              },
-                            ),
-                            _buildSwiperMenuItem(
-                              label: "新品商品",
-                              imagePath: Assets.images.home.menu3.path,
-                              onTap: () {
-                                Get.toNamed(AppRouters.mall_goods_new_products);
-                              },
-                            ),
-                            _buildSwiperMenuItem(
-                              label: "任务大厅",
-                              imagePath: Assets.images.home.menu4.path,
-                              onTap: () {
-                                Get.toNamed(AppRouters.mall_sale_todo);
-                              },
-                            ),
-                            _buildSwiperMenuItem(
-                              label: "积分商城",
-                              imagePath: Assets.images.home.menu5.path,
-                              onTap: () {
-                                Get.toNamed(AppRouters.mall_sale_points);
-                              },
-                            ),
-                          ],
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                ],
-              ),
-
-              SizedBox(height: 12),
-              Padding(
-                padding: EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    //----------------领卷购物
-                    AspectRatio(
-                      aspectRatio: 335 / 88,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          image: DecorationImage(
-                            image: AssetImage(
-                              Assets.images.home.flashSaleBg.path,
+                      //顶部搜索
+                      Positioned(
+                        top: 0,
+                        child: Container(
+                          width: Get.width,
+                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          child: SafeArea(
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: EdgeInsetsGeometry.only(top: 8),
+                                  child: Row(
+                                    children: [
+                                      Container(
+                                        height: 21,
+                                        width: 30,
+                                        decoration: BoxDecoration(
+                                          image: DecorationImage(
+                                            image: AssetImage(
+                                              Assets.images.home.logo.path,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      SizedBox(width: 4),
+                                      Text(
+                                        "望驼商城",
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      SizedBox(width: 4),
+                                      Text(
+                                        "快递直发,省钱更省心",
+                                        style: TextStyle(color: Colors.white),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                SearchInput(
+                                  hintText: '这些地方你来过吗',
+                                  backgroundColor: Colors.transparent,
+                                  borderColor: Colors.black26,
+                                  readOnly: true,
+                                  tap: () {
+                                    Get.toNamed(AppRouters.search);
+                                  },
+                                ),
+                              ],
                             ),
                           ),
                         ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(5.0),
-                          child: Row(
-                            children: [
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
+                      ),
+                      //轮播图指示点
+                      Positioned(
+                        bottom: 120,
+                        child: SizedBox(
+                          width: Get.width,
+                          height: 8,
+                          child: Center(
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              shrinkWrap: true,
+                              itemCount: controller.state.banner.length,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemBuilder: _buildIndicator,
+                            ),
+                          ),
+                        ),
+                      ),
+                      //轮播菜单
+                      Positioned(
+                        bottom: 0,
+                        child: Container(
+                          width: Get.width,
+                          padding: EdgeInsets.symmetric(horizontal: 16),
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              vertical: 16,
+                              horizontal: 24,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                _buildSwiperMenuItem(
+                                  label: "爆款商品",
+                                  imagePath: Assets.images.home.menu1.path,
+                                  onTap: () {
+                                    Get.toNamed(
+                                      AppRouters.mall_goods_explosive_goods,
+                                    );
+                                  },
+                                ),
+                                _buildSwiperMenuItem(
+                                  label: "热门商品",
+                                  imagePath: Assets.images.home.menu2.path,
+                                  onTap: () {
+                                    Get.toNamed(
+                                      AppRouters.mall_goods_hot_goods,
+                                    );
+                                  },
+                                ),
+                                _buildSwiperMenuItem(
+                                  label: "新品商品",
+                                  imagePath: Assets.images.home.menu3.path,
+                                  onTap: () {
+                                    Get.toNamed(
+                                      AppRouters.mall_goods_new_products,
+                                    );
+                                  },
+                                ),
+                                _buildSwiperMenuItem(
+                                  label: "任务大厅",
+                                  imagePath: Assets.images.home.menu4.path,
+                                  onTap: () {
+                                    Get.toNamed(AppRouters.mall_sale_todo);
+                                  },
+                                ),
+                                _buildSwiperMenuItem(
+                                  label: "积分商城",
+                                  imagePath: Assets.images.home.menu5.path,
+                                  onTap: () {
+                                    Get.toNamed(AppRouters.mall_sale_points);
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+
+                  SizedBox(height: 12),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    child: Column(
+                      children: [
+                        //----------------领卷购物
+                        AspectRatio(
+                          aspectRatio: 335 / 88,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(8),
+                              image: DecorationImage(
+                                image: AssetImage(
+                                  Assets.images.home.flashSaleBg.path,
+                                ),
+                              ),
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(5.0),
+                              child: Row(
                                 children: [
-                                  Text(
-                                    "先领券 再购物",
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.white,
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        "先领券 再购物",
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      Text(
+                                        "领取下单·享购物优惠",
+                                        style: TextStyle(
+                                          fontSize: 11,
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  SizedBox(width: 4),
+                                  Expanded(
+                                    child: GetBuilder<HomeController>(
+                                      builder: (context) {
+                                        return ListView.builder(
+                                          itemCount: controller
+                                              .state
+                                              .store_coupon
+                                              .length,
+                                          scrollDirection: Axis.horizontal,
+                                          padding: EdgeInsets.symmetric(
+                                            vertical: 8,
+                                          ),
+                                          itemBuilder: (context, index) =>
+                                              _buildCouponItem(index),
+                                        );
+                                      },
                                     ),
                                   ),
+                                  // Expanded(
+                                  //   child: Row(
+                                  //     // children: [
+                                  //     //   //优惠券
+                                  //     //   _buildCouponItem(
+                                  //     //     price: "￥20",
+                                  //     //     remark: "满127可用",
+                                  //     //     type: "无门槛",
+                                  //     //   ),
+                                  //     //   SizedBox(width: 8),
+                                  //     //   _buildCouponItem(
+                                  //     //     price: "￥20",
+                                  //     //     remark: "满127可用",
+                                  //     //     type: "无门槛",
+                                  //     //   ),
+                                  //     ],
+                                  //   ),
+                                  // ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        //限时秒杀
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: Colors.white,
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Container(
+                                    padding: EdgeInsets.only(left: 10),
+                                    width: 207,
+                                    height: 32,
+                                    decoration: BoxDecoration(
+                                      image: DecorationImage(
+                                        image: AssetImage(
+                                          Assets.images.home.seckillTime.path,
+                                        ),
+                                      ),
+                                    ),
+                                    child: Text.rich(
+                                      TextSpan(
+                                        text: "限时秒杀",
+                                        style: TextStyle(fontSize: 16),
+                                        children: [
+                                          TextSpan(
+                                            text: "距离结束：00:54:34",
+                                            style: TextStyle(fontSize: 12),
+                                          ),
+                                        ],
+                                      ),
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ),
+                                  Spacer(),
                                   Text(
-                                    "领取下单·享购物优惠",
+                                    "更多",
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
+                                  Icon(
+                                    Icons.keyboard_arrow_right_sharp,
+                                    color: Colors.grey,
+                                  ),
+                                ],
+                              ),
+                              // SizedBox(height: 8),
+                              // SizedBox(
+                              //   height: 111,
+                              //   child: Row(
+                              //     children: [
+                              //       _buildFlashSaleGoodsItem(),
+                              //       _buildFlashSaleGoodsItem(),
+                              //       _buildFlashSaleGoodsItem(),
+                              //       _buildFlashSaleGoodsItem(),
+                              //     ],
+                              //   ),
+                              // ),
+
+                              // // ),
+                              SizedBox(
+                                height: 120,
+                                child: ListView.builder(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount:
+                                      controller.state.flashSaleGoods.length,
+                                  itemBuilder: (context, index) => SizedBox(
+                                    height: 120,
+                                    width: 83,
+                                    child: _buildFlashSaleGoodsItem(index),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 16),
+                        //直播专场
+                        Container(
+                          padding: EdgeInsets.all(6),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [
+                                Color(0xFFFEEDD3), // 0%
+                                Color(0xFFFFFFFF), // 31%
+                              ],
+                              stops: [0.0, 0.31], // 对应 0% 和 31%
+                            ),
+                          ),
+                          child: Column(
+                            children: [
+                              Row(
+                                children: [
+                                  Text(
+                                    "直播专场",
                                     style: TextStyle(
-                                      fontSize: 11,
-                                      color: Colors.white,
+                                      fontSize: 16,
+                                      fontWeight: FontWeight.bold,
+                                      color: fromCssColor("#F35240"),
+                                    ),
+                                  ),
+                                  Spacer(),
+                                  Text(
+                                    "查看",
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
+                                  Icon(
+                                    Icons.keyboard_arrow_right_sharp,
+                                    color: Colors.grey,
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 8),
+                              // 直播专场轮播图
+                              Stack(
+                                children: [
+                                  AspectRatio(
+                                    aspectRatio: 347 / 74,
+                                    child: Builder(
+                                      builder: (context) {
+                                        if (controller
+                                            .state
+                                            .liveBanner
+                                            .isEmpty) {
+                                          return SizedBox.shrink();
+                                        }
+                                        return Swiper(
+                                          itemCount: controller
+                                              .state
+                                              .liveBanner
+                                              .length,
+                                          autoplay: true,
+                                          //指示器
+                                          onIndexChanged: (value) => controller
+                                              .onChangeLiveSwiperIndex,
+                                          itemBuilder: (context, index) =>
+                                              Container(
+                                                decoration: BoxDecoration(
+                                                  borderRadius:
+                                                      BorderRadius.circular(6),
+                                                  image: DecorationImage(
+                                                    fit: BoxFit.fill,
+                                                    image:
+                                                        CachedNetworkImageProvider(
+                                                          controller
+                                                              .state
+                                                              .liveBanner[index],
+                                                        ),
+                                                  ),
+                                                ),
+                                              ),
+                                        );
+                                      },
                                     ),
                                   ),
                                 ],
                               ),
-                              SizedBox(width: 4),
+                              SizedBox(height: 6),
+                              GetBuilder<HomeController>(
+                                builder: (controller) {
+                                  return SizedBox(
+                                    height: 160,
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      padding: EdgeInsets.zero,
+
+                                      itemCount:
+                                          controller.state.live_data.length,
+                                      itemBuilder: (context, index) =>
+                                          _buildLiveDataItem(index),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: 18),
+
+                        ///===============商品列表
+                        //商品分类
+                        SizedBox(
+                          height: 22,
+                          child: Row(
+                            children: [
                               Expanded(
                                 child: GetBuilder<HomeController>(
                                   builder: (context) {
                                     return ListView.builder(
-                                      itemCount:
-                                          controller.state.store_coupon.length,
                                       scrollDirection: Axis.horizontal,
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: 8,
-                                      ),
-                                      itemBuilder: (context, index) =>
-                                          _buildCouponItem(index),
+                                      itemCount:
+                                          controller.state.goodsCategory.length,
+                                      itemBuilder: (context, index) {
+                                        var item = controller
+                                            .state
+                                            .goodsCategory[index];
+                                        return GestureDetector(
+                                          onTap: () => controller
+                                              .onChangeGoodsCategory(index),
+                                          child: Padding(
+                                            padding: const EdgeInsets.only(
+                                              right: 16,
+                                            ),
+                                            child: CategoryItem(
+                                              select:
+                                                  item['id'] ==
+                                                  controller.state.cid,
+                                              label: item['cate_name'],
+                                            ),
+                                          ),
+                                        );
+                                      },
                                     );
                                   },
                                 ),
                               ),
-                              // Expanded(
-                              //   child: Row(
-                              //     // children: [
-                              //     //   //优惠券
-                              //     //   _buildCouponItem(
-                              //     //     price: "￥20",
-                              //     //     remark: "满127可用",
-                              //     //     type: "无门槛",
-                              //     //   ),
-                              //     //   SizedBox(width: 8),
-                              //     //   _buildCouponItem(
-                              //     //     price: "￥20",
-                              //     //     remark: "满127可用",
-                              //     //     type: "无门槛",
-                              //     //   ),
-                              //     ],
-                              //   ),
-                              // ),
+                              Image.asset(
+                                Assets.images.home.more.path,
+                                width: 20,
+                                height: 20,
+                              ),
                             ],
                           ),
                         ),
-                      ),
-                    ),
-                    SizedBox(height: 16),
-                    //限时秒杀
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: Colors.white,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              Container(
-                                padding: EdgeInsets.only(left: 10),
-                                width: 207,
-                                height: 32,
-                                decoration: BoxDecoration(
-                                  image: DecorationImage(
-                                    image: AssetImage(
-                                      Assets.images.home.seckillTime.path,
-                                    ),
-                                  ),
-                                ),
-                                child: Text.rich(
-                                  TextSpan(
-                                    text: "限时秒杀",
-                                    style: TextStyle(fontSize: 16),
-                                    children: [
-                                      TextSpan(
-                                        text: "距离结束：00:54:34",
-                                        style: TextStyle(fontSize: 12),
-                                      ),
-                                    ],
-                                  ),
-                                  style: TextStyle(color: Colors.white),
-                                ),
+                        SizedBox(height: 11),
+                        //商品列表
+                        WaterfallFlow.builder(
+                          //cacheExtent: 0.0,
+                          padding: EdgeInsets.zero,
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: controller.state.goodsList.length,
+                          gridDelegate:
+                              SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                crossAxisSpacing: 5.0,
+                                mainAxisSpacing: 5.0,
                               ),
-                              Spacer(),
-                              Text("更多", style: TextStyle(color: Colors.grey)),
-                              Icon(
-                                Icons.keyboard_arrow_right_sharp,
-                                color: Colors.grey,
-                              ),
-                            ],
-                          ),
-                          // SizedBox(height: 8),
-                          // SizedBox(
-                          //   height: 111,
-                          //   child: Row(
-                          //     children: [
-                          //       _buildFlashSaleGoodsItem(),
-                          //       _buildFlashSaleGoodsItem(),
-                          //       _buildFlashSaleGoodsItem(),
-                          //       _buildFlashSaleGoodsItem(),
-                          //     ],
-                          //   ),
-                          // ),
-
-                          // // ),
-                          SizedBox(
-                            height: 120,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: controller.state.flashSaleGoods.length,
-                              itemBuilder: (context, index) => SizedBox(
-                                height: 120,
-                                width: 83,
-                                child: _buildFlashSaleGoodsItem(index),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 16),
-                    //直播专场
-                    Container(
-                      padding: EdgeInsets.all(6),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(10),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Color(0xFFFEEDD3), // 0%
-                            Color(0xFFFFFFFF), // 31%
-                          ],
-                          stops: [0.0, 0.31], // 对应 0% 和 31%
+                          itemBuilder: (BuildContext context, int index) {
+                            var item = controller.state.goodsList[index];
+                            return GoodsItem(item: item);
+                          },
                         ),
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Text(
-                                "直播专场",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                  color: fromCssColor("#F35240"),
-                                ),
-                              ),
-                              Spacer(),
-                              Text("查看", style: TextStyle(color: Colors.grey)),
-                              Icon(
-                                Icons.keyboard_arrow_right_sharp,
-                                color: Colors.grey,
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 8),
-                          // 直播专场轮播图
-                          Stack(
-                            children: [
-                              AspectRatio(
-                                aspectRatio: 347 / 74,
-                                child: Swiper(
-                                  itemCount: controller.state.liveBanner.length,
-                                  autoplay: true,
-                                  //指示器
-                                  onIndexChanged: (value) =>
-                                      controller.onChangeLiveSwiperIndex,
-                                  itemBuilder: (context, index) => Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(6),
-                                      image: DecorationImage(
-                                        fit: BoxFit.fill,
-                                        image: CachedNetworkImageProvider(
-                                          controller.state.liveBanner[index],
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: 6),
-                          GetBuilder<HomeController>(
-                            builder: (controller) {
-                              return SizedBox(
-                                height: 160,
-                                child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  padding: EdgeInsets.zero,
-
-                                  itemCount: controller.state.live_data.length,
-                                  itemBuilder: (context, index) =>
-                                      _buildLiveDataItem(index),
-                                ),
-                              );
-                            },
-                          ),
-                        ],
-                      ),
+                      ],
                     ),
-                    SizedBox(height: 18),
-
-                    ///===============商品列表
-                    //商品分类
-                    SizedBox(
-                      height: 22,
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: GetBuilder<HomeController>(
-                              builder: (context) {
-                                return ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount:
-                                      controller.state.goodsCategory.length,
-                                  itemBuilder: (context, index) {
-                                    var item =
-                                        controller.state.goodsCategory[index];
-                                    return GestureDetector(
-                                      onTap: () => controller
-                                          .onChangeGoodsCategory(index),
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(
-                                          right: 16,
-                                        ),
-                                        child: CategoryItem(
-                                          select:
-                                              item['id'] ==
-                                              controller.state.cid,
-                                          label: item['cate_name'],
-                                        ),
-                                      ),
-                                    );
-                                  },
-                                );
-                              },
-                            ),
-                          ),
-                          Image.asset(
-                            Assets.images.home.more.path,
-                            width: 20,
-                            height: 20,
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: 11),
-                    //商品列表
-                    WaterfallFlow.builder(
-                      //cacheExtent: 0.0,
-                      padding: EdgeInsets.zero,
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: 10,
-                      gridDelegate:
-                          SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 5.0,
-                            mainAxisSpacing: 5.0,
-                          ),
-                      itemBuilder: (BuildContext context, int index) {
-                        return GoodsItem();
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ],
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),

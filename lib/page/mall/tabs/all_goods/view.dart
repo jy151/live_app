@@ -271,9 +271,12 @@ class AllGoodsView extends GetView<AllGoodsController> {
                           style: TextStyle(color: fromCssColor("#F15D39")),
                         ),
                         Spacer(),
-                        Text(
-                          "查看明细",
-                          style: TextStyle(fontSize: 12, color: Colors.grey),
+                        GestureDetector(
+                          onTap: () => controller.toCart(),
+                          child: Text(
+                            "查看明细",
+                            style: TextStyle(fontSize: 12, color: Colors.grey),
+                          ),
                         ),
                       ],
                     ),

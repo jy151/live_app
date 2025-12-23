@@ -6,15 +6,21 @@ import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/view.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 
 class AllGoodsController extends GetxController {
   AllGoodsState state = AllGoodsState();
   final Logger _logger = Logger();
   @override
   void onInit() async {
-    await getGoodsCategory();
     super.onInit();
+  }
+
+  void init() async {
+    await getGoodsCategory();
+    await getCartCount();
   }
 
   /// 获取分类
@@ -133,9 +139,19 @@ class AllGoodsController extends GetxController {
   Future<void> getCartCount() async {
     var data = await CartApi.getCartCount();
     state.cartCount = data['count'] ?? 0;
-    state.sumPrice = data['sum_price'] ?? "0.00";
+    state.sumPrice = data['sum_price'].toString();
     state.cartListIds = data['ids'] ?? [];
     update();
+  }
+
+  void toCart() {
+    showAppBottomSheet(
+      Get.context!,
+      AllGoodsCartView(),
+      initController: () {
+        Get.find<AllGoodsCartController>().init();
+      },
+    );
   }
 }
 

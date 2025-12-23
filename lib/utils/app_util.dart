@@ -43,9 +43,10 @@ String getPriceUnit(String? price, {type = 0}) {
   if (price == null || price.isEmpty) {
     price = '0.00';
   }
+  var arr = price.split('.');
   if (type == 0) {
-    return price.split('.')[0];
+    return arr[0];
   } else {
-    return price.split('.')[1];
+    return arr.length > 1 ? arr[1] : '00';
   }
 }

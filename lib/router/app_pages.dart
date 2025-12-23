@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
+import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/user/info/view.dart';
 import 'package:live/service/auth_service.dart';
@@ -20,6 +21,7 @@ import 'package:live/page/user/new_user/view.dart';
 import 'package:live/page/common/success/view.dart';
 import 'package:live/page/mall/order/pay/view.dart';
 import 'package:live/page/mall/sale/todo/view.dart';
+import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
@@ -76,6 +78,7 @@ import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
 import 'package:live/page/user/balance/withdrawal/controller.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
 import 'package:live/page/user/balance/recharge/method/controller.dart';
@@ -126,6 +129,7 @@ class AppPages {
         Get.lazyPut(() => UserController());
         Get.lazyPut(() => SkuController());
         Get.lazyPut(() => CouponsController());
+        Get.lazyPut(() => AllGoodsCartController());
       }),
     ),
 
@@ -288,6 +292,13 @@ class AppPages {
       page: () => FollowView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => FollowController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.live_follow,
+      page: () => LivePlayView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LivePlayController());
       }),
     ),
 

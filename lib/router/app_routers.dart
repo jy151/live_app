@@ -45,6 +45,9 @@ class AppRouters {
   //关注
   static final String live_follow = '/live/follow';
 
+  ///直播播放
+  static final String live_play = '/live/play';
+
   ///================ 用户模块
   //个人信息
   static final String user_info = '/user/info';
