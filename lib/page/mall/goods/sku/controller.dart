@@ -22,6 +22,7 @@ class SkuController extends GetxController {
       state.id = id;
       state.isCart = isCart;
       state.type = type;
+      state.num = 1;
       if (state.id == null || state.id == 0) {
         EasyLoading.showError('商品信息异常');
         Get.back();

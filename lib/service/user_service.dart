@@ -112,6 +112,9 @@ class User {
   @HiveField(39)
   @JsonKey(name: "addres")
   String? addres;
+  @HiveField(40)
+  @JsonKey(name: "belong_store_id")
+  int? belongStoreId;
 
   User({
     this.uid,
@@ -134,6 +137,7 @@ class User {
     this.payCount,
     this.spreadCount,
     this.addres,
+    this.belongStoreId,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);

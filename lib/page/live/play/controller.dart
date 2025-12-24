@@ -58,10 +58,10 @@ class LivePlayController extends GetxController {
     state.avatar = liveRoomDetail['anchor_img'];
     state.name = liveRoomDetail['name'];
     state.m3u8 = liveRoomDetail['m3u8'];
-    await rePlay();
 
     //监听数据
     _subscription = _channel.receiveBroadcastStream().listen((message) {
+      _logger.i("接收到消息$message");
       var messageJson = jsonDecode(message);
 
       try {
@@ -82,6 +82,8 @@ class LivePlayController extends GetxController {
         );
       });
     });
+
+    // await rePlay();
 
     update();
   }

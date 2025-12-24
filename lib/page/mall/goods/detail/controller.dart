@@ -1,8 +1,10 @@
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/reply.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -72,15 +74,25 @@ class GoodsDetailController extends GetxController {
   }
 
   void confirmBuy() async {
-    var data = await showAppBottomSheet(
+    var data = await showAppBottomSheet<Map<String, dynamic>>(
       Get.context!,
       SkuView(),
-      initController: () {
-        Get.find<SkuController>().initWith(state.id, '0', isCart: false);
+      initController: () async {
+        await Get.find<SkuController>().initWith(state.id, '0', isCart: false);
       },
     );
     // 确认订单
-    if (data != null) {}
+    if (data != null) {
+      var result = await CartApi.addCart(
+        productId: state.id.toString(),
+        cartNum: data['num'],
+        deliveryType: "1",
+        newAdd: 1,
+        uniqueId: data['sku']['unique'],
+      );
+      //进入确认页面
+      Get.toNamed(AppRouters.mall_order_confirm, arguments: result['cartId']);
+    }
   }
 }
 

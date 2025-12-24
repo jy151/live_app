@@ -150,7 +150,9 @@ class LiveMessage {
 
             override fun onConnectSuccess() {
                 if(messageListener != null){
+
                     AliVCIMEngine.instance().messageManager.removeMessageListener(messageListener);
+                    messageListener=null;
                 }
 
                 messageListener =  object : ImMessageListener {

@@ -14,8 +14,6 @@ class CartApi {
     required int num,
     String? unique,
     int? type,
-    int? deliveryType,
-    int? newAdd,
   }) async {
     return http.post(
       '/api/v2/set_cart_num',
@@ -24,8 +22,6 @@ class CartApi {
         "num": num,
         "type": type,
         "unique": unique,
-        'delivery_type': deliveryType,
-        'new': newAdd,
       },
     );
   }
@@ -59,6 +55,34 @@ class CartApi {
     return http.post(
       '/api/cart/num',
       data: {"id": id, "number": num, "type": type},
+    );
+  }
+
+  /// 添加临时购物车
+  static Future addCart({
+    required productId,
+    required cartNum,
+    required deliveryType,
+    required newAdd,
+    required uniqueId,
+    String? address,
+    String? store_id,
+    int? is_set,
+    String? key,
+  }) async {
+    return http.post(
+      '/api/cart/add',
+      data: {
+        "productId": productId,
+        "cartNum": cartNum,
+        "delivery_type": deliveryType,
+        "new": newAdd,
+        "uniqueId": uniqueId,
+        "address": address ?? '',
+        "store_id": store_id ?? '',
+        "is_set": is_set,
+        "key": key,
+      },
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:live/page/user/coupon/select/view.dart';
@@ -13,43 +14,47 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xfff8f8f8),
-      appBar: _buildAppBar(),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                //地址
-                _buildAddress(),
-                SizedBox(height: 12),
-                //配送方式
-                _buildDistributionMode(),
-                SizedBox(height: 12),
+    return GetBuilder<OrderConfirmController>(
+      builder: (controller) {
+        return Scaffold(
+          backgroundColor: Color(0xfff8f8f8),
+          appBar: _buildAppBar(),
+          body: Stack(
+            children: [
+              SingleChildScrollView(
+                child: Column(
+                  children: [
+                    //地址
+                    _buildAddress(),
+                    SizedBox(height: 12),
+                    //配送方式
+                    _buildDistributionMode(),
+                    SizedBox(height: 12),
 
-                /// 购物车列表
-                ListView.builder(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: 3,
-                  padding: EdgeInsets.zero,
-                  itemBuilder: (context, index) {
-                    return _buildGoodsItem();
-                  },
+                    /// 购物车列表
+                    ListView.builder(
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: controller.state.cartList.length,
+                      padding: EdgeInsets.zero,
+                      itemBuilder: (context, index) {
+                        return _buildGoodsItem(index);
+                      },
+                    ),
+                    //留言
+                    _buildComment(),
+                    //价格明细
+                    SizedBox(height: 12),
+                    _buildPriceDetail(context),
+                    SizedBox(height: 120),
+                  ],
                 ),
-                //留言
-                _buildComment(),
-                //价格明细
-                SizedBox(height: 12),
-                _buildPriceDetail(context),
-                SizedBox(height: 120),
-              ],
-            ),
+              ),
+              Positioned(bottom: 0, child: _buildConfirm()),
+            ],
           ),
-          Positioned(bottom: 0, child: _buildConfirm()),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -84,7 +89,8 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                   ),
                 ),
                 onPressed: () {
-                  Get.toNamed(AppRouters.mall_order_pay);
+                  controller.createOrder();
+                  // Get.toNamed(AppRouters.mall_order_pay);
                 },
                 child: Center(
                   child: Text("提交订单", style: TextStyle(color: Colors.white)),
@@ -210,9 +216,11 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
     );
   }
 
-  Widget _buildGoodsItem() {
+  Widget _buildGoodsItem(int index) {
+    var item = controller.state.cartList[index];
+    var productInfo = item['productInfo'];
     return Container(
-      height: 110,
+      height: 120,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
@@ -225,10 +233,11 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
             clipBehavior: Clip.hardEdge,
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
             child: CachedNetworkImage(
-              imageUrl: "https://picsum.photos/200/300.jpg",
+              errorWidget: (context, url, error) => Errorimage(),
+              imageUrl: item['image'] ?? '',
               fit: BoxFit.cover,
-              width: 80,
-              height: 80,
+              width: 100,
+              height: 100,
             ),
           ),
           SizedBox(width: 16),
@@ -238,11 +247,16 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
               children: [
                 SizedBox(height: 4),
                 Text(
-                  "头戴式耳机/头戴式耳机",
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  productInfo['store_name'] ?? '',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
                 SizedBox(height: 4),
-                Text("规格：黑色", style: TextStyle(color: Colors.grey)),
+                Text(
+                  "规格：${productInfo['attrInfo']['suk']}",
+                  style: TextStyle(color: Colors.grey),
+                ),
                 Spacer(),
                 Row(
                   children: [
@@ -251,28 +265,38 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                         children: [
                           TextSpan(text: "¥"),
                           TextSpan(
-                            text: "17",
+                            text:
+                                "${getPriceUnit(productInfo['attrInfo']['price'], type: 0)}",
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 20,
                             ),
                           ),
-                          TextSpan(text: ".00"),
+                          TextSpan(
+                            text:
+                                ".${getPriceUnit(productInfo['attrInfo']['price'], type: 1)}",
+                          ),
                         ],
                       ),
                       style: TextStyle(color: fromCssColor("#F15D39")),
                     ),
                     Spacer(),
-                    Image.asset(
-                      Assets.images.common.minus.path,
-                      width: 16,
-                      height: 16,
+                    Visibility(
+                      visible: item['cart_num'] > 1,
+                      child: GestureDetector(
+                        onTap: () => controller.subNum(item),
+                        child: Image.asset(
+                          Assets.images.common.minus.path,
+                          width: 16,
+                          height: 16,
+                        ),
+                      ),
                     ),
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        "1",
+                        "${item['cart_num'] ?? 1}",
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 16,
@@ -280,10 +304,13 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                       ),
                     ),
 
-                    Image.asset(
-                      Assets.images.common.add.path,
-                      width: 16,
-                      height: 16,
+                    GestureDetector(
+                      onTap: () => controller.addNum(item),
+                      child: Image.asset(
+                        Assets.images.common.add.path,
+                        width: 16,
+                        height: 16,
+                      ),
                     ),
                   ],
                 ),
@@ -313,42 +340,49 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
 
   /// 地址设置
   Widget _buildAddress() {
-    return Container(
-      color: Colors.white,
-      padding: EdgeInsets.all(12),
-      child: Row(
-        children: [
-          Image.asset(Assets.images.common.local.path, width: 24, height: 24),
-          SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        "湖南省长沙市岳麓区梅溪湖步步高鑫天气",
-                        style: TextStyle(fontWeight: FontWeight.w500),
+    return GestureDetector(
+      onTap: () => controller.showSelectAddress(),
+      child: Container(
+        color: Colors.white,
+        padding: EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Image.asset(Assets.images.common.local.path, width: 24, height: 24),
+            SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          "${controller.state.address['detail'] ?? ''}",
+                          style: TextStyle(fontWeight: FontWeight.w500),
+                        ),
                       ),
-                    ),
 
-                    Text("修改", style: TextStyle(color: Color(0xffFF6700))),
-                    ImageIcon(
-                      AssetImage(Assets.images.common.right.path),
-                      size: 18,
-                      color: Color(0xffFF6700),
-                    ),
-                  ],
-                ),
-                Text(
-                  "张三 12029282938",
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
-                ),
-              ],
+                      Text("修改", style: TextStyle(color: Color(0xffFF6700))),
+                      ImageIcon(
+                        AssetImage(Assets.images.common.right.path),
+                        size: 18,
+                        color: Color(0xffFF6700),
+                      ),
+                    ],
+                  ),
+                  Text(
+                    "${controller.state.address['province'] ?? ''} ${controller.state.address['city'] ?? ''} ${controller.state.address['district'] ?? ''} ${controller.state.address['street'] ?? ''}",
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                  Text(
+                    "${controller.state.address['real_name'] ?? ''} ${controller.state.address['phone'] ?? ''}",
+                    style: TextStyle(fontSize: 12, color: Colors.grey),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

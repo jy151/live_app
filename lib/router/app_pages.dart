@@ -64,6 +64,7 @@ import 'package:live/page/user/balance/withdrawal/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/user/address/select/controller.dart';
 import 'package:live/page/setting/store_phone/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
@@ -327,6 +328,7 @@ class AppPages {
       page: () => OrderConfirmView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderConfirmController());
+        Get.lazyPut(() => AddressSelectController());
       }),
     ),
 
