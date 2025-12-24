@@ -76,9 +76,16 @@ class $AssetsImagesGen {
 class $AssetsImagesAddressGen {
   const $AssetsImagesAddressGen();
 
+  /// File path: assets/images/address/address_empty.png
+  AssetGenImage get addressEmpty =>
+      const AssetGenImage('assets/images/address/address_empty.png');
+
   /// Directory path: assets/images/address/detail
   $AssetsImagesAddressDetailGen get detail =>
       const $AssetsImagesAddressDetailGen();
+
+  /// List of all assets
+  List<AssetGenImage> get values => [addressEmpty];
 }
 
 class $AssetsImagesAllGoodsGen {
@@ -272,6 +279,10 @@ class $AssetsImagesGoodsDetailGen {
 class $AssetsImagesHomeGen {
   const $AssetsImagesHomeGen();
 
+  /// File path: assets/images/home/empty.png
+  AssetGenImage get empty =>
+      const AssetGenImage('assets/images/home/empty.png');
+
   /// File path: assets/images/home/flashSaleBg.png
   AssetGenImage get flashSaleBg =>
       const AssetGenImage('assets/images/home/flashSaleBg.png');
@@ -312,6 +323,7 @@ class $AssetsImagesHomeGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [
+    empty,
     flashSaleBg,
     liveing,
     logo,

@@ -1,5 +1,116 @@
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/reply.dart';
+import 'package:live/api/store/goods.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
-class GoodsDetailController extends GetxController{
+class GoodsDetailController extends GetxController {
+  var state = GoodsDetailState();
+  final _logger = Logger();
+  @override
+  void onInit() async {
+    if (Get.arguments == null) {
+      EasyLoading.showError("获取商品数据失败");
+      Get.back();
+      return;
+    }
+    state.id = Get.arguments;
+    await getGoodsDetail();
+    await getReplyList();
+    super.onInit();
+  }
 
+  ///获取商品详情
+  Future<void> getGoodsDetail() async {
+    try {
+      EasyLoading.show(status: "加载商品信息...");
+      var data = await GoodsApi.getStoreDetail(state.id);
+      state.productValue = data['productValue'] ?? {};
+      state.productAttr = data['productAttr'] ?? [];
+      state.storeInfo = data['storeInfo'] ?? {};
+      state.replyCount = data['replyCount'] ?? 0;
+      state.sliderImage = data['storeInfo']['slider_image'] ?? [];
+      EasyLoading.dismiss();
+      update();
+    } catch (e) {
+      showError(e, "商品加载失败");
+    }
+  }
+
+  /// 获取评论
+  Future<void> getReplyList() async {
+    try {
+      EasyLoading.show(status: "加载评论...");
+      state.replyList =
+          await ReplyApi.getReplyList(1, 2, goodsId: state.id) ?? [];
+      EasyLoading.dismiss();
+      update();
+    } catch (e) {
+      showError(e, "评论加载失败");
+    }
+  }
+
+  void setPrice() {}
+
+  //选择图片和sku 内容
+  void selectSkuImage(dynamic key, dynamic value) {
+    //设置 SKU 价格 和原价
+    state.skuPrice = value['price'] ?? '0.00';
+    state.skuOtPrice = value['ot_price'] ?? '0.00';
+    state.skuSales = value['sales'] ?? 0;
+    state.skuImage = value['image'] ?? '';
+    state.selectType = 2;
+    update();
+  }
+
+  void changeSelectType(int i) {
+    state.selectType = i;
+    update();
+  }
+
+  void confirmBuy() async {
+    var data = await showAppBottomSheet(
+      Get.context!,
+      SkuView(),
+      initController: () {
+        Get.find<SkuController>().initWith(state.id, '0', isCart: false);
+      },
+    );
+    // 确认订单
+    if (data != null) {}
+  }
+}
+
+class GoodsDetailState {
+  late int id;
+
+  var productValue = {}; //SKU
+  var storeInfo = {}; //SKU
+  var sliderImage = []; //主轮播
+  var productAttr = []; //sku 列表
+
+  var skuImage = ""; //当前选择的 sku 图片
+  var skuPrice = "0.00"; //当前选择的 sku 价格
+  var skuOtPrice = "0.00"; //当前选择的 sku 原价
+  var skuSales = 0; //当前选择的 sku 已售
+
+  var selectType = 1; //1:主商品 2：SKU
+  var replyCount = 0; //评论数
+
+  var replyList = []; //评论列表
+
+  dynamic get firstSku {
+    var arr = [];
+    for (var item in productAttr) {
+      arr.add(item['attr_values'][0]);
+    }
+    if (arr.isEmpty) {
+      return {};
+    }
+    print("######sku 数据${arr.join(',')}");
+    return productValue[arr.join(',')];
+  }
 }

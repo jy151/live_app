@@ -144,14 +144,15 @@ class AllGoodsController extends GetxController {
     update();
   }
 
-  void toCart() {
-    showAppBottomSheet(
+  void toCart() async {
+    await showAppBottomSheet(
       Get.context!,
       AllGoodsCartView(),
       initController: () {
         Get.find<AllGoodsCartController>().init();
       },
     );
+    await getCartCount();
   }
 }
 

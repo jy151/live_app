@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/api/store/address.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class SkuController extends GetxController {
@@ -14,6 +15,8 @@ class SkuController extends GetxController {
   }
 
   /// 供非路由方式（如 BottomSheet）手动初始化使用
+  /// [id] 商品ID
+  /// [type] 0正常1秒杀2砍价3拼团
   Future<void> initWith(int id, String type, {bool isCart = false}) async {
     try {
       state.id = id;
@@ -26,6 +29,7 @@ class SkuController extends GetxController {
       }
       await EasyLoading.show(status: "加载中...");
       await getStoreInfo(state.id!, state.type!);
+      // await getAddressDefault();
       EasyLoading.dismiss();
     } catch (e) {
       showError(e, "商品信息异常");
@@ -33,8 +37,16 @@ class SkuController extends GetxController {
     }
   }
 
+  // Future<void> getAddressDefault() async {
+  //   var data = await AddressApi.getAddressDefault();
+  //   if (data.isNotEmpty) {
+  //     state.address = data ?? {};
+  //   }
+  //   update();
+  // }
+
   Future<void> getStoreInfo(int id, String type) async {
-    var data = await GoodsApi.getStoreInfo(id, type);
+    var data = await GoodsApi.getStoreSku(id, type);
     state.storeInfo = data['storeInfo'] ?? {};
     _logger.d('商品基础信息: ${state.storeInfo}');
 
@@ -55,6 +67,7 @@ class SkuController extends GetxController {
   //选择 sku
   void selectSku(int index, String attr) {
     state.selectSku[index] = attr;
+    _logger.i("当前 SKU${state.currentSku}");
     update();
   }
 
@@ -64,6 +77,7 @@ class SkuController extends GetxController {
         "sku": state.currentSku,
         'num': state.num,
         'product_id': state.id,
+        'relation_id': state.storeInfo['relation_id'], //是否有门店
       },
     );
   }
@@ -105,4 +119,6 @@ class SkuState {
     var key = selectSku.join(',');
     return productValue[key] ?? {};
   }
+
+  // var address = {};
 }

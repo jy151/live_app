@@ -14,7 +14,7 @@ class CouponsApi {
     );
   }
 
-  /// 领取优惠券
+  /// 领取优惠券  
   /// [couponId] 优惠券ID
   static Future receiveCoupons(int couponId) async {
     return await http.post('/api/coupon/receive', data: {'couponId': couponId});

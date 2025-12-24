@@ -15,178 +15,185 @@ class SkuView extends GetView<SkuController> {
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: GetBuilder<SkuController>(
-        builder: (controller) {
-          return Container(
-            padding: EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadiusGeometry.only(
-                topRight: Radius.circular(20),
-                topLeft: Radius.circular(20),
-              ),
+    return GetBuilder<SkuController>(
+      builder: (controller) {
+        return Container(
+          height: Get.height * 0.9,
+          padding: EdgeInsets.all(16),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadiusGeometry.only(
+              topRight: Radius.circular(20),
+              topLeft: Radius.circular(20),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      height: 100,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    height: 100,
+                    width: 100,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: CachedNetworkImage(
+                      errorWidget: (context, url, error) => Errorimage(),
+                      imageUrl: controller.state.currentSku['image'] ?? '',
                       width: 100,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: CachedNetworkImage(
-                        errorWidget: (context, url, error) => Errorimage(),
-                        imageUrl: controller.state.storeInfo['image'] ?? '',
-                        width: 100,
-                        height: 100,
-                        fit: BoxFit.cover,
-                      ),
+                      height: 100,
+                      fit: BoxFit.cover,
                     ),
-                    SizedBox(width: 16),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(text: "¥"),
-                              TextSpan(
-                                text: getPriceUnit(
-                                  controller.state.currentSku['price'] ?? '',
-                                  type: 0,
-                                ),
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 20,
-                                ),
+                  ),
+                  SizedBox(width: 16),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: "¥"),
+                            TextSpan(
+                              text: getPriceUnit(
+                                controller.state.currentSku['price'] ?? '',
+                                type: 0,
                               ),
-                              TextSpan(
-                                text:
-                                    ".${getPriceUnit(controller.state.currentSku['price'] ?? '', type: 1)}",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 20,
                               ),
-                            ],
-                          ),
-                          style: TextStyle(color: fromCssColor("#F15D39")),
+                            ),
+                            TextSpan(
+                              text:
+                                  ".${getPriceUnit(controller.state.currentSku['price'] ?? '', type: 1)}",
+                            ),
+                          ],
                         ),
+                        style: TextStyle(color: fromCssColor("#F15D39")),
+                      ),
 
-                        Text(
-                          "库存：${controller.state.currentSku['stock'] ?? ''} ${controller.state.storeInfo['unit_name'] ?? '件'}",
-                          style: TextStyle(color: Colors.grey),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                //规格
-                SizedBox(height: 32),
-                ListView.builder(
+                      Text(
+                        "库存：${controller.state.currentSku['stock'] ?? ''} ${controller.state.storeInfo['unit_name'] ?? '件'}",
+                        style: TextStyle(color: Colors.grey),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              //规格
+              SizedBox(height: 32),
+              Expanded(
+                child: ListView.builder(
                   padding: EdgeInsets.zero,
-                  physics: NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
+
                   itemCount: controller.state.productAttr.length,
                   itemBuilder: (context, index) => _buildProductAttr(index),
                 ),
-                // 地址选择
-                Visibility(
-                  visible: !controller.state.isCart,
-                  child: Column(
-                    children: [
-                      Text(
-                        "收货方式",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
-                        ),
-                      ),
-                      SizedBox(height: 8),
-                      Wrap(
-                        spacing: 10,
-                        runSpacing: 10,
-                        children: [
-                          _buildTagItem(label: "到店审核"),
-                          _buildTagItem(label: "邮寄"),
-                        ],
-                      ),
-                      SizedBox(height: 12),
-                      _buildAddress(),
-                    ],
-                  ),
-                ),
-                //数量
-                Row(
+              ),
+              // 地址选择
+              Visibility(
+                visible: !controller.state.isCart,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "数量",
+                      "收货方式",
                       style: TextStyle(
+                        fontWeight: FontWeight.w500,
                         fontSize: 16,
-                        fontWeight: FontWeight.w600,
                       ),
                     ),
-                    Spacer(),
-                    Visibility(
-                      visible: controller.state.num > 1,
-                      child: GestureDetector(
-                        onTap: () => controller.subNum(),
-                        child: Image.asset(
-                          Assets.images.common.minus.path,
-                          width: 16,
-                          height: 16,
+                    SizedBox(height: 8),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 10,
+                      children: [
+                        Visibility(
+                          visible:
+                              controller.state.storeInfo['relation_id'] != 0,
+                          child: _buildTagItem(label: "到店审核", select: true),
                         ),
-                      ),
-                    ),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: Text(
-                        "${controller.state.num}",
-                        style: TextStyle(
-                          fontWeight: FontWeight.w500,
-                          fontSize: 16,
+                        Visibility(
+                          visible:
+                              controller.state.storeInfo['relation_id'] == 0,
+                          child: _buildTagItem(label: "邮寄", select: true),
                         ),
-                      ),
+                      ],
                     ),
-
-                    GestureDetector(
-                      onTap: () => controller.addNum(),
+                    SizedBox(height: 12),
+                    _buildAddress(),
+                    SizedBox(height: 12),
+                  ],
+                ),
+              ),
+              //数量
+              Row(
+                children: [
+                  Text(
+                    "数量",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                  ),
+                  Spacer(),
+                  Visibility(
+                    visible: controller.state.num > 1,
+                    child: GestureDetector(
+                      onTap: () => controller.subNum(),
                       child: Image.asset(
-                        Assets.images.common.add.path,
+                        Assets.images.common.minus.path,
                         width: 16,
                         height: 16,
                       ),
                     ),
-                  ],
-                ),
-                SizedBox(height: 74),
-                SizedBox(
-                  width: Get.width,
-                  height: 54,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10), // 圆角大小
-                      ),
-                      backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                      shadowColor: WidgetStateColor.transparent,
-                    ),
-                    onPressed: () => controller.confirm(),
+                  ),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16),
                     child: Text(
-                      "确认",
-                      style: TextStyle(fontSize: 18, color: Colors.white),
+                      "${controller.state.num}",
+                      style: TextStyle(
+                        fontWeight: FontWeight.w500,
+                        fontSize: 16,
+                      ),
                     ),
                   ),
-                ),
 
-                SizedBox(height: 32),
-              ],
-            ),
-          );
-        },
-      ),
+                  GestureDetector(
+                    onTap: () => controller.addNum(),
+                    child: Image.asset(
+                      Assets.images.common.add.path,
+                      width: 16,
+                      height: 16,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: 74),
+              SizedBox(
+                width: Get.width,
+                height: 54,
+                child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10), // 圆角大小
+                    ),
+                    backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                    shadowColor: WidgetStateColor.transparent,
+                  ),
+                  onPressed: () => controller.confirm(),
+                  child: Text(
+                    "确认",
+                    style: TextStyle(fontSize: 18, color: Colors.white),
+                  ),
+                ),
+              ),
+
+              SizedBox(height: 32),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -245,10 +252,10 @@ class SkuView extends GetView<SkuController> {
             ),
           ),
           Center(
-            child: Image.asset(
-              Assets.images.common.right.path,
-              width: 24,
-              height: 24,
+            child: ImageIcon(
+              AssetImage(Assets.images.common.right.path),
+              size: 24,
+              color: Colors.grey,
             ),
           ),
         ],

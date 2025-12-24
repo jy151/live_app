@@ -36,7 +36,11 @@ class GoodsApi {
   /// 获取商品规格
   /// [id] 商品ID
   /// [type] 0正常1秒杀2砍价3拼团
-  static Future getStoreInfo(int id, String type) async {
-    return await http.get('/api/v2/get_attr/${id}/${type}');
+  static Future getStoreSku(int id, String type) async {
+    return await http.get('/api/v2/get_attr/${id}/$type');
+  }
+
+  static Future getStoreDetail(int id) async {
+    return await http.get("/api/product/store/detail/$id");
   }
 }

@@ -25,6 +25,7 @@ class HomeView extends GetView<HomeController> {
         controller: controller.refreshController,
         onRefresh: () => controller.onRefresh(),
         child: SingleChildScrollView(
+          controller: controller.scrollController,
           child: GetBuilder<HomeController>(
             builder: (controller) {
               return Column(
@@ -510,21 +511,51 @@ class HomeView extends GetView<HomeController> {
                         ),
                         SizedBox(height: 11),
                         //商品列表
-                        WaterfallFlow.builder(
-                          //cacheExtent: 0.0,
-                          padding: EdgeInsets.zero,
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemCount: controller.state.goodsList.length,
-                          gridDelegate:
-                              SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                crossAxisSpacing: 5.0,
-                                mainAxisSpacing: 5.0,
-                              ),
-                          itemBuilder: (BuildContext context, int index) {
-                            var item = controller.state.goodsList[index];
-                            return GoodsItem(item: item);
+                        GetBuilder<HomeController>(
+                          builder: (controller) {
+                            if (controller.state.goodsList.isEmpty) {
+                              return Column(
+                                children: [
+                                  Image.asset(
+                                    Assets.images.home.empty.path,
+                                    height: 200,
+                                    width: 200,
+                                  ),
+
+                                  Text(
+                                    "暂无商品",
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      color: Colors.grey,
+                                    ),
+                                  ),
+                                  SizedBox(height: 32),
+                                ],
+                              );
+                            }
+                            return WaterfallFlow.builder(
+                              //cacheExtent: 0.0,
+                              padding: EdgeInsets.zero,
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemCount: controller.state.goodsList.length,
+                              gridDelegate:
+                                  SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: 5.0,
+                                    mainAxisSpacing: 5.0,
+                                  ),
+                              itemBuilder: (BuildContext context, int index) {
+                                var item = controller.state.goodsList[index];
+                                return GoodsItem(
+                                  item: item,
+                                  onTap: () => Get.toNamed(
+                                    AppRouters.mall_goods_detail,
+                                    arguments: item['id'],
+                                  ),
+                                );
+                              },
+                            );
                           },
                         ),
                       ],

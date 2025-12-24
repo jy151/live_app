@@ -13,7 +13,9 @@ class CartApi {
     required int productId,
     required int num,
     String? unique,
-    int type = 1,
+    int? type,
+    int? deliveryType,
+    int? newAdd,
   }) async {
     return http.post(
       '/api/v2/set_cart_num',
@@ -22,6 +24,8 @@ class CartApi {
         "num": num,
         "type": type,
         "unique": unique,
+        'delivery_type': deliveryType,
+        'new': newAdd,
       },
     );
   }

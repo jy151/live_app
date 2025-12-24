@@ -1,10 +1,12 @@
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:flutter/material.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/api/store/coupons.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
+import 'package:flutter/src/widgets/scroll_controller.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class HomeController extends GetxController {
@@ -12,6 +14,8 @@ class HomeController extends GetxController {
 
   RefreshController refreshController = RefreshController(initialRefresh: true);
   final Logger _logger = Logger();
+
+  var scrollController = ScrollController();
 
   @override
   void onInit() {
@@ -63,12 +67,22 @@ class HomeController extends GetxController {
   }
 
   /// 切换商品分类
-  void onChangeGoodsCategory(int index) {
+  void onChangeGoodsCategory(int index) async {
     state.cid = state.goodsCategory[index]['id'];
     state.page = 1;
     state.goodsList = [];
-    getGoodsList();
+    await getGoodsList();
+
     update();
+    //下拉到底部
+
+    await Future.delayed(Duration(milliseconds: 500), () {
+      scrollController.animateTo(
+        scrollController.position.maxScrollExtent,
+        duration: Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    });
   }
 
   void onReceiveCoupon(int index) async {

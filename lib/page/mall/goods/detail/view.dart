@@ -4,7 +4,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/errorImage.dart';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
@@ -15,114 +18,114 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xfff8f8f8),
-      body: Stack(
-        children: [
-          SingleChildScrollView(
-            child: Column(
-              children: [
-                _buildGoodsBaseInfo(),
-                SizedBox(height: 6),
-                _buildComment(),
-                SizedBox(height: 6),
-                _buildGoodsIntroduce(),
-              ],
-            ),
-          ),
-          Positioned(
-            bottom: 0,
-            child: Container(
-              width: Get.width,
-              color: Colors.white,
-              child: SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 16,
-                  ),
-                  child: Row(
-                    children: [
-                      Column(
-                        children: [
-                          Image.asset(
-                            Assets.images.goodsDetail.customerService.path,
-                            width: 32,
-                            height: 32,
-                          ),
-                          Text("客服", style: TextStyle(fontSize: 10)),
-                        ],
+    return GetBuilder<GoodsDetailController>(
+      builder: (controller) {
+        return Scaffold(
+          backgroundColor: Color(0xfff8f8f8),
+          body: Stack(
+            children: [
+              SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildGoodsBaseInfo(),
+                    SizedBox(height: 6),
+                    _buildComment(),
+                    SizedBox(height: 6),
+                    _buildGoodsIntroduce(),
+                  ],
+                ),
+              ),
+              Positioned(
+                bottom: 0,
+                child: Container(
+                  width: Get.width,
+                  color: Colors.white,
+                  child: SafeArea(
+                    top: false,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 16,
                       ),
-                      SizedBox(width: 32),
-                      Column(
+                      child: Row(
                         children: [
-                          Image.asset(
-                            Assets.images.goodsDetail.cart.path,
-                            width: 32,
-                            height: 32,
+                          Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.goodsDetail.customerService.path,
+                                width: 32,
+                                height: 32,
+                              ),
+                              Text("客服", style: TextStyle(fontSize: 10)),
+                            ],
                           ),
-                          Text("购物车", style: TextStyle(fontSize: 10)),
-                        ],
-                      ),
-                      Spacer(),
-                      Row(
-                        children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 16,
-                              vertical: 8,
-                            ),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.only(
-                                topLeft: Radius.circular(32),
-                                bottomLeft: Radius.circular(32),
+                          SizedBox(width: 32),
+                          Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.goodsDetail.cart.path,
+                                width: 32,
+                                height: 32,
                               ),
-                              color: Color(0xffff7100),
-                            ),
-                            child: Center(
-                              child: Text(
-                                "加入购物车",
-                                style: TextStyle(color: Colors.white),
-                              ),
-                            ),
+                              Text("购物车", style: TextStyle(fontSize: 10)),
+                            ],
                           ),
-                          GestureDetector(
-                            onTap: () async {
-                              await showAppBottomSheet(context, SkuView());
-                              //进入订单确认页面
-                              Get.toNamed(AppRouters.mall_order_confirm);
-                            },
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 32,
-                                vertical: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                  topRight: Radius.circular(10),
-                                  bottomRight: Radius.circular(10),
+                          Spacer(),
+                          Row(
+                            children: [
+                              Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
                                 ),
-                                color: Color(0xffff3366),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  "立即购买",
-                                  style: TextStyle(color: Colors.white),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(32),
+                                    bottomLeft: Radius.circular(32),
+                                  ),
+                                  color: Color(0xffff7100),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    "加入购物车",
+                                    style: TextStyle(color: Colors.white),
+                                  ),
                                 ),
                               ),
-                            ),
+                              GestureDetector(
+                                onTap: () => controller.confirmBuy(),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 32,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.only(
+                                      topRight: Radius.circular(10),
+                                      bottomRight: Radius.circular(10),
+                                    ),
+                                    color: Color(0xffff3366),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      "立即购买",
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 
@@ -138,16 +141,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
         ),
-        ListView.builder(
-          padding: EdgeInsets.zero,
-          itemCount: 5,
-          shrinkWrap: true,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) => CachedNetworkImage(
-            fit: BoxFit.fitWidth,
-            imageUrl: "https://picsum.photos/400/400?random=1",
-          ),
-        ),
+        Html(data: controller.state.storeInfo['description'] ?? ""),
       ],
     );
   }
@@ -163,7 +157,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
           Row(
             children: [
               Text(
-                "评价（1202）",
+                "评价（${controller.state.replyCount}）",
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               Spacer(),
@@ -177,45 +171,64 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
           ),
           SizedBox(height: 12),
           ListView.builder(
-            itemCount: 2,
+            itemCount: controller.state.replyList.length,
             padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
-            itemBuilder: (context, index) => Column(
-              children: [
-                Row(
-                  children: [
-                    CircleAvatar(backgroundColor: Colors.grey, radius: 10),
-                    SizedBox(width: 8),
-                    Text("匿名评价", style: TextStyle(fontWeight: FontWeight.w500)),
-                  ],
-                ),
+            itemBuilder: (context, index) {
+              var item = controller.state.replyList[index];
 
-                ///评论
-                SizedBox(height: 5),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text("我是好评我是好评我是好评我是好评我是好评我是好评我是好评我是好评我是好评"),
-                    ),
-                    SizedBox(width: 5),
-                    Container(
-                      width: 78,
-                      height: 78,
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadiusDirectional.circular(5),
-                        image: DecorationImage(
-                          image: CachedNetworkImageProvider(
-                            "https://picsum.photos/300/300?random=1",
-                          ),
+              return Column(
+                children: [
+                  Row(
+                    children: [
+                      CircleAvatar(
+                        backgroundColor: Colors.grey,
+                        radius: 10,
+                        backgroundImage: CachedNetworkImageProvider(
+                          item['avatar'] ?? '',
                         ),
                       ),
-                    ),
-                  ],
-                ),
-                SizedBox(height: 5),
-              ],
-            ),
+                      SizedBox(width: 8),
+                      Text(
+                        "${item['nickname'] ?? '匿名评价'}",
+                        style: TextStyle(fontWeight: FontWeight.w500),
+                      ),
+                    ],
+                  ),
+
+                  ///评论
+                  SizedBox(height: 5),
+                  Row(
+                    children: [
+                      Expanded(child: Text("${item['comment'] ?? ''}")),
+                      SizedBox(width: 5),
+                      Builder(
+                        builder: (context) {
+                          if (item['pics'] == null ||
+                              item['pics'].length == 0) {
+                            return SizedBox.shrink();
+                          }
+                          return Container(
+                            width: 78,
+                            height: 78,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadiusDirectional.circular(5),
+                              image: DecorationImage(
+                                image: CachedNetworkImageProvider(
+                                  item['pics'][0] ?? '',
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                  SizedBox(height: 5),
+                ],
+              );
+            },
           ),
         ],
       ),
@@ -232,9 +245,32 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
             children: [
               AspectRatio(
                 aspectRatio: 1,
-                child: CachedNetworkImage(
-                  imageUrl: "https://picsum.photos/400/400?random=1",
-                  fit: BoxFit.fill,
+                child: Builder(
+                  builder: (context) {
+                    /// 如果未 2 则代表选择的是 SKU
+                    if (controller.state.selectType == 2) {
+                      return CachedNetworkImage(
+                        imageUrl: controller.state.skuImage,
+                        fit: BoxFit.fill,
+                        errorWidget: (context, url, error) => Errorimage(),
+                      );
+                    }
+                    if (controller.state.sliderImage.isEmpty) {
+                      return SizedBox.shrink();
+                    }
+                    return Swiper(
+                      autoplay: true,
+                      itemCount: controller.state.sliderImage.length,
+                      itemBuilder: (context, index) {
+                        var item = controller.state.sliderImage;
+                        return CachedNetworkImage(
+                          errorWidget: (context, url, error) => Errorimage(),
+                          imageUrl: '$item',
+                          fit: BoxFit.fill,
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
               Positioned.fill(
@@ -273,42 +309,72 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
             padding: EdgeInsets.symmetric(vertical: 8, horizontal: 22),
             child: DefaultTextStyle(
               style: TextStyle(color: Colors.white),
-              child: Column(
-                children: [
-                  Row(
+              child: Builder(
+                builder: (context) {
+                  var price = '0.00';
+                  var otPrice = '0.00';
+                  if (controller.state.selectType == 1) {
+                    price = controller.state.storeInfo['price'] ?? '0.00';
+                    otPrice = controller.state.storeInfo['ot_price'] ?? '0.00';
+                  } else {
+                    price = controller.state.skuPrice;
+                    otPrice = controller.state.skuOtPrice;
+                  }
+                  return Column(
                     children: [
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(text: "￥"),
+                      Row(
+                        children: [
+                          Text.rich(
                             TextSpan(
-                              text: "200.00",
-                              style: TextStyle(
-                                fontSize: 20,
-                                fontWeight: FontWeight.w600,
-                              ),
+                              children: [
+                                TextSpan(text: "￥"),
+                                TextSpan(
+                                  text: "$price",
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          Spacer(),
+                          Builder(
+                            builder: (context) {
+                              var sales =
+                                  controller.state.storeInfo['sales'] ?? 0;
+                              if (controller.state.selectType == 2) {
+                                sales = controller.state.skuSales;
+                              }
+                              return Text(
+                                "已售：${controller.state.skuSales}",
+                                style: TextStyle(fontSize: 12),
+                              );
+                            },
+                          ),
+                        ],
                       ),
                       Spacer(),
-                      Text("已售：10万+", style: TextStyle(fontSize: 12)),
-                    ],
-                  ),
-                  Spacer(),
-                  Row(
-                    children: [
-                      Text("¥2032"),
-                      Text("原价", style: TextStyle(fontSize: 12)),
-                      Spacer(),
-                      Image.asset(
-                        Assets.images.common.right.path,
-                        width: 14,
-                        height: 14,
+                      Row(
+                        children: [
+                          Text(
+                            "¥$otPrice",
+                            style: TextStyle(
+                              decoration: TextDecoration.lineThrough,
+                            ),
+                          ),
+                          Text("原价", style: TextStyle(fontSize: 12)),
+                          Spacer(),
+                          Image.asset(
+                            Assets.images.common.right.path,
+                            width: 14,
+                            height: 14,
+                          ),
+                        ],
                       ),
                     ],
-                  ),
-                ],
+                  );
+                },
               ),
             ),
           ),
@@ -320,14 +386,19 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
             width: Get.width,
             child: Row(
               children: [
-                Container(
-                  width: 46,
-                  height: 46,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
-                    image: DecorationImage(
-                      image: CachedNetworkImageProvider(
-                        "https://picsum.photos/400/400?random=1",
+                GestureDetector(
+                  onTap: () {
+                    controller.changeSelectType(1);
+                  },
+                  child: Container(
+                    width: 46,
+                    height: 46,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(6),
+                      image: DecorationImage(
+                        image: CachedNetworkImageProvider(
+                          controller.state.storeInfo['image'] ?? '',
+                        ),
                       ),
                     ),
                   ),
@@ -335,7 +406,10 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                 SizedBox(width: 10),
                 Column(
                   children: [
-                    Text("8款", style: TextStyle(fontSize: 12)),
+                    Text(
+                      "${controller.state.productValue.length}款",
+                      style: TextStyle(fontSize: 12),
+                    ),
                     Text("可选", style: TextStyle(fontSize: 12)),
                   ],
                 ),
@@ -343,22 +417,43 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                 Expanded(
                   child: SizedBox(
                     height: 46,
-                    child: ListView.builder(
-                      itemCount: 10,
+                    child: SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) => Container(
-                        width: 46,
-                        height: 46,
-                        margin: EdgeInsets.only(left: 10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6),
-                          image: DecorationImage(
-                            image: CachedNetworkImageProvider(
-                              "https://picsum.photos/400/400?random=1",
-                            ),
-                          ),
-                        ),
+                      child: Builder(
+                        builder: (context) {
+                          if (controller.state.productValue.isEmpty) {
+                            return SizedBox.shrink();
+                          }
+                          return Row(
+                            children: Map.from(controller.state.productValue)
+                                .entries
+                                .map((item) {
+                                  return GestureDetector(
+                                    onTap: () {
+                                      controller.selectSkuImage(
+                                        item.key,
+                                        item.value,
+                                      );
+                                    },
+                                    child: Container(
+                                      clipBehavior: Clip.hardEdge,
+                                      width: 46,
+                                      height: 46,
+                                      margin: EdgeInsets.only(left: 10),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(6),
+                                      ),
+                                      child: CachedNetworkImage(
+                                        imageUrl: item.value['image'] ?? '',
+                                        errorWidget: (context, url, error) =>
+                                            Errorimage(),
+                                      ),
+                                    ),
+                                  );
+                                })
+                                .toList(),
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -369,7 +464,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              "望驼有机全脂驼粉营养健康 有机全脂驼乳粉 选用生驼乳 有机牧场 有机奶源 官方正品",
+              controller.state.storeInfo['store_name'] ?? '',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
             ),
           ),
@@ -378,12 +473,34 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                GoodsTag(),
-                SizedBox(width: 8),
-                GoodsTag(),
-                Spacer(),
+                Expanded(
+                  child: SizedBox(
+                    height: 20,
+                    width: 200,
+                    child: Builder(
+                      builder: (context) {
+                        if (controller.state.storeInfo.isEmpty ||
+                            controller.state.storeInfo['store_label'] == null) {
+                          return SizedBox.shrink();
+                        }
+                        return ListView.builder(
+                          itemCount:
+                              controller.state.storeInfo['store_label'].length,
+                          scrollDirection: Axis.horizontal,
+                          itemBuilder: (context, index) {
+                            var item = controller
+                                .state
+                                .storeInfo['store_label'][index];
+                            return GoodsTag(text: item['label_name'] ?? '');
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ),
+
                 Text(
-                  "库存：10万+",
+                  "库存：${controller.state.storeInfo['stock'] ?? 0}",
                   style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],

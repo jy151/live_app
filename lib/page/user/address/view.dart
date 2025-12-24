@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:live/router/app_routers.dart';
-import 'package:live/wigets/checkbox.dart';
-
 import 'controller.dart';
+import 'package:get/get.dart';
+import 'package:live/wigets/view.dart';
+import 'package:flutter/material.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/checkbox.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class AddressView extends GetView<AddressController> {
   const AddressView({super.key});
@@ -13,105 +14,171 @@ class AddressView extends GetView<AddressController> {
     return Scaffold(
       backgroundColor: Color(0xfff9f9f9),
       appBar: _buildAppBar(),
-      body: Stack(
+      body: Column(
         children: [
-          ListView.builder(
-            itemCount: 20,
-            padding: EdgeInsets.only(left:  12,right: 12,bottom: 110),
-            itemBuilder: (BuildContext context, int index) => Container(
+          Expanded(
+            child: GetBuilder<AddressController>(
+              builder: (controller) {
+                if (controller.state.addressList.isEmpty) {
+                  return SmartRefresher(
+                    controller: controller.refreshController,
+                    onRefresh: controller.onRefresh,
+                    onLoading: controller.onLoading,
+                    enablePullDown: true,
+                    enablePullUp: false,
+                    child: ListView(
+                      padding: EdgeInsets.only(
+                        left: 12,
+                        right: 12,
+                        bottom: 110,
+                      ),
+                      children: [
+                        Center(
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                width: 200,
+                                height: 200,
+                                Assets.images.address.addressEmpty.path,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return SmartRefresher(
+                  controller: controller.refreshController,
+                  onRefresh: controller.onRefresh,
+                  onLoading: controller.onLoading,
+                  enablePullDown: true,
+                  enablePullUp: true,
+                  child: ListView.builder(
+                    itemCount: controller.state.addressList.length,
+                    padding: EdgeInsets.only(left: 12, right: 12, bottom: 110),
+                    itemBuilder: (BuildContext context, int index) {
+                      var item = controller.state.addressList[index];
+                      return Container(
+                        width: Get.width,
+                        padding: EdgeInsets.all(12),
+                        margin: EdgeInsets.only(bottom: 6, top: 6),
+                        decoration: BoxDecoration(color: Colors.white),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              item['detail'],
+                              style: TextStyle(fontWeight: FontWeight.w500),
+                            ),
+                            Text(
+                              "${item['province']}-${item['city']}-${item['district']}-${item['street']}",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
+                            ),
+                            SizedBox(height: 8),
+                            Text(
+                              "${item['real_name']} - ${item['phone']}",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Color(0xff333333),
+                              ),
+                            ),
+                            Divider(),
+                            Row(
+                              children: [
+                                AppCheckbox(
+                                  value: item['is_default'] == 1,
+                                  onChanged: (value) {
+                                    controller.setAddressDefault(item['id']);
+                                  },
+                                ),
+                                SizedBox(width: 5),
+                                Text("默认", style: TextStyle(fontSize: 12)),
+                                Spacer(),
+                                SizedBox(
+                                  height: 23,
+                                  width: 44,
+                                  child: OutlinedButton(
+                                    style: OutlinedButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                    ),
+                                    onPressed: () => showConfirmDialog(
+                                      context: context,
+                                      title: '确认删除',
+                                      content: '确认删除该地址吗？',
+                                      onConfirm: () {
+                                        controller.deleteAddress(item['id']);
+                                      },
+                                      onCancel: () {},
+                                    ),
+                                    child: Text(
+                                      "删除",
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                SizedBox(width: 8),
+                                SizedBox(
+                                  height: 23,
+                                  width: 44,
+                                  child: OutlinedButton(
+                                    style: OutlinedButton.styleFrom(
+                                      padding: EdgeInsets.zero,
+                                    ),
+                                    onPressed: () {
+                                      controller.toDetail(item['id']);
+                                    },
+                                    child: Text(
+                                      "修改",
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ),
+          SafeArea(
+            bottom: true,
+            child: Container(
+              margin: EdgeInsets.only(bottom: 16),
+              padding: EdgeInsets.symmetric(horizontal: 16),
               width: Get.width,
-              padding: EdgeInsets.all(12),
-              margin: EdgeInsets.only(bottom: 6, top: 6),
-              decoration: BoxDecoration(color: Colors.white),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "详细地址详细地址详细地址",
-                    style: TextStyle(fontWeight: FontWeight.w500),
+              height: 54,
+              child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(10), // 圆角大小
                   ),
-                  Text(
-                    "湖南省-长沙市-岳麓区",
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
-                  ),
-                  SizedBox(height: 8),
-                  Text(
-                    "张文-1511475630",
-                    style: TextStyle(fontSize: 12, color: Color(0xff333333)),
-                  ),
-                  Divider(),
-                  Row(
-                    children: [
-                      AppCheckbox(value: false),
-                      SizedBox(width: 5),
-                      Text("默认", style: TextStyle(fontSize: 12)),
-                      Spacer(),
-                      SizedBox(
-                        height: 23,
-                        width: 44,
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                          ),
-                          onPressed: () {},
-                          child: Text(
-                            "删除",
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      SizedBox(
-                        height: 23,
-                        width: 44,
-                        child: OutlinedButton(
-                          style: OutlinedButton.styleFrom(
-                            padding: EdgeInsets.zero,
-                          ),
-                          onPressed: () {},
-                          child: Text(
-                            "修改",
-                            style: TextStyle(
-                              color: Colors.grey,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                ],
+                  backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                  shadowColor: WidgetStateColor.transparent,
+                ),
+                onPressed: () {
+                  controller.toDetail(null);
+                },
+                child: Text(
+                  "新增收货地址",
+                  style: TextStyle(fontSize: 18, color: Colors.white),
+                ),
               ),
             ),
           ),
-          Positioned(
-            bottom: 32,
-
-            child:    Container(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-            width: Get.width,
-            height: 54,
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10), // 圆角大小
-                ),
-                backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                shadowColor: WidgetStateColor.transparent,
-              ),
-              onPressed: (){
-                Get.toNamed("${AppRouters.user_address}/detail");
-              },
-              child: Text(
-                "新增收货地址",
-                style: TextStyle(fontSize: 18, color: Colors.white),
-              ),
-            ),
-          ),)
         ],
       ),
     );

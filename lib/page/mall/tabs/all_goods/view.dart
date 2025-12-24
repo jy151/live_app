@@ -132,7 +132,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
                           children: [
                             SizedBox(height: 12),
 
-                            ///二级 分类
+                            ///三级 分类
                             Padding(
                               padding: const EdgeInsets.only(bottom: 16),
                               child: Container(
@@ -440,7 +440,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
     return Container(
       decoration: BoxDecoration(color: status?['bgColor']! as Color),
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+        padding: EdgeInsets.symmetric(horizontal: 8, vertical: 10),
         child: Center(
           child: Text(label, style: status?['textStyle']! as TextStyle),
         ),

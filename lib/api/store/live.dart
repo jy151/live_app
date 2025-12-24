@@ -18,11 +18,25 @@ class LiveApi {
     );
   }
 
+  ///获取直播分类列表
   static Future getLiveClassList() async {
     return await http.get('/api/live/classList');
   }
 
+  /// 获取直播间详情
   static Future getLiveRoomDetail(int id) async {
     return await http.get('/api/live/liveRoomDetail/$id');
+  }
+
+  /// 获取关注列表
+  static Future getMyFollowsList({
+    int page = 1,
+    int limit = 20,
+    int status = 0,
+  }) async {
+    return await http.get(
+      '/api/live/myFollowsList',
+      queryParameters: {'page': page, 'limit': limit, 'status': status},
+    );
   }
 }

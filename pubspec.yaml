@@ -54,6 +54,7 @@ dependencies:
   overlay_popup_dialog: ^2.0.2
   video_player: ^2.10.1
   flutter_keyboard_visibility: ^6.0.0
+  flutter_html: ^3.0.0
 #  flutter_livepush_plugin: ^7.0.0
 
 
@@ -112,6 +113,7 @@ flutter:
     - assets/images/live/
     - assets/images/order/
     - assets/images/address/detail/
+    - assets/images/address/
     - .env
     - .env-dev
     - .env-prod

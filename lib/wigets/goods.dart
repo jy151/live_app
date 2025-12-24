@@ -8,16 +8,16 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 ///商品选项
 class GoodsItem extends StatelessWidget {
-  GoodsItem({super.key, this.item = const {}});
+  GoodsItem({super.key, this.item = const {}, this.onTap});
   var item = {};
-
+  final VoidCallback? onTap;
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         GestureDetector(
           onTap: () {
-            Get.toNamed(AppRouters.mall_goods_detail);
+            onTap?.call();
           },
           child: Container(
             padding: EdgeInsets.all(9),
