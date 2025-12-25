@@ -83,7 +83,7 @@ class LivePlayController extends GetxController {
       });
     });
 
-    // await rePlay();
+    await rePlay();
 
     update();
   }

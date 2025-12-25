@@ -3,15 +3,19 @@ import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
+import 'package:live/api/store/coupons.dart';
 import 'package:live/api/store/address.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/page/user/address/select/view.dart';
+import 'package:live/page/user/coupon/order_coupon/view.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/page/user/address/select/controller.dart';
+import 'package:live/page/user/coupon/order_coupon/controller.dart';
 
 class OrderConfirmController extends GetxController {
   var state = OrderConfirmState();
-  var _logger = Logger();
+  final _logger = Logger();
 
   @override
   void onInit() async {
@@ -21,7 +25,6 @@ class OrderConfirmController extends GetxController {
       return;
     }
     await checkShipping();
-    await getAddressDefault();
 
     super.onInit();
   }
@@ -80,10 +83,10 @@ class OrderConfirmController extends GetxController {
           isDisplay.contains(1) ||
           isDisplay.contains('3') ||
           isDisplay.contains(3)) {
-        getAddressInfo();
+        await getAddressDefault();
       }
 
-      await orderConfirm();
+      await computedOrder();
       EasyLoading.dismiss();
     } catch (e) {
       showError(e, '获取订单信息失败');
@@ -92,14 +95,88 @@ class OrderConfirmController extends GetxController {
 
   Future<void> getList() async {
     try {} catch (e) {
-      showError(e, '获取订单列表失败');
+      showError(e, '获取门店列表');
     }
   }
 
-  Future<void> getAddressInfo() async {
-    try {} catch (e) {
-      showError(e, '获取地址信息失败');
+  /// 获取订单优惠券
+  Future<void> showCoupons() async {
+    final data = await showAppBottomSheet<dynamic>(
+      Get.context!,
+      OrderCouponView(),
+      initController: () async {
+        await Get.find<OrderCouponController>().init(state.couponId, () {
+          return state.couponList;
+        });
+      },
+    );
+    if (data != null) {
+      state.couponTitle = data['coupon_title'];
+      var couponId = data['id'].toString();
+      state.couponId = couponId == state.couponId ? '0' : couponId;
+      await computedOrder();
     }
+
+    update();
+  }
+
+  ///加载优惠券列表
+  Future<void> getOrderCoupons() async {
+    state.couponList =
+        await CouponsApi.getOrderCoupons(state.totalPrice.toString(), {
+          "cartId": state.cartId!,
+          "new": 1,
+          "shipping_type": state.shippingType + 1,
+          'store_id': state.storeId,
+        });
+    var isHas = state.couponList.any(
+      (element) => element['id'].toString() == state.couponId,
+    );
+    if (isHas) {
+      return;
+    } else {
+      state.couponId = '0';
+    }
+  }
+
+  ///计算订单
+  Future<void> computedOrder() async {
+    await orderConfirm();
+    //获取优惠券列表
+    var data = await OrderApi.computedOrder(state.orderKey, {
+      "shipping_type": state.shippingType + 1,
+      'payType': "weixin",
+      'useIntegral': state.useIntegral ? 1 : 0,
+      'addressId': state.addressId,
+      'couponId': state.couponId,
+    });
+
+    // 设置总价
+    state.totalPrice = data['result']['pay_price'] ?? 0;
+    // 设置总积分
+    state.totalIntegral = data['result']['pay_integral'] ?? 0;
+    // 设置积分抵扣价格
+    state.integral_price = data['result']['deduction_price'] ?? 0;
+    // 设置优惠券价格
+    state.coupon_price = data['result']['coupon_price'] ?? 0;
+    // 设置促销详情
+    state.promotions_detail = data['result']['promotions_detail'];
+    // 设置积分：如果使用积分则用剩余积分，否则用用户积分
+    final userService = Get.find<UserService>();
+    state.integral = state.useIntegral
+        ? (data['result']['SurplusIntegral'] ??
+              userService.user.value.integral ??
+              0)
+        : (userService.user.value.integral ?? 0);
+
+    // 更新 priceGroup 的邮费：shippingType == 0 (快递配送) 时邮费为 0，否则为 pay_postage
+    state.priceGroup['storePostage'] = state.shippingType == 0
+        ? 0
+        : data['result']['pay_postage'] ?? 0;
+    state.priceGroup['storePostageDiscount'] =
+        data['result']['storePostageDiscount'] ?? 0;
+    await getOrderCoupons();
+    update();
   }
 
   Future<void> orderConfirm() async {
@@ -110,11 +187,12 @@ class OrderConfirmController extends GetxController {
         addressId: state.addressId,
         shippingType: state.shippingType,
         storeId: state.storeId,
-        couponId: '0',
+        couponId: state.couponId,
         luckRecordId: '',
       );
       state.cartList = data['cartInfo'] ?? [];
       state.orderKey = data['orderKey'] ?? '';
+      state.priceGroup = data['priceGroup'] ?? {};
       update();
     } catch (e) {
       showError(e, '确认订单失败');
@@ -132,7 +210,7 @@ class OrderConfirmController extends GetxController {
       uniqueId: item['product_attr_unique'],
       is_set: 1,
     );
-    await orderConfirm();
+    await computedOrder();
   }
 
   void addNum(var item) async {
@@ -146,7 +224,7 @@ class OrderConfirmController extends GetxController {
       uniqueId: item['product_attr_unique'],
       is_set: 1,
     );
-    await orderConfirm();
+    await computedOrder();
   }
 
   void showSelectAddress() async {
@@ -160,7 +238,7 @@ class OrderConfirmController extends GetxController {
     if (data != null) {
       state.addressId = data['id'];
       state.address = data;
-      await orderConfirm();
+      await computedOrder();
       update();
     }
   }
@@ -171,7 +249,7 @@ class OrderConfirmController extends GetxController {
     if (data.isNotEmpty) {
       state.address = data ?? {};
       state.addressId = data['id'];
-      await orderConfirm();
+      await computedOrder();
     }
     update();
   }
@@ -187,16 +265,16 @@ class OrderConfirmController extends GetxController {
         "formId": "",
         "couponId": state.couponId,
         "payType": "weixin",
-        "useIntegral": false,
+        "useIntegral": state.useIntegral,
         "bargainId": 0,
         "combinationId": 0,
         "discountId": 0,
         "pinkId": 0,
         "seckill_id": 0,
-        "mark": "",
+        "mark": state.remark,
         "store_id": state.storeId,
         "from": "weixinh5",
-        "shipping_type": state.shippingType,
+        "shipping_type": state.shippingType + 1,
         "new": 1,
         "invoice_id": "",
         "quitUrl": "",
@@ -218,13 +296,30 @@ class OrderConfirmController extends GetxController {
 class OrderConfirmState {
   String? cartId;
   var type = [];
+  //门店 id
   int storeId = 0;
   int addressId = 0;
   String deliveryType = '1'; // 配送方式
   int shippingType = 1; // 购物方式
+  //可用配送方式
   var isDisplay = []; //
   var couponId = '0';
+  var couponList = [];
+  var couponTitle = '';
   var cartList = [];
   var address = {};
+  var priceGroup = {};
   var orderKey = "";
+  var useIntegral = false;
+
+  //留言
+  var remark = "";
+
+  // 订单价格相关
+  var totalPrice = 0; // 总价
+  var totalIntegral = 0; // 总积分
+  var integral_price = 0; // 积分抵扣价格
+  var coupon_price = 0; // 优惠券价格
+  var promotions_detail = []; // 促销详情
+  var integral = 0; // 积分
 }

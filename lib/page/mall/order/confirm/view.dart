@@ -8,6 +8,7 @@ import 'package:from_css_color/from_css_color.dart';
 import 'package:live/page/user/coupon/select/view.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class OrderConfirmView extends GetView<OrderConfirmController> {
   const OrderConfirmView({super.key});
@@ -16,38 +17,40 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
   Widget build(BuildContext context) {
     return GetBuilder<OrderConfirmController>(
       builder: (controller) {
-        return Scaffold(
-          backgroundColor: Color(0xfff8f8f8),
-          appBar: _buildAppBar(),
-          body: Stack(
+        return KeyboardDismissOnTap(
+          child: Stack(
             children: [
-              SingleChildScrollView(
-                child: Column(
-                  children: [
-                    //地址
-                    _buildAddress(),
-                    SizedBox(height: 12),
-                    //配送方式
-                    _buildDistributionMode(),
-                    SizedBox(height: 12),
+              Scaffold(
+                backgroundColor: Color(0xfff8f8f8),
+                appBar: _buildAppBar(),
+                body: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      //地址
+                      _buildAddress(),
+                      SizedBox(height: 12),
+                      //配送方式
+                      _buildDistributionMode(),
+                      SizedBox(height: 12),
 
-                    /// 购物车列表
-                    ListView.builder(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: controller.state.cartList.length,
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) {
-                        return _buildGoodsItem(index);
-                      },
-                    ),
-                    //留言
-                    _buildComment(),
-                    //价格明细
-                    SizedBox(height: 12),
-                    _buildPriceDetail(context),
-                    SizedBox(height: 120),
-                  ],
+                      /// 购物车列表
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: controller.state.cartList.length,
+                        padding: EdgeInsets.zero,
+                        itemBuilder: (context, index) {
+                          return _buildGoodsItem(index);
+                        },
+                      ),
+                      //留言
+                      _buildComment(),
+                      //价格明细
+                      SizedBox(height: 12),
+                      _buildPriceDetail(context),
+                      SizedBox(height: 120),
+                    ],
+                  ),
                 ),
               ),
               Positioned(bottom: 0, child: _buildConfirm()),
@@ -68,7 +71,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
         child: Row(
           children: [
             Text(
-              "￥300.00",
+              "￥${controller.state.totalPrice}",
               style: TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w500,
@@ -122,10 +125,15 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                 Text("优惠劵"),
                 Spacer(),
                 GestureDetector(
-                  onTap: () {
-                    showAppBottomSheet(context, CouponSelectView());
-                  },
-                  child: Text("请选择", style: TextStyle(color: Colors.grey)),
+                  onTap: () => controller.showCoupons(),
+                  child: Builder(
+                    builder: (context) {
+                      if (controller.state.couponId != '0') {
+                        return Text(controller.state.couponTitle);
+                      }
+                      return Text("请选择", style: TextStyle(color: Colors.grey));
+                    },
+                  ),
                 ),
                 ImageIcon(
                   AssetImage(Assets.images.common.right.path),
@@ -143,25 +151,31 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                 Spacer(),
                 Text("￥", style: TextStyle(fontSize: 16)),
                 Text(
-                  "300.00",
+                  "${controller.state.priceGroup['sumPrice']}",
                   style: TextStyle(fontSize: 24, fontWeight: FontWeight.w500),
                 ),
               ],
             ),
           ),
-          Padding(
-            padding: EdgeInsetsGeometry.symmetric(vertical: 10),
-            child: Row(
-              children: [
-                Text("配送费"),
-                Spacer(),
-                Text(
-                  "￥300.00",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                ),
-              ],
+          if ((double.tryParse(
+                    controller.state.priceGroup['storePostage']?.toString() ??
+                        '0',
+                  ) ??
+                  0) >
+              0)
+            Padding(
+              padding: EdgeInsets.symmetric(vertical: 10),
+              child: Row(
+                children: [
+                  Text("配送运费"),
+                  Spacer(),
+                  Text(
+                    "￥${((double.tryParse(controller.state.priceGroup['storePostage']?.toString() ?? '0') ?? 0) + (double.tryParse(controller.state.priceGroup['storePostageDiscount']?.toString() ?? '0') ?? 0)).toStringAsFixed(2)}",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  ),
+                ],
+              ),
             ),
-          ),
           Padding(
             padding: EdgeInsetsGeometry.symmetric(vertical: 10),
             child: Row(
@@ -169,7 +183,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                 Text("优惠劵抵扣"),
                 Spacer(),
                 Text(
-                  "￥300.00",
+                  "￥-${controller.state.coupon_price}",
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
@@ -202,6 +216,9 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
               border: Border.all(color: Color(0xffF1F1F1)),
             ),
             child: TextField(
+              onChanged: (value) {
+                controller.state.remark = value;
+              },
               maxLines: 10,
               decoration: InputDecoration(
                 isCollapsed: false,
@@ -220,7 +237,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
     var item = controller.state.cartList[index];
     var productInfo = item['productInfo'];
     return Container(
-      height: 120,
+      height: 140,
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
@@ -236,8 +253,8 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
               errorWidget: (context, url, error) => Errorimage(),
               imageUrl: item['image'] ?? '',
               fit: BoxFit.cover,
-              width: 100,
-              height: 100,
+              width: 120,
+              height: 120,
             ),
           ),
           SizedBox(width: 16),
@@ -265,8 +282,10 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                         children: [
                           TextSpan(text: "¥"),
                           TextSpan(
-                            text:
-                                "${getPriceUnit(productInfo['attrInfo']['price'], type: 0)}",
+                            text: getPriceUnit(
+                              productInfo['attrInfo']['price'],
+                              type: 0,
+                            ),
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 20,

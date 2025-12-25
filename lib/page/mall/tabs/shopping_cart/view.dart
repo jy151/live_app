@@ -242,7 +242,12 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
             ),
             itemBuilder: (BuildContext context, int index) {
               var item = controller.state.goodsList[index];
-              return GoodsItem(item: item);
+              return GoodsItem(
+                item: item,
+                toCartCallBack: (data) {
+                  controller.state.refreshController.requestRefresh();
+                },
+              );
             },
           ),
         );

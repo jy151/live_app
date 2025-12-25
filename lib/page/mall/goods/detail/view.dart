@@ -20,11 +20,11 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
   Widget build(BuildContext context) {
     return GetBuilder<GoodsDetailController>(
       builder: (controller) {
-        return Scaffold(
-          backgroundColor: Color(0xfff8f8f8),
-          body: Stack(
-            children: [
-              SingleChildScrollView(
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: Color(0xfff8f8f8),
+              body: SingleChildScrollView(
                 child: Column(
                   children: [
                     _buildGoodsBaseInfo(),
@@ -35,95 +35,95 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                   ],
                 ),
               ),
-              Positioned(
-                bottom: 0,
-                child: Container(
-                  width: Get.width,
-                  color: Colors.white,
-                  child: SafeArea(
-                    top: false,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 16,
-                      ),
-                      child: Row(
-                        children: [
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.goodsDetail.customerService.path,
-                                width: 32,
-                                height: 32,
+            ),
+            Positioned(
+              bottom: 0,
+              child: Container(
+                width: Get.width,
+                color: Colors.white,
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 16,
+                    ),
+                    child: Row(
+                      children: [
+                        Column(
+                          children: [
+                            Image.asset(
+                              Assets.images.goodsDetail.customerService.path,
+                              width: 32,
+                              height: 32,
+                            ),
+                            Text("客服", style: TextStyle(fontSize: 10)),
+                          ],
+                        ),
+                        SizedBox(width: 32),
+                        Column(
+                          children: [
+                            Image.asset(
+                              Assets.images.goodsDetail.cart.path,
+                              width: 32,
+                              height: 32,
+                            ),
+                            Text("购物车", style: TextStyle(fontSize: 10)),
+                          ],
+                        ),
+                        Spacer(),
+                        Row(
+                          children: [
+                            Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 16,
+                                vertical: 8,
                               ),
-                              Text("客服", style: TextStyle(fontSize: 10)),
-                            ],
-                          ),
-                          SizedBox(width: 32),
-                          Column(
-                            children: [
-                              Image.asset(
-                                Assets.images.goodsDetail.cart.path,
-                                width: 32,
-                                height: 32,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(32),
+                                  bottomLeft: Radius.circular(32),
+                                ),
+                                color: Color(0xffff7100),
                               ),
-                              Text("购物车", style: TextStyle(fontSize: 10)),
-                            ],
-                          ),
-                          Spacer(),
-                          Row(
-                            children: [
-                              Container(
+                              child: Center(
+                                child: Text(
+                                  "加入购物车",
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => controller.confirmBuy(),
+                              child: Container(
                                 padding: EdgeInsets.symmetric(
-                                  horizontal: 16,
+                                  horizontal: 32,
                                   vertical: 8,
                                 ),
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(32),
-                                    bottomLeft: Radius.circular(32),
+                                    topRight: Radius.circular(10),
+                                    bottomRight: Radius.circular(10),
                                   ),
-                                  color: Color(0xffff7100),
+                                  color: Color(0xffff3366),
                                 ),
                                 child: Center(
                                   child: Text(
-                                    "加入购物车",
+                                    "立即购买",
                                     style: TextStyle(color: Colors.white),
                                   ),
                                 ),
                               ),
-                              GestureDetector(
-                                onTap: () => controller.confirmBuy(),
-                                child: Container(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: 32,
-                                    vertical: 8,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.only(
-                                      topRight: Radius.circular(10),
-                                      bottomRight: Radius.circular(10),
-                                    ),
-                                    color: Color(0xffff3366),
-                                  ),
-                                  child: Center(
-                                    child: Text(
-                                      "立即购买",
-                                      style: TextStyle(color: Colors.white),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );

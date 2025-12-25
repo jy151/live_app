@@ -16,6 +16,7 @@ class CouponsController extends GetxController {
   Future<void> init() async {
     state.page = 1;
     state.coupons = [];
+    update();
 
     await getCoupons();
   }

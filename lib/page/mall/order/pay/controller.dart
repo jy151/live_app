@@ -59,10 +59,37 @@ class PayController extends GetxController {
     });
   }
 
+  void setPayFun(String payFun) {
+    state.payFun = payFun;
+    update();
+  }
+
   @override
   void onClose() {
     timer?.cancel();
     super.onClose();
+  }
+
+  void pay() async {
+    if (state.payFun == 'yue') {
+      try {
+        EasyLoading.show(status: '余额支付中...');
+        await OrderApi.payOrder({
+          "uni": state.order_id,
+          "paytype": state.payFun,
+          "from": "weixinh5",
+          "quitUrl": "",
+        });
+        EasyLoading.dismiss();
+        Get.toNamed("${Get.currentRoute}/status");
+      } catch (e) {
+        showError(e, '余额支付失败');
+      }
+    } else if (state.payFun == 'wexin') {
+      EasyLoading.showInfo("暂未开发微信支付");
+    } else if (state.payFun == 'alipay') {
+      EasyLoading.showInfo("暂未开发支付宝支付");
+    }
   }
 }
 
@@ -72,4 +99,7 @@ class PayState {
   var invalid_time = 1766580010; //到期时间
   var pay_price = '0.00'; //支付金额
   var time = ['00', '00', '00']; //倒计时
+
+  //支付方式
+  var payFun = 'yue'; //yue 余额支付 alipay支付宝  weixin微信支付
 }

@@ -61,7 +61,7 @@ class CouponSelectView extends GetView<CouponSelectController> {
                 ),
                 onPressed: () {},
                 child: Text(
-                  "新增收货地址",
+                  "优惠券列表",
                   style: TextStyle(fontSize: 18, color: Colors.white),
                 ),
               ),

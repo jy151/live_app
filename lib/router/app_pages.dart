@@ -79,6 +79,7 @@ import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
 import 'package:live/page/user/balance/withdrawal/controller.dart';
+import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
@@ -329,6 +330,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderConfirmController());
         Get.lazyPut(() => AddressSelectController());
+        Get.lazyPut(() => OrderCouponController());
       }),
     ),
 

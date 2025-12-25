@@ -50,4 +50,13 @@ class OrderApi {
   static Future cashierOrder(String key) async {
     return http.get('/api/order/cashier/$key/order');
   }
+
+  //计算订单价格
+  static Future computedOrder(String key, Map<String, dynamic> data) async {
+    return http.post('/api/order/computed/${key}', data: data);
+  }
+
+  static Future payOrder(Map<String, String> data) {
+    return http.post('/api/order/pay', data: data);
+  }
 }

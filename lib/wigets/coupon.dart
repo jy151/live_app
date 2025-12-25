@@ -44,7 +44,8 @@ class CouponItem extends StatelessWidget {
                     ),
                     Builder(
                       builder: (context) {
-                        if (coupon["use_min_price"] > 0) {
+                        if (coupon["use_min_price"] != null &&
+                            coupon["use_min_price"] > 0) {
                           return Text(
                             "满${coupon["use_min_price"]}可用",
                             style: TextStyle(fontSize: 16),

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/checkbox.dart';
+import 'package:live/service/user_service.dart';
 import 'package:flutter/src/widgets/framework.dart';
 
 class PayView extends GetView<PayController> {
@@ -48,12 +49,21 @@ class PayView extends GetView<PayController> {
                           iconPath: Assets.images.balance.wechat.path,
                           title: "微信支付",
                           remark: "使用微信快捷支付",
+                          select: controller.state.payFun == 'wexin',
+                          tap: () => controller.setPayFun('wexin'),
                         ),
                         Divider(),
-                        _buildMethodItem(
-                          iconPath: Assets.images.balance.wallet.path,
-                          title: "余额支付",
-                          remark: "可用余额¥200",
+                        Builder(
+                          builder: (context) {
+                            var userService = Get.find<UserService>();
+                            return _buildMethodItem(
+                              iconPath: Assets.images.balance.wallet.path,
+                              title: "余额支付",
+                              remark: "可用余额¥${userService.user.value.nowMoney}",
+                              select: controller.state.payFun == 'yue',
+                              tap: () => controller.setPayFun('yue'),
+                            );
+                          },
                         ),
                       ],
                     ),
@@ -74,7 +84,8 @@ class PayView extends GetView<PayController> {
                       shadowColor: WidgetStateColor.transparent,
                     ),
                     onPressed: () {
-                      Get.toNamed("${Get.currentRoute}/status");
+                      // Get.toNamed("${Get.currentRoute}/status");
+                      controller.pay();
                     },
                     child: Text(
                       "确认付款",
@@ -95,25 +106,37 @@ class PayView extends GetView<PayController> {
     required String iconPath,
     required String title,
     required String remark,
+    required Function tap,
+    bool select = false,
   }) {
-    return Row(
-      children: [
-        Image.asset(iconPath, height: 48, width: 48),
-        SizedBox(width: 16),
-
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+    return GestureDetector(
+      onTap: () => tap(),
+      child: Container(
+        color: Colors.transparent,
+        child: Row(
           children: [
-            Text(
-              title,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            Image.asset(iconPath, height: 48, width: 48),
+            SizedBox(width: 16),
+
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                ),
+                Text(
+                  remark,
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ],
             ),
-            Text(remark, style: TextStyle(fontSize: 12, color: Colors.grey)),
+            Spacer(),
+            AppCheckbox(value: select, onChanged: (value) => {tap()}),
+            SizedBox(width: 16),
           ],
         ),
-        Spacer(),
-        AppCheckbox(value: true),
-      ],
+      ),
     );
   }
 

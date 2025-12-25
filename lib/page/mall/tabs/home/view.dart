@@ -547,13 +547,7 @@ class HomeView extends GetView<HomeController> {
                                   ),
                               itemBuilder: (BuildContext context, int index) {
                                 var item = controller.state.goodsList[index];
-                                return GoodsItem(
-                                  item: item,
-                                  onTap: () => Get.toNamed(
-                                    AppRouters.mall_goods_detail,
-                                    arguments: item['id'],
-                                  ),
-                                );
+                                return GoodsItem(item: item);
                               },
                             );
                           },

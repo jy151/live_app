@@ -124,6 +124,7 @@ class AllGoodsController extends GetxController {
         await CartApi.setCartNumV2(
           productId: productId,
           num: num,
+          type: 1,
           unique: unique,
         );
       }

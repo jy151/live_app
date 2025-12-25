@@ -1,22 +1,29 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/api/store/cart.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:from_css_color/from_css_color.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 ///商品选项
 class GoodsItem extends StatelessWidget {
-  GoodsItem({super.key, this.item = const {}, this.onTap});
+  GoodsItem({super.key, this.item = const {}, this.onTap, this.toCartCallBack});
   var item = {};
   final VoidCallback? onTap;
+  final Function(dynamic)? toCartCallBack;
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
         GestureDetector(
           onTap: () {
+            Get.toNamed(AppRouters.mall_goods_detail, arguments: item['id']);
             onTap?.call();
           },
           child: Container(
@@ -107,14 +114,48 @@ class GoodsItem extends StatelessWidget {
         Positioned(
           bottom: 8,
           right: 9,
-          child: Image.asset(
-            Assets.images.common.car.path,
-            width: 28,
-            height: 28,
+          child: GestureDetector(
+            onTap: () async {
+              _toCart();
+            },
+            child: Image.asset(
+              Assets.images.common.car.path,
+              width: 28,
+              height: 28,
+            ),
           ),
         ),
       ],
     );
+  }
+
+  void _toCart() async {
+    try {
+      var data = await showAppBottomSheet(
+        Get.context!,
+        SkuView(),
+        initController: () {
+          Get.find<SkuController>().initWith(item['id'], '0', isCart: true);
+        },
+      );
+      EasyLoading.show(status: "添加购物车中...");
+      if (data != null && (data as Map)['sku'] != null) {
+        var sku = data['sku'];
+        var productId = data['product_id'];
+        var unique = sku['unique'];
+        var num = data['num'] ?? 1;
+        await CartApi.setCartNumV2(
+          productId: productId,
+          num: num,
+          unique: unique,
+          type: 1,
+        );
+      }
+      EasyLoading.dismiss();
+      toCartCallBack?.call(data);
+    } catch (e) {
+      showError(e, "添加购物车失败");
+    }
   }
 }
 
