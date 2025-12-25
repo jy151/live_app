@@ -21,6 +21,8 @@ class AppRouters {
   static final String mall_order_pay = '/mall/order/pay';
   // 订单历史
   static final String mall_order_history = '/mall/order/history';
+  //订单详情
+  static final String mall_order_detail = '/mall/order/detail';
   //搜索页面
   static final String search = '/search';
 

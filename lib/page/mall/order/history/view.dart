@@ -2,10 +2,12 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/search_input.dart';
 import 'package:live/wigets/category_list.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 
 class OrderHistoryView extends GetView<OrderHistoryController> {
   const OrderHistoryView({super.key});
@@ -41,7 +43,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
 
               itemCount: 10,
               itemBuilder: (context, index) {
-                return _buildGoodsItem();
+                return _buildOrderItem();
               },
             ),
           ),
@@ -50,119 +52,122 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
     );
   }
 
-  Widget _buildGoodsItem() {
-    return Container(
-      width: Get.width,
-      margin: EdgeInsets.only(bottom: 12),
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text("订单号：28292929292781"),
-              Text(
-                "待发货",
-                style: TextStyle(
-                  color: Color(0xffFF6700),
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 8),
-          Row(
-            children: [
-              Container(
-                height: 68,
-                width: 68,
-                decoration: BoxDecoration(
-                  color: Colors.red,
-                  borderRadius: BorderRadius.circular(6),
-                  image: DecorationImage(
-                    image: CachedNetworkImageProvider(
-                      "https://picsum.photos/300/400?random=2",
-                    ),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-              ),
-              SizedBox(width: 8),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "望驼有机全脂驼粉驼有机全脂驼粉驼有机全脂驼粉",
-                      style: TextStyle(fontWeight: FontWeight.w500),
-                    ),
-                    Text(
-                      "共1件",
-                      style: TextStyle(color: Colors.grey, fontSize: 12),
-                    ),
-                    Row(
-                      children: [
-                        DefaultTextStyle(
-                          style: TextStyle(color: Colors.grey, fontSize: 12),
-                          child: Row(children: [Text("颜色："), Text("红色")]),
-                        ),
-                        Spacer(),
-                        Text.rich(
-                          TextSpan(
-                            children: [
-                              TextSpan(text: "¥"),
-                              TextSpan(
-                                text: "17",
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  fontSize: 18,
-                                ),
-                              ),
-                              TextSpan(text: ".00"),
-                            ],
-                          ),
-                          style: TextStyle(color: fromCssColor("#F15D39")),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 8),
-          //发货状态
-          Container(
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            width: Get.width,
-            decoration: BoxDecoration(
-              color: Color(0xfff5f5f5),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(
+  Widget _buildOrderItem() {
+    return GestureDetector(
+      onTap: ()=>Get.toNamed(AppRouters.mall_order_detail),
+      child: Container(
+        width: Get.width,
+        margin: EdgeInsets.only(bottom: 12),
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+      
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
+                Text("订单号：28292929292781"),
                 Text(
-                  "待发货 : ",
-                  style: TextStyle(color: fromCssColor("#999999")),
-                ),
-
-                Text("查看物流"),
-                Spacer(),
-                ImageIcon(
-                  Assets.images.common.right.provider(),
-                  size: 16,
-                  color: fromCssColor("#999999"),
+                  "待发货",
+                  style: TextStyle(
+                    color: Color(0xffFF6700),
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
+            SizedBox(height: 8),
+            Row(
+              children: [
+                Container(
+                  height: 68,
+                  width: 68,
+                  decoration: BoxDecoration(
+                    color: Colors.red,
+                    borderRadius: BorderRadius.circular(6),
+                    image: DecorationImage(
+                      image: CachedNetworkImageProvider(
+                        "https://picsum.photos/300/400?random=2",
+                      ),
+                      fit: BoxFit.cover,
+                    ),
+                  ),
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "望驼有机全脂驼粉驼有机全脂驼粉驼有机全脂驼粉",
+                        style: TextStyle(fontWeight: FontWeight.w500),
+                      ),
+                      Text(
+                        "共1件",
+                        style: TextStyle(color: Colors.grey, fontSize: 12),
+                      ),
+                      Row(
+                        children: [
+                          DefaultTextStyle(
+                            style: TextStyle(color: Colors.grey, fontSize: 12),
+                            child: Row(children: [Text("颜色："), Text("红色")]),
+                          ),
+                          Spacer(),
+                          Text.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(text: "¥"),
+                                TextSpan(
+                                  text: "17",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                TextSpan(text: ".00"),
+                              ],
+                            ),
+                            style: TextStyle(color: fromCssColor("#F15D39")),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: 8),
+            //发货状态
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+              width: Get.width,
+              decoration: BoxDecoration(
+                color: Color(0xfff5f5f5),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Row(
+                children: [
+                  Text(
+                    "待发货 : ",
+                    style: TextStyle(color: fromCssColor("#999999")),
+                  ),
+      
+                  Text("查看物流"),
+                  Spacer(),
+                  ImageIcon(
+                    Assets.images.common.right.provider(),
+                    size: 16,
+                    color: fromCssColor("#999999"),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

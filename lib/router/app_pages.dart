@@ -28,6 +28,7 @@ import 'package:live/page/user/info/controller.dart';
 import 'package:live/page/auth/login/controller.dart';
 import 'package:live/page/mall/sale/points/view.dart';
 import 'package:live/page/setting/comments/view.dart';
+import 'package:live/page/mall/order/detail/view.dart';
 import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/user/coupon/controller.dart';
@@ -58,6 +59,7 @@ import 'package:live/page/user/balance/recharge/view.dart';
 import 'package:live/page/setting/platform_phone/view.dart';
 import 'package:live/page/mall/sale/points/controller.dart';
 import 'package:live/page/setting/comments/controller.dart';
+import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
 import 'package:live/page/user/balance/withdrawal/view.dart';
@@ -333,6 +335,15 @@ class AppPages {
         Get.lazyPut(() => OrderCouponController());
       }),
     ),
+    GetPage(
+      name: AppRouters.mall_order_detail,
+      page: () => OrderDetailView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderDetailController());
+
+      }),
+    ),
+
 
     ///商品页面
     GetPage(
@@ -422,6 +433,7 @@ class AppPages {
         Get.lazyPut(() => OrderHistoryController());
       }),
     ),
+    
   ];
 }
 
