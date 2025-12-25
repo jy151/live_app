@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:flutter/material.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -49,4 +50,33 @@ String getPriceUnit(String? price, {type = 0}) {
   } else {
     return arr.length > 1 ? arr[1] : '00';
   }
+}
+
+Future<Position> getCurrentLocation() async {
+  bool serviceEnabled;
+  LocationPermission permission;
+
+  // 1. 检查定位服务是否开启
+  serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  if (!serviceEnabled) {
+    throw Exception('定位服务未开启');
+  }
+
+  // 2. 检查权限
+  permission = await Geolocator.checkPermission();
+  if (permission == LocationPermission.denied) {
+    permission = await Geolocator.requestPermission();
+    if (permission == LocationPermission.denied) {
+      throw Exception('定位权限被拒绝');
+    }
+  }
+
+  if (permission == LocationPermission.deniedForever) {
+    throw Exception('定位权限被永久拒绝');
+  }
+
+  // 3. 获取当前位置
+  return await Geolocator.getCurrentPosition(
+    desiredAccuracy: LocationAccuracy.high,
+  );
 }

@@ -2,6 +2,8 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
 
 class FollowView extends GetView<FollowController> {
   const FollowView({super.key});
@@ -16,16 +18,18 @@ class FollowView extends GetView<FollowController> {
         onRefresh: controller.onRefresh,
         controller: controller.refresherController,
         child: ListView.builder(
+          itemCount: controller.state.list.length,
           itemBuilder: (BuildContext context, int index) {
+            var item = controller.state.list[index];
             return Container(
               padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
               color: Colors.transparent,
               child: Row(
                 children: [
-                  CircleAvatar(radius: 23, backgroundColor: Colors.grey),
+                  CircleAvatar(radius: 23, backgroundColor: Colors.grey, backgroundImage: CachedNetworkImageProvider(item['cover_img'])),
                   SizedBox(width: 8),
                   Text(
-                    "xxx的直播间",
+                    item['name'],
                     style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
                   ),
                   Spacer(),

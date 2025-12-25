@@ -2,7 +2,9 @@ import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/store.dart';
 import 'package:live/api/store/order.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:live/api/store/coupons.dart';
 import 'package:live/api/store/address.dart';
 import 'package:live/router/app_routers.dart';
@@ -15,6 +17,7 @@ import 'package:live/page/user/coupon/order_coupon/controller.dart';
 
 class OrderConfirmController extends GetxController {
   var state = OrderConfirmState();
+  var userService = Get.find<UserService>();
   final _logger = Logger();
 
   @override
@@ -31,7 +34,7 @@ class OrderConfirmController extends GetxController {
 
   Future<void> checkShipping() async {
     try {
-      EasyLoading.show(status: '验证订单...');
+      EasyLoading.show(status: '正在加载订单信息...');
       var data = await OrderApi.checkShipping(state.cartId!, '1');
 
       // 1：快递配送，2：到店核销，3：门店配送
@@ -75,7 +78,9 @@ class OrderConfirmController extends GetxController {
           isDisplay.contains(2) ||
           isDisplay.contains('3') ||
           isDisplay.contains(3)) {
-        getList();
+        //获取定位信息
+
+        getStore();
       }
 
       // 商城配送、门店配送
@@ -93,10 +98,28 @@ class OrderConfirmController extends GetxController {
     }
   }
 
-  Future<void> getList() async {
-    try {} catch (e) {
-      showError(e, '获取门店列表');
+  ///加载门店信息
+  Future<void> getStore() async {
+    state.storeId = userService.user.value.belongStoreId ?? 0;
+
+    state.contacts = userService.user.value.realName ?? '';
+    state.contactsTel = userService.user.value.phone ?? '';
+    var position;
+    try {
+      position = await getCurrentLocation();
+      _logger.d("######定位信息${position.latitude},${position.longitude}");
+    } catch (e) {
+      EasyLoading.showError("获取定位失败");
     }
+    //获取门店信息
+    var data = await StoreApi.getStoreDetail(
+      storeId: state.storeId,
+      latitude: position?.latitude,
+      longitude: position?.longitude,
+    );
+    _logger.i(data);
+    state.storeInfo = data['info'];
+    update();
   }
 
   /// 获取订单优惠券
@@ -148,6 +171,7 @@ class OrderConfirmController extends GetxController {
       'payType': "weixin",
       'useIntegral': state.useIntegral ? 1 : 0,
       'addressId': state.addressId,
+      // 'addressId': 7,
       'couponId': state.couponId,
     });
 
@@ -185,7 +209,7 @@ class OrderConfirmController extends GetxController {
         cartId: state.cartId!,
         newType: 1,
         addressId: state.addressId,
-        shippingType: state.shippingType,
+        shippingType: state.shippingType + 1,
         storeId: state.storeId,
         couponId: state.couponId,
         luckRecordId: '',
@@ -200,11 +224,11 @@ class OrderConfirmController extends GetxController {
   }
 
   void subNum(var item) async {
-    var cart_num = item['cart_num'] - 1;
+    var cartNum = item['cart_num'] - 1;
     await CartApi.addCart(
       key: item['id'],
       productId: item['product_id'],
-      cartNum: cart_num,
+      cartNum: cartNum,
       deliveryType: null,
       newAdd: 1,
       uniqueId: item['product_attr_unique'],
@@ -214,11 +238,11 @@ class OrderConfirmController extends GetxController {
   }
 
   void addNum(var item) async {
-    var cart_num = item['cart_num'] + 1;
+    var cartNum = item['cart_num'] + 1;
     await CartApi.addCart(
       key: item['id'],
       productId: item['product_id'],
-      cartNum: cart_num,
+      cartNum: cartNum,
       deliveryType: null,
       newAdd: 1,
       uniqueId: item['product_attr_unique'],
@@ -228,6 +252,9 @@ class OrderConfirmController extends GetxController {
   }
 
   void showSelectAddress() async {
+    if (state.isDisplay.contains('2')) {
+      return;
+    }
     var data = await showAppBottomSheet<dynamic>(
       Get.context!,
       AddressSelectView(),
@@ -322,4 +349,10 @@ class OrderConfirmState {
   var coupon_price = 0; // 优惠券价格
   var promotions_detail = []; // 促销详情
   var integral = 0; // 积分
+
+  var storeInfo = {};
+  Position? position;
+
+  var contacts = ''; //联系人
+  var contactsTel = ''; //联系人电话
 }

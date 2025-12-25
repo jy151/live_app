@@ -122,7 +122,6 @@ class GoodsDetailState {
     if (arr.isEmpty) {
       return {};
     }
-    print("######sku 数据${arr.join(',')}");
     return productValue[arr.join(',')];
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:live/service/user_service.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -111,20 +112,18 @@ class SkuView extends GetView<SkuController> {
                       runSpacing: 10,
                       children: [
                         Visibility(
-                          visible:
-                              controller.state.storeInfo['relation_id'] != 0,
+                          visible: controller.state.belongStoreId != 0,
                           child: _buildTagItem(label: "到店审核", select: true),
                         ),
                         Visibility(
-                          visible:
-                              controller.state.storeInfo['relation_id'] == 0,
+                          visible: controller.state.belongStoreId == 0,
                           child: _buildTagItem(label: "邮寄", select: true),
                         ),
                       ],
                     ),
                     SizedBox(height: 12),
-                    _buildAddress(),
-                    SizedBox(height: 12),
+                    // _buildAddress(),
+                    // SizedBox(height: 12),
                   ],
                 ),
               ),

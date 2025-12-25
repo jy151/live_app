@@ -63,5 +63,11 @@
         </dict>
       </dict>
     </dict>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>需要获取您的位置用于定位功能</string>
+
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>需要持续获取您的位置</string>
+
 </dict>
 </plist>

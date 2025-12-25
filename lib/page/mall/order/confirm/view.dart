@@ -206,6 +206,70 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          Builder(
+            builder: (context) {
+              if (!controller.state.isDisplay.contains('2')) {
+                return SizedBox.shrink();
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(height: 12),
+                  Text("联系人", style: TextStyle(fontSize: 16)),
+                  SizedBox(height: 12),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: Color(0xffF1F1F1)),
+                    ),
+                    height: 48,
+                    child: TextField(
+                      controller: TextEditingController(
+                        text: controller.state.contacts,
+                      ),
+                      onChanged: (value) {
+                        controller.state.contacts = value;
+                      },
+                      decoration: InputDecoration(
+                        isCollapsed: false,
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.zero,
+                        hintText: "联系人",
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                  Text("联系人电话", style: TextStyle(fontSize: 16)),
+                  SizedBox(height: 12),
+                  Container(
+                    height: 48,
+                    padding: EdgeInsets.symmetric(horizontal: 16),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(4),
+                      border: Border.all(color: Color(0xffF1F1F1)),
+                    ),
+                    child: TextField(
+                      controller: TextEditingController(
+                        text: controller.state.contactsTel,
+                      ),
+                      onChanged: (value) {
+                        controller.state.contactsTel = value;
+                      },
+                      decoration: InputDecoration(
+                        isCollapsed: false,
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.zero,
+                        hintText: "联系人电话",
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 12),
+                ],
+              );
+            },
+          ),
+
           Text("留言", style: TextStyle(fontSize: 16)),
           SizedBox(height: 12),
           Container(
@@ -351,7 +415,20 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
         children: [
           Image.asset(Assets.images.order.shop.path, width: 24, height: 24),
           SizedBox(width: 6),
-          Text("商城配送", style: TextStyle(fontWeight: FontWeight.w500)),
+          Builder(
+            builder: (context) {
+              if (controller.state.isDisplay.contains('2')) {
+                return Text(
+                  "门店核销",
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                );
+              }
+              return Text(
+                "商城配送",
+                style: TextStyle(fontWeight: FontWeight.w500),
+              );
+            },
+          ),
         ],
       ),
     );
@@ -364,43 +441,93 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
       child: Container(
         color: Colors.white,
         padding: EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Image.asset(Assets.images.common.local.path, width: 24, height: 24),
-            SizedBox(width: 8),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+        child: Builder(
+          builder: (context) {
+            //门店自提
+            if (controller.state.isDisplay.contains('2')) {
+              return Row(
                 children: [
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Text(
-                          "${controller.state.address['detail'] ?? ''}",
+                  Image.asset(
+                    Assets.images.common.local.path,
+                    width: 24,
+                    height: 24,
+                  ),
+                  SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "${controller.state.storeInfo['name'] ?? ''}",
                           style: TextStyle(fontWeight: FontWeight.w500),
                         ),
-                      ),
+                        Row(
+                          children: [
+                            Text(
+                              "${controller.state.storeInfo['address'] ?? ''}",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey,
+                              ),
+                            ),
+                            Spacer(),
+                            Text(
+                              '${controller.state.storeInfo['valid_range'] ?? '0'} km',
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Image.asset(
+                  Assets.images.common.local.path,
+                  width: 24,
+                  height: 24,
+                ),
+                SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              "${controller.state.address['detail'] ?? ''}",
+                              style: TextStyle(fontWeight: FontWeight.w500),
+                            ),
+                          ),
 
-                      Text("修改", style: TextStyle(color: Color(0xffFF6700))),
-                      ImageIcon(
-                        AssetImage(Assets.images.common.right.path),
-                        size: 18,
-                        color: Color(0xffFF6700),
+                          Text(
+                            "修改",
+                            style: TextStyle(color: Color(0xffFF6700)),
+                          ),
+                          ImageIcon(
+                            AssetImage(Assets.images.common.right.path),
+                            size: 18,
+                            color: Color(0xffFF6700),
+                          ),
+                        ],
+                      ),
+                      Text(
+                        "${controller.state.address['province'] ?? ''} ${controller.state.address['city'] ?? ''} ${controller.state.address['district'] ?? ''} ${controller.state.address['street'] ?? ''}",
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
+                      ),
+                      Text(
+                        "${controller.state.address['real_name'] ?? ''} ${controller.state.address['phone'] ?? ''}",
+                        style: TextStyle(fontSize: 12, color: Colors.grey),
                       ),
                     ],
                   ),
-                  Text(
-                    "${controller.state.address['province'] ?? ''} ${controller.state.address['city'] ?? ''} ${controller.state.address['district'] ?? ''} ${controller.state.address['street'] ?? ''}",
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
-                  ),
-                  Text(
-                    "${controller.state.address['real_name'] ?? ''} ${controller.state.address['phone'] ?? ''}",
-                    style: TextStyle(fontSize: 12, color: Colors.grey),
-                  ),
-                ],
-              ),
-            ),
-          ],
+                ),
+              ],
+            );
+          },
         ),
       ),
     );

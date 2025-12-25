@@ -3,12 +3,13 @@ import 'package:logger/logger.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/address.dart';
+import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class SkuController extends GetxController {
   SkuState state = SkuState();
   final Logger _logger = Logger();
-
+  var userService = Get.find<UserService>();
   @override
   void onInit() {
     super.onInit();
@@ -23,6 +24,8 @@ class SkuController extends GetxController {
       state.isCart = isCart;
       state.type = type;
       state.num = 1;
+      state.belongStoreId = userService.user.value.belongStoreId ?? 0;
+
       if (state.id == null || state.id == 0) {
         EasyLoading.showError('商品信息异常');
         Get.back();
@@ -111,6 +114,8 @@ class SkuState {
 
   //当前选择sku
   var selectSku = [];
+
+  var belongStoreId = 0;
 
   //数量
   var num = 1;
