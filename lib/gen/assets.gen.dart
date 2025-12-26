@@ -158,6 +158,10 @@ class $AssetsImagesCommonGen {
   AssetGenImage get edit2 =>
       const AssetGenImage('assets/images/common/edit2.png');
 
+  /// File path: assets/images/common/empty.png
+  AssetGenImage get empty =>
+      const AssetGenImage('assets/images/common/empty.png');
+
   /// File path: assets/images/common/hot.png
   AssetGenImage get hot => const AssetGenImage('assets/images/common/hot.png');
 
@@ -216,6 +220,7 @@ class $AssetsImagesCommonGen {
     car2,
     edit,
     edit2,
+    empty,
     hot,
     hot2,
     kefu,

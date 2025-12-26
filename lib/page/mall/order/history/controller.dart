@@ -6,6 +6,14 @@ import 'package:pull_to_refresh/src/smart_refresher.dart';
 class OrderHistoryController extends GetxController {
   OrderState state = OrderState();
   RefreshController refreshController = RefreshController(initialRefresh: true);
+  @override
+  void onInit() {
+    var status = Get.arguments['status'];
+    if (status != null) {
+      state.status = status;
+    }
+    super.onInit();
+  }
 
   Future<void> onRefresh() async {
     state.page = 1;
@@ -46,6 +54,7 @@ class OrderHistoryController extends GetxController {
   void toDetail(item) {
     var status = item['_status'];
     var type = status['_type'];
+
     //带核销
     if (type == 5) {
       Get.toNamed(AppRouters.mall_order_verify, arguments: item['id']);
@@ -54,6 +63,13 @@ class OrderHistoryController extends GetxController {
     if (status == 1) {
       Get.toNamed(AppRouters.mall_order_detail, arguments: item['id']);
     }
+  }
+
+  void search(String value) {
+    state.search = value;
+    state.page = 1;
+    state.list = [];
+    refreshController.requestRefresh();
   }
 }
 

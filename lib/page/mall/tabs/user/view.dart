@@ -569,35 +569,49 @@ class UserView extends GetView<UserController> {
               iconPath: Assets.images.user.pendingPayment.path,
               title: "待付款",
               onTap: () {
-                Get.toNamed(AppRouters.mall_order_history);
+                Get.toNamed(
+                  AppRouters.mall_order_history,
+                  arguments: {'status': 0},
+                );
               },
             ),
             _buildOrderMenuItem(
               iconPath: Assets.images.user.toBeShipp.path,
               title: "待发货",
               onTap: () {
-                Get.toNamed(AppRouters.mall_order_history);
+                Get.toNamed(
+                  AppRouters.mall_order_history,
+                  arguments: {'status': 1},
+                );
               },
             ),
             _buildOrderMenuItem(
               iconPath: Assets.images.user.writeOff.path,
               title: "待收货/核销",
               onTap: () {
-                Get.toNamed(AppRouters.mall_order_history);
+                Get.toNamed(
+                  AppRouters.mall_order_history,
+                  arguments: {'status': 10},
+                );
               },
             ),
             _buildOrderMenuItem(
               iconPath: Assets.images.user.evaluate.path,
               title: "待评价",
               onTap: () {
-                Get.toNamed(AppRouters.mall_order_history);
+                Get.toNamed(
+                  AppRouters.mall_order_history,
+                  arguments: {'status': 3},
+                );
               },
             ),
             _buildOrderMenuItem(
               iconPath: Assets.images.user.refund.path,
               title: "售后/退款",
               onTap: () {
-                Get.toNamed(AppRouters.mall_order_history);
+                // Get.toNamed(AppRouters.mall_order_history, arguments: {
+                //   'status': 4,
+                // });
               },
             ),
           ],

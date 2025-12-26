@@ -26,7 +26,10 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: SearchInput(hintText: "请输入订单号/商品名称/商品编码"),
+                  child: SearchInput(
+                    hintText: "请输入订单号/商品名称/商品编码",
+                    onSubmitted: (value) => controller.search(value),
+                  ),
                 ),
                 SizedBox(height: 8),
                 Padding(
@@ -82,12 +85,39 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
                     onLoading: () => controller.onLoading(),
                     enablePullDown: true,
                     enablePullUp: true,
-                    child: ListView.builder(
-                      padding: EdgeInsets.all(8),
-                      itemCount: controller.state.list.length,
-                      itemBuilder: (context, index) {
-                        return _buildOrderItem(index);
-                      },
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Builder(
+                            builder: (context) {
+                              if (controller.state.list.isNotEmpty) {
+                                return ListView.builder(
+                                  shrinkWrap: true,
+                                  physics: NeverScrollableScrollPhysics(),
+                                  padding: EdgeInsets.all(8),
+                                  itemCount: controller.state.list.length,
+                                  itemBuilder: (context, index) {
+                                    return _buildOrderItem(index);
+                                  },
+                                );
+                              }
+                              return Column(
+                                children: [
+                                  Image.asset(
+                                    Assets.images.common.empty.path,
+                                    width: 200,
+                                    height: 200,
+                                  ),
+                                  Text(
+                                    "暂无订单",
+                                    style: TextStyle(color: Colors.grey),
+                                  ),
+                                ],
+                              );
+                            },
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
