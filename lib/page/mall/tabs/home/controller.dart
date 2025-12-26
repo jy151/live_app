@@ -5,13 +5,14 @@ import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/api/store/coupons.dart';
+import 'package:live/service/user_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter/src/widgets/scroll_controller.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class HomeController extends GetxController {
   HomeState state = HomeState();
-
+  final UserService userService = Get.find<UserService>();
   RefreshController refreshController = RefreshController(initialRefresh: true);
   final Logger _logger = Logger();
 
@@ -102,6 +103,7 @@ class HomeController extends GetxController {
       state.page,
       state.limit,
       cid: state.cid,
+      storeId: userService.user.value.belongStoreId,
     );
     state.goodsList.addAll(data);
     update();

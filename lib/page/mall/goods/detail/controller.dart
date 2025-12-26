@@ -5,12 +5,14 @@ import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/reply.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class GoodsDetailController extends GetxController {
   var state = GoodsDetailState();
+  final UserService userService = Get.find<UserService>();
   final _logger = Logger();
   @override
   void onInit() async {
@@ -29,7 +31,10 @@ class GoodsDetailController extends GetxController {
   Future<void> getGoodsDetail() async {
     try {
       EasyLoading.show(status: "加载商品信息...");
-      var data = await GoodsApi.getStoreDetail(state.id);
+      var data = await GoodsApi.getGoodsDetail(
+        state.id,
+        storeId: userService.user.value.belongStoreId,
+      );
       state.productValue = data['productValue'] ?? {};
       state.productAttr = data['productAttr'] ?? [];
       state.storeInfo = data['storeInfo'] ?? {};
@@ -58,7 +63,7 @@ class GoodsDetailController extends GetxController {
   void setPrice() {}
 
   //选择图片和sku 内容
-  void selectSkuImage(dynamic key, dynamic value) {
+  void selectSkuImage(dynamic key, dynamic value) async {
     //设置 SKU 价格 和原价
     state.skuPrice = value['price'] ?? '0.00';
     state.skuOtPrice = value['ot_price'] ?? '0.00';
@@ -91,7 +96,10 @@ class GoodsDetailController extends GetxController {
         uniqueId: data['sku']['unique'],
       );
       //进入确认页面
-      Get.toNamed(AppRouters.mall_order_confirm, arguments: result['cartId']);
+      Get.toNamed(
+        AppRouters.mall_order_confirm,
+        arguments: {'cartId': result['cartId'], 'new': 1},
+      );
     }
   }
 }
@@ -114,6 +122,7 @@ class GoodsDetailState {
 
   var replyList = []; //评论列表
 
+  ///第一个 sku
   dynamic get firstSku {
     var arr = [];
     for (var item in productAttr) {

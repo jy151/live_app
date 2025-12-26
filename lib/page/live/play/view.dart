@@ -168,15 +168,9 @@ class LivePlayView extends GetView<LivePlayController> {
         children: [
           Expanded(
             child: TextField(
-              controller: TextEditingController(
-                text: controller.state.oldMessage,
-              ),
-              //焦点
-              onChanged: (value) {
-                controller.state.oldMessage = value;
-              },
+              controller: controller.messageController,
               onEditingComplete: () {
-                controller.sendMessage(controller.state.oldMessage);
+                controller.sendMessage(controller.messageController.text);
               },
               focusNode: controller.focusNode,
               decoration: InputDecoration(hintText: "说点什么..."),
@@ -184,7 +178,7 @@ class LivePlayView extends GetView<LivePlayController> {
           ),
           IconButton(
             onPressed: () {
-              controller.sendMessage(controller.state.oldMessage);
+              controller.sendMessage(controller.messageController.text);
             },
             icon: Icon(Icons.send),
           ),

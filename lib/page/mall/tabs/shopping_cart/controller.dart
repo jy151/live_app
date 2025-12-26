@@ -3,6 +3,8 @@ import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -13,13 +15,18 @@ class ShoppingCartController extends GetxController {
   ShoppingCartState state = ShoppingCartState();
   final Logger _logger = Logger();
   final AuthService authService = Get.find<AuthService>();
+  final UserService userService = Get.find<UserService>();
   void init() {
     state.refreshController.requestRefresh();
   }
 
   /// 购物车列表
   Future<void> getCartList() async {
-    var validdata = await CartApi.getCartList(1, 9999);
+    var validdata = await CartApi.getCartList(
+      1,
+      9999,
+      storeId: userService.user.value.belongStoreId,
+    );
     //购物车
 
     /// 有效列表
@@ -29,7 +36,12 @@ class ShoppingCartController extends GetxController {
       var cart = item['cart'];
       state.valid.addAll(cart);
     }
-    var invaliddata = await CartApi.getCartList(1, 9999, status: 0);
+    var invaliddata = await CartApi.getCartList(
+      1,
+      9999,
+      status: 0,
+      storeId: userService.user.value.belongStoreId,
+    );
 
     /// 无效列表
     state.invalid = invaliddata['invalid'] ?? [];
@@ -65,7 +77,11 @@ class ShoppingCartController extends GetxController {
   /// 获取商品列表
   Future<void> getGoodsList() async {
     try {
-      var data = await GoodsApi.getGoodsList(state.page, state.limit);
+      var data = await GoodsApi.getGoodsList(
+        state.page,
+        state.limit,
+        storeId: userService.user.value.belongStoreId,
+      );
       state.goodsList.addAll(data ?? []);
       if (data.length < state.limit) {
         state.refreshController.loadNoData();
@@ -202,6 +218,17 @@ class ShoppingCartController extends GetxController {
   }
 
   //获取优惠卷列表
+
+  void toOrderConfirm() {
+    if (state.selectIds.isEmpty) {
+      EasyLoading.showError("请选择要结算的商品");
+      return;
+    }
+    Get.toNamed(
+      AppRouters.mall_order_confirm,
+      arguments: {'cartId': state.selectIds.join(','), 'new': 0},
+    );
+  }
 }
 
 class ShoppingCartState {

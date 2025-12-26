@@ -3,36 +3,50 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:pretty_qr_code/pretty_qr_code.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class OrderVerifyView extends GetView<OrderVerifyController> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(),
+    return GetBuilder<OrderVerifyController>(
+      builder: (controller) {
+        return Scaffold(
+          appBar: _buildAppBar(),
 
-      body: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Column(
-          children: [
-            _buildOrderStatus(),
-            SizedBox(height: 12),
-            _buildStoreInfo(),
-            SizedBox(height: 12),
+          body: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                children: [
+                  _buildOrderStatus(),
+                  SizedBox(height: 12),
+                  _buildStoreInfo(),
+                  SizedBox(height: 12),
 
-            ///订单操作
-            _buildOrderAction(),
-            SizedBox(height: 12),
-            _buildGoodsList(),
-            SizedBox(height: 12),
-            _buildOrderInfo(),
-          ],
-        ),
-      ),
+                  ///订单操作
+                  _buildOrderAction(),
+                  SizedBox(height: 12),
+                  _buildGoodsList(),
+                  SizedBox(height: 12),
+                  _buildOrderInfo(),
+                  SizedBox(height: 32),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 
   Widget _buildOrderInfo() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var status = orderInfo['_status'];
+    var payType = orderInfo['_payType'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -51,10 +65,10 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
                 SizedBox(height: 20),
                 Text("下单时间："),
                 SizedBox(height: 20),
-                Text("兑换时间："),
+                Text("支付时间："),
                 SizedBox(height: 20),
-                Text("发货时间："),
-                SizedBox(height: 20),
+                // Text("发货时间："),
+                // SizedBox(height: 20),
                 Text("支付方式"),
               ],
             ),
@@ -65,15 +79,15 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text("1234567890"),
+                  Text("${orderInfo['order_id']}"),
                   SizedBox(height: 20),
-                  Text("2025-01-01 12:00:00"),
+                  Text("${orderInfo['_add_time']}"),
                   SizedBox(height: 20),
-                  Text("2025-01-01 12:00:00"),
+                  Text("${orderInfo['_pay_time']}"),
+                  // SizedBox(height: 20),
+                  // Text("2025-01-01 12:00:00"),
                   SizedBox(height: 20),
-                  Text("2025-01-01 12:00:00"),
-                  SizedBox(height: 20),
-                  Text("微信支付"),
+                  Text("${status['_payType']}"),
                 ],
               ),
             ),
@@ -85,6 +99,11 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
 
   ///商品列表
   Widget _buildGoodsList() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var cartInfo = orderInfo['cartInfo'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -95,26 +114,44 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
 
       child: Column(
         children: [
-          _buildGoodsItem(),
+          ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12.0),
+                child: _buildGoodsItem(cartInfo[index]),
+              );
+            },
+            itemCount: cartInfo.length,
+          ),
           SizedBox(height: 32),
 
           Row(
-            mainAxisAlignment: .spaceBetween,
-
-            children: [Text("商品总积分"), Text("1700")],
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text("商品总价："),
+              Text(
+                "￥${((double.tryParse(orderInfo['total_price'].toString()) ?? 0) + (double.tryParse(orderInfo['vip_true_price'].toString()) ?? 0)).toStringAsFixed(2)}",
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ],
           ),
-          SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: .spaceBetween,
+          // SizedBox(height: 8),
+          // Row(
+          //   mainAxisAlignment: .spaceBetween,
 
-            children: [Text("实付积分"), Text("1300")],
-          ),
+          //   children: [Text("实付金额："), Text("${orderInfo['pay_price']}")],
+          // ),
           SizedBox(height: 8),
           Row(
             mainAxisAlignment: .spaceBetween,
             children: [
-              Text("商品总积分", style: TextStyle(fontSize: 16, fontWeight: .w600)),
-              Text("1700", style: TextStyle(fontSize: 16, fontWeight: .w600)),
+              Text("实付金额：", style: TextStyle(fontSize: 16, fontWeight: .w600)),
+              Text(
+                "¥ ${orderInfo['pay_price']}",
+                style: TextStyle(fontSize: 16, fontWeight: .w600),
+              ),
             ],
           ),
         ],
@@ -122,7 +159,9 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
     );
   }
 
-  Widget _buildGoodsItem() {
+  Widget _buildGoodsItem(cart) {
+    var productInfo = cart['productInfo'];
+    var attrInfo = productInfo['attrInfo'];
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -130,7 +169,7 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
           borderRadius: BorderRadius.circular(8),
           child: CachedNetworkImage(
             errorWidget: (context, url, error) => Errorimage(),
-            imageUrl: "https://img.yzcdn.cn/vant/ipad.png",
+            imageUrl: attrInfo['image'] ?? '',
             width: 80,
             height: 80,
           ),
@@ -140,18 +179,24 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text("商品名称", style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(
+                "${productInfo['store_name']}",
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               SizedBox(height: 6),
-              Text("商品描述", style: TextStyle(fontSize: 12, color: Colors.grey)),
+              Text(
+                "${attrInfo['suk']}",
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
               SizedBox(height: 16),
               Row(
                 children: [
                   Text(
-                    "￥100",
+                    "￥${cart['pay_price']}",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                   ),
                   Spacer(),
-                  Text("1 份"),
+                  Text("${cart['cart_num'] ?? 1} 份"),
                 ],
               ),
             ],
@@ -173,18 +218,21 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            children: [
-              Image.asset(
-                Assets.images.order.qrcode.path,
-                width: 48,
-                height: 48,
-              ),
-              Text(
-                "出示核销码",
-                style: TextStyle(fontSize: 12, color: Color(0xff999999)),
-              ),
-            ],
+          GestureDetector(
+            onTap: _showQrCode,
+            child: Column(
+              children: [
+                Image.asset(
+                  Assets.images.order.qrcode.path,
+                  width: 48,
+                  height: 48,
+                ),
+                Text(
+                  "出示核销码",
+                  style: TextStyle(fontSize: 12, color: Color(0xff999999)),
+                ),
+              ],
+            ),
           ),
           Column(
             children: [
@@ -215,6 +263,11 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
 
   ///门店消息
   Widget _buildStoreInfo() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var systemStore = orderInfo['system_store'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -229,7 +282,7 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
             borderRadius: BorderRadius.circular(10),
             child: CachedNetworkImage(
               errorWidget: (context, url, error) => Errorimage(),
-              imageUrl: "https://img.yzcdn.cn/vant/ipad.png",
+              imageUrl: systemStore['image'] ?? '',
               width: 80,
               height: 80,
             ),
@@ -245,7 +298,10 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
                     width: 20,
                     height: 20,
                   ),
-                  Text("门店电话", style: TextStyle(fontWeight: .w500)),
+                  Text(
+                    "${systemStore['phone']}",
+                    style: TextStyle(fontWeight: .w500),
+                  ),
                 ],
               ),
               SizedBox(height: 10),
@@ -256,16 +312,19 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
                     width: 20,
                     height: 20,
                   ),
-                  Text("门店名称", style: TextStyle(fontWeight: .w500)),
+                  Text(
+                    "${systemStore['name']}",
+                    style: TextStyle(fontWeight: .w500),
+                  ),
                 ],
               ),
               SizedBox(height: 4),
               Text(
-                "地址：长沙市岳麓区西中心a1栋1121",
+                "地址：${systemStore['address']}",
                 style: TextStyle(fontSize: 12, color: Color(0xff999999)),
               ),
               Text(
-                "营业时间：每日09:00-09:00",
+                "营业时间：每日${systemStore['day_time']}",
                 style: TextStyle(fontSize: 12, color: Color(0xff999999)),
               ),
             ],
@@ -306,6 +365,41 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
       elevation: 0,
       shadowColor: Colors.transparent,
       iconTheme: IconThemeData(color: Colors.black),
+    );
+  }
+
+  _showQrCode() {
+    var orderInfo = controller.state.orderInfo;
+    final qrCode = QrCode(8, QrErrorCorrectLevel.H)
+      ..addData(orderInfo['verify_code']);
+    Get.dialog(
+      Dialog(
+        backgroundColor: Colors.transparent,
+        child: Container(
+          width: 250,
+          height: 270,
+          padding: EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: .spaceAround,
+            children: [
+              Text("核销信息", style: TextStyle(fontSize: 16, fontWeight: .w600)),
+              SizedBox(
+                width: 150,
+                height: 150,
+                child: PrettyQrView(
+                  qrImage: QrImage(qrCode),
+                  decoration: const PrettyQrDecoration(),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/view.dart';
@@ -13,6 +14,7 @@ import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 class AllGoodsController extends GetxController {
   AllGoodsState state = AllGoodsState();
   final Logger _logger = Logger();
+  final UserService userService = Get.find<UserService>();
   @override
   void onInit() async {
     super.onInit();
@@ -101,6 +103,7 @@ class AllGoodsController extends GetxController {
       cid: state.currentCategoryId,
       sid: state.currentSubCategoryId,
       tid: state.thirdCategorySelectedId,
+      storeId: userService.user.value.belongStoreId,
     );
     state.goodsList = data ?? [];
     update();

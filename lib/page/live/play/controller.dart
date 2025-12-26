@@ -21,11 +21,16 @@ class LivePlayController extends GetxController {
   StreamSubscription? _subscription;
 
   final FocusNode focusNode = FocusNode();
+  late final TextEditingController messageController;
 
   ScrollController scrollController = ScrollController();
   @override
   void onInit() async {
     super.onInit();
+    messageController = TextEditingController(text: state.oldMessage);
+    messageController.addListener(() {
+      state.oldMessage = messageController.text;
+    });
     focusNode.addListener(() {
       if (focusNode.hasFocus) {
         state.sending = true;
@@ -122,7 +127,7 @@ class LivePlayController extends GetxController {
         groupId: state.liveId.toString(),
         message: message,
       );
-      state.oldMessage = '';
+      messageController.clear();
       focusNode.unfocus();
       _logger.i('发送消息成功,$res');
     } catch (e) {
@@ -157,6 +162,9 @@ class LivePlayController extends GetxController {
   void onClose() async {
     _subscription?.cancel();
     videoController?.dispose();
+    messageController.dispose();
+    focusNode.dispose();
+    scrollController.dispose();
     try {
       await LiveMessageUtil.leaveGroup(groupId: state.liveId.toString());
       _logger.i('退出群组成功');

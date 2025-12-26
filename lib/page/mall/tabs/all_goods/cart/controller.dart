@@ -1,14 +1,16 @@
 import 'package:get/get.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class AllGoodsCartController extends GetxController {
   final state = AllGoodsCartState();
-
-  void init() {
+  final UserService userService = Get.find<UserService>();
+  void init() async {
     state.valid = [];
-    getValid();
+    await getValid();
+    await getCartCount();
   }
 
   Future<void> getValid() async {
@@ -65,11 +67,11 @@ class AllGoodsCartController extends GetxController {
     } catch (e) {
       showError(e, "减少购物车数量失败");
     }
-  }
+  } 
 
   /// 获取购物车数量
   Future<void> getCartCount() async {
-    var data = await CartApi.getCartCount();
+    var data = await CartApi.getCartCount(storeId: userService.user.value.belongStoreId);
     state.cartCount = data['count'] ?? 0;
     state.sumPrice = data['sum_price'].toString();
     state.cartListIds = data['ids'] ?? [];

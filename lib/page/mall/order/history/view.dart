@@ -1,59 +1,109 @@
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/search_input.dart';
 import 'package:live/wigets/category_list.dart';
 import 'package:from_css_color/from_css_color.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class OrderHistoryView extends GetView<OrderHistoryController> {
   const OrderHistoryView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Color(0xfff7f7f7),
-      appBar: _buildAppBar(),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SearchInput(hintText: "请输入订单号/商品名称/商品编码"),
-          ),
-          SizedBox(height: 8),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return GetBuilder<OrderHistoryController>(
+      builder: (controller) {
+        return KeyboardDismissOnTap(
+          child: Scaffold(
+            backgroundColor: Color(0xfff7f7f7),
+            appBar: _buildAppBar(),
+            body: Column(
               children: [
-                CategoryItem(label: "全部", select: true),
-                CategoryItem(label: "待付款"),
-                CategoryItem(label: "待发货"),
-                CategoryItem(label: "待收货/核销"),
-                CategoryItem(label: "待评价"),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: SearchInput(hintText: "请输入订单号/商品名称/商品编码"),
+                ),
+                SizedBox(height: 8),
+                Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 8,
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      GestureDetector(
+                        onTap: () => controller.setStatus(-1),
+                        child: CategoryItem(
+                          label: "全部",
+                          select: controller.state.status == -1,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => controller.setStatus(0),
+                        child: CategoryItem(
+                          label: "待付款",
+                          select: controller.state.status == 0,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => controller.setStatus(1),
+                        child: CategoryItem(
+                          label: "待发货",
+                          select: controller.state.status == 1,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => controller.setStatus(10),
+                        child: CategoryItem(
+                          label: "待收货/核销",
+                          select: controller.state.status == 10,
+                        ),
+                      ),
+                      GestureDetector(
+                        onTap: () => controller.setStatus(3),
+                        child: CategoryItem(
+                          label: "待评价",
+                          select: controller.state.status == 3,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: SmartRefresher(
+                    controller: controller.refreshController,
+                    onRefresh: () => controller.onRefresh(),
+                    onLoading: () => controller.onLoading(),
+                    enablePullDown: true,
+                    enablePullUp: true,
+                    child: ListView.builder(
+                      padding: EdgeInsets.all(8),
+                      itemCount: controller.state.list.length,
+                      itemBuilder: (context, index) {
+                        return _buildOrderItem(index);
+                      },
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
-          Expanded(
-            child: ListView.builder(
-              padding: EdgeInsets.all(8),
-
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return _buildOrderItem();
-              },
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 
-  Widget _buildOrderItem() {
+  Widget _buildOrderItem(int index) {
+    var item = controller.state.list[index];
+    var status = item['_status'];
     return GestureDetector(
-      onTap: () => Get.toNamed(AppRouters.mall_order_verify),
+      onTap: () => controller.toDetail(item),
       child: Container(
         width: Get.width,
         margin: EdgeInsets.only(bottom: 12),
@@ -64,14 +114,13 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Text("订单号：28292929292781"),
+                Text("订单号：${item['order_id']}"),
                 Text(
-                  "待发货",
+                  "${status['_title']}",
                   style: TextStyle(
                     color: Color(0xffFF6700),
                     fontWeight: FontWeight.w600,
@@ -80,64 +129,96 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
               ],
             ),
             SizedBox(height: 8),
-            Row(
-              children: [
-                Container(
-                  height: 68,
-                  width: 68,
-                  decoration: BoxDecoration(
-                    color: Colors.red,
-                    borderRadius: BorderRadius.circular(6),
-                    image: DecorationImage(
-                      image: CachedNetworkImageProvider(
-                        "https://picsum.photos/300/400?random=2",
-                      ),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-                SizedBox(width: 8),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "望驼有机全脂驼粉驼有机全脂驼粉驼有机全脂驼粉",
-                        style: TextStyle(fontWeight: FontWeight.w500),
-                      ),
-                      Text(
-                        "共1件",
-                        style: TextStyle(color: Colors.grey, fontSize: 12),
-                      ),
-                      Row(
+            GetBuilder<OrderHistoryController>(
+              builder: (context) {
+                return ListView.builder(
+                  itemCount: item['cartInfo'].length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    var cart = item['cartInfo'][index];
+                    var productInfo = cart['productInfo'];
+                    var attrInfo = productInfo['attrInfo'];
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 8.0),
+                      child: Row(
                         children: [
-                          DefaultTextStyle(
-                            style: TextStyle(color: Colors.grey, fontSize: 12),
-                            child: Row(children: [Text("颜色："), Text("红色")]),
+                          Container(
+                            height: 68,
+                            width: 68,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6),
+                              image: DecorationImage(
+                                image: CachedNetworkImageProvider(
+                                  "${attrInfo['image']}",
+                                ),
+                                fit: BoxFit.cover,
+                              ),
+                            ),
                           ),
-                          Spacer(),
-                          Text.rich(
-                            TextSpan(
+                          SizedBox(width: 8),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                TextSpan(text: "¥"),
-                                TextSpan(
-                                  text: "17",
+                                Text(
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  "${productInfo['store_name']}",
+                                  style: TextStyle(fontWeight: FontWeight.w500),
+                                ),
+                                Text(
+                                  "共${cart['cart_num']}件",
                                   style: TextStyle(
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 18,
+                                    color: Colors.grey,
+                                    fontSize: 12,
                                   ),
                                 ),
-                                TextSpan(text: ".00"),
+                                Row(
+                                  children: [
+                                    DefaultTextStyle(
+                                      style: TextStyle(
+                                        color: Colors.grey,
+                                        fontSize: 12,
+                                      ),
+                                      child: Text(attrInfo['suk'] ?? ''),
+                                    ),
+                                    Spacer(),
+                                    Text.rich(
+                                      TextSpan(
+                                        children: [
+                                          TextSpan(text: "¥"),
+                                          TextSpan(
+                                            text: getPriceUnit(
+                                              cart['pay_price'],
+                                              type: 0,
+                                            ),
+                                            style: TextStyle(
+                                              fontWeight: FontWeight.w600,
+                                              fontSize: 18,
+                                            ),
+                                          ),
+                                          TextSpan(
+                                            text:
+                                                ".${getPriceUnit(cart['pay_price'], type: 1)}",
+                                          ),
+                                        ],
+                                      ),
+                                      style: TextStyle(
+                                        color: fromCssColor("#F15D39"),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ],
                             ),
-                            style: TextStyle(color: fromCssColor("#F15D39")),
                           ),
                         ],
                       ),
-                    ],
-                  ),
-                ),
-              ],
+                    );
+                  },
+                );
+              },
             ),
             SizedBox(height: 8),
             //发货状态
@@ -151,11 +232,11 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
               child: Row(
                 children: [
                   Text(
-                    "待发货 : ",
+                    "${status['_msg']} ",
                     style: TextStyle(color: fromCssColor("#999999")),
                   ),
 
-                  Text("查看物流"),
+                  // Text("查看物流"),
                   Spacer(),
                   ImageIcon(
                     Assets.images.common.right.provider(),

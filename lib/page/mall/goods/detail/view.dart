@@ -32,6 +32,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                     _buildComment(),
                     SizedBox(height: 6),
                     _buildGoodsIntroduce(),
+                    SizedBox(height: 64),
                   ],
                 ),
               ),
@@ -141,7 +142,10 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
             style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
           ),
         ),
-        Html(data: controller.state.storeInfo['description'] ?? ""),
+        Html(
+          data: controller.state.storeInfo['description'] ?? "",
+          style: {"img": Style(width: Width(Get.width, Unit.percent))},
+        ),
       ],
     );
   }
@@ -240,6 +244,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
     return Container(
       color: Colors.white,
       child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Stack(
             children: [
@@ -407,7 +412,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                 Column(
                   children: [
                     Text(
-                      "${controller.state.productValue.length}款",
+                      "${controller.state.productValue.isEmpty ? 1 : controller.state.productValue.length}款",
                       style: TextStyle(fontSize: 12),
                     ),
                     Text("可选", style: TextStyle(fontSize: 12)),

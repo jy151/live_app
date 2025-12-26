@@ -56,6 +56,7 @@ dependencies:
   flutter_keyboard_visibility: ^6.0.0
   flutter_html: ^3.0.0
   geolocator: ^14.0.2
+  pretty_qr_code: ^3.5.0
 #  flutter_livepush_plugin: ^7.0.0
 
 

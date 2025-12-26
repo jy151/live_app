@@ -20,6 +20,7 @@ class GoodsApi {
     int cid = 0,
     int sid = 0,
     int tid = 0,
+    storeId,
   }) async {
     return await http.get(
       '/api/products',
@@ -29,6 +30,7 @@ class GoodsApi {
         'cid': cid == 0 ? null : cid,
         'sid': sid == 0 ? null : sid,
         'tid': tid == 0 ? null : tid,
+        'store_id': storeId,
       },
     );
   }
@@ -36,11 +38,25 @@ class GoodsApi {
   /// 获取商品规格
   /// [id] 商品ID
   /// [type] 0正常1秒杀2砍价3拼团
-  static Future getStoreSku(int id, String type) async {
-    return await http.get('/api/v2/get_attr/${id}/$type');
+  static Future getStoreSku(int id, String type, {storeId}) async {
+    return await http.get(
+      '/api/v2/get_attr/${id}/$type',
+      queryParameters: {'store_id': storeId},
+    );
   }
 
-  static Future getStoreDetail(int id) async {
-    return await http.get("/api/product/store/detail/$id");
+  /// 获取商品详情
+  static Future getGoodsDetail(int id, {storeId}) async {
+    return await http.get(
+      "/api/product/store/detail/$id",
+      queryParameters: {'store_id': storeId},
+    );
+  }
+
+  static Future getStoreDetailActivity(int id, {storeId, unique}) async {
+    return await http.get(
+      "/api/product/detail/activity/$id",
+      queryParameters: {'store_id': storeId, 'unique': unique},
+    );
   }
 }

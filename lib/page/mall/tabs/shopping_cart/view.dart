@@ -203,7 +203,7 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
               width: 120,
               height: 31,
               child: ElevatedButton(
-                onPressed: () {},
+                onPressed: controller.toOrderConfirm,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: fromCssColor("#C66518"),
                   elevation: 0,

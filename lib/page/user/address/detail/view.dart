@@ -192,65 +192,73 @@ class AddressDetailView extends GetView<AddressDetailController> {
     String? text,
     Function(String)? onChanged,
   }) {
-    return Column(
-      children: [
-        Row(
+    return StatefulBuilder(
+      builder: (context, setState) {
+        return Column(
           children: [
-            Text(label),
-            Expanded(
-              child: TextField(
-                key: fieldKey != null ? Key(fieldKey) : null,
-                onChanged: onChanged,
-                controller: TextEditingController(text: text ?? ""),
-                onTap: onTap,
-                readOnly: readOnly,
-                style: TextStyle(fontSize: 14),
-                textAlign: TextAlign.end,
-                decoration: InputDecoration(
-                  contentPadding: EdgeInsets.zero,
-                  border: InputBorder.none,
-                  hintText: hitText,
+            Row(
+              children: [
+                Text(label),
+                Expanded(
+                  child: TextField(
+                    key: fieldKey != null ? Key(fieldKey) : null,
+                    onChanged: onChanged,
+                    controller: TextEditingController(text: text ?? ""),
+                    onTap: onTap,
+                    readOnly: readOnly,
+                    style: TextStyle(fontSize: 14),
+                    textAlign: TextAlign.end,
+                    decoration: InputDecoration(
+                      contentPadding: EdgeInsets.zero,
+                      border: InputBorder.none,
+                      hintText: hitText,
+                    ),
+                  ),
                 ),
-              ),
+                suffix ?? SizedBox(),
+              ],
             ),
-            suffix ?? SizedBox(),
+            Divider(),
           ],
-        ),
-        Divider(),
-      ],
+        );
+      },
     );
   }
 
   ///详细地址
   Widget _buildDetailAddressInput({String? text, Function(String)? onChanged}) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.start,
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text("详细地址："),
-        SizedBox(height: 12),
-        Container(
-          height: 132,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            border: BoxBorder.all(width: 1, color: Color(0xffEBEBEB)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: TextField(
-              onChanged: onChanged,
-              controller: TextEditingController(text: text ?? ""),
-              maxLines: 3,
-              style: TextStyle(fontSize: 12),
-              decoration: InputDecoration(
-                contentPadding: EdgeInsets.zero,
-                border: InputBorder.none,
-                hintText: "请填写详细地址街道/门牌号等",
+    return StatefulBuilder(
+      builder: (context, setState) {
+        return Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text("详细地址："),
+            SizedBox(height: 12),
+            Container(
+              height: 132,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(10),
+                border: BoxBorder.all(width: 1, color: Color(0xffEBEBEB)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: TextField(
+                  onChanged: onChanged,
+                  controller: TextEditingController(text: text ?? ""),
+                  maxLines: 3,
+                  style: TextStyle(fontSize: 12),
+                  decoration: InputDecoration(
+                    contentPadding: EdgeInsets.zero,
+                    border: InputBorder.none,
+                    hintText: "请填写详细地址街道/门牌号等",
+                  ),
+                ),
               ),
             ),
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 

@@ -50,7 +50,11 @@ class SkuController extends GetxController {
   // }
 
   Future<void> getStoreInfo(int id, String type) async {
-    var data = await GoodsApi.getStoreSku(id, type);
+    var data = await GoodsApi.getStoreSku(
+      id,
+      type,
+      storeId: userService.user.value.belongStoreId,
+    );
     state.storeInfo = data['storeInfo'] ?? {};
     _logger.d('商品基础信息: ${state.storeInfo}');
 

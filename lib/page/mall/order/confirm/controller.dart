@@ -22,7 +22,9 @@ class OrderConfirmController extends GetxController {
 
   @override
   void onInit() async {
-    state.cartId = Get.arguments;
+    var arguments = Get.arguments;
+    state.cartId = arguments['cartId'];
+    state.newType = arguments['new'] ?? 1;
     if (state.cartId == null) {
       Get.back();
       return;
@@ -35,7 +37,7 @@ class OrderConfirmController extends GetxController {
   Future<void> checkShipping() async {
     try {
       EasyLoading.show(status: '正在加载订单信息...');
-      var data = await OrderApi.checkShipping(state.cartId!, '1');
+      var data = await OrderApi.checkShipping(state.cartId!, state.newType);
 
       // 1：快递配送，2：到店核销，3：门店配送
       // 将 type 排序（正序）
@@ -79,8 +81,7 @@ class OrderConfirmController extends GetxController {
           isDisplay.contains('3') ||
           isDisplay.contains(3)) {
         //获取定位信息
-
-        getStore();
+        await getStore();
       }
 
       // 商城配送、门店配送
@@ -101,7 +102,6 @@ class OrderConfirmController extends GetxController {
   ///加载门店信息
   Future<void> getStore() async {
     state.storeId = userService.user.value.belongStoreId ?? 0;
-
     state.contacts = userService.user.value.realName ?? '';
     state.contactsTel = userService.user.value.phone ?? '';
     var position;
@@ -148,7 +148,7 @@ class OrderConfirmController extends GetxController {
     state.couponList =
         await CouponsApi.getOrderCoupons(state.totalPrice.toString(), {
           "cartId": state.cartId!,
-          "new": 1,
+          "new": state.newType,
           "shipping_type": state.shippingType + 1,
           'store_id': state.storeId,
         });
@@ -207,7 +207,7 @@ class OrderConfirmController extends GetxController {
     try {
       var data = await OrderApi.orderConfirm(
         cartId: state.cartId!,
-        newType: 1,
+        newType: state.newType,
         addressId: state.addressId,
         shippingType: state.shippingType + 1,
         storeId: state.storeId,
@@ -230,7 +230,7 @@ class OrderConfirmController extends GetxController {
       productId: item['product_id'],
       cartNum: cartNum,
       deliveryType: null,
-      newAdd: 1,
+      newAdd: state.newType,
       uniqueId: item['product_attr_unique'],
       is_set: 1,
     );
@@ -244,7 +244,7 @@ class OrderConfirmController extends GetxController {
       productId: item['product_id'],
       cartNum: cartNum,
       deliveryType: null,
-      newAdd: 1,
+      newAdd: state.newType,
       uniqueId: item['product_attr_unique'],
       is_set: 1,
     );
@@ -286,8 +286,12 @@ class OrderConfirmController extends GetxController {
       var data = await OrderApi.createOrder(state.orderKey, {
         "collate_code_id": 0,
         "custom_form": [[]],
-        "real_name": state.address['real_name'],
-        "phone": state.address['phone'],
+        "real_name": state.isDisplay.contains('2')
+            ? state.contacts
+            : state.address['real_name'],
+        "phone": state.isDisplay.contains('2')
+            ? state.contactsTel
+            : state.address['phone'],
         "addressId": state.address['id'],
         "formId": "",
         "couponId": state.couponId,
@@ -302,7 +306,7 @@ class OrderConfirmController extends GetxController {
         "store_id": state.storeId,
         "from": "weixinh5",
         "shipping_type": state.shippingType + 1,
-        "new": 1,
+        "new": state.newType,
         "invoice_id": "",
         "quitUrl": "",
       });
@@ -338,7 +342,7 @@ class OrderConfirmState {
   var priceGroup = {};
   var orderKey = "";
   var useIntegral = false;
-
+  var newType = 1;
   //留言
   var remark = "";
 

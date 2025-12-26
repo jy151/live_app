@@ -3,9 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/errorImage.dart';
-import 'package:live/router/app_routers.dart';
 import 'package:from_css_color/from_css_color.dart';
-import 'package:live/page/user/coupon/select/view.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
@@ -211,61 +209,65 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
               if (!controller.state.isDisplay.contains('2')) {
                 return SizedBox.shrink();
               }
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: 12),
-                  Text("联系人", style: TextStyle(fontSize: 16)),
-                  SizedBox(height: 12),
-                  Container(
-                    padding: EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: Color(0xffF1F1F1)),
-                    ),
-                    height: 48,
-                    child: TextField(
-                      controller: TextEditingController(
-                        text: controller.state.contacts,
+              return StatefulBuilder(
+                builder: (context, setState) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(height: 12),
+                      Text("联系人", style: TextStyle(fontSize: 16)),
+                      SizedBox(height: 12),
+                      Container(
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Color(0xffF1F1F1)),
+                        ),
+                        height: 48,
+                        child: TextField(
+                          controller: TextEditingController(
+                            text: controller.state.contacts,
+                          ),
+                          onChanged: (value) {
+                            controller.state.contacts = value;
+                          },
+                          decoration: InputDecoration(
+                            isCollapsed: false,
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.zero,
+                            hintText: "联系人",
+                          ),
+                        ),
                       ),
-                      onChanged: (value) {
-                        controller.state.contacts = value;
-                      },
-                      decoration: InputDecoration(
-                        isCollapsed: false,
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero,
-                        hintText: "联系人",
+                      SizedBox(height: 12),
+                      Text("联系人电话", style: TextStyle(fontSize: 16)),
+                      SizedBox(height: 12),
+                      Container(
+                        height: 48,
+                        padding: EdgeInsets.symmetric(horizontal: 16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(4),
+                          border: Border.all(color: Color(0xffF1F1F1)),
+                        ),
+                        child: TextField(
+                          controller: TextEditingController(
+                            text: controller.state.contactsTel,
+                          ),
+                          onChanged: (value) {
+                            controller.state.contactsTel = value;
+                          },
+                          decoration: InputDecoration(
+                            isCollapsed: false,
+                            border: InputBorder.none,
+                            contentPadding: EdgeInsets.zero,
+                            hintText: "联系人电话",
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                  Text("联系人电话", style: TextStyle(fontSize: 16)),
-                  SizedBox(height: 12),
-                  Container(
-                    height: 48,
-                    padding: EdgeInsets.symmetric(horizontal: 16),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(4),
-                      border: Border.all(color: Color(0xffF1F1F1)),
-                    ),
-                    child: TextField(
-                      controller: TextEditingController(
-                        text: controller.state.contactsTel,
-                      ),
-                      onChanged: (value) {
-                        controller.state.contactsTel = value;
-                      },
-                      decoration: InputDecoration(
-                        isCollapsed: false,
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.zero,
-                        hintText: "联系人电话",
-                      ),
-                    ),
-                  ),
-                  SizedBox(height: 12),
-                ],
+                      SizedBox(height: 12),
+                    ],
+                  );
+                },
               );
             },
           ),

@@ -19,7 +19,6 @@ class SkuView extends GetView<SkuController> {
     return GetBuilder<SkuController>(
       builder: (controller) {
         return Container(
-          height: Get.height * 0.9,
           padding: EdgeInsets.all(16),
           decoration: BoxDecoration(
             color: Colors.white,
@@ -29,6 +28,7 @@ class SkuView extends GetView<SkuController> {
             ),
           ),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
@@ -52,6 +52,14 @@ class SkuView extends GetView<SkuController> {
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text(
+                        controller.state.storeInfo['store_name'] ?? '',
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      SizedBox(height: 8),
                       Text.rich(
                         TextSpan(
                           children: [
@@ -85,13 +93,38 @@ class SkuView extends GetView<SkuController> {
               ),
               //规格
               SizedBox(height: 32),
-              Expanded(
-                child: ListView.builder(
-                  padding: EdgeInsets.zero,
-
-                  itemCount: controller.state.productAttr.length,
-                  itemBuilder: (context, index) => _buildProductAttr(index),
-                ),
+              Builder(
+                builder: (context) {
+                  // 计算所有规格小部件的高度
+                  final attrCount = controller.state.productAttr.length;
+                  // 假设每个item高度约为60, 可根据实际更改
+                  final itemHeight = 60.0;
+                  final totalHeight = attrCount * itemHeight;
+                  if (totalHeight > 400) {
+                    // 当内容高度超过400，允许滚动
+                    return ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxHeight: 400,
+                        minHeight: 100,
+                      ),
+                      child: ListView.builder(
+                        padding: EdgeInsets.zero,
+                        itemCount: attrCount,
+                        itemBuilder: (context, index) =>
+                            _buildProductAttr(index),
+                      ),
+                    );
+                  } else {
+                    // 否则直接列出所有内容，不可滚动
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: List.generate(
+                        attrCount,
+                        (index) => _buildProductAttr(index),
+                      ),
+                    );
+                  }
+                },
               ),
               // 地址选择
               Visibility(
@@ -169,23 +202,35 @@ class SkuView extends GetView<SkuController> {
                 ],
               ),
               SizedBox(height: 74),
-              SizedBox(
-                width: Get.width,
-                height: 54,
-                child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(10), // 圆角大小
+              Builder(
+                builder: (_) {
+                  final currentSku = controller.state.currentSku;
+                  final stock = (currentSku['stock'] ?? 0) as int;
+                  final isSoldOut = stock == 0;
+                  return SizedBox(
+                    width: Get.width,
+                    height: 54,
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10), // 圆角大小
+                        ),
+                        backgroundColor: isSoldOut
+                            ? const Color(0xffdddddd)
+                            : const Color.fromRGBO(198, 101, 24, 1),
+                        shadowColor: WidgetStateColor.transparent,
+                      ),
+                      onPressed: isSoldOut ? null : () => controller.confirm(),
+                      child: Text(
+                        isSoldOut ? "已售罄" : "确认",
+                        style: const TextStyle(
+                          fontSize: 18,
+                          color: Colors.white,
+                        ),
+                      ),
                     ),
-                    backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                    shadowColor: WidgetStateColor.transparent,
-                  ),
-                  onPressed: () => controller.confirm(),
-                  child: Text(
-                    "确认",
-                    style: TextStyle(fontSize: 18, color: Colors.white),
-                  ),
-                ),
+                  );
+                },
               ),
 
               SizedBox(height: 32),
@@ -219,6 +264,7 @@ class SkuView extends GetView<SkuController> {
               label: attr,
               select: select,
               onTap: (attr) => controller.selectSku(index, attr),
+              // disabled: controller.state.currentSku['stock'] == 0,
             );
           }),
         ),
@@ -267,6 +313,7 @@ class SkuView extends GetView<SkuController> {
     bool select = false,
     required String label,
     Function? onTap,
+    bool disabled = false,
   }) {
     var statuses = {
       'select': {
@@ -279,11 +326,22 @@ class SkuView extends GetView<SkuController> {
         'bgColor': 0xffF6F6F6,
         'labelColor': 0xff4B4B4B,
       },
+      // 'disabled': {
+      //   'borderColor': 0xffF6F6F6,
+      //   'bgColor': 0xffF6F6F6,
+      //   'labelColor': 0xffCCCCCC,
+      // },
     };
     var status = select ? statuses['select'] : statuses['unSelect'];
+    if (disabled) {
+      status = statuses['disabled'];
+    }
 
     return GestureDetector(
       onTap: () {
+        if (disabled) {
+          return;
+        }
         onTap?.call(label);
       },
       child: Container(

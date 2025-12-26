@@ -28,15 +28,23 @@ class CartApi {
 
   ///购物车数量统计
   /// @return
-  static Future getCartCount({int numType = 0}) async {
-    return http.get('/api/cart/count', queryParameters: {"num_type": numType});
+  static Future getCartCount({int numType = 0, storeId}) async {
+    return http.get(
+      '/api/cart/count',
+      queryParameters: {"num_type": numType, "store_id": storeId},
+    );
   }
 
   /// 获取购物车列表
-  static Future getCartList(page, limit, {int status = 1}) async {
+  static Future getCartList(page, limit, {int status = 1, storeId}) async {
     return http.get(
       '/api/cart/list',
-      queryParameters: {"page": page, "limit": limit, "status": status},
+      queryParameters: {
+        "page": page,
+        "limit": limit,
+        "status": status,
+        "store_id": storeId,
+      },
     );
   }
 
@@ -68,7 +76,7 @@ class CartApi {
     String? address,
     String? store_id,
     int? is_set,
-    String? key,
+    key,
   }) async {
     return http.post(
       '/api/cart/add',

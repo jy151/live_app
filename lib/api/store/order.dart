@@ -4,7 +4,7 @@ class OrderApi {
   static HttpService http = HttpService();
 
   /// 获取订单信息
-  static Future checkShipping(String cartId, String newType) async {
+  static Future checkShipping(String cartId, int newType) async {
     return http.post(
       '/api/order/check_shipping',
       data: {'cartId': cartId, 'new': newType},
@@ -56,7 +56,33 @@ class OrderApi {
     return http.post('/api/order/computed/${key}', data: data);
   }
 
+  /// 支付订单
   static Future payOrder(Map<String, String> data) {
     return http.post('/api/order/pay', data: data);
+  }
+
+  /// 订单列表
+  static Future orderList(
+    int page,
+    int limit, {
+    int? status,
+    int? type,
+    String? search,
+  }) {
+    return http.get(
+      '/api/order/list',
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+        'status': status,
+        'type': type,
+        'search': search,
+      },
+    );
+  }
+
+  /// 获取订单信息
+  static Future getOrderDetail(int orderId) async {
+    return http.get('/api/order/detail/$orderId');
   }
 }
