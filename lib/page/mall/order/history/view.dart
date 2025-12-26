@@ -8,7 +8,6 @@ import 'package:live/wigets/category_list.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
-
 class OrderHistoryView extends GetView<OrderHistoryController> {
   const OrderHistoryView({super.key});
 
@@ -54,7 +53,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
 
   Widget _buildOrderItem() {
     return GestureDetector(
-      onTap: ()=>Get.toNamed(AppRouters.mall_order_detail),
+      onTap: () => Get.toNamed(AppRouters.mall_order_verify),
       child: Container(
         width: Get.width,
         margin: EdgeInsets.only(bottom: 12),
@@ -65,7 +64,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-      
+
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -155,7 +154,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
                     "待发货 : ",
                     style: TextStyle(color: fromCssColor("#999999")),
                   ),
-      
+
                   Text("查看物流"),
                   Spacer(),
                   ImageIcon(

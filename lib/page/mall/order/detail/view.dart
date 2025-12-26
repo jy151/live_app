@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/errorImage.dart';
 import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -181,10 +182,14 @@ class OrderDetailView extends GetView<OrderDetailController> {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CachedNetworkImage(
-          imageUrl: "https://img.yzcdn.cn/vant/ipad.png",
-          width: 80,
-          height: 80,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(8),
+          child: CachedNetworkImage(
+            errorWidget: (context, url, error) => Errorimage(),
+            imageUrl: "https://img.yzcdn.cn/vant/ipad.png",
+            width: 80,
+            height: 80,
+          ),
         ),
         SizedBox(width: 8),
         Expanded(

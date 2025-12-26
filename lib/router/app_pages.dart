@@ -28,6 +28,8 @@ import 'package:live/page/user/info/controller.dart';
 import 'package:live/page/auth/login/controller.dart';
 import 'package:live/page/mall/sale/points/view.dart';
 import 'package:live/page/setting/comments/view.dart';
+import 'package:live/page/mall/order/refund/view.dart';
+import 'package:live/page/mall/order/verify/view.dart';
 import 'package:live/page/mall/order/detail/view.dart';
 import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
@@ -59,6 +61,8 @@ import 'package:live/page/user/balance/recharge/view.dart';
 import 'package:live/page/setting/platform_phone/view.dart';
 import 'package:live/page/mall/sale/points/controller.dart';
 import 'package:live/page/setting/comments/controller.dart';
+import 'package:live/page/mall/order/refund/controller.dart';
+import 'package:live/page/mall/order/verify/controller.dart';
 import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
@@ -335,6 +339,7 @@ class AppPages {
         Get.lazyPut(() => OrderCouponController());
       }),
     ),
+    ///订单详情
     GetPage(
       name: AppRouters.mall_order_detail,
       page: () => OrderDetailView(),
@@ -343,7 +348,21 @@ class AppPages {
 
       }),
     ),
-
+    ///订单核销
+    GetPage(
+      name: AppRouters.mall_order_verify,
+      page: () => OrderVerifyView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderVerifyController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_order_refund,
+      page: () => OrderRefundView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderRefundController());
+      }),
+    ),
 
     ///商品页面
     GetPage(

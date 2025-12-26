@@ -430,11 +430,30 @@ class $AssetsImagesNewUserGen {
 class $AssetsImagesOrderGen {
   const $AssetsImagesOrderGen();
 
+  /// File path: assets/images/order/kefu.png
+  AssetGenImage get kefu => const AssetGenImage('assets/images/order/kefu.png');
+
+  /// File path: assets/images/order/local.png
+  AssetGenImage get local =>
+      const AssetGenImage('assets/images/order/local.png');
+
+  /// File path: assets/images/order/pgone.png
+  AssetGenImage get pgone =>
+      const AssetGenImage('assets/images/order/pgone.png');
+
+  /// File path: assets/images/order/qrcode.png
+  AssetGenImage get qrcode =>
+      const AssetGenImage('assets/images/order/qrcode.png');
+
   /// File path: assets/images/order/shop.png
   AssetGenImage get shop => const AssetGenImage('assets/images/order/shop.png');
 
+  /// File path: assets/images/order/store.png
+  AssetGenImage get store =>
+      const AssetGenImage('assets/images/order/store.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [shop];
+  List<AssetGenImage> get values => [kefu, local, pgone, qrcode, shop, store];
 }
 
 class $AssetsImagesShoppingCartGen {
