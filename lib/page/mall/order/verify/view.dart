@@ -336,6 +336,11 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
 
   ///订单状态
   Widget _buildOrderStatus() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var status = orderInfo['_status'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -346,10 +351,13 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("待核销", style: TextStyle(fontSize: 24, fontWeight: .w600)),
+          Text(
+            "${status['_title']}",
+            style: TextStyle(fontSize: 24, fontWeight: .w600),
+          ),
           SizedBox(height: 8),
           Text(
-            "待核销，请到核销点进行核销",
+            "${status['_msg']}",
             style: TextStyle(fontSize: 14, color: Color(0xff999999)),
           ),
         ],

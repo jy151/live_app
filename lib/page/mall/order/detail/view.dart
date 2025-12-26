@@ -8,36 +8,40 @@ import 'package:cached_network_image/cached_network_image.dart';
 class OrderDetailView extends GetView<OrderDetailController> {
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Scaffold(
-          backgroundColor: Color(0xfff6f6f6),
-          appBar: _buildAppBar(),
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                _buildOrderStatus(),
-                SizedBox(height: 8),
-                _buildAddressInfo(),
-                SizedBox(height: 8),
-                _buildGoodsList(),
-                SizedBox(height: 8),
-                _buildOrderInfo(),
-              ],
+    return GetBuilder<OrderDetailController>(
+      builder: (controller) {
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: Color(0xfff6f6f6),
+              appBar: _buildAppBar(),
+              body: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildOrderStatus(),
+                    SizedBox(height: 8),
+                    _buildAddressInfo(),
+                    SizedBox(height: 8),
+                    _buildGoodsList(),
+                    SizedBox(height: 8),
+                    _buildOrderInfo(),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-            color: Colors.white,
-            child: _buildBottom(),
-          ),
-        ),
-      ],
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                color: Colors.white,
+                child: _buildBottom(),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 
@@ -102,6 +106,7 @@ class OrderDetailView extends GetView<OrderDetailController> {
   }
 
   Widget _buildOrderInfo() {
+    var orderInfo = controller.state.orderInfo;
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -116,9 +121,11 @@ class OrderDetailView extends GetView<OrderDetailController> {
                 SizedBox(height: 20),
                 Text("下单时间："),
                 SizedBox(height: 20),
-                Text("兑换时间："),
+                Text("支付时间："),
+                // SizedBox(height: 20),
+                // Text("发货时间："),
                 SizedBox(height: 20),
-                Text("发货时间："),
+                Text("支付方式："),
               ],
             ),
           ),
@@ -128,13 +135,17 @@ class OrderDetailView extends GetView<OrderDetailController> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
-                  Text("1234567890"),
+                  Text("${orderInfo['order_id'] ?? '--'}"),
                   SizedBox(height: 20),
-                  Text("2025-01-01 12:00:00"),
+                  Text("${orderInfo['_add_time'] ?? '--'}"),
                   SizedBox(height: 20),
-                  Text("2025-01-01 12:00:00"),
+                  Text("${orderInfo['_pay_time'] ?? '--'}"),
                   SizedBox(height: 20),
-                  Text("2025-01-01 12:00:00"),
+                  // Text("${orderInfo['_delivery_time'] ?? '--'}"),
+                  // SizedBox(height: 20),
+                  Text(
+                    "${orderInfo['_status'] != null ? orderInfo['_status']['_payType'] ?? '--' : '--'}",
+                  ),
                 ],
               ),
             ),
@@ -145,32 +156,60 @@ class OrderDetailView extends GetView<OrderDetailController> {
   }
 
   Widget _buildGoodsList() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var goodsList = orderInfo['cartInfo'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       color: Colors.white,
       child: Column(
         children: [
-          _buildGoodsItem(),
+          ListView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: goodsList.length,
+            itemBuilder: (context, index) {
+              return _buildGoodsItem(goodsList[index]);
+            },
+          ),
           SizedBox(height: 32),
 
           Row(
-            mainAxisAlignment: .spaceBetween,
-
-            children: [Text("商品总积分"), Text("1700")],
-          ),
-          SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: .spaceBetween,
-
-            children: [Text("实付积分"), Text("1300")],
-          ),
-          SizedBox(height: 8),
-          Row(
-            mainAxisAlignment: .spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text("商品总积分", style: TextStyle(fontSize: 16, fontWeight: .w600)),
-              Text("1700", style: TextStyle(fontSize: 16, fontWeight: .w600)),
+              Text("商品总价："),
+              Text(
+                "￥${((double.tryParse(orderInfo['total_price'].toString()) ?? 0) + (double.tryParse(orderInfo['vip_true_price'].toString()) ?? 0)).toStringAsFixed(2)}",
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
+            ],
+          ),
+          SizedBox(height: 8),
+          // Row(
+          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          //   children: [
+          //     Text("实付金额："),
+          //     Text(
+          //       "¥ ${orderInfo['pay_price']}",
+          //       style: TextStyle(fontWeight: FontWeight.w600),
+          //     ),
+          //   ],
+          // ),
+          SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "实付金额：",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
+              Text(
+                "¥ ${orderInfo['pay_price']}",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+              ),
             ],
           ),
         ],
@@ -178,46 +217,69 @@ class OrderDetailView extends GetView<OrderDetailController> {
     );
   }
 
-  Widget _buildGoodsItem() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: CachedNetworkImage(
-            errorWidget: (context, url, error) => Errorimage(),
-            imageUrl: "https://img.yzcdn.cn/vant/ipad.png",
-            width: 80,
-            height: 80,
+  Widget _buildGoodsItem(var item) {
+    var productInfo = item['productInfo'];
+    var attrInfo = productInfo['attrInfo'];
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: CachedNetworkImage(
+              errorWidget: (context, url, error) => Errorimage(),
+              imageUrl: attrInfo['image'] ?? '',
+              width: 80,
+              height: 80,
+            ),
           ),
-        ),
-        SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("商品名称", style: TextStyle(fontWeight: FontWeight.bold)),
-              SizedBox(height: 6),
-              Text("商品描述", style: TextStyle(fontSize: 12, color: Colors.grey)),
-              SizedBox(height: 16),
-              Row(
-                children: [
-                  Text(
-                    "￥100",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
-                  ),
-                  Spacer(),
-                  Text("1 份"),
-                ],
-              ),
-            ],
+          SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  "${productInfo['store_name']}",
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 6),
+                Text(
+                  "${attrInfo['suk']}",
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+                SizedBox(height: 16),
+                Row(
+                  children: [
+                    Text(
+                      "￥${item['pay_price']}",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 20,
+                      ),
+                    ),
+                    Spacer(),
+                    Text("${item['cart_num']} 份"),
+                  ],
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
   Widget _buildAddressInfo() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var realName = orderInfo['real_name'];
+    var address = orderInfo['user_address'];
+    var phone = orderInfo['user_phone'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -234,11 +296,11 @@ class OrderDetailView extends GetView<OrderDetailController> {
                 Text("收货地址", style: TextStyle(fontWeight: FontWeight.w500)),
                 SizedBox(height: 6),
                 Text(
-                  "上海市浦东新区川沙新镇川环南路1049号",
+                  "$address",
                   style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
                 Text(
-                  '张三 13800138000',
+                  '$realName $phone',
                   style: TextStyle(fontSize: 12, color: Colors.grey),
                 ),
               ],
@@ -250,6 +312,11 @@ class OrderDetailView extends GetView<OrderDetailController> {
   }
 
   Widget _buildOrderStatus() {
+    var orderInfo = controller.state.orderInfo;
+    if (orderInfo.isEmpty) {
+      return SizedBox.shrink();
+    }
+    var status = orderInfo['_status'];
     return Container(
       width: double.infinity,
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
@@ -257,10 +324,13 @@ class OrderDetailView extends GetView<OrderDetailController> {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          Text("待收货", style: TextStyle(fontSize: 24, fontWeight: .w600)),
+          Text(
+            "${status['_title']}",
+            style: TextStyle(fontSize: 24, fontWeight: .w600),
+          ),
           SizedBox(height: 6),
           Text(
-            "商家已发货，等带收货",
+            "${status['_msg']}",
             style: TextStyle(fontSize: 14, color: Color(0xff999999)),
           ),
         ],

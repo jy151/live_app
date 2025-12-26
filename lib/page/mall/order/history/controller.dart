@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 import 'package:live/api/store/order.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
@@ -6,6 +7,8 @@ import 'package:pull_to_refresh/src/smart_refresher.dart';
 class OrderHistoryController extends GetxController {
   OrderState state = OrderState();
   RefreshController refreshController = RefreshController(initialRefresh: true);
+
+  final Logger _logger = Logger();
   @override
   void onInit() {
     var status = Get.arguments['status'];
@@ -55,12 +58,14 @@ class OrderHistoryController extends GetxController {
     var status = item['_status'];
     var type = status['_type'];
 
+    _logger.d("status: $status, type: $type");
+
     //带核销
     if (type == 5) {
       Get.toNamed(AppRouters.mall_order_verify, arguments: item['id']);
     }
     //待发货
-    if (status == 1) {
+    if (type == 1 || type == 2) {
       Get.toNamed(AppRouters.mall_order_detail, arguments: item['id']);
     }
   }

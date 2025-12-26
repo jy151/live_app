@@ -6,4 +6,8 @@ class UserApi {
   static Future getCurrentUser() async {
     return await http.get("/api/userinfo");
   }
+
+  static Future getUserInfo() async {
+    return await http.get("/api/diy/user_info");
+  }
 }

@@ -35,6 +35,13 @@ class UserService extends GetxService {
         return;
       }
       var data = await UserApi.getCurrentUser();
+
+      var userInfo = await UserApi.getUserInfo();
+
+      data['collectCount'] = userInfo['collectCount'];
+      data['coupon_num'] = userInfo['coupon_num'];
+      data['visit_num'] = userInfo['couvisit_numpon_num'];
+
       user.value = User.fromJson(data ?? {});
       await box.put('user', user.value.toJson());
     } catch (e) {
@@ -115,7 +122,15 @@ class User {
   @HiveField(40)
   @JsonKey(name: "belong_store_id")
   int? belongStoreId;
-
+  @HiveField(41)
+  @JsonKey(name: "collect_count")
+  int? collectCount;
+  @HiveField(43)
+  @JsonKey(name: "coupon_num")
+  int? couponNum;
+  @HiveField(45)
+  @JsonKey(name: "visit_num")
+  int? visitNum;
   User({
     this.uid,
     this.realName,
@@ -138,6 +153,9 @@ class User {
     this.spreadCount,
     this.addres,
     this.belongStoreId,
+    this.collectCount,
+    this.couponNum,
+    this.visitNum,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
