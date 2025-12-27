@@ -8,3 +8,73 @@
 -keep interface com.aliyun.im.AliVCIMInterface { *; }
 -keep interface com.aliyun.im.AliVCIMGroupInterface { *; }
 -keep interface com.aliyun.im.AliVCIMMessageInterface { *; }
+# HuTool 及相关依赖保留规则
+-keep class com.chenlb.mmseg4j.ComplexSeg { *; }
+-keep class com.chenlb.mmseg4j.Dictionary { *; }
+-keep class com.chenlb.mmseg4j.MMSeg { *; }
+-keep class com.chenlb.mmseg4j.Seg { *; }
+-keep class com.github.houbb.pinyin.constant.enums.PinyinStyleEnum { *; }
+-keep class com.github.promeg.pinyinhelper.Pinyin$Config { *; }
+-keep class com.github.promeg.pinyinhelper.Pinyin { *; }
+-keep class com.github.stuxuhai.jpinyin.PinyinFormat { *; }
+-keep class com.googlecode.aviator.AviatorEvaluator { *; }
+-keep class com.googlecode.aviator.AviatorEvaluatorInstance { *; }
+-keep class com.hankcs.hanlp.HanLP { *; }
+-keep class com.hankcs.hanlp.seg.Segment { *; }
+-keep class com.huaban.analysis.jieba.JiebaSegmenter$SegMode { *; }
+-keep class com.huaban.analysis.jieba.JiebaSegmenter { *; }
+-keep class com.jfirer.jfireel.expression.Expression { *; }
+-keep class com.mayabot.nlp.segment.Lexer { *; }
+-keep class com.mayabot.nlp.segment.Lexers { *; }
+-keep class com.ql.util.express.ExpressRunner { *; }
+-keep class com.ql.util.express.config.QLExpressRunStrategy { *; }
+-keep class com.rnkrsoft.bopomofo4j.Bopomofo4j { *; }
+-keep class io.github.logtube.Logtube { *; }
+-keep class io.github.logtube.core.IEventLogger { *; }
+-keep class javax.naming.InitialContext { *; }
+-keep class net.sourceforge.pinyin4j.format.HanyuPinyinCaseType { *; }
+-keep class net.sourceforge.pinyin4j.format.HanyuPinyinOutputFormat { *; }
+-keep class net.sourceforge.pinyin4j.format.HanyuPinyinToneType { *; }
+-keep class net.sourceforge.pinyin4j.format.HanyuPinyinVCharType { *; }
+-keep class org.ansj.splitWord.Analysis { *; }
+-keep class org.ansj.splitWord.analysis.ToAnalysis { *; }
+-keep class org.apache.commons.jexl3.JexlBuilder { *; }
+-keep class org.apache.commons.jexl3.JexlEngine { *; }
+-keep class org.apache.log4j.Logger { *; }
+-keep class org.apache.logging.log4j.LogManager { *; }
+-keep class org.apache.logging.log4j.Logger { *; }
+-keep class org.apache.lucene.analysis.Analyzer { *; }
+-keep class org.apache.lucene.analysis.cn.smart.SmartChineseAnalyzer { *; }
+-keep class org.apdplat.word.segmentation.Segmentation { *; }
+-keep class org.apdplat.word.segmentation.SegmentationAlgorithm { *; }
+-keep class org.apdplat.word.segmentation.SegmentationFactory { *; }
+-keep class org.jboss.logging.Logger { *; }
+-keep class org.lionsoul.jcseg.ISegment$Type { *; }
+-keep class org.lionsoul.jcseg.ISegment { *; }
+-keep class org.lionsoul.jcseg.dic.ADictionary { *; }
+-keep class org.lionsoul.jcseg.dic.DictionaryFactory { *; }
+-keep class org.lionsoul.jcseg.fi.SegmenterFunction { *; }
+-keep class org.lionsoul.jcseg.segmenter.SegmenterConfig { *; }
+-keep class org.mozilla.javascript.Context { *; }
+-keep class org.mvel2.MVEL { *; }
+-keep class org.pmw.tinylog.Level { *; }
+-keep class org.pmw.tinylog.Logger { *; }
+-keep class org.slf4j.ILoggerFactory { *; }
+-keep class org.slf4j.Logger { *; }
+-keep class org.slf4j.LoggerFactory { *; }
+-keep class org.slf4j.helpers.NOPLoggerFactory { *; }
+-keep class org.slf4j.spi.LocationAwareLogger { *; }
+-keep class org.springframework.expression.ExpressionParser { *; }
+-keep class org.springframework.expression.spel.standard.SpelExpressionParser { *; }
+-keep class org.tinylog.Level { *; }
+-keep class org.tinylog.Logger { *; }
+-keep class org.tinylog.configuration.Configuration { *; }
+-keep class org.tinylog.format.AdvancedMessageFormatter { *; }
+-keep class org.tinylog.format.MessageFormatter { *; }
+-keep class org.tinylog.provider.LoggingProvider { *; }
+-keep class org.tinylog.provider.ProviderRegistry { *; }
+
+# 忽略警告（可选）
+-dontwarn org.slf4j.**
+-dontwarn org.tinylog.**
+-dontwarn cn.hutool.**

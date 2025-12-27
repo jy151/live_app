@@ -13,12 +13,13 @@ class AppService extends GetxService {
 
   //判断是否初次使用 APP
   bool isFirstUse() {
-    return box.get('is_first_use', defaultValue: true);
+    return !box.containsKey('is_first_use'); //TODO 测试阶段每次都当做初次使用
+    // return true;
   }
 
   //设置是否初次使用 APP
-  void setIsFirstUse(bool value) {
-    box.put('is_first_use', value);
+  void setIsFirstUse() {
+    box.put('is_first_use', 1);
   }
 
   ///存储城市数据

@@ -116,6 +116,7 @@ flutter:
     - assets/images/order/
     - assets/images/address/detail/
     - assets/images/address/
+    - assets/images/init/
     - .env
     - .env-dev
     - .env-prod

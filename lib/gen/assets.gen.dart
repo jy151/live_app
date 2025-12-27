@@ -46,6 +46,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/hot_goods
   $AssetsImagesHotGoodsGen get hotGoods => const $AssetsImagesHotGoodsGen();
 
+  /// Directory path: assets/images/init
+  $AssetsImagesInitGen get init => const $AssetsImagesInitGen();
+
   /// Directory path: assets/images/live
   $AssetsImagesLiveGen get live => const $AssetsImagesLiveGen();
 
@@ -355,6 +358,28 @@ class $AssetsImagesHotGoodsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesInitGen {
+  const $AssetsImagesInitGen();
+
+  /// File path: assets/images/init/item1.png
+  AssetGenImage get item1 =>
+      const AssetGenImage('assets/images/init/item1.png');
+
+  /// File path: assets/images/init/item2.png
+  AssetGenImage get item2 =>
+      const AssetGenImage('assets/images/init/item2.png');
+
+  /// File path: assets/images/init/item3.png
+  AssetGenImage get item3 =>
+      const AssetGenImage('assets/images/init/item3.png');
+
+  /// File path: assets/images/init/logo.png
+  AssetGenImage get logo => const AssetGenImage('assets/images/init/logo.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [item1, item2, item3, logo];
 }
 
 class $AssetsImagesLiveGen {

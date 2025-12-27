@@ -1,7 +1,10 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/page/common/first_use/contrller.dart';
+import 'package:live/page/common/first_use/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/app_service.dart';
 import '../page/mall/order/confirm/view.dart';
 import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
@@ -96,6 +99,13 @@ import 'package:live/page/user/balance/consumption_history/controller.dart';
 class AppPages {
   static final pages = [
     GetPage(
+      page: () => FirstUseView(),
+      name: AppRouters.first_use,
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => FirstUseController());
+      }),
+    ),
+    GetPage(
       page: () => LoginView(),
       name: AppRouters.auth_login,
       binding: BindingsBuilder(() {
@@ -139,6 +149,7 @@ class AppPages {
         Get.lazyPut(() => CouponsController());
         Get.lazyPut(() => AllGoodsCartController());
       }),
+      middlewares: [FirstUseMiddleware()],
     ),
 
     ///搜索页面
@@ -339,15 +350,16 @@ class AppPages {
         Get.lazyPut(() => OrderCouponController());
       }),
     ),
+
     ///订单详情
     GetPage(
       name: AppRouters.mall_order_detail,
       page: () => OrderDetailView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderDetailController());
-
       }),
     ),
+
     ///订单核销
     GetPage(
       name: AppRouters.mall_order_verify,
@@ -452,7 +464,6 @@ class AppPages {
         Get.lazyPut(() => OrderHistoryController());
       }),
     ),
-    
   ];
 }
 
@@ -462,6 +473,18 @@ class AuthMiddleware extends GetMiddleware {
     final auth = Get.find<AuthService>();
     if (!auth.isLogin.value) {
       return RouteSettings(name: AppRouters.auth_login);
+    }
+    return null; // 放行
+  }
+}
+
+//初次使用中间件
+class FirstUseMiddleware extends GetMiddleware {
+  @override
+  RouteSettings? redirect(String? route) {
+    final appService = Get.find<AppService>();
+    if (appService.isFirstUse()) {
+      return RouteSettings(name: AppRouters.first_use);
     }
     return null; // 放行
   }

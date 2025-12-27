@@ -1,6 +1,7 @@
 class AppRouters {
   static final String initPage = AppRouters.mall_tabs;
-
+  //首次使用
+  static final String first_use = '/first_use';
   //登录
   static final String auth_login = '/auth/login';
   //注册
