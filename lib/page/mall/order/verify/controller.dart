@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:live/router/app_routers.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class OrderVerifyController extends GetxController {
@@ -32,7 +32,10 @@ class OrderVerifyController extends GetxController {
   }
 
   void toRefund() {
-    Get.toNamed(AppRouters.mall_order_refund, arguments: state.orderId);
+    Get.toNamed(
+      AppRouters.mall_order_refund,
+      arguments: {'id': state.orderId, 'order_id': state.orderInfo['order_id']},
+    );
   }
 }
 

@@ -2,14 +2,15 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/checkbox.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
-class OrderRefundView extends GetView<OrderRefundController> {
+class OrderRefundReasonView extends GetView<OrderRefundReasonController> {
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OrderRefundController>(
+    return GetBuilder<OrderRefundReasonController>(
       builder: (context) {
         return KeyboardDismissOnTap(
           child: Scaffold(
@@ -24,7 +25,7 @@ class OrderRefundView extends GetView<OrderRefundController> {
                     SizedBox(height: 12),
                     _buildOrderInfo(),
                     SizedBox(height: 12),
-                    _buildReasonList(),
+                    _buildReasonList(controller.state.refund_images),
                     SizedBox(height: 32),
                     _buildBottomButton(),
                     SizedBox(height: 32),
@@ -53,7 +54,9 @@ class OrderRefundView extends GetView<OrderRefundController> {
           backgroundColor: Color.fromRGBO(198, 101, 24, 1),
           shadowColor: WidgetStateColor.transparent,
         ),
-        onPressed: () {},
+        onPressed: () {
+          controller.applyRefund();
+        },
         child: Text(
           "申请退款",
           style: TextStyle(fontSize: 18, color: Colors.white),
@@ -63,9 +66,9 @@ class OrderRefundView extends GetView<OrderRefundController> {
   }
 
   ///申请原因列表
-  _buildReasonList() {
+  _buildReasonList(List<String> list) {
     // 模拟图片列表，正式实现时请用controller来管理
-    final List<String> images = []; // 本地图片或网络图片的路径列表
+    final List<String> images = list; // 本地图片或网络图片的路径列表
 
     return Container(
       width: double.infinity,
@@ -95,6 +98,10 @@ class OrderRefundView extends GetView<OrderRefundController> {
             ),
             padding: EdgeInsets.all(12),
             child: TextField(
+              controller: TextEditingController(text: controller.state.text),
+              onChanged: (value) {
+                controller.state.text = value;
+              },
               maxLines: null,
               minLines: 4,
               style: TextStyle(fontSize: 14, color: Color(0xFF333333)),
@@ -114,7 +121,8 @@ class OrderRefundView extends GetView<OrderRefundController> {
             child: GridView.builder(
               shrinkWrap: true,
               physics: NeverScrollableScrollPhysics(),
-              itemCount: (images.length < 9) ? images.length + 1 : 9,
+              // 只能上传 3 张图片
+              itemCount: (images.length < 3) ? images.length + 1 : 3,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
                 crossAxisSpacing: 12,
@@ -179,7 +187,10 @@ class OrderRefundView extends GetView<OrderRefundController> {
                       backgroundColor: Colors.white,
                     ),
                     onPressed: () {
-                      // 上传图片的回调，实现请完善
+                      // 限制只能上传3张图片
+                      if (images.length < 3) {
+                        controller.uploadImage();
+                      }
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -228,7 +239,7 @@ class OrderRefundView extends GetView<OrderRefundController> {
               children: [
                 Text("退款金额："),
                 Text(
-                  "-¥330.00",
+                  "-¥${controller.state.refund_amount}",
                   style: TextStyle(
                     fontWeight: FontWeight.w500,
                     fontSize: 16,
@@ -241,9 +252,25 @@ class OrderRefundView extends GetView<OrderRefundController> {
               padding: const EdgeInsets.all(12),
               child: Divider(height: 4),
             ),
-            Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [Text("售后类型"), Text("仅退款（无需退货）")],
+            GestureDetector(
+              onTap: () {
+                _showReturnType();
+              },
+              child: Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Text("售后类型"),
+                  Spacer(),
+                  Text(
+                    controller.state.returnGoods[controller.state.refund_type],
+                  ),
+                  ImageIcon(
+                    Assets.images.common.right.provider(),
+                    color: Color(0xff999999),
+                    size: 16,
+                  ),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(12),
@@ -251,24 +278,29 @@ class OrderRefundView extends GetView<OrderRefundController> {
             ),
             Row(
               mainAxisAlignment: .spaceBetween,
-              children: [Text("退货件数"), Text("*1")],
+              children: [Text("退货件数"), Text("*${controller.state.refund_num}")],
             ),
             Padding(
               padding: const EdgeInsets.all(12),
               child: Divider(height: 4),
             ),
-            Row(
-              mainAxisAlignment: .spaceBetween,
-              children: [
-                Text("申请原因"),
-                Spacer(),
-                Text("收货地址错了"),
-                ImageIcon(
-                  Assets.images.common.right.provider(),
-                  color: Color(0xff999999),
-                  size: 16,
-                ),
-              ],
+            GestureDetector(
+              onTap: () {
+                _showReason();
+              },
+              child: Row(
+                mainAxisAlignment: .spaceBetween,
+                children: [
+                  Text("申请原因"),
+                  Spacer(),
+                  Text("${controller.state.refund_reason_wap_explain} "),
+                  ImageIcon(
+                    Assets.images.common.right.provider(),
+                    color: Color(0xff999999),
+                    size: 16,
+                  ),
+                ],
+              ),
             ),
           ],
         ),
@@ -285,44 +317,63 @@ class OrderRefundView extends GetView<OrderRefundController> {
         color: Colors.white,
         borderRadius: BorderRadius.circular(10),
       ),
-      child: Column(children: [_buildGoodsItem()]),
+      child: ListView.builder(
+        padding: EdgeInsets.zero,
+        shrinkWrap: true,
+        physics: NeverScrollableScrollPhysics(),
+        itemCount: controller.state.cartList.length,
+        itemBuilder: (context, index) =>
+            _buildGoodsItem(controller.state.cartList[index]),
+      ),
     );
   }
 
   ///商品item
-  _buildGoodsItem() {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(10),
-          child: CachedNetworkImage(
-            errorWidget: (context, url, error) => Errorimage(),
-            imageUrl: "",
-            width: 80,
-            height: 80,
+  _buildGoodsItem(item) {
+    var productInfo = item['productInfo'];
+    var attrInfo = productInfo['attrInfo'];
+    return Padding(
+      padding: EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: CachedNetworkImage(
+              errorWidget: (context, url, error) => Errorimage(),
+              imageUrl: "",
+              width: 80,
+              height: 80,
+            ),
           ),
-        ),
-        SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text("商品名称", style: TextStyle(fontWeight: FontWeight.bold)),
-              SizedBox(height: 9),
-              Text(
-                "SKU: 1234567890",
-                style: TextStyle(fontSize: 12, color: Color(0xff999999)),
-              ),
-              SizedBox(height: 9),
-              Text(
-                "数量: 1",
-                style: TextStyle(fontSize: 12, color: Color(0xff999999)),
-              ),
-            ],
+          SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  productInfo['store_name'] ?? '',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+                SizedBox(height: 9),
+                Text(
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  "SKU:${attrInfo?['suk'] ?? ''}",
+                  style: TextStyle(fontSize: 12, color: Color(0xff999999)),
+                ),
+                SizedBox(height: 9),
+                Text(
+                  "数量: ${item['cart_num'] ?? 0}",
+                  style: TextStyle(fontSize: 12, color: Color(0xff999999)),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 
@@ -334,6 +385,152 @@ class OrderRefundView extends GetView<OrderRefundController> {
       elevation: 0,
       shadowColor: Colors.transparent,
       iconTheme: IconThemeData(color: Colors.black),
+    );
+  }
+
+  _showReason() {
+    showModalBottomSheet(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(10),
+          topRight: Radius.circular(10),
+        ),
+      ),
+      clipBehavior: Clip.hardEdge,
+      context: Get.context!,
+      builder: (context) => Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(color: Colors.white),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                child: Text(
+                  "退款原因",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF222222),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: controller.state.refundReason.length,
+                itemBuilder: (context, index) => GestureDetector(
+                  onTap: () {
+                    controller.selectReason(
+                      controller.state.refundReason[index],
+                    );
+                  },
+                  child: Container(
+                    color: Colors.transparent,
+                    child: Row(
+                      children: [
+                        // Checkbox(value: controller.state.returnGoods[index], onChanged: (value) {
+                        //   controller.state.returnGoods[index] = value;
+                        // }),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            controller.state.refundReason[index],
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ),
+                        Spacer(),
+                        AppCheckbox(
+                          value:
+                              controller.state.text ==
+                              controller.state.refundReason[index],
+                          onChanged: (value) {
+                            controller.selectReason(
+                              controller.state.refundReason[index],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  _showReturnType() {
+    showModalBottomSheet(
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(10),
+          topRight: Radius.circular(10),
+        ),
+      ),
+      clipBehavior: Clip.hardEdge,
+      context: Get.context!,
+      builder: (context) => Container(
+        width: double.infinity,
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        decoration: BoxDecoration(color: Colors.white),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                child: Text(
+                  "退货类型",
+                  style: TextStyle(
+                    fontSize: 16,
+                    color: Color(0xFF222222),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              ListView.builder(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: controller.state.returnGoods.length,
+                itemBuilder: (context, index) => GestureDetector(
+                  onTap: () {
+                    controller.selectReturnType(index);
+                  },
+                  child: Container(
+                    color: Colors.transparent,
+                    child: Row(
+                      children: [
+                        // Checkbox(value: controller.state.returnGoods[index], onChanged: (value) {
+                        //   controller.state.returnGoods[index] = value;
+                        // }),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          child: Text(
+                            controller.state.returnGoods[index],
+                            style: TextStyle(fontSize: 16),
+                          ),
+                        ),
+                        Spacer(),
+                        AppCheckbox(
+                          value: controller.state.refund_type == index,
+                          onChanged: (value) {
+                            controller.selectReturnType(index);
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

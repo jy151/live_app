@@ -11,10 +11,10 @@ class LiveService {
     try {
       if (!isInited) {
         // TODO 暂时注释掉
-        // await LiveMessageUtil.initSdk(
-        //   appId: AppConfig.aliLiveMessageAppId,
-        //   appSign: AppConfig.aliLiveMessageAppSign,
-        // );
+        await LiveMessageUtil.initSdk(
+          appId: AppConfig.aliLiveMessageAppId,
+          appSign: AppConfig.aliLiveMessageAppSign,
+        );
       }
       _logger.i('直播消息 SDK 初始化成功');
     } catch (e) {

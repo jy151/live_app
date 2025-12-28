@@ -68,6 +68,8 @@
 
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>需要持续获取您的位置</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>需要访问您的相册以选择图片</string>
 
 </dict>
 </plist>

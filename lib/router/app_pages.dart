@@ -1,11 +1,9 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:live/page/common/first_use/contrller.dart';
-import 'package:live/page/common/first_use/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
-import 'package:live/service/app_service.dart';
 import '../page/mall/order/confirm/view.dart';
+import 'package:live/service/app_service.dart';
 import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/user/info/view.dart';
@@ -28,10 +26,11 @@ import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/common/first_use/view.dart';
 import 'package:live/page/auth/login/controller.dart';
 import 'package:live/page/mall/sale/points/view.dart';
 import 'package:live/page/setting/comments/view.dart';
-import 'package:live/page/mall/order/refund/reason/view.dart';
+import 'package:live/page/mall/order/refund/view.dart';
 import 'package:live/page/mall/order/verify/view.dart';
 import 'package:live/page/mall/order/detail/view.dart';
 import 'package:live/page/live/follow/controller.dart';
@@ -57,6 +56,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/common/first_use/contrller.dart';
 import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
@@ -64,12 +64,13 @@ import 'package:live/page/user/balance/recharge/view.dart';
 import 'package:live/page/setting/platform_phone/view.dart';
 import 'package:live/page/mall/sale/points/controller.dart';
 import 'package:live/page/setting/comments/controller.dart';
-import 'package:live/page/mall/order/refund/reason/controller.dart';
+import 'package:live/page/mall/order/refund/controller.dart';
 import 'package:live/page/mall/order/verify/controller.dart';
 import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
 import 'package:live/page/user/balance/withdrawal/view.dart';
+import 'package:live/page/mall/order/refund/reason/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
@@ -88,6 +89,7 @@ import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
 import 'package:live/page/user/balance/withdrawal/controller.dart';
+import 'package:live/page/mall/order/refund/reason/controller.dart';
 import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
@@ -359,6 +361,15 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderDetailController());
       }),
+      children: [
+        GetPage(
+          name: "/reason",
+          page: () => OrderRefundReasonView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => OrderRefundReasonController());
+          }),
+        ),
+      ],
     ),
 
     ///订单核销

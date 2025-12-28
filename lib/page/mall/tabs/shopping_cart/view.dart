@@ -392,16 +392,16 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
                           ),
                           child: Container(
                             padding: EdgeInsets.symmetric(
-                              vertical: 3,
-                              horizontal: 8,
+                              vertical: 1,
+                              horizontal: 6,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.black12,
+                              color: Colors.black12.withOpacity(0.1),
                               borderRadius: BorderRadius.circular(30),
                             ),
                             child: Row(
                               mainAxisSize: MainAxisSize.min,
-
+                              mainAxisAlignment: .spaceAround,
                               children: [
                                 Text(
                                   maxLines: 1,
@@ -413,7 +413,11 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
                                   ),
                                 ),
                                 SizedBox(width: 5),
-                                Icon(Icons.expand_more),
+                                Icon(
+                                  Icons.expand_more,
+                                  size: 16,
+                                  color: Colors.grey,
+                                ),
                               ],
                             ),
                           ),

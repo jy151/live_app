@@ -90,4 +90,48 @@ class OrderApi {
   static Future getOrderRefundCartInfo(int id) {
     return http.get("/api/order/refund/cart_info/$id");
   }
+
+  /// 获取退款详情
+  static Future getRefundDetail(var data) {
+    return http.post("/api/order/refund/cart_info", data: data);
+  }
+
+  /// 申请退款
+  /// id: 订单ID
+  /// text: 退款原因
+  /// refund_reason_wap_explain: 退款原因说明
+  /// refund_reason_wap_img: 退款图片
+  /// refund_type: 退款类型
+  /// uni: 用户ID
+  /// cart_ids: 购物车ID列表
+  /// refund_price: 退款金额
+  static Future applyRefund({
+    required int id,
+    required String text,
+    required String refund_reason_wap_explain,
+    required String refund_reason_wap_img,
+    required int refund_type,
+    required uni,
+    required var cart_ids,
+    required double refund_price,
+  }) {
+    return http.post(
+      "/api/order/refund/apply/$id",
+      data: {
+        "cart_ids": cart_ids,
+        "refund_reason_wap_explain": refund_reason_wap_explain,
+        "refund_reason_wap_img": refund_reason_wap_img,
+        "refund_type": refund_type,
+
+        "text": text,
+        "refund_price": refund_price,
+        "uni": uni,
+      },
+    );
+  }
+
+  /// 获取退款原因
+  static Future getRefundReason() async {
+    return http.get("/api/order/refund/reason");
+  }
 }
