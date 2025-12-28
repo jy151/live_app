@@ -39,4 +39,12 @@ class LiveApi {
       queryParameters: {'page': page, 'limit': limit, 'status': status},
     );
   }
+
+  /// 关注主播
+  static Future followTheAnchor({int id = 1, int status = 0}) async {
+    return await http.post(
+      '/api/live/followTheAnchor',
+      data: {'id': id, 'status': status},
+    );
+  }
 }

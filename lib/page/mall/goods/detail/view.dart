@@ -62,35 +62,41 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                           ],
                         ),
                         SizedBox(width: 32),
-                        Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.goodsDetail.cart.path,
-                              width: 32,
-                              height: 32,
-                            ),
-                            Text("购物车", style: TextStyle(fontSize: 10)),
-                          ],
+                        GestureDetector(
+                          onTap: () => controller.toCart(),
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.goodsDetail.cart.path,
+                                width: 32,
+                                height: 32,
+                              ),
+                              Text("购物车", style: TextStyle(fontSize: 10)),
+                            ],
+                          ),
                         ),
                         Spacer(),
                         Row(
                           children: [
-                            Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 16,
-                                vertical: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.only(
-                                  topLeft: Radius.circular(32),
-                                  bottomLeft: Radius.circular(32),
+                            GestureDetector(
+                              onTap: controller.addCart,
+                              child: Container(
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: 16,
+                                  vertical: 8,
                                 ),
-                                color: Color(0xffff7100),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  "加入购物车",
-                                  style: TextStyle(color: Colors.white),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(32),
+                                    bottomLeft: Radius.circular(32),
+                                  ),
+                                  color: Color(0xffff7100),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    "加入购物车",
+                                    style: TextStyle(color: Colors.white),
+                                  ),
                                 ),
                               ),
                             ),

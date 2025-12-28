@@ -8,11 +8,6 @@ class FollowController extends GetxController {
   );
   var state = FollowState();
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
-
   Future<void> getList() async {
     var data = await LiveApi.getMyFollowsList(
       page: state.page,
@@ -37,6 +32,15 @@ class FollowController extends GetxController {
     state.list = [];
     await getList();
     refresherController.refreshCompleted();
+  }
+
+  /// 取消关注
+  void unFollowLive(int id) async {
+    //TODO 取消关注 报错需要后端查看
+    await LiveApi.followTheAnchor(id: id, status: 0);
+    refresherController.requestRefresh();
+    Get.back();
+    update();
   }
 }
 

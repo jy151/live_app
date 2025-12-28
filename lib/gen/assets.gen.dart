@@ -397,12 +397,16 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/liwu.png
   AssetGenImage get liwu => const AssetGenImage('assets/images/live/liwu.png');
 
+  /// File path: assets/images/live/prohibit.png
+  AssetGenImage get prohibit =>
+      const AssetGenImage('assets/images/live/prohibit.png');
+
   /// File path: assets/images/live/share.png
   AssetGenImage get share =>
       const AssetGenImage('assets/images/live/share.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [bq, cart, like, liwu, share];
+  List<AssetGenImage> get values => [bq, cart, like, liwu, prohibit, share];
 }
 
 class $AssetsImagesMemberGen {

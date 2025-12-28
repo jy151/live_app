@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
@@ -228,6 +230,37 @@ class ShoppingCartController extends GetxController {
       AppRouters.mall_order_confirm,
       arguments: {'cartId': state.selectIds.join(','), 'new': 0},
     );
+  }
+
+  /// 重置购物车
+  void resetCart(int id, int productId) async {
+    var data = await showAppBottomSheet(
+      Get.context!,
+      SkuView(),
+      initController: () {
+        Get.find<SkuController>().initWith(productId, '0', isCart: true);
+      },
+    );
+    try {
+      EasyLoading.show(status: "添加购物车中...");
+      if (data != null && (data as Map)['sku'] != null) {
+        var sku = data['sku'];
+        var productId = data['product_id'];
+        var unique = sku['unique'];
+        var num = data['num'] ?? 1;
+
+        await CartApi.resetCart(
+          id: id,
+          productId: productId,
+          num: num,
+          unique: unique,
+        );
+      }
+      await state.refreshController.requestRefresh();
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "重置购物车失败");
+    }
   }
 }
 

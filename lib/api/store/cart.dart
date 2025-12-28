@@ -93,4 +93,17 @@ class CartApi {
       },
     );
   }
+
+  /// 重置购物车商品规格
+  static Future resetCart({
+    required int id,
+    required productId,
+    required int num,
+    required String unique,
+  }) {
+    return http.post(
+      "/api/v2/reset_cart",
+      data: {"id": id, "product_id": productId, "num": num, "unique": unique},
+    );
+  }
 }

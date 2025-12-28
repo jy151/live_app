@@ -337,6 +337,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => GoodsDetailController());
         Get.lazyPut(() => SkuController());
+        Get.lazyPut(() => AllGoodsCartController());
       }),
     ),
 

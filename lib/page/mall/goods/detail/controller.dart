@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/view.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
@@ -101,6 +103,44 @@ class GoodsDetailController extends GetxController {
         arguments: {'cartId': result['cartId'], 'new': 1},
       );
     }
+  }
+
+  void addCart() async {
+    try {
+      var data = await showAppBottomSheet(
+        Get.context!,
+        SkuView(),
+        initController: () {
+          Get.find<SkuController>().initWith(state.id, '0', isCart: true);
+        },
+      );
+      EasyLoading.show(status: "添加购物车中...");
+      if (data != null && (data as Map)['sku'] != null) {
+        var sku = data['sku'];
+        var productId = data['product_id'];
+        var unique = sku['unique'];
+        var num = data['num'] ?? 1;
+        await CartApi.setCartNumV2(
+          productId: productId,
+          num: num,
+          type: 1,
+          unique: unique,
+        );
+      }
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "添加购物车失败");
+    }
+  }
+
+  void toCart() async {
+    await showAppBottomSheet(
+      Get.context!,
+      AllGoodsCartView(),
+      initController: () {
+        Get.find<AllGoodsCartController>().init();
+      },
+    );
   }
 }
 
