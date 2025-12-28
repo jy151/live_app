@@ -163,6 +163,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
               builder: (context) {
                 return ListView.builder(
                   itemCount: item['cartInfo'].length,
+                  padding: .zero,
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {

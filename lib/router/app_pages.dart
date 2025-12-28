@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/page/mall/order/after_sale/controller.dart';
+import 'package:live/page/mall/order/after_sale/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
@@ -378,6 +380,15 @@ class AppPages {
       page: () => OrderVerifyView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderVerifyController());
+      }),
+    ),
+
+    /// 售后
+    GetPage(
+      name: AppRouters.mall_order_after_sale,
+      page: () => AfterSaleView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => AfterSaleController());
       }),
     ),
     GetPage(

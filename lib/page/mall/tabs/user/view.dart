@@ -612,9 +612,7 @@ class UserView extends GetView<UserController> {
               iconPath: Assets.images.user.refund.path,
               title: "售后/退款",
               onTap: () {
-                // Get.toNamed(AppRouters.mall_order_history, arguments: {
-                //   'status': 4,
-                // });
+                Get.toNamed(AppRouters.mall_order_after_sale);
               },
             ),
           ],

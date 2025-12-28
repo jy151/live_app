@@ -18,6 +18,9 @@ class AppRouters {
   // 订单确认
   static final String mall_order_confirm = '/mall/order/confirm';
 
+  /// 售后、退款
+  static final String mall_order_after_sale = '/mall/order/after_sale';
+
   /// 支付
   static final String mall_order_pay = '/mall/order/pay';
   // 订单历史

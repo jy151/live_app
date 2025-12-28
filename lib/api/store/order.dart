@@ -134,4 +134,23 @@ class OrderApi {
   static Future getRefundReason() async {
     return http.get("/api/order/refund/reason");
   }
+
+  static Future geRefundList({
+    required page,
+    required limit,
+    type = -3,
+    refund_type,
+    required search,
+  }) {
+    return http.get(
+      "/api/order/refund/list",
+      queryParameters: {
+        "type": type,
+        "page": page,
+        "limit": limit,
+        "refund_type": refund_type,
+        "search": search,
+      },
+    );
+  }
 }
