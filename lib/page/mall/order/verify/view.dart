@@ -11,32 +11,104 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
   Widget build(BuildContext context) {
     return GetBuilder<OrderVerifyController>(
       builder: (controller) {
-        return Scaffold(
-          appBar: _buildAppBar(),
+        return Stack(
+          children: [
+            Scaffold(
+              appBar: _buildAppBar(),
 
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                children: [
-                  _buildOrderStatus(),
-                  SizedBox(height: 12),
-                  _buildStoreInfo(),
-                  SizedBox(height: 12),
+              body: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    children: [
+                      _buildOrderStatus(),
+                      SizedBox(height: 12),
+                      _buildStoreInfo(),
+                      SizedBox(height: 12),
 
-                  ///订单操作
-                  _buildOrderAction(),
-                  SizedBox(height: 12),
-                  _buildGoodsList(),
-                  SizedBox(height: 12),
-                  _buildOrderInfo(),
-                  SizedBox(height: 32),
-                ],
+                      ///订单操作
+                      _buildOrderAction(),
+                      SizedBox(height: 12),
+                      _buildGoodsList(),
+                      SizedBox(height: 12),
+                      _buildOrderInfo(),
+                      SizedBox(height: 90),
+                    ],
+                  ),
+                ),
               ),
             ),
-          ),
+            Positioned(
+              bottom: 0,
+              left: 0,
+              right: 0,
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                color: Colors.white,
+                child: _buildBottom(),
+              ),
+            ),
+          ],
         );
       },
+    );
+  }
+
+  Widget _buildBottom() {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      color: Colors.white,
+      child: Row(
+        children: [
+          Column(
+            children: [
+              Image.asset(
+                Assets.images.common.kefu.path,
+                width: 24,
+                height: 24,
+              ),
+              Text("客服", style: TextStyle(fontSize: 12, color: Colors.grey)),
+            ],
+          ),
+          Spacer(),
+          //查看物流按钮
+          OutlinedButton(
+            onPressed: () => controller.toRefund(),
+            style: OutlinedButton.styleFrom(
+              minimumSize: Size(80, 31),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(28),
+              ),
+              side: BorderSide(color: Color(0xFFC66518), width: 1),
+              backgroundColor: Colors.white,
+              elevation: 0,
+            ),
+            child: Text(
+              "申请退款",
+              style: TextStyle(color: Color(0xFFC66518), fontSize: 14),
+            ),
+          ),
+          // SizedBox(width: 12),
+          // ElevatedButton(
+          //   onPressed: () {
+          //     // 确认收货按钮点击事件
+          //   },
+          //   style: ElevatedButton.styleFrom(
+          //     minimumSize: Size(80, 31),
+          //     backgroundColor: Color(0xFFC66518),
+          //     shape: RoundedRectangleBorder(
+          //       borderRadius: BorderRadius.circular(33),
+          //     ),
+          //     elevation: 0,
+          //   ),
+          //   child: Text(
+          //     "确认收货",
+          //     style: TextStyle(color: Colors.white, fontSize: 14),
+          //   ),
+          // ),
+        ],
+      ),
     );
   }
 

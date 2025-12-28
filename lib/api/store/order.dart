@@ -53,7 +53,7 @@ class OrderApi {
 
   //计算订单价格
   static Future computedOrder(String key, Map<String, dynamic> data) async {
-    return http.post('/api/order/computed/${key}', data: data);
+    return http.post('/api/order/computed/$key', data: data);
   }
 
   /// 支付订单
@@ -84,5 +84,10 @@ class OrderApi {
   /// 获取订单信息
   static Future getOrderDetail(int orderId) async {
     return http.get('/api/order/detail/$orderId');
+  }
+
+  ///退款列表
+  static Future getOrderRefundCartInfo(int id) {
+    return http.get("/api/order/refund/cart_info/$id");
   }
 }

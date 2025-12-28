@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -28,6 +29,10 @@ class OrderVerifyController extends GetxController {
     } catch (e) {
       showError(e, "获取订单信息失败");
     }
+  }
+
+  void toRefund() {
+    Get.toNamed(AppRouters.mall_order_refund, arguments: state.orderId);
   }
 }
 
