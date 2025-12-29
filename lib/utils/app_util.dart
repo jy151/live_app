@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
@@ -79,4 +80,10 @@ Future<Position> getCurrentLocation() async {
   return await Geolocator.getCurrentPosition(
     desiredAccuracy: LocationAccuracy.high,
   );
+}
+
+/// 复制文本
+Future<void> copyText(String text) async {
+  await Clipboard.setData(ClipboardData(text: text));
+  EasyLoading.showSuccess('复制成功');
 }

@@ -58,6 +58,8 @@ dependencies:
   geolocator: ^14.0.2
   pretty_qr_code: ^3.5.0
   image_picker: ^1.2.1
+  flutter_rating_bar: ^4.0.1
+  skeletonizer: ^2.1.2
 #  flutter_livepush_plugin: ^7.0.0
 
 
@@ -117,6 +119,7 @@ flutter:
     - assets/images/order/
     - assets/images/address/detail/
     - assets/images/address/
+    - assets/images/evaluate/
     - assets/images/after_sale/
     - assets/images/search/
     - assets/images/init/

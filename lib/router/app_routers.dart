@@ -31,6 +31,10 @@ class AppRouters {
   static final String mall_order_verify = '/mall/order/verify';
   //订单退款
   static final String mall_order_refund = '/mall/order/refund';
+  //订单评价
+  static final String mall_order_evaluate = '/mall/order/evaluate';
+  //订单物流
+  static final String mall_order_express = '/mall/order/express';
   //搜索页面
   static final String search = '/search';
 

@@ -35,6 +35,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/coupon
   $AssetsImagesCouponGen get coupon => const $AssetsImagesCouponGen();
 
+  /// Directory path: assets/images/evaluate
+  $AssetsImagesEvaluateGen get evaluate => const $AssetsImagesEvaluateGen();
+
   /// Directory path: assets/images/explosive_goods
   $AssetsImagesExplosiveGoodsGen get explosiveGoods =>
       const $AssetsImagesExplosiveGoodsGen();
@@ -276,6 +279,34 @@ class $AssetsImagesCouponGen {
   List<AssetGenImage> get values => [select, unSelect];
 }
 
+class $AssetsImagesEvaluateGen {
+  const $AssetsImagesEvaluateGen();
+
+  /// File path: assets/images/evaluate/c.png
+  AssetGenImage get c => const AssetGenImage('assets/images/evaluate/c.png');
+
+  /// File path: assets/images/evaluate/c_select.png
+  AssetGenImage get cSelect =>
+      const AssetGenImage('assets/images/evaluate/c_select.png');
+
+  /// File path: assets/images/evaluate/h.png
+  AssetGenImage get h => const AssetGenImage('assets/images/evaluate/h.png');
+
+  /// File path: assets/images/evaluate/h_select.png
+  AssetGenImage get hSelect =>
+      const AssetGenImage('assets/images/evaluate/h_select.png');
+
+  /// File path: assets/images/evaluate/z.png
+  AssetGenImage get z => const AssetGenImage('assets/images/evaluate/z.png');
+
+  /// File path: assets/images/evaluate/z_select.png
+  AssetGenImage get zSelect =>
+      const AssetGenImage('assets/images/evaluate/z_select.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [c, cSelect, h, hSelect, z, zSelect];
+}
+
 class $AssetsImagesExplosiveGoodsGen {
   const $AssetsImagesExplosiveGoodsGen();
 
@@ -485,6 +516,9 @@ class $AssetsImagesNewUserGen {
 class $AssetsImagesOrderGen {
   const $AssetsImagesOrderGen();
 
+  /// File path: assets/images/order/from.png
+  AssetGenImage get from => const AssetGenImage('assets/images/order/from.png');
+
   /// File path: assets/images/order/kefu.png
   AssetGenImage get kefu => const AssetGenImage('assets/images/order/kefu.png');
 
@@ -508,7 +542,15 @@ class $AssetsImagesOrderGen {
       const AssetGenImage('assets/images/order/store.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [kefu, local, pgone, qrcode, shop, store];
+  List<AssetGenImage> get values => [
+    from,
+    kefu,
+    local,
+    pgone,
+    qrcode,
+    shop,
+    store,
+  ];
 }
 
 class $AssetsImagesSearchGen {

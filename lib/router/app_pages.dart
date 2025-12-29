@@ -38,10 +38,12 @@ import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/user/coupon/controller.dart';
 import 'package:live/page/user/member/controller.dart';
+import 'package:live/page/mall/order/express/view.dart';
 import 'package:live/page/mall/order/history/view.dart';
 import 'package:live/page/mall/search/result/view.dart';
 import 'package:live/page/user/address/controller.dart';
 import 'package:live/page/user/balance/controller.dart';
+import 'package:live/page/mall/order/evaluate/view.dart';
 import 'package:live/page/setting/store_phone/view.dart';
 import 'package:live/page/auth/register/controller.dart';
 import 'package:live/page/auth/reset_password/view.dart';
@@ -72,10 +74,12 @@ import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
 import 'package:live/page/user/balance/withdrawal/view.dart';
+import 'package:live/page/mall/order/express/controller.dart';
 import 'package:live/page/mall/order/refund/reason/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/mall/order/evaluate/controller.dart';
 import 'package:live/page/user/address/select/controller.dart';
 import 'package:live/page/setting/store_phone/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
@@ -162,7 +166,7 @@ class AppPages {
     ///搜索页面
     GetPage(
       name: AppRouters.search,
-      page: () => SearchView(), 
+      page: () => SearchView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => AppSearchController());
       }),
@@ -402,6 +406,24 @@ class AppPages {
           }),
         ),
       ],
+    ),
+
+    ///订单物流
+    GetPage(
+      name: AppRouters.mall_order_express,
+      page: () => OrderExpressView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderExpressController());
+      }),
+    ),
+
+    ///订单评价
+    GetPage(
+      name: AppRouters.mall_order_evaluate,
+      page: () => OrderEvaluateView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => OrderEvaluateController());
+      }),
     ),
     GetPage(
       name: AppRouters.mall_order_refund,

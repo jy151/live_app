@@ -164,4 +164,14 @@ class OrderApi {
   static Future cancelRefund(String id) async {
     return http.post("/api/order/refund/cancel/$id");
   }
+
+  /// 获取订单商品
+  static Future getOrderProduct(String unique) async {
+    return http.post("/api/order/product", queryParameters: {'unique': unique});
+  }
+
+  /// 获取订单商品
+  static Future getOrderExpress(String orderId) async {
+    return http.get("/api/order/express/$orderId");
+  }
 }

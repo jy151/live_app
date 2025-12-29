@@ -66,7 +66,7 @@ class OrderDetailView extends GetView<OrderDetailController> {
           //查看物流按钮
           OutlinedButton(
             onPressed: () {
-              // 查看物流按钮点击事件
+              controller.toOrderExpress();
             },
             style: OutlinedButton.styleFrom(
               minimumSize: Size(80, 31),
@@ -168,6 +168,7 @@ class OrderDetailView extends GetView<OrderDetailController> {
       child: Column(
         children: [
           ListView.builder(
+            padding: EdgeInsets.zero,
             shrinkWrap: true,
             physics: NeverScrollableScrollPhysics(),
             itemCount: goodsList.length,
@@ -210,55 +211,87 @@ class OrderDetailView extends GetView<OrderDetailController> {
   Widget _buildGoodsItem(var item) {
     var productInfo = item['productInfo'];
     var attrInfo = productInfo['attrInfo'];
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: CachedNetworkImage(
-              errorWidget: (context, url, error) => Errorimage(),
-              imageUrl: attrInfo['image'] ?? '',
-              width: 80,
-              height: 80,
-            ),
-          ),
-          SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  "${productInfo['store_name']}",
-                  style: TextStyle(fontWeight: FontWeight.bold),
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12, top: 12),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: CachedNetworkImage(
+                  errorWidget: (context, url, error) => Errorimage(),
+                  imageUrl: attrInfo['image'] ?? '',
+                  width: 80,
+                  height: 80,
                 ),
-                SizedBox(height: 6),
-                Text(
-                  "${attrInfo['suk']}",
-                  style: TextStyle(fontSize: 12, color: Colors.grey),
-                ),
-                SizedBox(height: 16),
-                Row(
+              ),
+              SizedBox(width: 8),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "￥${item['pay_price']}",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 20,
-                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      "${productInfo['store_name']}",
+                      style: TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    Spacer(),
-                    Text("${item['cart_num']} 份"),
+                    SizedBox(height: 6),
+                    Text(
+                      "${attrInfo['suk']}",
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+
+                    Text(
+                      "${item['cart_num']} 份",
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                    ),
+                    Row(
+                      children: [
+                        Text(
+                          "￥${item['pay_price']}",
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                        Spacer(),
+                        OutlinedButton(
+                          onPressed: () {
+                            controller.toEvaluate(item);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: Size(60, 22),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(28),
+                            ),
+                            side: BorderSide(
+                              color: Color(0xFFC66518),
+                              width: 1,
+                            ),
+                            backgroundColor: Colors.white,
+                            elevation: 0,
+                          ),
+                          child: Text(
+                            "立即评价",
+                            style: TextStyle(
+                              color: Color(0xFFC66518),
+                              fontSize: 12,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ],
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+        Divider(height: 1, color: Color(0xFFE5E5E5)),
+      ],
     );
   }
 
