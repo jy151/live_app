@@ -146,6 +146,13 @@ class OrderDetailController extends GetxController {
       },
     );
   }
+
+  void toBathRefund() {
+    Get.toNamed(
+      AppRouters.mall_order_refund,
+      arguments: {'id': state.orderId, 'order_id': state.orderInfo['order_id']},
+    );
+  }
 }
 
 class OrderDetailState {

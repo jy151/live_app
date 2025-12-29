@@ -60,6 +60,10 @@ class OrderRefundReasonController extends GetxController {
 
   void applyRefund() async {
     try {
+      if (state.text == null || state.text == '') {
+        EasyLoading.showError("请输入备注说明");
+        return;
+      }
       EasyLoading.show(status: "加载中...");
       await OrderApi.applyRefund(
         id: state.id,

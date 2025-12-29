@@ -337,6 +337,35 @@ class OrderDetailView extends GetView<OrderDetailController> {
                             return SizedBox.shrink();
                           },
                         ),
+                        Builder(
+                          builder: (context) {
+                            if (showBatchrefreshButton()) {
+                              return OutlinedButton(
+                                onPressed: () => controller.toBathRefund(),
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: Size(80, 31),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(28),
+                                  ),
+                                  side: BorderSide(
+                                    color: Color(0xFFC66518),
+                                    width: 1,
+                                  ),
+                                  backgroundColor: Colors.white,
+                                  elevation: 0,
+                                ),
+                                child: Text(
+                                  "申请退款",
+                                  style: TextStyle(
+                                    color: Color(0xFFC66518),
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              );
+                            }
+                            return SizedBox.shrink();
+                          },
+                        ),
                       ],
                     ),
                   ],
@@ -348,6 +377,22 @@ class OrderDetailView extends GetView<OrderDetailController> {
         Divider(height: 1, color: Color(0xFFE5E5E5)),
       ],
     );
+  }
+
+  bool showBatchrefreshButton() {
+    var orderInfo = controller.state.orderInfo;
+    var cartInfo = orderInfo['cartInfo'] ?? [];
+    bool showApplyRefund =
+        orderInfo['is_apply_refund'] == true &&
+        orderInfo['refund_status'] == 0 &&
+        cartInfo.length > 1 &&
+        (orderInfo['paid'] == 1 ||
+            (num.tryParse(orderInfo['paid']?.toString() ?? '0') != null &&
+                num.parse(orderInfo['paid'].toString()) > 0)) &&
+        orderInfo['type'] != 10 &&
+        (orderInfo['type'] != 9 || orderInfo['shipping_type'] == 2) &&
+        (orderInfo['type'] != 0 || (orderInfo['_status']?['_type'] != 2));
+    return showApplyRefund;
   }
 
   Widget _buildAddressInfo() {
