@@ -245,21 +245,30 @@ class AfterSaleView extends GetView<AfterSaleController> {
                   style: TextStyle(fontWeight: .w500),
                 ),
                 Spacer(),
-                OutlinedButton(
-                  onPressed: () => controller.toDetail(item),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: Size(80, 31),
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      side: BorderSide(color: Color(0xffC66518), width: 1),
-                      borderRadius: BorderRadius.circular(100),
-                    ),
+                if ([0, 1, 2, 4, 5].contains(item['refund_type']) &&
+                    item['is_cancel'] == 0)
+                  Builder(
+                    builder: (context) {
+                      return OutlinedButton(
+                        onPressed: () => controller.toDetail(item),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: Size(80, 31),
+                          elevation: 0,
+                          shape: RoundedRectangleBorder(
+                            side: BorderSide(
+                              color: Color(0xffC66518),
+                              width: 1,
+                            ),
+                            borderRadius: BorderRadius.circular(100),
+                          ),
+                        ),
+                        child: Text(
+                          "撤销申请",
+                          style: TextStyle(color: Color(0xffC66518)),
+                        ),
+                      );
+                    },
                   ),
-                  child: Text(
-                    "撤销申请",
-                    style: TextStyle(color: Color(0xffC66518)),
-                  ),
-                ),
               ],
             ),
           ],

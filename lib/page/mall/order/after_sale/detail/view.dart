@@ -56,23 +56,33 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
             ),
             Spacer(),
             //查看物流按钮
-            OutlinedButton(
-              onPressed: () {
-                controller.cancelRefund();
+            Builder(
+              builder: (context) {
+                final orderInfo = controller.state.orderInfo;
+                if ([0, 1, 2, 4, 5].contains(orderInfo['refund_type']) &&
+                    orderInfo['is_cancel'] == 0) {
+                  return OutlinedButton(
+                    onPressed: () {
+                      controller.cancelRefund();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: Size(80, 31),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(28),
+                      ),
+                      side: BorderSide(color: Color(0xFFC66518), width: 1),
+                      backgroundColor: Colors.white,
+                      elevation: 0,
+                    ),
+                    child: Text(
+                      "撤销退款",
+                      style: TextStyle(color: Color(0xFFC66518), fontSize: 14),
+                    ),
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
               },
-              style: OutlinedButton.styleFrom(
-                minimumSize: Size(80, 31),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                side: BorderSide(color: Color(0xFFC66518), width: 1),
-                backgroundColor: Colors.white,
-                elevation: 0,
-              ),
-              child: Text(
-                "撤销退款",
-                style: TextStyle(color: Color(0xFFC66518), fontSize: 14),
-              ),
             ),
           ],
         ),
