@@ -262,6 +262,14 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
     }
     var orderInfo = controller.state.orderInfo;
     var status = orderInfo['_status'];
+    var statusList = controller.statusList(
+      type: status['_type'],
+      applyType: orderInfo['apply_type'],
+    );
+    var indexActive = controller.indexActive(
+      type: status['_type'],
+      applyType: orderInfo['apply_type'],
+    );
     return Container(
       color: Colors.white,
       width: Get.width,
@@ -277,12 +285,13 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
             "${status['desc']}",
             style: TextStyle(fontSize: 12, color: Color(0xff999999)),
           ),
+          SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _timeLineItem(true, "提交申请"),
-              _timeLineItem(true, "商家审核"),
-              _timeLineItem(true, "退款结束"),
+              ...List.generate(statusList.length, (i) {
+                return _timeLineItem(i <= indexActive, statusList[i]);
+              }),
             ],
           ),
         ],
@@ -293,12 +302,12 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
   Widget _timeLineItem(bool active, String text) {
     return Row(
       children: [
-        Image.asset(
+        ImageIcon(
           active
-              ? Assets.images.afterSale.check.path
-              : Assets.images.afterSale.right.path,
-          width: 16,
-          height: 16,
+              ? Assets.images.afterSale.check.provider()
+              : Assets.images.afterSale.right.provider(),
+          size: 16,
+          color: active ? Color(0xffF77924) : Color(0xff999999),
         ),
         SizedBox(width: 10),
         Text(

@@ -32,6 +32,48 @@ class AfterSalesDetailController extends GetxController {
     }
     update();
   }
+
+  List statusList({int? type, int? applyType}) {
+    if (type == -1) {
+      return ['提交申请', '用户已撤销', '退款完成'];
+    } else if (type == 3) {
+      return ['提交申请', '商家已拒绝', '退款失败'];
+    } else if (type == 6 && applyType == 4) {
+      return ['提交申请', '平台强制退款', '退款完成'];
+    } else if ((type == 0 || type == 6) && applyType == 1) {
+      return ['提交申请', '商家审核', '退款完成'];
+    } else if ([0, 4, 5, 6].contains(type) && applyType == 2) {
+      return ['提交申请', '商家审核', '商品寄回', '退款完成'];
+    } else if ([0, 4, 5, 6].contains(type) && applyType == 3) {
+      return ['提交申请', '商家审核', '商家收货', '退款完成'];
+    } else {
+      return ['提交申请', '商家审核', '退款完成'];
+    }
+  }
+
+  indexActive({int? type, int? applyType}) {
+    if (type == -1) {
+      return 2;
+    } else if (type == 3) {
+      return 2;
+    } else if (type == 6 && applyType == 4) {
+      return 2;
+    } else if (applyType == 1) {
+      if (type == 0 || type == 1) {
+        return 0;
+      } else {
+        return 2;
+      }
+    } else if (applyType == 2 || applyType == 3) {
+      if (type == 0) {
+        return 0;
+      } else if (type == 6) {
+        return 3;
+      } else {
+        return 1;
+      }
+    }
+  }
 }
 
 class AfterSalesDetailState {

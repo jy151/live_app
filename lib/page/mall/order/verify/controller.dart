@@ -67,7 +67,7 @@ class OrderVerifyController extends GetxController {
     await getOrderInfo();
   }
 
-  void toRefundOneGoods(item) {
+  void toRefundOneGoods(item) async {
     Get.toNamed(
       "${AppRouters.mall_order_detail}/reason",
       arguments: {
@@ -78,6 +78,7 @@ class OrderVerifyController extends GetxController {
         ],
       },
     );
+    await getOrderInfo();
   }
 }
 
