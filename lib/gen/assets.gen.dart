@@ -68,6 +68,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/order
   $AssetsImagesOrderGen get order => const $AssetsImagesOrderGen();
 
+  /// Directory path: assets/images/search
+  $AssetsImagesSearchGen get search => const $AssetsImagesSearchGen();
+
   /// Directory path: assets/images/shopping_cart
   $AssetsImagesShoppingCartGen get shoppingCart =>
       const $AssetsImagesShoppingCartGen();
@@ -506,6 +509,17 @@ class $AssetsImagesOrderGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [kefu, local, pgone, qrcode, shop, store];
+}
+
+class $AssetsImagesSearchGen {
+  const $AssetsImagesSearchGen();
+
+  /// File path: assets/images/search/empty.png
+  AssetGenImage get empty =>
+      const AssetGenImage('assets/images/search/empty.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [empty];
 }
 
 class $AssetsImagesShoppingCartGen {

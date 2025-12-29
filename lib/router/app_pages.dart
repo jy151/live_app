@@ -30,6 +30,7 @@ import 'package:live/page/common/first_use/view.dart';
 import 'package:live/page/auth/login/controller.dart';
 import 'package:live/page/mall/sale/points/view.dart';
 import 'package:live/page/setting/comments/view.dart';
+import 'package:live/page/mall/search/controller.dart';
 import 'package:live/page/mall/order/refund/view.dart';
 import 'package:live/page/mall/order/verify/view.dart';
 import 'package:live/page/mall/order/detail/view.dart';
@@ -161,9 +162,9 @@ class AppPages {
     ///搜索页面
     GetPage(
       name: AppRouters.search,
-      page: () => SearchView(),
+      page: () => SearchView(), 
       binding: BindingsBuilder(() {
-        Get.lazyPut(() => SearchController());
+        Get.lazyPut(() => AppSearchController());
       }),
     ),
 

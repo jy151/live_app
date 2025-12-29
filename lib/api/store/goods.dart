@@ -21,6 +21,7 @@ class GoodsApi {
     int sid = 0,
     int tid = 0,
     storeId,
+    keyword,
   }) async {
     return await http.get(
       '/api/products',

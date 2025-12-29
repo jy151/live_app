@@ -11,6 +11,7 @@ class SearchInput extends StatelessWidget {
     this.readOnly = false,
     this.onChanged,
     this.onSubmitted,
+    this.initialValue,
   });
   final String hintText;
   final Function? tap;
@@ -19,6 +20,7 @@ class SearchInput extends StatelessWidget {
   bool readOnly = false;
   Function(String)? onChanged;
   Function(String)? onSubmitted;
+  String? initialValue;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -42,6 +44,7 @@ class SearchInput extends StatelessWidget {
           SizedBox(width: 5),
           Expanded(
             child: TextField(
+              controller: TextEditingController(text: initialValue),
               scrollPadding: EdgeInsets.zero,
               style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
               onTap: () => tap?.call(),

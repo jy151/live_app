@@ -3,6 +3,7 @@ import 'package:hive/hive.dart';
 import 'package:live/api/store/address.dart';
 
 class AppService extends GetxService {
+  static AppService get to => Get.find();
   late Box box;
 
   Future<AppService> init() async {
@@ -34,5 +35,22 @@ class AppService extends GetxService {
   ///获取城市数据
   getCityData() {
     return box.get('city_data');
+  }
+
+  ///存储搜索历史
+  setSearchHistory(String keyword) {
+    var history = box.get('search_history') ?? [];
+    history.add(keyword);
+    history = history.toSet().toList();
+    box.put('search_history', history);
+  }
+
+  ///获取搜索历史
+  getSearchHistory() {
+    return box.get('search_history') ?? [];
+  }
+
+  void clearSearchHistory() {
+    box.delete('search_history');
   }
 }
