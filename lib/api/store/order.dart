@@ -92,7 +92,7 @@ class OrderApi {
   }
 
   /// 获取退款详情
-  static Future getRefundDetail(var data) {
+  static Future getRefundCartInfoDetail(var data) {
     return http.post("/api/order/refund/cart_info", data: data);
   }
 
@@ -135,6 +135,7 @@ class OrderApi {
     return http.get("/api/order/refund/reason");
   }
 
+  /// 获取退款列表
   static Future geRefundList({
     required page,
     required limit,
@@ -152,5 +153,15 @@ class OrderApi {
         "search": search,
       },
     );
+  }
+
+  /// 获取退款详情
+  static Future getRefundDetail(String id) async {
+    return http.get("/api/order/refund/detail/$id");
+  }
+
+  /// 撤销退款
+  static Future cancelRefund(String id) async {
+    return http.post("/api/order/refund/cancel/$id");
   }
 }

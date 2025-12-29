@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:live/api/store/order.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 
 class AfterSaleController extends GetxController {
@@ -37,6 +38,13 @@ class AfterSaleController extends GetxController {
     state.refund_type = type;
     await refreshController.requestRefresh();
     update();
+  }
+
+  void toDetail(item) {
+    Get.toNamed(
+      "${AppRouters.mall_order_after_sale}/detail",
+      arguments: {"order_id": item['order_id']},
+    );
   }
 }
 

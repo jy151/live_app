@@ -23,12 +23,12 @@ class OrderRefundReasonController extends GetxController {
   Future<void> getRefundReason() async {
     var data = await OrderApi.getRefundReason();
     state.refundReason = data;
-    state.text = data.isNotEmpty ? data[0] : '';
+    state.refund_reason_wap_explain = data.isNotEmpty ? data[0] : '';
     update();
   }
 
   Future<void> getRefundInfo() async {
-    var data = await OrderApi.getRefundDetail({
+    var data = await OrderApi.getRefundCartInfoDetail({
       'id': state.id,
       'cart_ids': state.cart_ids,
     });
@@ -56,7 +56,7 @@ class OrderRefundReasonController extends GetxController {
       await OrderApi.applyRefund(
         id: state.id,
         text: state.text,
-        refund_reason_wap_explain: state.refund_images.join(','),
+        refund_reason_wap_explain: state.refund_reason_wap_explain,
         refund_reason_wap_img: state.refund_images.join(','),
         refund_type: state.refund_type + 1,
         uni: state.order_id,
@@ -64,6 +64,8 @@ class OrderRefundReasonController extends GetxController {
         refund_price: state.refund_amount,
       );
       EasyLoading.showSuccess("申请退款成功");
+      Get.back();
+      Get.back();
     } catch (e) {
       showError(e, "申请退款失败");
     }

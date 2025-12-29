@@ -1,16 +1,16 @@
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
-import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
-import 'package:from_css_color/from_css_color.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
-import 'package:live/page/mall/order/after_sale/controller.dart';
-import 'package:live/router/app_routers.dart';
 import 'package:live/utils/app_util.dart';
-import 'package:live/wigets/category_list.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/wigets/search_input.dart';
+import 'package:live/wigets/category_list.dart';
+import 'package:flutter/src/widgets/framework.dart';
+import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:live/page/mall/order/after_sale/controller.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class AfterSaleView extends GetView<AfterSaleController> {
   @override
@@ -90,7 +90,7 @@ class AfterSaleView extends GetView<AfterSaleController> {
     var item = controller.state.list[index];
     var status = item['_status'];
     return GestureDetector(
-      onTap: () {},
+      onTap: () => controller.toDetail(item),
       child: Container(
         width: Get.width,
         margin: EdgeInsets.only(bottom: 12),
@@ -246,7 +246,7 @@ class AfterSaleView extends GetView<AfterSaleController> {
                 ),
                 Spacer(),
                 OutlinedButton(
-                  onPressed: () {},
+                  onPressed: () => controller.toDetail(item),
                   style: OutlinedButton.styleFrom(
                     minimumSize: Size(80, 31),
                     elevation: 0,

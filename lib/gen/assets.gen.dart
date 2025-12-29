@@ -17,6 +17,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/address
   $AssetsImagesAddressGen get address => const $AssetsImagesAddressGen();
 
+  /// Directory path: assets/images/after_sale
+  $AssetsImagesAfterSaleGen get afterSale => const $AssetsImagesAfterSaleGen();
+
   /// Directory path: assets/images/all_goods
   $AssetsImagesAllGoodsGen get allGoods => const $AssetsImagesAllGoodsGen();
 
@@ -89,6 +92,21 @@ class $AssetsImagesAddressGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [addressEmpty];
+}
+
+class $AssetsImagesAfterSaleGen {
+  const $AssetsImagesAfterSaleGen();
+
+  /// File path: assets/images/after_sale/check.png
+  AssetGenImage get check =>
+      const AssetGenImage('assets/images/after_sale/check.png');
+
+  /// File path: assets/images/after_sale/right.png
+  AssetGenImage get right =>
+      const AssetGenImage('assets/images/after_sale/right.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [check, right];
 }
 
 class $AssetsImagesAllGoodsGen {

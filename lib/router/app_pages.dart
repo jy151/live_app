@@ -1,7 +1,5 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:live/page/mall/order/after_sale/controller.dart';
-import 'package:live/page/mall/order/after_sale/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
@@ -58,6 +56,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/mall/order/after_sale/view.dart';
 import 'package:live/page/common/first_use/contrller.dart';
 import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
@@ -83,9 +82,11 @@ import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
 import 'package:live/page/user/update_password/controller.dart';
+import 'package:live/page/mall/order/after_sale/controller.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/mall/order/after_sale/detail/view.dart';
 import 'package:live/page/setting/platform_phone/controller.dart';
 import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
@@ -96,6 +97,7 @@ import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
+import 'package:live/page/mall/order/after_sale/detail/controller.dart';
 import 'package:live/page/user/balance/recharge/method/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
 import 'package:live/page/user/balance/consumption_history/controller.dart';
@@ -390,6 +392,15 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => AfterSaleController());
       }),
+      children: [
+        GetPage(
+          name: "/detail",
+          page: () => AfterSalesDetailView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => AfterSalesDetailController());
+          }),
+        ),
+      ],
     ),
     GetPage(
       name: AppRouters.mall_order_refund,

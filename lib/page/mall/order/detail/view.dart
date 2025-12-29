@@ -188,16 +188,6 @@ class OrderDetailView extends GetView<OrderDetailController> {
             ],
           ),
           SizedBox(height: 8),
-          // Row(
-          //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          //   children: [
-          //     Text("实付金额："),
-          //     Text(
-          //       "¥ ${orderInfo['pay_price']}",
-          //       style: TextStyle(fontWeight: FontWeight.w600),
-          //     ),
-          //   ],
-          // ),
           SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
