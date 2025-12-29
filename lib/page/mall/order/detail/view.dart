@@ -64,23 +64,30 @@ class OrderDetailView extends GetView<OrderDetailController> {
           ),
           Spacer(),
           //查看物流按钮
-          OutlinedButton(
-            onPressed: () {
-              controller.toOrderExpress();
+          Builder(
+            builder: (context) {
+              if (controller.state.showExpressButton) {
+                return OutlinedButton(
+                  onPressed: () {
+                    controller.toOrderExpress();
+                  },
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: Size(80, 31),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(28),
+                    ),
+                    side: BorderSide(color: Color(0xFFC66518), width: 1),
+                    backgroundColor: Colors.white,
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    "查看物流",
+                    style: TextStyle(color: Color(0xFFC66518), fontSize: 14),
+                  ),
+                );
+              }
+              return SizedBox.shrink();
             },
-            style: OutlinedButton.styleFrom(
-              minimumSize: Size(80, 31),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(28),
-              ),
-              side: BorderSide(color: Color(0xFFC66518), width: 1),
-              backgroundColor: Colors.white,
-              elevation: 0,
-            ),
-            child: Text(
-              "查看物流",
-              style: TextStyle(color: Color(0xFFC66518), fontSize: 14),
-            ),
           ),
           SizedBox(width: 12),
           ElevatedButton(
@@ -258,29 +265,67 @@ class OrderDetailView extends GetView<OrderDetailController> {
                           ),
                         ),
                         Spacer(),
-                        OutlinedButton(
-                          onPressed: () {
-                            controller.toEvaluate(item);
+                        Builder(
+                          builder: (context) {
+                            if (controller.showRefundButton(item)) {
+                              return OutlinedButton(
+                                onPressed: () {
+                                  controller.toRefund(item);
+                                },
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: Size(80, 31),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(33),
+                                  ),
+                                  side: BorderSide(
+                                    color: Color(0xFFC66518),
+                                    width: 1,
+                                  ),
+                                  backgroundColor: Colors.white,
+                                  elevation: 0,
+                                ),
+                                child: Text(
+                                  "申请退款",
+                                  style: TextStyle(
+                                    color: Color(0xFFC66518),
+                                    fontSize: 14,
+                                  ),
+                                ),
+                              );
+                            }
+                            return SizedBox.shrink();
                           },
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: Size(60, 22),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(28),
-                            ),
-                            side: BorderSide(
-                              color: Color(0xFFC66518),
-                              width: 1,
-                            ),
-                            backgroundColor: Colors.white,
-                            elevation: 0,
-                          ),
-                          child: Text(
-                            "立即评价",
-                            style: TextStyle(
-                              color: Color(0xFFC66518),
-                              fontSize: 12,
-                            ),
-                          ),
+                        ),
+                        Builder(
+                          builder: (context) {
+                            if (controller.canEvaluate(item)) {
+                              return OutlinedButton(
+                                onPressed: () {
+                                  controller.toEvaluate(item);
+                                },
+                                style: OutlinedButton.styleFrom(
+                                  minimumSize: Size(60, 22),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(28),
+                                  ),
+                                  side: BorderSide(
+                                    color: Color(0xFFC66518),
+                                    width: 1,
+                                  ),
+                                  backgroundColor: Colors.white,
+                                  elevation: 0,
+                                ),
+                                child: Text(
+                                  "立即评价",
+                                  style: TextStyle(
+                                    color: Color(0xFFC66518),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              );
+                            }
+                            return SizedBox.shrink();
+                          },
                         ),
                       ],
                     ),

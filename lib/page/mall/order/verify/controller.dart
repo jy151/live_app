@@ -37,6 +37,48 @@ class OrderVerifyController extends GetxController {
       arguments: {'id': state.orderId, 'order_id': state.orderInfo['order_id']},
     );
   }
+
+  bool showRefundButton(item) {
+    var orderInfo = state.orderInfo;
+
+    return orderInfo['is_apply_refund'] == true &&
+        (orderInfo['refund_status'] == 0) &&
+        (item['refund_num'] != item['cart_num']) &&
+        (num.tryParse(orderInfo['paid'].toString()) != null &&
+            num.parse(orderInfo['paid'].toString()) > 0) &&
+        (item['is_support_refund'] == 1) &&
+        (orderInfo['type'] != 8 && orderInfo['type'] != 10);
+  }
+
+  /// 判断该订单商品是否能立即评价
+  bool canEvaluate(item) {
+    final status = state.orderInfo['_status'];
+    final pid = item['pid'];
+    final isReply = item['is_reply'];
+    final evaluate = status != null && status['_type'] == 3 ? 3 : 0;
+    return evaluate == 3 && isReply == 0 && pid != -1;
+  }
+
+  void toEvaluate(item) async {
+    await Get.toNamed(
+      AppRouters.mall_order_evaluate,
+      arguments: item['unique'],
+    );
+    await getOrderInfo();
+  }
+
+  void toRefundOneGoods(item) {
+    Get.toNamed(
+      "${AppRouters.mall_order_detail}/reason",
+      arguments: {
+        'order_id': state.orderInfo['order_id'],
+        'id': state.orderInfo['id'],
+        'cart_ids': [
+          {'cart_id': item['id'], 'cart_num': item['cart_num']},
+        ],
+      },
+    );
+  }
 }
 
 class OrderVerifyState {

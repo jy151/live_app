@@ -174,4 +174,28 @@ class OrderApi {
   static Future getOrderExpress(String orderId) async {
     return http.get("/api/order/express/$orderId");
   }
+
+  static Future<dynamic> submitEvaluate(
+    String unique,
+    int product_score,
+    int service_score,
+    int delivery_score,
+    String comment,
+    int reply_scorereply_score,
+    List pics,
+  ) async {
+    return http.post(
+      '/api/order/comment',
+      data: {
+        'unique': unique,
+        'product_score': product_score,
+        'service_score': service_score,
+        'delivery_score': delivery_score,
+        'reply_score': reply_scorereply_score,
+        'comment': comment,
+        'pics': pics,
+        'is_sync': 0,
+      },
+    );
+  }
 }

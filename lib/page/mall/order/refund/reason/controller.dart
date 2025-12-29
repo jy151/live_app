@@ -28,16 +28,24 @@ class OrderRefundReasonController extends GetxController {
   }
 
   Future<void> getRefundInfo() async {
-    var data = await OrderApi.getRefundCartInfoDetail({
-      'id': state.id,
-      'cart_ids': state.cart_ids,
-    });
-    state.cartList = data['cartInfo'];
-    state.cartList.forEach((element) {
-      state.refund_amount += element['truePrice'] * (element['cart_num'] ?? 0);
-      state.refund_num += (element['cart_num'] as num).toInt();
-    });
-    update();
+    try {
+      EasyLoading.show(status: "加载中...");
+      var data = await OrderApi.getRefundCartInfoDetail({
+        'id': state.id,
+        'cart_ids': state.cart_ids,
+      });
+      state.cartList = data['cartInfo'];
+      state.cartList.forEach((element) {
+        state.refund_amount +=
+            double.parse(element['truePrice'].toString()) *
+            (element['cart_num'] ?? 0);
+        state.refund_num += (element['cart_num'] as num).toInt();
+      });
+      update();
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "获取退款信息失败");
+    }
   }
 
   Future<void> uploadImage() async {

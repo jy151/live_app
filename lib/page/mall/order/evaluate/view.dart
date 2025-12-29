@@ -10,15 +10,19 @@ import 'package:cached_network_image/cached_network_image.dart';
 class OrderEvaluateView extends GetView<OrderEvaluateController> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Column(
-        children: [
-          _buildHeader(),
-          SizedBox(height: 10),
-          Expanded(child: _buildFooter()),
-        ],
-      ),
+    return GetBuilder<OrderEvaluateController>(
+      builder: (controller) {
+        return Scaffold(
+          appBar: _buildAppBar(),
+          body: Column(
+            children: [
+              _buildHeader(),
+              SizedBox(height: 10),
+              Expanded(child: _buildFooter()),
+            ],
+          ),
+        );
+      },
     );
   }
 
@@ -53,23 +57,34 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
             children: [
               Text("商品评价", style: TextStyle(fontWeight: FontWeight.bold)),
               SizedBox(width: 10),
-              _buildLevel(
-                "差评",
-                Assets.images.evaluate.c.image(width: 28, height: 28),
-                Assets.images.evaluate.cSelect.image(width: 28, height: 28),
-                isSelected: true,
+              GestureDetector(
+                onTap: () => controller.changeReplyScore(1),
+                child: _buildLevel(
+                  "差评",
+                  Assets.images.evaluate.c.image(width: 28, height: 28),
+                  Assets.images.evaluate.cSelect.image(width: 28, height: 28),
+                  isSelected: controller.state.reply_scorereply_score == 1,
+                ),
               ),
               SizedBox(width: 10),
-              _buildLevel(
-                "中评",
-                Assets.images.evaluate.z.image(width: 28, height: 28),
-                Assets.images.evaluate.zSelect.image(width: 28, height: 28),
+              GestureDetector(
+                onTap: () => controller.changeReplyScore(2),
+                child: _buildLevel(
+                  "中评",
+                  Assets.images.evaluate.z.image(width: 28, height: 28),
+                  Assets.images.evaluate.zSelect.image(width: 28, height: 28),
+                  isSelected: controller.state.reply_scorereply_score == 2,
+                ),
               ),
               SizedBox(width: 10),
-              _buildLevel(
-                "好评",
-                Assets.images.evaluate.h.image(width: 28, height: 28),
-                Assets.images.evaluate.hSelect.image(width: 28, height: 28),
+              GestureDetector(
+                onTap: () => controller.changeReplyScore(3),
+                child: _buildLevel(
+                  "好评",
+                  Assets.images.evaluate.h.image(width: 28, height: 28),
+                  Assets.images.evaluate.hSelect.image(width: 28, height: 28),
+                  isSelected: controller.state.reply_scorereply_score == 3,
+                ),
               ),
             ],
           ),
@@ -83,6 +98,9 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
             ),
             child: TextField(
               maxLines: 5,
+              onChanged: (value) {
+                controller.state.comment = value;
+              },
               decoration: InputDecoration(
                 isCollapsed: true,
                 border: InputBorder.none,
@@ -94,7 +112,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
           // 图片上传区域
           Builder(
             builder: (context) {
-              var images = controller.state.images;
+              var images = controller.state.pics;
               return SizedBox(
                 width: double.infinity,
                 child: GridView.builder(
@@ -136,7 +154,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
                             top: 0,
                             child: InkWell(
                               onTap: () {
-                                // 删除图片，实现方法请根据你的controller来写
+                                controller.deletePic(index);
                               },
                               child: Container(
                                 padding: EdgeInsets.all(2),
@@ -197,16 +215,16 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
             },
           ),
           SizedBox(height: 10),
-          Row(
-            children: [
-              AppCheckbox(value: false, onChanged: (value) {}),
-              SizedBox(width: 5),
-              Text(
-                "匿名评价",
-                style: TextStyle(fontSize: 12, color: Color(0xff999999)),
-              ),
-            ],
-          ),
+          // Row(
+          //   children: [
+          //     AppCheckbox(value: false, onChanged: (value) {}),
+          //     SizedBox(width: 5),
+          //     Text(
+          //       "匿名评价",
+          //       style: TextStyle(fontSize: 12, color: Color(0xff999999)),
+          //     ),
+          //   ],
+          // ),
         ],
       ),
     );
@@ -224,7 +242,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
               SizedBox(width: 10),
               RatingBar.builder(
                 itemSize: 18,
-                initialRating: 3,
+                initialRating: controller.state.product_score.toDouble(),
                 minRating: 1,
                 direction: Axis.horizontal,
                 allowHalfRating: true,
@@ -234,7 +252,8 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
                 itemBuilder: (context, _) =>
                     Icon(Icons.star, color: Colors.amber),
                 onRatingUpdate: (rating) {
-                  print(rating);
+                  controller.state.product_score = rating.toInt();
+                  controller.update();
                 },
               ),
             ],
@@ -246,7 +265,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
               SizedBox(width: 10),
               RatingBar.builder(
                 itemSize: 18,
-                initialRating: 3,
+                initialRating: controller.state.service_score.toDouble(),
                 minRating: 1,
                 direction: Axis.horizontal,
                 allowHalfRating: true,
@@ -256,7 +275,8 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
                 itemBuilder: (context, _) =>
                     Icon(Icons.star, color: Colors.amber),
                 onRatingUpdate: (rating) {
-                  print(rating);
+                  controller.state.service_score = rating.toInt();
+                  controller.update();
                 },
               ),
             ],
@@ -268,7 +288,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
               SizedBox(width: 10),
               RatingBar.builder(
                 itemSize: 18,
-                initialRating: 3,
+                initialRating: controller.state.delivery_score.toDouble(),
                 minRating: 1,
                 maxRating: 5,
                 direction: Axis.horizontal,
@@ -279,7 +299,8 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
                 itemBuilder: (context, _) =>
                     Icon(Icons.star, color: Colors.amber),
                 onRatingUpdate: (rating) {
-                  print(rating);
+                  controller.state.delivery_score = rating.toInt();
+                  controller.update();
                 },
               ),
             ],
@@ -291,6 +312,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
             child: ElevatedButton(
               onPressed: () {
                 // 提交评价按钮点击事件
+                controller.submitEvaluate();
               },
               style: ElevatedButton.styleFrom(
                 backgroundColor: Color(0xFFC66518),

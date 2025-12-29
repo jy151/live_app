@@ -260,6 +260,10 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
                 "${attrInfo['suk']}",
                 style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
+              Text(
+                "${cart['cart_num'] ?? 1} 份",
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
               SizedBox(height: 16),
               Row(
                 children: [
@@ -268,7 +272,68 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                   ),
                   Spacer(),
-                  Text("${cart['cart_num'] ?? 1} 份"),
+                  Builder(
+                    builder: (context) {
+                      if (controller.showRefundButton(cart)) {
+                        return OutlinedButton(
+                          onPressed: () {
+                            controller.toRefundOneGoods(cart);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: Size(80, 31),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(33),
+                            ),
+                            side: BorderSide(
+                              color: Color(0xFFC66518),
+                              width: 1,
+                            ),
+                            backgroundColor: Colors.white,
+                            elevation: 0,
+                          ),
+                          child: Text(
+                            "申请退款",
+                            style: TextStyle(
+                              color: Color(0xFFC66518),
+                              fontSize: 14,
+                            ),
+                          ),
+                        );
+                      }
+                      return SizedBox.shrink();
+                    },
+                  ),
+                  Builder(
+                    builder: (context) {
+                      if (controller.canEvaluate(cart)) {
+                        return OutlinedButton(
+                          onPressed: () {
+                            controller.toEvaluate(cart);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: Size(60, 22),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(28),
+                            ),
+                            side: BorderSide(
+                              color: Color(0xFFC66518),
+                              width: 1,
+                            ),
+                            backgroundColor: Colors.white,
+                            elevation: 0,
+                          ),
+                          child: Text(
+                            "立即评价",
+                            style: TextStyle(
+                              color: Color(0xFFC66518),
+                              fontSize: 12,
+                            ),
+                          ),
+                        );
+                      }
+                      return SizedBox.shrink();
+                    },
+                  ),
                 ],
               ),
             ],

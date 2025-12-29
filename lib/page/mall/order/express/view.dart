@@ -31,12 +31,12 @@ class OrderExpressView extends GetView<OrderExpressController> {
   }
 
   Widget _buildHeader({
-    String expressName = '中通快递',
-    String expressNo = '3283829920202838',
-    String sender = '小米',
-    String senderPhone = '12839202938',
-    String fromCity = '长沙市',
-    String toCity = '长沙市',
+    String expressName = '',
+    String expressNo = '',
+    String sender = '',
+    String senderPhone = '',
+    String fromCity = '',
+    String toCity = '',
   }) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
