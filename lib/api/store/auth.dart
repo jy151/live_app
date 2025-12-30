@@ -62,4 +62,15 @@ class StoreAuthApi {
       data: {"phone": phone, "captcha": code},
     );
   }
+
+  static Future<void> registerReset(
+    String account,
+    String captcha,
+    String password,
+  ) async {
+    return await http.post(
+      '/api/register/reset',
+      data: {"account": account, "captcha": captcha, "password": password},
+    );
+  }
 }

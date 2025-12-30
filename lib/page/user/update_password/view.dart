@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-
 import 'controller.dart';
+import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 
 class UpdatePasswordView extends GetView<UpdatePasswordController> {
   const UpdatePasswordView({super.key});
@@ -16,9 +15,41 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            _buildInput(label: '旧密码',hitText: "请输入8至16位密码"),
-            _buildInput(label: '新密码',hitText: "请输入8至16位密码"),
-            _buildInput(label: '确认密码',hitText: "请输入8至16位密码"),
+            // _buildInput(label: '旧密码',hitText: "请输入8至16位密码"),
+            _buildInput(
+              label: '新密码',
+              hitText: "请输入8至16位密码",
+              onChanged: (value) => controller.state.newPassword = value,
+            ),
+            _buildInput(
+              label: '确认密码',
+              hitText: "请输入8至16位密码",
+              onChanged: (value) => controller.state.confirmPassword = value,
+            ),
+            _buildInput(
+              label: '验证码',
+              hitText: "请输入验证码",
+              onChanged: (value) => controller.state.captcha = value,
+              suffix: GestureDetector(
+                onTap: () => controller.sendCode(),
+                child: Builder(
+                  builder: (context) {
+                    if (controller.state.isSend) {
+                      return Text(
+                        '${controller.state.sendSeconds}秒后重新获取',
+                        style: TextStyle(
+                          color: Color.fromRGBO(198, 101, 24, 1),
+                        ),
+                      );
+                    }
+                    return Text(
+                      '获取短信验证码',
+                      style: TextStyle(color: Color.fromRGBO(198, 101, 24, 1)),
+                    );
+                  },
+                ),
+              ),
+            ),
             Spacer(),
             SizedBox(
               width: Get.width,
@@ -31,21 +62,26 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
                   backgroundColor: Color.fromRGBO(198, 101, 24, 1),
                   shadowColor: WidgetStateColor.transparent,
                 ),
-                onPressed: (){},
+                onPressed: () => controller.updatePassword(),
                 child: Text(
                   "确定",
                   style: TextStyle(fontSize: 18, color: Colors.white),
                 ),
               ),
             ),
-            SizedBox(height: 32,),
+            SizedBox(height: 32),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildInput({required String label, String? hitText, Widget? suffix}) {
+  Widget _buildInput({
+    required String label,
+    String? hitText,
+    Widget? suffix,
+    Function(String value)? onChanged,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -70,6 +106,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
               Expanded(
                 child: Center(
                   child: TextField(
+                    onChanged: onChanged,
                     style: TextStyle(fontSize: 16),
                     decoration: InputDecoration(
                       hintText: hitText,
