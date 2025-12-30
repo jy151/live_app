@@ -42,58 +42,22 @@ class AllGoodsView extends GetView<AllGoodsController> {
                   ),
                 ),
                 //商品分类
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: SizedBox(
-                    height: 80,
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: GetBuilder<AllGoodsController>(
-                            builder: (_) {
-                              return ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount:
-                                    controller.state.goodsCategory.length,
-                                itemBuilder: (context, index) {
-                                  return GestureDetector(
-                                    onTap: () =>
-                                        controller.changeCategory(index),
-                                    child: _buildGoodsCategory(index),
-                                  );
-                                },
-                              );
-                            },
-                          ),
-                        ),
-                        Container(
-                          decoration: BoxDecoration(color: Colors.white),
-                          child: Row(
-                            children: [
-                              Image.asset(Assets.images.allGoods.bubble.path),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  SizedBox(
-                                    width: 14,
-                                    child: Text(
-                                      "全部",
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-                                  Icon(Icons.arrow_drop_down_sharp),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+                GetBuilder<AllGoodsController>(
+                  builder: (controller) {
+                    var isAllExpanded = controller.state.isAllExpanded;
+                    return AnimatedSize(
+                      duration: Duration(milliseconds: 300),
+                      curve: Curves.easeInOut,
+                      alignment: Alignment.topCenter,
+                      child: Container(
+                        height: isAllExpanded ? null : 80,
+                        color: Colors.white,
+                        child: isAllExpanded
+                            ? _buildAllGoodsCategoryExpanded()
+                            : _buildAllGoodsCategoryCollapsed(),
+                      ),
+                    );
+                  },
                 ),
                 SizedBox(height: 16),
               ],
@@ -478,6 +442,8 @@ class AllGoodsView extends GetView<AllGoodsController> {
           child: Column(
             children: [
               Container(
+                width: 46,
+                height: 46,
                 clipBehavior: Clip.hardEdge,
                 decoration: BoxDecoration(
                   border: Border.all(color: status!['borderColor']!, width: 1),
@@ -508,6 +474,99 @@ class AllGoodsView extends GetView<AllGoodsController> {
           ),
         );
       },
+    );
+  }
+
+  /// 展开
+  Widget _buildAllGoodsCategoryExpanded() {
+    return Container(
+      color: Colors.white,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16),
+            child: Text(
+              "全部分类",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            ),
+          ),
+
+          GridView.builder(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 4,
+              childAspectRatio: 1,
+            ),
+            itemCount: controller.state.goodsCategory.length,
+            itemBuilder: (context, index) => GestureDetector(
+              onTap: () => controller.changeCategory(index),
+              child: _buildGoodsCategory(index),
+            ),
+          ),
+          Center(
+            child: GestureDetector(
+              onTap: () => controller.openAllGoodsCategory(),
+              child: Text(
+                "点击收起",
+                style: TextStyle(fontSize: 12, color: fromCssColor("#999999")),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildAllGoodsCategoryCollapsed() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              itemCount: controller.state.goodsCategory.length,
+              itemBuilder: (context, index) {
+                return GestureDetector(
+                  onTap: () => controller.changeCategory(index),
+                  child: _buildGoodsCategory(index),
+                );
+              },
+            ),
+          ),
+          Container(
+            decoration: BoxDecoration(color: Colors.white),
+            child: Row(
+              children: [
+                Image.asset(Assets.images.allGoods.bubble.path),
+                GestureDetector(
+                  onTap: () => controller.openAllGoodsCategory(),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 14,
+                        child: Text(
+                          "全部",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                      Icon(Icons.arrow_drop_down_sharp),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

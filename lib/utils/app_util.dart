@@ -87,3 +87,38 @@ Future<void> copyText(String text) async {
   await Clipboard.setData(ClipboardData(text: text));
   EasyLoading.showSuccess('复制成功');
 }
+
+Future<T?> showTopSheet<T>({
+  required BuildContext context,
+  required Widget child,
+  bool barrierDismissible = true,
+}) {
+  return showGeneralDialog<T>(
+    context: context,
+    barrierDismissible: barrierDismissible,
+    barrierLabel: 'TopSheet',
+    barrierColor: Colors.black54,
+    transitionDuration: const Duration(milliseconds: 300),
+    pageBuilder: (_, __, ___) {
+      return Align(
+        alignment: Alignment.topCenter,
+        child: Material(
+          borderRadius: const BorderRadius.vertical(
+            bottom: Radius.circular(16),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: child,
+        ),
+      );
+    },
+    transitionBuilder: (_, anim, __, child) {
+      return SlideTransition(
+        position: Tween<Offset>(
+          begin: const Offset(0, -1),
+          end: Offset.zero,
+        ).animate(CurvedAnimation(parent: anim, curve: Curves.easeOut)),
+        child: child,
+      );
+    },
+  );
+}

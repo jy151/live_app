@@ -344,9 +344,11 @@ class LivePlayView extends GetView<LivePlayController> {
                         borderRadius: BorderRadius.all(Radius.circular(19)),
                       ),
                       child: Center(
-                        child: Text(
-                          '100',
-                          style: TextStyle(color: Colors.white, fontSize: 12),
+                        child: Obx(
+                          () => Text(
+                            '${controller.live.num_people.value}',
+                            style: TextStyle(color: Colors.white, fontSize: 12),
+                          ),
                         ),
                       ),
                     ),

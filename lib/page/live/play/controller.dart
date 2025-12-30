@@ -23,7 +23,7 @@ class LivePlayController extends GetxController {
   static const _channel = EventChannel('com.wangtuo.mall/message');
   StreamSubscription? _subscription;
 
-  final LiveWss _liveWss = LiveWss();
+  final LiveWss live = LiveWss();
 
   final FocusNode focusNode = FocusNode();
   late final TextEditingController messageController;
@@ -55,7 +55,7 @@ class LivePlayController extends GetxController {
     }
 
     ///初始化WebSocket连接
-    _liveWss.init(state.liveId!);
+    live.init(state.liveId!);
 
     ///加入群组
     try {
@@ -169,7 +169,7 @@ class LivePlayController extends GetxController {
 
   @override
   void onClose() async {
-    _liveWss.close();
+    live.close();
     _subscription?.cancel();
     videoController?.dispose();
     messageController.dispose();
@@ -239,6 +239,8 @@ class LiveWss {
   /// 当前直播间ID
   int? _liveId;
 
+  RxInt num_people = 0.obs;
+
   /// 是否手动关闭，防止自动重连
   bool _manuallyClosed = false;
 
@@ -270,7 +272,7 @@ class LiveWss {
 
     // 启动心跳，每秒1次
     timer?.cancel();
-    timer = Timer.periodic(Duration(seconds: 10), (timer) {
+    timer = Timer.periodic(Duration(seconds: 1), (timer) {
       try {
         sendMessage({"type": "ping", "liveId": _liveId});
       } catch (e) {
@@ -283,6 +285,7 @@ class LiveWss {
       (message) {
         _logger.i('接收到消息: $message');
         // 可以在这里处理心跳超时重置等逻辑
+        handleMessage(message);
       },
       onDone: () {
         _logger.i('WebSocket断开连接');
@@ -338,6 +341,22 @@ class LiveWss {
       _logger.i('发送消息成功: $message');
     } catch (e) {
       _logger.e('发送消息失败: $e');
+    }
+  }
+
+  /// 消息处理
+  void handleMessage(String message) {
+    try {
+      var messageJson = jsonDecode(message);
+      var messageType = messageJson['type'];
+      var data = messageJson['data'];
+
+      if (messageType == 'ping') {
+        /// 获取直播间人数
+        num_people.value = data['num_people'];
+      }
+    } catch (e) {
+      _logger.e('消息处理失败: $e');
     }
   }
 }

@@ -2,12 +2,14 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/goods.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:live/wigets/search_input.dart';
 import 'package:live/wigets/category_list.dart';
+import 'package:live/wigets/category_tag_list.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -501,10 +503,13 @@ class HomeView extends GetView<HomeController> {
                                   },
                                 ),
                               ),
-                              Image.asset(
-                                Assets.images.home.more.path,
-                                width: 20,
-                                height: 20,
+                              GestureDetector(
+                                onTap: () => showCategoryTopSheet(),
+                                child: Image.asset(
+                                  Assets.images.home.more.path,
+                                  width: 20,
+                                  height: 20,
+                                ),
                               ),
                             ],
                           ),
@@ -869,6 +874,78 @@ class HomeView extends GetView<HomeController> {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  showCategoryTopSheet() {
+    showTopSheet(
+      barrierDismissible: true,
+      context: Get.context!,
+      child: Container(
+        width: Get.width,
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(16),
+            bottomRight: Radius.circular(16),
+          ),
+        ),
+        child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                "精选类目",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 16),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: Wrap(
+                  alignment: WrapAlignment.start,
+                  spacing: 10,
+                  runSpacing: 12,
+                  children: List.generate(
+                    controller.state.goodsCategory.length,
+                    (i) {
+                      return IntrinsicWidth(
+                        child: GestureDetector(
+                          onTap: () {
+                            controller.onChangeGoodsCategory(i);
+                            Get.back();
+                          },
+                          child: CategoryTagItem(
+                            label:
+                                controller.state.goodsCategory[i]['cate_name'],
+                            select:
+                                controller.state.cid ==
+                                controller.state.goodsCategory[i]['id'],
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ),
+              SizedBox(height: 16),
+              Center(
+                child: GestureDetector(
+                  onTap: () => Get.back(),
+                  child: Text(
+                    "点击收起",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: fromCssColor("#999999"),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -163,6 +163,11 @@ class AllGoodsController extends GetxController {
   void toGoodsDetail(id) {
     Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
   }
+
+  void openAllGoodsCategory() {
+    state.isAllExpanded = !state.isAllExpanded;
+    update();
+  }
 }
 
 class AllGoodsState {
@@ -199,4 +204,7 @@ class AllGoodsState {
 
   //购物车列表ids
   var cartListIds = [];
+
+  /// 全部展开
+  var isAllExpanded = false;
 }

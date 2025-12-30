@@ -88,9 +88,9 @@ class _ScrollFadeHeaderScaffoldState extends State<ScrollFadeHeaderScaffold> {
           // 底层可滚动内容：完整 body（内部可以自己包含头图 + 列表等）
           Positioned.fill(
             child: NotificationListener<ScrollNotification>(
-              onNotification: _handleScrollNotification,
-              child: _wrapBody(widget.body),
-            ),
+            onNotification: _handleScrollNotification,
+            child: _wrapBody(widget.body),
+          ),
           ),
           // 上层渐变 AppBar - 固定在顶部
           Positioned(

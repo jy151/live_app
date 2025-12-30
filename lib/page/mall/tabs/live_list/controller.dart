@@ -48,6 +48,7 @@ class LiveListController extends GetxController {
         state.page,
         state.limit,
         live_status: state.status,
+        class_id: state.liveClassId,
       );
       if (data == null || data.isEmpty) {
         refreshController.loadNoData();
