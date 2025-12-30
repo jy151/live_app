@@ -1,10 +1,9 @@
-import 'package:from_css_color/from_css_color.dart';
-import 'package:live/gen/assets.gen.dart';
-import 'package:live/utils/app_util.dart';
-
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/gen/assets.gen.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -22,56 +21,88 @@ class FollowView extends GetView<FollowController> {
             onLoading: controller.onLoading,
             onRefresh: controller.onRefresh,
             controller: controller.refresherController,
-            child: ListView.builder(
-              itemCount: controller.state.list.length,
-              itemBuilder: (BuildContext context, int index) {
-                var item = controller.state.list[index];
-                return Container(
-                  padding: EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-                  color: Colors.transparent,
-                  child: Row(
-                    children: [
-                      CircleAvatar(
-                        radius: 23,
-                        backgroundColor: Colors.grey,
-                        backgroundImage: CachedNetworkImageProvider(
-                          item['cover_img'],
-                        ),
-                      ),
-                      SizedBox(width: 8),
-                      Text(
-                        item['name'],
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      Spacer(),
-                      Container(
-                        width: 66,
-                        height: 30,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6),
-                          color: Color(0xffD9D9D9),
-                        ),
-                        child: Center(
-                          child: Text(
-                            "已关注",
-                            style: TextStyle(color: Color(0xff666666)),
+            enablePullDown: true,
+            enablePullUp: true,
+            child: SingleChildScrollView(
+              child: Builder(
+                builder: (context) {
+                  if (controller.state.list.isEmpty) {
+                    return Column(
+                      children: [
+                        SizedBox(height: 100),
+                        Assets.images.live.empty.image(width: 200, height: 200),
+                        SizedBox(height: 20),
+                        Text(
+                          "暂无关注",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
                           ),
                         ),
-                      ),
-                      SizedBox(width: 14),
+                      ],
+                    );
+                  }
+                  return ListView.builder(
+                    shrinkWrap: true,
+                    physics: NeverScrollableScrollPhysics(),
+                    itemCount: controller.state.list.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      var item = controller.state.list[index];
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: 10,
+                          horizontal: 16,
+                        ),
+                        color: Colors.transparent,
+                        child: Row(
+                          children: [
+                            CircleAvatar(
+                              radius: 23,
+                              backgroundColor: Colors.grey,
+                              backgroundImage: CachedNetworkImageProvider(
+                                item['cover_img'],
+                              ),
+                            ),
+                            SizedBox(width: 8),
+                            Text(
+                              item['name'],
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Spacer(),
+                            Container(
+                              width: 66,
+                              height: 30,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(6),
+                                color: Color(0xffD9D9D9),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  "已关注",
+                                  style: TextStyle(color: Color(0xff666666)),
+                                ),
+                              ),
+                            ),
+                            SizedBox(width: 14),
 
-                      GestureDetector(
-                        onTap: () =>
-                            _showBottomSheet(context, item['name'], item['id']),
-                        child: Icon(Icons.more_horiz),
-                      ),
-                    ],
-                  ),
-                );
-              },
+                            GestureDetector(
+                              onTap: () => _showBottomSheet(
+                                context,
+                                item['name'],
+                                item['anchor_id'],
+                              ),
+                              child: Icon(Icons.more_horiz),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
             ),
           ),
         );

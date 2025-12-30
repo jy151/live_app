@@ -10,4 +10,21 @@ class UserApi {
   static Future getUserInfo() async {
     return await http.get("/api/diy/user_info");
   }
+
+  /// 获取当前用户详细信息
+  static Future getUser() async {
+    return await http.get("/api/user");
+  }
+
+  ///  编辑用户信息
+  static Future editUser({
+    String? nickname,
+    String? avatar,
+    List extendInfo = const [],
+  }) async {
+    return await http.post(
+      "/api/user/edit",
+      data: {"nickname": nickname, "avatar": avatar, "extend_info": extendInfo},
+    );
+  }
 }

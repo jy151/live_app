@@ -1,6 +1,7 @@
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -19,6 +20,8 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
                 children: [
                   _buildOrderStatus(),
                   SizedBox(height: 8),
+                  _buildStoreInfo(),
+                  SizedBox(height: 8),
                   _buildGoodsList(),
                   SizedBox(height: 8),
                   _buildRefundInfo(),
@@ -32,6 +35,57 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
         );
       },
     );
+  }
+
+  Widget _buildStoreInfo() {
+    final orderInfo = controller.state.orderInfo;
+    if (orderInfo['refund_type'] == 4 &&
+        orderInfo['is_cancel'] == 0 &&
+        orderInfo['apply_type'] == 2) {
+      var _status = orderInfo['_status'];
+      return Container(
+        color: Colors.white,
+        width: Get.width,
+        padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Text(
+                  "商家地址信息",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                Spacer(),
+                IconButton(
+                  onPressed: () {
+                    copyText(
+                      "${_status['refund_name']} ${_status['refund_phone']} ${_status['refund_address']}",
+                    );
+                  },
+                  icon: Icon(Icons.copy, size: 16, color: Color(0xff78828A)),
+                ),
+              ],
+            ),
+            SizedBox(height: 8),
+            Row(
+              children: [
+                Text("${_status['refund_name']}"),
+                SizedBox(width: 8),
+                Text("${_status['refund_phone']}"),
+                Spacer(),
+
+                // 复制按钮
+              ],
+            ),
+            SizedBox(height: 8),
+            Text("${_status['refund_address']}"),
+          ],
+        ),
+      );
+    } else {
+      return SizedBox.shrink();
+    }
   }
 
   Widget _buildBottom() {
@@ -55,6 +109,34 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
               ),
             ),
             Spacer(),
+            Builder(
+              builder: (context) {
+                final orderInfo = controller.state.orderInfo;
+                if (orderInfo['refund_type'] == 4 &&
+                    orderInfo['is_cancel'] == 0 &&
+                    orderInfo['apply_type'] == 2) {
+                  return ElevatedButton(
+                    onPressed: () {
+                      controller.returnGoods();
+                    },
+                    style: ElevatedButton.styleFrom(
+                      minimumSize: Size(80, 31),
+                      backgroundColor: Color(0xFFC66518),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(33),
+                      ),
+                      elevation: 0,
+                    ),
+                    child: Text(
+                      "退回商品",
+                      style: TextStyle(color: Colors.white, fontSize: 14),
+                    ),
+                  );
+                }
+                return SizedBox.shrink();
+              },
+            ),
+            SizedBox(width: 12),
             //查看物流按钮
             Builder(
               builder: (context) {
@@ -182,7 +264,7 @@ class AfterSalesDetailView extends GetView<AfterSalesDetailController> {
           SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [Text("申请件数："), Text("¥${orderInfo['refund_num']}")],
+            children: [Text("申请件数："), Text("${orderInfo['refund_num']} 件")],
           ),
         ],
       ),

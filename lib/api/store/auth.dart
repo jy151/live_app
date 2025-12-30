@@ -22,7 +22,7 @@ class StoreAuthApi {
   }
 
   /// 发送验证码
-  static Future verify(String phone, String type, String key) async {
+  static Future verify(String phone, String type, String? key) async {
     return await http.post(
       '/api/register/verify',
       data: {
@@ -53,6 +53,13 @@ class StoreAuthApi {
     return await http.post(
       '/api/login',
       data: {"account": phone, "password": password},
+    );
+  }
+
+  static Future<void> bindPhone(String phone, String code) async {
+    return await http.post(
+      '/api/user/binding',
+      data: {"phone": phone, "captcha": code},
     );
   }
 }

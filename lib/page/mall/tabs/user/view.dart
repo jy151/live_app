@@ -128,6 +128,9 @@ class UserView extends GetView<UserController> {
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item8.path,
                                 title: "售后/退款",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.mall_order_after_sale);
+                                },
                               ),
                             ],
                           ),

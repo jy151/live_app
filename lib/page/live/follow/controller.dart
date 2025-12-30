@@ -36,7 +36,6 @@ class FollowController extends GetxController {
 
   /// 取消关注
   void unFollowLive(int id) async {
-    //TODO 取消关注 报错需要后端查看
     await LiveApi.followTheAnchor(id: id, status: 0);
     refresherController.requestRefresh();
     Get.back();

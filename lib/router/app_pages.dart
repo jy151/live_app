@@ -74,6 +74,7 @@ import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
 import 'package:live/page/user/balance/withdrawal/view.dart';
+import 'package:live/page/user/info/cancel_account/view.dart';
 import 'package:live/page/mall/order/express/controller.dart';
 import 'package:live/page/mall/order/refund/reason/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
@@ -97,6 +98,7 @@ import 'package:live/page/user/balance/recharge/method/view.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
 import 'package:live/page/user/balance/withdrawal/controller.dart';
+import 'package:live/page/user/info/cancel_account/controller.dart';
 import 'package:live/page/mall/order/refund/reason/controller.dart';
 import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
@@ -106,6 +108,8 @@ import 'package:live/page/mall/order/after_sale/detail/controller.dart';
 import 'package:live/page/user/balance/recharge/method/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
 import 'package:live/page/user/balance/consumption_history/controller.dart';
+import 'package:live/page/mall/order/after_sale/detail/return_goods/view.dart';
+import 'package:live/page/mall/order/after_sale/detail/return_goods/controller.dart';
 
 class AppPages {
   static final pages = [
@@ -197,6 +201,15 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => SettingInfoController());
       }),
+      children: [
+        GetPage(
+          name: "/cancel_account",
+          page: () => CancelAccountView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => CancelAccountController());
+          }),
+        ),
+      ],
     ),
 
     ///修改密码
@@ -404,6 +417,15 @@ class AppPages {
           binding: BindingsBuilder(() {
             Get.lazyPut(() => AfterSalesDetailController());
           }),
+          children: [
+            GetPage(
+              name: "/return_goods",
+              page: () => ReturnGoodsView(),
+              binding: BindingsBuilder(() {
+                Get.lazyPut(() => ReturnGoodsController());
+              }),
+            ),
+          ],
         ),
       ],
     ),

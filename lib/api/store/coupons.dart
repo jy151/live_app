@@ -27,4 +27,17 @@ class CouponsApi {
   ) async {
     return await http.get('/api/coupons/order/$price', queryParameters: param);
   }
+
+  /// 获取订单优惠券
+  static Future getUserCoupons(int page, int limit, {int type = 0}) async {
+    return await http.get(
+      '/api/coupons/user/$type',
+      queryParameters: {'page': page, 'limit': limit},
+    );
+  }
+
+  /// 获取订单优惠券
+  static Future getUserCouponsNum() async {
+    return await http.get('/api/coupons/user/num');
+  }
 }

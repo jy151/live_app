@@ -337,35 +337,35 @@ class OrderDetailView extends GetView<OrderDetailController> {
                             return SizedBox.shrink();
                           },
                         ),
-                        Builder(
-                          builder: (context) {
-                            if (showBatchrefreshButton()) {
-                              return OutlinedButton(
-                                onPressed: () => controller.toBathRefund(),
-                                style: OutlinedButton.styleFrom(
-                                  minimumSize: Size(80, 31),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(28),
-                                  ),
-                                  side: BorderSide(
-                                    color: Color(0xFFC66518),
-                                    width: 1,
-                                  ),
-                                  backgroundColor: Colors.white,
-                                  elevation: 0,
-                                ),
-                                child: Text(
-                                  "申请退款",
-                                  style: TextStyle(
-                                    color: Color(0xFFC66518),
-                                    fontSize: 14,
-                                  ),
-                                ),
-                              );
-                            }
-                            return SizedBox.shrink();
-                          },
-                        ),
+                        // Builder(
+                        //   builder: (context) {
+                        //     if (showBatchrefreshButton()) {
+                        //       return OutlinedButton(
+                        //         onPressed: () => controller.toBathRefund(),
+                        //         style: OutlinedButton.styleFrom(
+                        //           minimumSize: Size(80, 31),
+                        //           shape: RoundedRectangleBorder(
+                        //             borderRadius: BorderRadius.circular(28),
+                        //           ),
+                        //           side: BorderSide(
+                        //             color: Color(0xFFC66518),
+                        //             width: 1,
+                        //           ),
+                        //           backgroundColor: Colors.white,
+                        //           elevation: 0,
+                        //         ),
+                        //         child: Text(
+                        //           "申请退款",
+                        //           style: TextStyle(
+                        //             color: Color(0xFFC66518),
+                        //             fontSize: 14,
+                        //           ),
+                        //         ),
+                        //       );
+                        //     }
+                        //     return SizedBox.shrink();
+                        //   },
+                        // ),
                       ],
                     ),
                   ],

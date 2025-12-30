@@ -25,7 +25,12 @@ class AfterSaleView extends GetView<AfterSaleController> {
               children: [
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: SearchInput(hintText: "请输入订单号/商品名称/商品编码"),
+                  child: SearchInput(
+                    initialValue: controller.state.search,
+                    hintText: "请输入订单号/商品名称/商品编码",
+                    onChanged: (value) => controller.state.search = value,
+                    onSubmitted: (value) => controller.onSearch(),
+                  ),
                 ),
                 SizedBox(height: 8),
                 Padding(

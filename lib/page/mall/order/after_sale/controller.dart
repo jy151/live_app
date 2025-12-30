@@ -18,6 +18,12 @@ class AfterSaleController extends GetxController {
     await getList();
   }
 
+  void onSearch() async {
+    state.page = 1;
+    state.list = [];
+    await getList();
+  }
+
   Future<void> getList() async {
     var data = await OrderApi.geRefundList(
       page: state.page,

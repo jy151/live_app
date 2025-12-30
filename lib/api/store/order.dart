@@ -198,4 +198,24 @@ class OrderApi {
       },
     );
   }
+
+  /// 物流
+  static Future submitExpress({
+    required String refund_express,
+    required String refund_explain,
+    required int id,
+    String refund_express_name = '',
+    String refund_img = '',
+  }) async {
+    return http.post(
+      "/api/order/refund/express",
+      data: {
+        "refund_express": refund_express,
+        "refund_explain": refund_explain,
+        "id": id,
+        "refund_express_name": refund_express_name,
+        "refund_img": refund_img,
+      },
+    );
+  }
 }

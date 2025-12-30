@@ -27,6 +27,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: SearchInput(
+                    initialValue: controller.state.search,
                     hintText: "请输入订单号/商品名称/商品编码",
                     onSubmitted: (value) => controller.search(value),
                   ),

@@ -23,6 +23,7 @@ class LiveApp extends StatelessWidget {
         canLoadingText: "松开加载",
       ),
       child: GetMaterialApp(
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(useMaterial3: false),
         builder: EasyLoading.init(),
 

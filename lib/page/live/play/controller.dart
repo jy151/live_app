@@ -5,10 +5,13 @@ import 'package:logger/logger.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
+import 'package:live/config/app_config.dart';
 import 'package:live/utils/live_message.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:video_player/video_player.dart';
 import 'package:live/utils/app_util.dart' as EasyLoading;
+import 'package:web_socket_channel/web_socket_channel.dart';
 
 class LivePlayController extends GetxController {
   final state = LivePlayState();
@@ -20,6 +23,8 @@ class LivePlayController extends GetxController {
   static const _channel = EventChannel('com.wangtuo.mall/message');
   StreamSubscription? _subscription;
 
+  final LiveWss _liveWss = LiveWss();
+
   final FocusNode focusNode = FocusNode();
   late final TextEditingController messageController;
 
@@ -27,6 +32,8 @@ class LivePlayController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
+
+    _liveWss.init();
     messageController = TextEditingController(text: state.oldMessage);
     messageController.addListener(() {
       state.oldMessage = messageController.text;
@@ -195,4 +202,40 @@ class LivePlayState {
   var playingError = false;
 
   String? m3u8;
+}
+
+class LiveWss {
+  final Logger _logger = Logger();
+  WebSocketChannel? channel;
+  var timer;
+  void init() {
+    try {
+      final authService = Get.find<AuthService>();
+      var token = authService.getToken();
+
+      final wsUrl = Uri.parse(
+        '${AppConfig.appWs}/new_lucky_bag?token=$token&formType=2&type=user',
+      );
+      channel = WebSocketChannel.connect(wsUrl);
+    } catch (e) {
+      _logger.e('初始化WebSocket失败: $e');
+    }
+    timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      channel?.sink.add(jsonEncode({"type": "ping"}));
+    });
+
+    channel!.stream.listen(
+      (message) {
+        _logger.i('接收到消息: $message');
+      },
+      onError: (error) {
+        _logger.e('WebSocket错误: $error');
+      },
+    );
+  }
+
+  void close() {
+    channel?.sink.close();
+    timer?.cancel();
+  }
 }

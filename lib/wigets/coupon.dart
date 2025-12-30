@@ -10,6 +10,8 @@ class CouponItem extends StatelessWidget {
     "normal": {"textColor": Colors.white, "bgColor": Color(0xffFF9A6E)},
     "used": {"textColor": Colors.white, "bgColor": Color(0xffFFCBB5)},
     "expired": {"textColor": Colors.white, "bgColor": Color(0xff9A9A9A)},
+    "used2": {"textColor": Color(0xff999999), "bgColor": Color(0xfff6f6f6)},
+    "expired2": {"textColor": Color(0xff999999), "bgColor": Color(0xfff6f6f6)},
   };
 
   var types = {0: '通用券', 1: '品类券', 2: '商品券', 3: '品牌券'};

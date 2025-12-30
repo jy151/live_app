@@ -267,6 +267,10 @@ class $AssetsImagesCommonGen {
 class $AssetsImagesCouponGen {
   const $AssetsImagesCouponGen();
 
+  /// File path: assets/images/coupon/empty.png
+  AssetGenImage get empty =>
+      const AssetGenImage('assets/images/coupon/empty.png');
+
   /// File path: assets/images/coupon/select.png
   AssetGenImage get select =>
       const AssetGenImage('assets/images/coupon/select.png');
@@ -276,7 +280,7 @@ class $AssetsImagesCouponGen {
       const AssetGenImage('assets/images/coupon/un_select.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [select, unSelect];
+  List<AssetGenImage> get values => [empty, select, unSelect];
 }
 
 class $AssetsImagesEvaluateGen {
@@ -443,6 +447,10 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/cart.png
   AssetGenImage get cart => const AssetGenImage('assets/images/live/cart.png');
 
+  /// File path: assets/images/live/empty.png
+  AssetGenImage get empty =>
+      const AssetGenImage('assets/images/live/empty.png');
+
   /// File path: assets/images/live/like.png
   AssetGenImage get like => const AssetGenImage('assets/images/live/like.png');
 
@@ -458,7 +466,15 @@ class $AssetsImagesLiveGen {
       const AssetGenImage('assets/images/live/share.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [bq, cart, like, liwu, prohibit, share];
+  List<AssetGenImage> get values => [
+    bq,
+    cart,
+    empty,
+    like,
+    liwu,
+    prohibit,
+    share,
+  ];
 }
 
 class $AssetsImagesMemberGen {

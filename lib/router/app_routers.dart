@@ -35,6 +35,7 @@ class AppRouters {
   static final String mall_order_evaluate = '/mall/order/evaluate';
   //订单物流
   static final String mall_order_express = '/mall/order/express';
+
   //搜索页面
   static final String search = '/search';
 

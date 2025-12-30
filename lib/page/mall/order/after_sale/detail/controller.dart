@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class AfterSalesDetailController extends GetxController {
@@ -73,6 +74,14 @@ class AfterSalesDetailController extends GetxController {
         return 1;
       }
     }
+  }
+
+  void returnGoods() async {
+    await Get.toNamed(
+      '${Get.currentRoute}/return_goods',
+      arguments: {'order_id': state.orderId, 'id': state.orderInfo['id']},
+    );
+    await getRefundDetail();
   }
 }
 
