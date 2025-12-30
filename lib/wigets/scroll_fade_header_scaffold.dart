@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 /// 一个可配置的 AppBar 渐变页面组件
 ///
@@ -82,14 +83,22 @@ class _ScrollFadeHeaderScaffoldState extends State<ScrollFadeHeaderScaffold> {
     return Scaffold(
       backgroundColor: widget.backgroundColor,
       body: Stack(
+        fit: StackFit.expand,
         children: [
           // 底层可滚动内容：完整 body（内部可以自己包含头图 + 列表等）
-          NotificationListener<ScrollNotification>(
-            onNotification: _handleScrollNotification,
-            child: _wrapBody(widget.body),
+          Positioned.fill(
+            child: NotificationListener<ScrollNotification>(
+              onNotification: _handleScrollNotification,
+              child: _wrapBody(widget.body),
+            ),
           ),
-          // 上层渐变 AppBar
-          _buildOverlayAppBar(context),
+          // 上层渐变 AppBar - 固定在顶部
+          Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: _buildOverlayAppBar(context),
+          ),
         ],
       ),
     );
@@ -188,6 +197,7 @@ class _ScrollFadeHeaderScaffoldState extends State<ScrollFadeHeaderScaffold> {
   /// body 支持任意 Widget
   Widget _wrapBody(Widget child) {
     if (child is ScrollView) return child;
+    if (child is SmartRefresher) return child;
     return SingleChildScrollView(child: child);
   }
 }

@@ -352,6 +352,13 @@ class LivePlayView extends GetView<LivePlayController> {
                     ),
                   ],
                 ),
+                //退出
+                GestureDetector(
+                  onTap: () {
+                    Get.back();
+                  },
+                  child: Icon(Icons.close, color: Colors.white),
+                ),
               ],
             ),
           );

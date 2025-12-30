@@ -309,95 +309,98 @@ class AllGoodsView extends GetView<AllGoodsController> {
   /// 商品列表项
   Widget _buildGoodsItem(BuildContext context, int index) {
     var item = controller.state.goodsList[index];
-    return Container(
-      margin: EdgeInsets.only(bottom: 16),
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      height: 104,
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            height: 104,
-            clipBehavior: Clip.hardEdge,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
-            child: CachedNetworkImage(
-              errorWidget: (context, url, error) => Errorimage(),
-              imageUrl: item['image'] ?? "",
-              width: 104,
+    return GestureDetector(
+      onTap: () => controller.toGoodsDetail(item['id']),
+      child: Container(
+        margin: EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        height: 104,
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
               height: 104,
-              fit: BoxFit.cover,
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
+              child: CachedNetworkImage(
+                errorWidget: (context, url, error) => Errorimage(),
+                imageUrl: item['image'] ?? "",
+                width: 104,
+                height: 104,
+                fit: BoxFit.cover,
+              ),
             ),
-          ),
-          SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  item['store_name'] ?? "",
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                SizedBox(height: 4),
-                Text(
-                  "已售${item['sales'] ?? 0}${item['sales_unit'] ?? "件"}",
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: fromCssColor("#999999"),
+            SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    item['store_name'] ?? "",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                ),
-                SizedBox(height: 4),
-                // Row(
-                //   children: [
-                //     //TODO: 热卖单品标签
-                //   ],
-                // ),
-                SizedBox(
-                  height: 20,
-                  child: ListView.builder(
-                    padding: EdgeInsets.zero,
-                    scrollDirection: Axis.horizontal,
-                    itemCount: item['store_label']?.length ?? 0,
-                    itemBuilder: (context, index) => _buildGoodsTag(
-                      item['store_label'][index]['label_name'],
+                  SizedBox(height: 4),
+                  Text(
+                    "已售${item['sales'] ?? 0}${item['sales_unit'] ?? "件"}",
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: fromCssColor("#999999"),
                     ),
                   ),
-                ),
-                Spacer(),
+                  SizedBox(height: 4),
+                  // Row(
+                  //   children: [
+                  //     //TODO: 热卖单品标签
+                  //   ],
+                  // ),
+                  SizedBox(
+                    height: 20,
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      scrollDirection: Axis.horizontal,
+                      itemCount: item['store_label']?.length ?? 0,
+                      itemBuilder: (context, index) => _buildGoodsTag(
+                        item['store_label'][index]['label_name'],
+                      ),
+                    ),
+                  ),
+                  Spacer(),
 
-                Row(
-                  children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: "¥"),
-                          TextSpan(
-                            text: item['price'] ?? "",
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
+                  Row(
+                    children: [
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: "¥"),
+                            TextSpan(
+                              text: item['price'] ?? "",
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 20,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
+                        style: TextStyle(color: fromCssColor("#F15D39")),
                       ),
-                      style: TextStyle(color: fromCssColor("#F15D39")),
-                    ),
-                    Spacer(),
-                    GestureDetector(
-                      onTap: () => controller.addGoodsToCart(item['id']),
-                      child: Image.asset(
-                        Assets.images.common.car.path,
-                        width: 28,
-                        height: 28,
+                      Spacer(),
+                      GestureDetector(
+                        onTap: () => controller.addGoodsToCart(item['id']),
+                        child: Image.asset(
+                          Assets.images.common.car.path,
+                          width: 28,
+                          height: 28,
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

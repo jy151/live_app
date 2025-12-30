@@ -73,4 +73,12 @@ class StoreAuthApi {
       data: {"account": account, "captcha": captcha, "password": password},
     );
   }
+
+  /// 注销
+  static Future<void> cancelAccount(String phone, String code) async {
+    return await http.post(
+      '/api/cancel/user',
+      data: {"account": phone, "captcha": code},
+    );
+  }
 }

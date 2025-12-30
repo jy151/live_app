@@ -342,191 +342,194 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
             var productInfo = item['productInfo'];
             var attrInfo = productInfo['attrInfo'];
             var isVerify = productInfo['is_verify'] ?? true;
-            return Container(
-              height: 130,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              margin: EdgeInsets.only(bottom: 12),
-              padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              child: Row(
-                children: [
-                  AppCheckbox(
-                    onChanged: (value) =>
-                        controller.onSelectChanged(item['id']),
-                    value: controller.state.selectIds.contains(item['id']),
-                  ),
-                  SizedBox(width: 10),
-                  Container(
-                    clipBehavior: Clip.hardEdge,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
+            return GestureDetector(
+              onTap: () => controller.toGoodsDetail(productInfo['id']),
+              child: Container(
+                height: 130,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                margin: EdgeInsets.only(bottom: 12),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Row(
+                  children: [
+                    AppCheckbox(
+                      onChanged: (value) =>
+                          controller.onSelectChanged(item['id']),
+                      value: controller.state.selectIds.contains(item['id']),
                     ),
-                    child: AspectRatio(
-                      aspectRatio: 1 / 1,
-                      child: CachedNetworkImage(
-                        imageUrl: attrInfo['image'] ?? "",
-                        errorWidget: (context, url, error) => Errorimage(),
-                        fit: BoxFit.cover,
+                    SizedBox(width: 10),
+                    Container(
+                      clipBehavior: Clip.hardEdge,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: AspectRatio(
+                        aspectRatio: 1 / 1,
+                        child: CachedNetworkImage(
+                          imageUrl: attrInfo['image'] ?? "",
+                          errorWidget: (context, url, error) => Errorimage(),
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: 4),
-                        Text(
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          "${productInfo['store_name']}",
-                          style: TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        SizedBox(height: 4),
-                        GestureDetector(
-                          onTap: () => controller.resetCart(
-                            item['id'],
-                            productInfo['id'],
+                    SizedBox(width: 16),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(height: 4),
+                          Text(
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            "${productInfo['store_name']}",
+                            style: TextStyle(fontWeight: FontWeight.bold),
                           ),
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              vertical: 1,
-                              horizontal: 6,
+                          SizedBox(height: 4),
+                          GestureDetector(
+                            onTap: () => controller.resetCart(
+                              item['id'],
+                              productInfo['id'],
                             ),
-                            decoration: BoxDecoration(
-                              color: Colors.black12.withOpacity(0.1),
-                              borderRadius: BorderRadius.circular(30),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              mainAxisAlignment: .spaceAround,
-                              children: [
-                                Text(
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  "规格：${attrInfo?['suk'] ?? ''}",
-                                  style: TextStyle(
-                                    color: Colors.grey,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                SizedBox(width: 5),
-                                Icon(
-                                  Icons.expand_more,
-                                  size: 16,
-                                  color: Colors.grey,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                        Spacer(),
-                        Builder(
-                          builder: (context) {
-                            var attrStatus = item['attrStatus'] ?? true;
-                            if (!attrStatus) {
-                              return Row(
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                vertical: 1,
+                                horizontal: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.black12.withOpacity(0.1),
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                mainAxisAlignment: .spaceAround,
                                 children: [
-                                  Text("请重新选择规格"),
-                                  Spacer(),
-                                  OutlinedButton(
-                                    style: OutlinedButton.styleFrom(
-                                      fixedSize: const Size(30, 28), // 宽，高
-                                      //设置大小
-                                      shape: RoundedRectangleBorder(
-                                        side: BorderSide(
-                                          color: fromCssColor('#c66515'),
-                                        ),
-                                        borderRadius: BorderRadius.circular(
-                                          100,
-                                        ),
-                                      ),
+                                  Text(
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    "规格：${attrInfo?['suk'] ?? ''}",
+                                    style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 12,
                                     ),
-                                    onPressed: () => controller.resetCart(
-                                      item['id'],
-                                      productInfo['id'],
-                                    ),
-                                    child: Text(
-                                      "重选",
-                                      style: TextStyle(
-                                        color: fromCssColor('#c66515'),
-                                      ),
-                                    ),
+                                  ),
+                                  SizedBox(width: 5),
+                                  Icon(
+                                    Icons.expand_more,
+                                    size: 16,
+                                    color: Colors.grey,
                                   ),
                                 ],
-                              );
-                            }
-                            return Row(
-                              children: [
-                                Text.rich(
-                                  TextSpan(
-                                    children: [
-                                      TextSpan(text: "¥"),
-                                      TextSpan(
-                                        text: getPriceUnit(
-                                          attrInfo?['price'],
-                                          type: 0,
+                              ),
+                            ),
+                          ),
+                          Spacer(),
+                          Builder(
+                            builder: (context) {
+                              var attrStatus = item['attrStatus'] ?? true;
+                              if (!attrStatus) {
+                                return Row(
+                                  children: [
+                                    Text("请重新选择规格"),
+                                    Spacer(),
+                                    OutlinedButton(
+                                      style: OutlinedButton.styleFrom(
+                                        fixedSize: const Size(30, 28), // 宽，高
+                                        //设置大小
+                                        shape: RoundedRectangleBorder(
+                                          side: BorderSide(
+                                            color: fromCssColor('#c66515'),
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            100,
+                                          ),
                                         ),
+                                      ),
+                                      onPressed: () => controller.resetCart(
+                                        item['id'],
+                                        productInfo['id'],
+                                      ),
+                                      child: Text(
+                                        "重选",
                                         style: TextStyle(
-                                          fontWeight: FontWeight.w600,
-                                          fontSize: 20,
+                                          color: fromCssColor('#c66515'),
                                         ),
                                       ),
-                                      TextSpan(
-                                        text:
-                                            ".${getPriceUnit(attrInfo?['price'], type: 1)}",
+                                    ),
+                                  ],
+                                );
+                              }
+                              return Row(
+                                children: [
+                                  Text.rich(
+                                    TextSpan(
+                                      children: [
+                                        TextSpan(text: "¥"),
+                                        TextSpan(
+                                          text: getPriceUnit(
+                                            attrInfo?['price'],
+                                            type: 0,
+                                          ),
+                                          style: TextStyle(
+                                            fontWeight: FontWeight.w600,
+                                            fontSize: 20,
+                                          ),
+                                        ),
+                                        TextSpan(
+                                          text:
+                                              ".${getPriceUnit(attrInfo?['price'], type: 1)}",
+                                        ),
+                                      ],
+                                    ),
+                                    style: TextStyle(
+                                      color: fromCssColor("#F15D39"),
+                                    ),
+                                  ),
+                                  Spacer(),
+                                  Visibility(
+                                    visible: item['cart_num'] > 1,
+                                    child: GestureDetector(
+                                      onTap: () => controller.subCartNum(item),
+                                      child: Image.asset(
+                                        Assets.images.common.minus.path,
+                                        width: 16,
+                                        height: 16,
                                       ),
-                                    ],
+                                    ),
                                   ),
-                                  style: TextStyle(
-                                    color: fromCssColor("#F15D39"),
+
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                    child: Text(
+                                      "${item['cart_num']}",
+                                      style: TextStyle(
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 16,
+                                      ),
+                                    ),
                                   ),
-                                ),
-                                Spacer(),
-                                Visibility(
-                                  visible: item['cart_num'] > 1,
-                                  child: GestureDetector(
-                                    onTap: () => controller.subCartNum(item),
+
+                                  GestureDetector(
+                                    onTap: () => controller.sumCartNum(item),
                                     child: Image.asset(
-                                      Assets.images.common.minus.path,
+                                      Assets.images.common.add.path,
                                       width: 16,
                                       height: 16,
                                     ),
                                   ),
-                                ),
-
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
-                                  ),
-                                  child: Text(
-                                    "${item['cart_num']}",
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: 16,
-                                    ),
-                                  ),
-                                ),
-
-                                GestureDetector(
-                                  onTap: () => controller.sumCartNum(item),
-                                  child: Image.asset(
-                                    Assets.images.common.add.path,
-                                    width: 16,
-                                    height: 16,
-                                  ),
-                                ),
-                              ],
-                            );
-                          },
-                        ),
-                        SizedBox(height: 4),
-                      ],
+                                ],
+                              );
+                            },
+                          ),
+                          SizedBox(height: 4),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             );
           },

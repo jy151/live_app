@@ -18,11 +18,13 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
             // _buildInput(label: '旧密码',hitText: "请输入8至16位密码"),
             _buildInput(
               label: '新密码',
+              obscureText: true,
               hitText: "请输入8至16位密码",
               onChanged: (value) => controller.state.newPassword = value,
             ),
             _buildInput(
               label: '确认密码',
+              obscureText: true,
               hitText: "请输入8至16位密码",
               onChanged: (value) => controller.state.confirmPassword = value,
             ),
@@ -80,6 +82,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
     required String label,
     String? hitText,
     Widget? suffix,
+    bool obscureText = false,
     Function(String value)? onChanged,
   }) {
     return Column(
@@ -106,6 +109,7 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
               Expanded(
                 child: Center(
                   child: TextField(
+                    obscureText: obscureText,
                     onChanged: onChanged,
                     style: TextStyle(fontSize: 16),
                     decoration: InputDecoration(

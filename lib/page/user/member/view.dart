@@ -1,9 +1,8 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/goods.dart';
-import 'package:live/gen/assets.gen.dart';
-import 'package:card_swiper/card_swiper.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/page/user/member/controller.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 
@@ -28,343 +27,440 @@ class _MemberViewState extends State<MemberView> {
       leadingCollapsedColor: Colors.black,
       titleInitialColor: Colors.white,
       titleCollapsedColor: Colors.black,
-      body: CustomScrollView(
-        slivers: [
-          SliverToBoxAdapter(child: _buildLevelCard()),
-          SliverToBoxAdapter(
-            child: Container(
-              width: Get.width,
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(10),
-                  topRight: Radius.circular(10),
-                ),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+      actions: [
+        IconButton(
+          icon: const Icon(Icons.more_vert),
+          color: Colors.white,
+          onPressed: () {},
+        ),
+      ],
+      body: SmartRefresher(
+        key: const ValueKey('member_refresher'),
+        controller: controller.refreshController,
+        onRefresh: controller.onRefresh,
+        onLoading: controller.onLoading,
+        enablePullDown: true,
+        enablePullUp: true,
+        child: CustomScrollView(
+          slivers: [
+            // 会员信息区域
+            SliverToBoxAdapter(child: _buildMemberInfoSection()),
+            // 商品列表区域
+            GetBuilder<MemberController>(
+              builder: (controller) {
+                return SliverToBoxAdapter(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      // 计算可用高度：屏幕高度 - 状态栏 - AppBar - 会员信息区域高度
+                      final screenHeight = MediaQuery.of(context).size.height;
+                      final statusBarHeight = MediaQuery.of(
+                        context,
+                      ).padding.top;
+                      final appBarHeight = kToolbarHeight;
+                      final memberInfoHeight = 500.0; // 估算会员信息区域高度
+                      final minContentHeight =
+                          screenHeight -
+                          statusBarHeight -
+                          appBarHeight -
+                          memberInfoHeight;
+
+                      return Container(
+                        width: Get.width,
+                        constraints: BoxConstraints(
+                          minHeight: minContentHeight > 0
+                              ? minContentHeight
+                              : 0,
+                        ),
+                        decoration: const BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(10),
+                            topRight: Radius.circular(10),
+                          ),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Padding(
+                              padding: EdgeInsets.all(12),
+                              child: Text(
+                                "精选好物",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ),
+                            SizedBox(
+                              height: minContentHeight > 0
+                                  ? minContentHeight - 12 - 16 - 12
+                                  : null,
+                              child: WaterfallFlow.builder(
+                                padding: EdgeInsets.zero,
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: controller.state.goodsList.length,
+                                gridDelegate:
+                                    const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 2,
+                                      crossAxisSpacing: 5.0,
+                                      mainAxisSpacing: 5.0,
+                                    ),
+                                itemBuilder: (BuildContext context, int index) {
+                                  return GoodsItem(
+                                    item: controller.state.goodsList[index],
+                                  );
+                                },
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// ===== 会员信息区域 =====
+  Widget _buildMemberInfoSection() {
+    return Container(
+      width: Get.width,
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            const Color(0xff14141c),
+            const Color(0xff14141c).withOpacity(0.9),
+          ],
+        ),
+      ),
+      child: Column(
+        children: [
+          // 安全区域顶部间距
+          SizedBox(height: MediaQuery.of(context).padding.top + kToolbarHeight),
+          // 会员等级指示器
+          _buildLevelIndicator(),
+          const SizedBox(height: 20),
+          // 用户信息卡片和V1徽章
+          _buildUserInfoCard(),
+          const SizedBox(height: 30),
+          // V1专享会员特权
+          _buildPrivilegesSection(),
+          const SizedBox(height: 20),
+        ],
+      ),
+    );
+  }
+
+  /// ===== 会员等级指示器 =====
+  Widget _buildLevelIndicator() {
+    return GetBuilder<MemberController>(
+      builder: (controller) {
+        final currentLevel = 'V1青铜';
+        final nextLevel = 'V2';
+        final progress = 0.3; // 进度值，可以根据实际数据调整
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Column(
+            children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Text(
-                      "精选好物",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
+                  Text(
+                    currentLevel,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  WaterfallFlow.builder(
-                    padding: EdgeInsets.zero,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 10,
-                    gridDelegate:
-                        const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          crossAxisSpacing: 5.0,
-                          mainAxisSpacing: 5.0,
-                        ),
-                    itemBuilder: (BuildContext context, int index) {
-                      return GoodsItem();
-                    },
+                  Text(
+                    nextLevel,
+                    style: const TextStyle(
+                      color: Colors.white70,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                    ),
                   ),
                 ],
               ),
+              const SizedBox(height: 8),
+              Stack(
+                children: [
+                  Container(
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(0.2),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                  ),
+                  FractionallySizedBox(
+                    widthFactor: progress,
+                    child: Container(
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: const Color(0xff864F2B),
+                        borderRadius: BorderRadius.circular(2),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// ===== 用户信息卡片和V1徽章 =====
+  Widget _buildUserInfoCard() {
+    return GetBuilder<MemberController>(
+      builder: (controller) {
+        final vipColor =
+            controller.state.vipStyles[controller.state.currentIndex]['color']
+                as Color;
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 16),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              // 左侧用户信息
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: Colors.grey.withOpacity(0.3),
+                          ),
+                          child: const Icon(
+                            Icons.person,
+                            color: Colors.white70,
+                            size: 28,
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              "六六",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              "青铜会员",
+                              style: TextStyle(
+                                color: Colors.white.withOpacity(0.8),
+                                fontSize: 13,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 10,
+                      ),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        "待解锁",
+                        style: TextStyle(
+                          color: vipColor,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // 右侧V1徽章（带底座效果）
+              Stack(
+                alignment: Alignment.bottomCenter,
+                children: [
+                  // 底座
+                  Container(
+                    width: 70,
+                    height: 20,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(10),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [
+                          vipColor.withOpacity(0.4),
+                          vipColor.withOpacity(0.1),
+                        ],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: vipColor.withOpacity(0.3),
+                          blurRadius: 15,
+                          spreadRadius: 2,
+                        ),
+                      ],
+                    ),
+                  ),
+                  // 徽章主体
+                  Container(
+                    width: 80,
+                    height: 80,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: RadialGradient(
+                        colors: [vipColor, vipColor.withOpacity(0.8)],
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: vipColor.withOpacity(0.5),
+                          blurRadius: 20,
+                          spreadRadius: 5,
+                        ),
+                      ],
+                    ),
+                    child: const Center(
+                      child: Text(
+                        "V1",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// ===== V1专享会员特权 =====
+  Widget _buildPrivilegesSection() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Text(
+            "V1专享会员特权",
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 16,
+              fontWeight: FontWeight.w600,
             ),
+          ),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              // 推荐特权卡片
+              Expanded(
+                child: _buildPrivilegeCard(
+                  icon: Icons.check_circle,
+                  iconColor: Colors.yellow,
+                  title: "推荐特权",
+                  subtitle: "专属标志",
+                  description: "基础特权大礼包",
+                ),
+              ),
+              const SizedBox(width: 12),
+              // 敬请期待卡片
+              Expanded(
+                child: _buildPrivilegeCard(
+                  icon: Icons.more_horiz,
+                  iconColor: Colors.grey,
+                  title: "敬请期待",
+                  subtitle: "敬请期待",
+                  description: "会员权益更新中",
+                ),
+              ),
+            ],
           ),
         ],
       ),
     );
   }
 
-  /// ===== 头图卡片 =====
-  Widget _buildLevelCard() {
-    return Stack(
-      children: [
-        SizedBox(
-          width: Get.width,
-          child: Container(
-            padding: EdgeInsets.only(top: 120, left: 16, right: 16, bottom: 16),
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(Assets.images.member.bg2.path),
-                alignment: Alignment.topCenter,
-                fit: BoxFit.fitWidth,
-              ),
-            ),
-            child: Column(
-              children: [
-                SafeArea(
-                  bottom: false,
-                  child: GetBuilder<MemberController>(
-                    builder: (context) {
-                      var index = controller.state.currentIndex;
-                      return AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 500), // 动画时长，可调
-                        transitionBuilder: (child, animation) {
-                          // 使用 FadeTransition 实现淡入淡出
-                          return FadeTransition(
-                            opacity: animation,
-                            child: child,
-                          );
-                        },
-                        child: AspectRatio(
-                          key: ValueKey(index), // 每次 index 变化都会触发切换
-                          aspectRatio: 375 / 25,
-                          child: CustomPaint(
-                            painter: ArcLinePainter(
-                              leftNodeVisible: true,
-                              rightNodeVisible: true,
-                              curveHeight: 60,
-                              color: controller.state.vipStyles[index]['color'],
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-                AspectRatio(
-                  aspectRatio: 341 / 165,
-                  child: Swiper(
-                    itemCount: controller.state.vipStyles.length,
-                    onIndexChanged: controller.onIndexChanged,
-                    itemBuilder: (BuildContext context, int index) => Container(
-                      padding: EdgeInsets.only(top: 32, left: 16, bottom: 16),
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          fit: BoxFit.fitWidth,
-                          image: AssetImage(
-                            controller.state.vipStyles[index]['path'],
-                          ),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-
-                        children: [
-                          Row(
-                            children: [
-                              CircleAvatar(
-                                backgroundColor: Colors.grey,
-                                radius: 18,
-                              ),
-                              SizedBox(width: 8),
-                              DefaultTextStyle(
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [Text("用户名"), Text("白银会员")],
-                                ),
-                              ),
-                            ],
-                          ),
-                          Spacer(),
-                          SizedBox(
-                            height: 32,
-                            width: 117,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                elevation: 0,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadiusGeometry.circular(
-                                    20,
-                                  ),
-                                ),
-                              ),
-                              onPressed: () {},
-                              child: Text(
-                                "带解锁",
-                                style: TextStyle(
-                                  color: controller
-                                      .state
-                                      .vipStyles[index]['color'],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
+  /// ===== 特权卡片 =====
+  Widget _buildPrivilegeCard({
+    required IconData icon,
+    required Color iconColor,
+    required String title,
+    required String subtitle,
+    required String description,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: Colors.white.withOpacity(0.2), width: 1),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 48,
+            height: 48,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: iconColor),
+            child: Icon(icon, color: Colors.white, size: 24),
+          ),
+          const SizedBox(height: 12),
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
             ),
           ),
-        ),
-      ],
-    );
-  }
-}
-
-class ArcLinePainter extends CustomPainter {
-  final double curveHeight;
-  final Color color;
-  final double strokeWidth;
-
-  /// 节点显示控制
-  final bool leftNodeVisible;
-  final bool centerNodeVisible;
-  final bool rightNodeVisible;
-
-  /// 圆点配置
-  final double dotRadius;
-  final double haloRadius;
-  final double haloOpacity;
-
-  /// 节点文字
-  final List<String> nodeLabels;
-
-  ArcLinePainter({
-    required this.curveHeight,
-    required this.color,
-    this.strokeWidth = 2,
-    this.leftNodeVisible = true,
-    this.centerNodeVisible = true,
-    this.rightNodeVisible = true,
-    this.dotRadius = 4,
-    this.haloRadius = 8,
-    this.haloOpacity = 0.5,
-    this.nodeLabels = const ['V2', 'V3（未达到）', 'V3'],
-  }) : assert(nodeLabels.length == 3, 'nodeLabels must have exactly 3 items');
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final centerY = size.height / 2;
-
-    /// ===== 弧线 =====
-    final linePaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..strokeCap = StrokeCap.round
-      ..shader = LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
-        colors: [color.withOpacity(0), color, color.withOpacity(0)],
-      ).createShader(Rect.fromLTWH(0, 0, size.width, size.height));
-
-    final path = Path()
-      ..moveTo(0, centerY)
-      ..quadraticBezierTo(
-        size.width / 2,
-        centerY - curveHeight,
-        size.width,
-        centerY,
-      );
-
-    canvas.drawPath(path, linePaint);
-
-    /// ===== 贝塞尔点 =====
-    final p0 = Offset(0, centerY);
-    final p1 = Offset(size.width / 2, centerY - curveHeight);
-    final p2 = Offset(size.width, centerY);
-
-    Offset getPoint(double t) {
-      final x =
-          (1 - t) * (1 - t) * p0.dx + 2 * (1 - t) * t * p1.dx + t * t * p2.dx;
-      final y =
-          (1 - t) * (1 - t) * p0.dy + 2 * (1 - t) * t * p1.dy + t * t * p2.dy;
-      return Offset(x, y);
-    }
-
-    final points = [
-      getPoint(0.15), // 左节点
-      getPoint(0.5), // 中节点
-      getPoint(0.85), // 右节点
-    ];
-
-    /// ===== 圆点 + 文字 =====
-    final visibilities = [leftNodeVisible, centerNodeVisible, rightNodeVisible];
-
-    for (int i = 0; i < points.length; i++) {
-      final point = points[i];
-      final isVisible = visibilities[i];
-      final isCenter = i == 1;
-
-      if (!isVisible) continue; // 不显示跳过
-
-      final opacity = _calcOpacity(point.dx, size.width);
-
-      // 圆点（内 + 外）
-      _drawDot(canvas, point, opacity);
-
-      // 文字（全部在圆点正上方）
-      _drawText(canvas, nodeLabels[i], point, opacity, isCenter: isCenter);
-    }
-  }
-
-  /// ===== 画圆点 =====
-  void _drawDot(Canvas canvas, Offset center, double opacity) {
-    // 外圈
-    canvas.drawCircle(
-      center,
-      haloRadius,
-      Paint()..color = color.withOpacity(opacity * haloOpacity),
-    );
-
-    // 内圆
-    canvas.drawCircle(
-      center,
-      dotRadius,
-      Paint()..color = color.withOpacity(opacity),
-    );
-  }
-
-  /// ===== 文字 =====
-  void _drawText(
-    Canvas canvas,
-    String text,
-    Offset point,
-    double opacity, {
-    required bool isCenter,
-  }) {
-    final textPainter = TextPainter(
-      text: TextSpan(
-        text: text,
-        style: TextStyle(
-          fontSize: isCenter ? 14 : 12,
-          fontWeight: isCenter ? FontWeight.bold : FontWeight.normal,
-          color: (isCenter ? color : Colors.grey).withOpacity(opacity),
-        ),
-      ),
-      textAlign: TextAlign.center,
-      textDirection: TextDirection.ltr,
-    )..layout();
-
-    // 垂直间距 = 外圆半径 + 4
-    final verticalOffset = haloRadius + 4;
-
-    textPainter.paint(
-      canvas,
-      Offset(
-        point.dx - textPainter.width / 2, // 水平居中
-        point.dy - verticalOffset - textPainter.height, // 正上方
+          const SizedBox(height: 4),
+          Text(
+            subtitle,
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.7),
+              fontSize: 12,
+            ),
+          ),
+          const SizedBox(height: 2),
+          Text(
+            description,
+            style: TextStyle(
+              color: Colors.white.withOpacity(0.5),
+              fontSize: 10,
+            ),
+          ),
+        ],
       ),
     );
-  }
-
-  double _calcOpacity(double dx, double width) {
-    final center = width / 2;
-    final distance = (dx - center).abs();
-    final maxDistance = center;
-    return (1 - distance / maxDistance).clamp(0.0, 1.0);
-  }
-
-  @override
-  bool shouldRepaint(covariant ArcLinePainter oldDelegate) {
-    return oldDelegate.curveHeight != curveHeight ||
-        oldDelegate.color != color ||
-        oldDelegate.dotRadius != dotRadius ||
-        oldDelegate.haloRadius != haloRadius ||
-        oldDelegate.haloOpacity != haloOpacity ||
-        oldDelegate.leftNodeVisible != leftNodeVisible ||
-        oldDelegate.centerNodeVisible != centerNodeVisible ||
-        oldDelegate.rightNodeVisible != rightNodeVisible ||
-        oldDelegate.nodeLabels != nodeLabels;
   }
 }

@@ -1,6 +1,4 @@
 import 'package:get/get.dart';
-import 'package:live/page/mall/goods/sku/controller.dart';
-import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
@@ -8,6 +6,8 @@ import 'package:live/api/store/goods.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
+import 'package:live/page/mall/goods/sku/view.dart';
+import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/page/mall/tabs/shopping_cart/coupons/view.dart';
@@ -261,6 +261,10 @@ class ShoppingCartController extends GetxController {
     } catch (e) {
       showError(e, "重置购物车失败");
     }
+  }
+
+  void toGoodsDetail(int id) {
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
   }
 }
 

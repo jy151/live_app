@@ -170,23 +170,28 @@ class SearchView extends GetView<AppSearchController> {
                             physics: NeverScrollableScrollPhysics(),
                             itemCount: controller.state.hotKeyword.length,
                             itemBuilder: (context, index) {
-                              return Container(
-                                alignment: Alignment.centerLeft,
+                              return GestureDetector(
+                                onTap: () => controller.search(
+                                  controller.state.hotKeyword[index]['name'],
+                                ),
+                                child: Container(
+                                  alignment: Alignment.centerLeft,
 
-                                child: Row(
-                                  children: [
-                                    Text(
-                                      controller
-                                          .state
-                                          .hotKeyword[index]['name'],
-                                    ),
-                                    SizedBox(width: 4),
-                                    Image.asset(
-                                      Assets.images.common.hot2.path,
-                                      height: 12,
-                                      width: 12,
-                                    ),
-                                  ],
+                                  child: Row(
+                                    children: [
+                                      Text(
+                                        controller
+                                            .state
+                                            .hotKeyword[index]['name'],
+                                      ),
+                                      SizedBox(width: 4),
+                                      Image.asset(
+                                        Assets.images.common.hot2.path,
+                                        height: 12,
+                                        width: 12,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               );
                             },

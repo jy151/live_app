@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
@@ -157,6 +158,10 @@ class AllGoodsController extends GetxController {
       },
     );
     await getCartCount();
+  }
+
+  void toGoodsDetail(id) {
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
   }
 }
 

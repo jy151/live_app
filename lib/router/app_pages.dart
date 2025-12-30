@@ -12,7 +12,6 @@ import 'package:live/page/auth/login/view.dart';
 import 'package:live/page/live/follow/view.dart';
 import 'package:live/page/mall/search/view.dart';
 import 'package:live/page/user/coupon/view.dart';
-import 'package:live/page/user/member/view.dart';
 import 'package:live/page/user/address/view.dart';
 import 'package:live/page/user/balance/view.dart';
 import 'package:live/page/setting/controller.dart';
@@ -22,6 +21,7 @@ import 'package:live/page/user/new_user/view.dart';
 import 'package:live/page/common/success/view.dart';
 import 'package:live/page/mall/order/pay/view.dart';
 import 'package:live/page/mall/sale/todo/view.dart';
+import 'package:live/page/user/member/view_bak.dart';
 import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
@@ -88,6 +88,7 @@ import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
 import 'package:live/page/user/update_password/controller.dart';
+import 'package:live/page/user/member/view.dart' hide MemberView;
 import 'package:live/page/mall/order/after_sale/controller.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
@@ -102,11 +103,13 @@ import 'package:live/page/user/info/cancel_account/controller.dart';
 import 'package:live/page/mall/order/refund/reason/controller.dart';
 import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
+import 'package:live/page/user/info/cancel_account/confirm/view.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
 import 'package:live/page/mall/order/after_sale/detail/controller.dart';
 import 'package:live/page/user/balance/recharge/method/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
+import 'package:live/page/user/info/cancel_account/confirm/controller.dart';
 import 'package:live/page/user/balance/consumption_history/controller.dart';
 import 'package:live/page/mall/order/after_sale/detail/return_goods/view.dart';
 import 'package:live/page/mall/order/after_sale/detail/return_goods/controller.dart';
@@ -208,6 +211,15 @@ class AppPages {
           binding: BindingsBuilder(() {
             Get.lazyPut(() => CancelAccountController());
           }),
+          children: [
+            GetPage(
+              name: "/confirm",
+              page: () => CancelAccountConfirmView(),
+              binding: BindingsBuilder(() {
+                Get.lazyPut(() => CancelAccountConfirmController());
+              }),
+            ),
+          ],
         ),
       ],
     ),

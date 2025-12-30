@@ -272,7 +272,7 @@ class LiveWss {
     timer?.cancel();
     timer = Timer.periodic(Duration(seconds: 10), (timer) {
       try {
-        sendMessage({"type": "ping"});
+        sendMessage({"type": "ping", "liveId": _liveId});
       } catch (e) {
         _logger.e('发送ping失败: $e');
       }
