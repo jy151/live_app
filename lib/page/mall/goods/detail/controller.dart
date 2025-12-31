@@ -1,6 +1,4 @@
 import 'package:get/get.dart';
-import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
-import 'package:live/page/mall/tabs/all_goods/cart/view.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
@@ -10,7 +8,9 @@ import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/view.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 
 class GoodsDetailController extends GetxController {
   var state = GoodsDetailState();
@@ -141,6 +141,10 @@ class GoodsDetailController extends GetxController {
         Get.find<AllGoodsCartController>().init();
       },
     );
+  }
+
+  void toReply() {
+    Get.toNamed("${AppRouters.mall_goods_detail}/reply", arguments: {'id': state.id});
   }
 }
 

@@ -310,7 +310,7 @@ class OrderConfirmController extends GetxController {
         "invoice_id": "",
         "quitUrl": "",
       });
-
+      Get.back();
       Get.toNamed(
         AppRouters.mall_order_pay,
         arguments: {

@@ -30,4 +30,15 @@ class CommonApi {
       ),
     );
   }
+
+  static Future getMultiplePhone() async {
+    return await http.get('/api/site_config_multiple_phone');
+  }
+
+  static Future feedback(String rela_name, String phone, String content) async {
+    return await http.post(
+      '/api/user/service/feedback',
+      data: {"rela_name": rela_name, "phone": phone, "content": content},
+    );
+  }
 }

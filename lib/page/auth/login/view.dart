@@ -6,6 +6,7 @@ import 'package:live/router/app_routers.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
 import 'package:live/page/auth/login/controller.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class LoginView extends GetView<LoginController> {
   const LoginView({super.key});
@@ -13,6 +14,7 @@ class LoginView extends GetView<LoginController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       backgroundColor: Color.fromRGBO(255, 255, 255, 1),
       appBar: _buildAppBar(),
       body: Padding(
@@ -142,22 +144,31 @@ class LoginView extends GetView<LoginController> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CircleAvatar(
-          radius: 22,
-          backgroundImage: Assets.images.user.wx.provider(),
-          backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+        GestureDetector(
+          onTap: () => EasyLoading.showToast('暂未开放'),
+          child: CircleAvatar(
+            radius: 22,
+            backgroundImage: Assets.images.user.wx.provider(),
+            backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+          ),
         ),
         SizedBox(width: 8),
-        CircleAvatar(
-          backgroundImage: Assets.images.user.qq.provider(),
-          radius: 22,
-          backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+        GestureDetector(
+          onTap: () => EasyLoading.showToast('暂未开放'),
+          child: CircleAvatar(
+            backgroundImage: Assets.images.user.qq.provider(),
+            radius: 22,
+            backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+          ),
         ),
         SizedBox(width: 8),
-        CircleAvatar(
-          backgroundImage: Assets.images.user.zfb.provider(),
-          radius: 22,
-          backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+        GestureDetector(
+          onTap: () => EasyLoading.showToast('暂未开放'),
+          child: CircleAvatar(
+            backgroundImage: Assets.images.user.zfb.provider(),
+            radius: 22,
+            backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+          ),
         ),
       ],
     );

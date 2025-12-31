@@ -35,14 +35,8 @@ class UserView extends GetView<UserController> {
                     child: Container(
                       decoration: BoxDecoration(
                         image: DecorationImage(
-                          image: Assets.images.user.pointsBg.provider(),
+                          image: Assets.images.user.jfsc.provider(),
                           fit: BoxFit.fill,
-                        ),
-                      ),
-                      child: Center(
-                        child: Text(
-                          "积分商城",
-                          style: TextStyle(color: Colors.white, fontSize: 32),
                         ),
                       ),
                     ),
@@ -243,6 +237,10 @@ class UserView extends GetView<UserController> {
                             height: 54,
                             width: 54,
                             decoration: BoxDecoration(
+                              image: DecorationImage(
+                                image: Assets.images.common.def.provider(),
+                                fit: BoxFit.cover,
+                              ),
                               shape: BoxShape.circle,
                               border: Border.all(color: Colors.white, width: 2),
                             ),
@@ -479,6 +477,7 @@ class UserView extends GetView<UserController> {
                             style: TextStyle(
                               color: fromCssColor("#FCDABE"),
                               fontSize: 24,
+                              fontFamily: 'YouSheBiaoTiHei',
                               fontWeight: FontWeight.normal,
                             ),
                           ),

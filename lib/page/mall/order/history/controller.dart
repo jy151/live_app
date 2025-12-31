@@ -65,7 +65,12 @@ class OrderHistoryController extends GetxController {
       Get.toNamed(AppRouters.mall_order_verify, arguments: item['id']);
     }
     //待发货
-    if (type == 1 || type == 2 || type == 3 || type == -2 || type == 4) {
+    if (type == 1 ||
+        type == 2 ||
+        type == 3 ||
+        type == -2 ||
+        type == 4 ||
+        type == 0) {
       Get.toNamed(AppRouters.mall_order_detail, arguments: item['id']);
     }
   }

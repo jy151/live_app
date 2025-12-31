@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/goods_item.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
@@ -96,7 +97,10 @@ class PayStatusView extends GetView<PayStatusController> {
                                 ),
                                 onPressed: () {
                                   // 查看订单
-                                  Get.offAllNamed('/mall/order');
+                                  Get.toNamed(
+                                    AppRouters.mall_order_history,
+                                    arguments: {"status": null},
+                                  );
                                 },
                                 child: Text(
                                   "查看订单",

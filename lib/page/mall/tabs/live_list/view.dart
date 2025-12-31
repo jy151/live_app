@@ -187,6 +187,32 @@ class LiveListView extends GetView<LiveListController> {
                     ),
                   ),
                 ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: Builder(
+                    builder: (context) {
+                      if (item['live_status'] == 101) {
+                        return Assets.images.live.liveing.image(
+                          width: 60,
+                          height: 20,
+                        );
+                      } else if (item['live_status'] == 102) {
+                        return Assets.images.live.jjzb.image(
+                          width: 76,
+                          height: 20,
+                        );
+                      } else if (item['live_status'] == 103) {
+                        return Assets.images.live.hf.image(
+                          width: 75,
+                          height: 20,
+                        );
+                      } else {
+                        return SizedBox.shrink();
+                      }
+                    },
+                  ),
+                ),
               ],
             ),
             Expanded(

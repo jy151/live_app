@@ -74,11 +74,20 @@ class SettingView extends GetView<SettingController> {
                 decoration: BoxDecoration(color: Colors.white),
                 child: Column(
                   children: [
-                    _buildSettingItem("隐私协议"),
+                    GestureDetector(
+                      onTap: () => controller.toPrivacyPolicy('user'),
+                      child: _buildSettingItem("隐私协议"),
+                    ),
                     _buildDivider(),
-                    _buildSettingItem("用户协议"),
+                    GestureDetector(
+                      onTap: () => controller.toPrivacyPolicy('privacy'),
+                      child: _buildSettingItem("用户协议"),
+                    ),
                     _buildDivider(),
-                    _buildSettingItem("注销协议"),
+                    GestureDetector(
+                      onTap: () => controller.toPrivacyPolicy('cancel'),
+                      child: _buildSettingItem("注销协议"),
+                    ),
                   ],
                 ),
               ),

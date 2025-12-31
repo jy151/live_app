@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/goods_item.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 
@@ -19,29 +20,70 @@ class NewProductsView extends GetView<NewProductsController> {
       titleInitialColor: Colors.transparent,
       backgroundColor: Colors.red,
       titleCollapsedColor: Colors.black,
-      body: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            // 头图
-            Image.asset(
-              Assets.images.newProducts.bg.path,
-              fit: BoxFit.fitWidth,
-              width: double.infinity,
-              alignment: Alignment.topCenter,
-            ),
-            // 白色内容区
-            Container(
-              constraints: BoxConstraints(minHeight: Get.height - 232),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      body: SmartRefresher(
+        controller: controller.refreshController,
+        onRefresh: controller.onRefresh,
+        onLoading: controller.onLoading,
+        enablePullDown: true,
+        enablePullUp: true,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              // 头图
+              Image.asset(
+                Assets.images.newProducts.bg.path,
+                fit: BoxFit.fitWidth,
+                width: double.infinity,
+                alignment: Alignment.topCenter,
               ),
-              child: const Column(
-                children: [SizedBox(height: 8), HorizontalGoodsItem()],
+              // 白色内容区
+              Container(
+                constraints: BoxConstraints(minHeight: Get.height - 232),
+                padding: EdgeInsets.only(top: 16),
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                ),
+                child: GetBuilder<NewProductsController>(
+                  builder: (controller) {
+                    return controller.state.list.isEmpty
+                        ? Column(
+                            children: [
+                              Column(
+                                children: [
+                                  Image.asset(
+                                    Assets.images.common.empty.path,
+                                    height: 200,
+                                    width: 200,
+                                  ),
+                                ],
+                              ),
+                              SizedBox(height: 16),
+                              Text(
+                                '暂无数据',
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ],
+                          )
+                        : ListView.builder(
+                            physics: NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            padding: EdgeInsets.zero,
+                            itemBuilder: (context, index) =>
+                                HorizontalGoodsItem(
+                                  goods: controller.state.list[index],
+                                ),
+                            itemCount: controller.state.list.length,
+                          );
+                  },
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

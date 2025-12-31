@@ -103,7 +103,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
                                 padding: const EdgeInsets.symmetric(
                                   horizontal: 12,
                                 ),
-                                height: 20,
+                                height: 26,
                                 child: Row(
                                   children: [
                                     Expanded(
@@ -209,7 +209,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
                   ),
                   SizedBox(width: 25),
                   SizedBox(
-                    height: 43,
+                    height: 48,
                     child: Column(
                       children: [
                         Text.rich(

@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'config/app_config.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:live/utils/live_message.dart';
@@ -20,7 +21,10 @@ Future<void> appBootstrap({required String env}) async {
   ///初始化 Hive
   var path = (await getApplicationDocumentsDirectory()).path;
   Hive.init(path);
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
 
+  ]);
   // if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
   // final availableVersion = await WebViewEnvironment.getAvailableVersion();
   // assert(

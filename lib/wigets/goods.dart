@@ -83,7 +83,12 @@ class GoodsItem extends StatelessWidget {
                             itemBuilder: (context, index) {
                               var label = item['store_label'][index];
 
-                              return GoodsTag(text: label['label_name'] ?? "");
+                              return Padding(
+                                padding: const EdgeInsets.only(right: 3),
+                                child: GoodsTag(
+                                  text: label['label_name'] ?? "",
+                                ),
+                              );
                             },
                           ),
                         ),
@@ -95,7 +100,7 @@ class GoodsItem extends StatelessWidget {
                 Text.rich(
                   TextSpan(
                     children: [
-                      TextSpan(text: "折后价 "),
+                      // TextSpan(text: "折后价 "),
                       TextSpan(
                         text: "${item['price']}",
                         style: TextStyle(
@@ -171,9 +176,13 @@ class GoodsTag extends StatelessWidget {
         color: fromCssColor("#FFEEE4"),
         borderRadius: BorderRadius.all(Radius.circular(2)),
       ),
-      child: Text(
-        text,
-        style: TextStyle(fontSize: 10, color: fromCssColor("#F77924")),
+      child: Center(
+        child: Text(
+          text,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: TextStyle(fontSize: 10, color: fromCssColor("#F77924")),
+        ),
       ),
     );
   }

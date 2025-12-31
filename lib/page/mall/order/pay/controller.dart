@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class PayController extends GetxController {
@@ -10,7 +11,6 @@ class PayController extends GetxController {
 
   @override
   void onInit() async {
-    state.orderKey = Get.arguments['orderKey'];
     state.order_id = Get.arguments['orderId'];
     await cashierOrder();
     super.onInit();
@@ -74,14 +74,15 @@ class PayController extends GetxController {
     if (state.payFun == 'yue') {
       try {
         EasyLoading.show(status: '余额支付中...');
-        await OrderApi.payOrder({
+        var data = await OrderApi.payOrder({
           "uni": state.order_id,
           "paytype": state.payFun,
           "from": "weixinh5",
           "quitUrl": "",
         });
         EasyLoading.dismiss();
-        Get.toNamed("${Get.currentRoute}/status");
+        Get.back();
+        await Get.toNamed("${AppRouters.mall_order_pay}/status");
       } catch (e) {
         showError(e, '余额支付失败');
       }
@@ -94,7 +95,6 @@ class PayController extends GetxController {
 }
 
 class PayState {
-  var orderKey = '';
   var order_id = '';
   var invalid_time = 1766580010; //到期时间
   var pay_price = '0.00'; //支付金额

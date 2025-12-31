@@ -63,7 +63,7 @@ class _CategoryTagItemState extends State<CategoryTagItem> {
   Widget build(BuildContext context) {
     var status = widget.select ? statusese['select'] : statusese['unselect'];
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12),
+      padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(20),
         color: status?['backgroundColor'] as Color,

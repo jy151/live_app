@@ -1,13 +1,15 @@
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:from_css_color/from_css_color.dart';
 import 'package:live/page/common/first_use/contrller.dart';
 
 class FirstUseView extends GetView<FirstUseController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: false,
+      backgroundColor: Colors.white,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

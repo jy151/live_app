@@ -6,6 +6,7 @@ import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/api/store/coupons.dart';
 import 'package:live/service/user_service.dart';
+import 'package:live/page/mall/tabs/controller.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter/src/widgets/scroll_controller.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -107,6 +108,11 @@ class HomeController extends GetxController {
     );
     state.goodsList.addAll(data);
     update();
+  }
+
+  void toLiveList() {
+    TabsController tabController = Get.find();
+    tabController.changeTab(2);
   }
 }
 

@@ -10,12 +10,13 @@ class CouponsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getCoupons();
   }
 
   Future<void> init() async {
     state.page = 1;
-    state.coupons = [];
+    state.type = 0;
+    state.coupons.clear();
+    update();
 
     await getCoupons();
     update();

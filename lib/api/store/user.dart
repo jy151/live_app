@@ -27,4 +27,9 @@ class UserApi {
       data: {"nickname": nickname, "avatar": avatar, "extend_info": extendInfo},
     );
   }
+
+  /// 获取协议
+  static Future getProtocol(String type) async {
+    return await http.get("/api/user_agreement/$type");
+  }
 }

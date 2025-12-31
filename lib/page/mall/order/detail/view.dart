@@ -117,6 +117,33 @@ class OrderDetailView extends GetView<OrderDetailController> {
               return SizedBox.shrink();
             },
           ),
+          Builder(
+            builder: (context) {
+              final status = controller.state.status;
+
+              if ((status['type'] == 0)) {
+                return ElevatedButton(
+                  onPressed: () {
+                    // 确认收货按钮点击事件
+                    controller.toPay();
+                  },
+                  style: ElevatedButton.styleFrom(
+                    minimumSize: Size(80, 31),
+                    backgroundColor: Color(0xFFC66518),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(33),
+                    ),
+                    elevation: 0,
+                  ),
+                  child: Text(
+                    "立即支付",
+                    style: TextStyle(color: Colors.white, fontSize: 14),
+                  ),
+                );
+              }
+              return SizedBox.shrink();
+            },
+          ),
         ],
       ),
     );

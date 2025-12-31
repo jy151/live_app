@@ -35,7 +35,7 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
           Row(
             children: [
               CachedNetworkImage(
-                imageUrl: "https://img.yzcdn.cn/vant/ipad.png",
+                imageUrl: controller.state.product['image'] ?? '',
                 width: 40,
                 height: 40,
                 errorWidget: (context, url, error) => Errorimage(),

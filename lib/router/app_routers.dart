@@ -87,12 +87,17 @@ class AppRouters {
   //商城主页面
   static final String mall_tabs = '/mall/tabs';
 
-  //商品页面
+  //爆款商品
   static final String mall_goods_explosive_goods =
       '/mall/goods/explosive_goods';
+  //热门商品
   static final String mall_goods_hot_goods = '/mall/goods/hot_goods';
+  //新品商品
   static final String mall_goods_new_products = '/mall/goods/new_products';
   //营销
   static final String mall_sale_points = '/mall/sale/points';
   static final String mall_sale_todo = '/mall/sale/todo';
+
+  ///=============协议
+  static final String protocol = '/protocol';
 }

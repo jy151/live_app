@@ -11,6 +11,31 @@
 
 import 'package:flutter/widgets.dart';
 
+class $AssetsFontGen {
+  const $AssetsFontGen();
+
+  /// File path: assets/font/PangMenZhengDaoBiaoTiTi.ttf
+  String get pangMenZhengDaoBiaoTiTi =>
+      'assets/font/PangMenZhengDaoBiaoTiTi.ttf';
+
+  /// File path: assets/font/PingFang-Regular.ttf
+  String get pingFangRegular => 'assets/font/PingFang-Regular.ttf';
+
+  /// File path: assets/font/PingFang.ttf
+  String get pingFang => 'assets/font/PingFang.ttf';
+
+  /// File path: assets/font/YouSheBiaoTiHei.ttf
+  String get youSheBiaoTiHei => 'assets/font/YouSheBiaoTiHei.ttf';
+
+  /// List of all assets
+  List<String> get values => [
+    pangMenZhengDaoBiaoTiTi,
+    pingFangRegular,
+    pingFang,
+    youSheBiaoTiHei,
+  ];
+}
+
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
@@ -51,6 +76,9 @@ class $AssetsImagesGen {
 
   /// Directory path: assets/images/hot_goods
   $AssetsImagesHotGoodsGen get hotGoods => const $AssetsImagesHotGoodsGen();
+
+  /// Directory path: assets/images/icons
+  $AssetsImagesIconsGen get icons => const $AssetsImagesIconsGen();
 
   /// Directory path: assets/images/init
   $AssetsImagesInitGen get init => const $AssetsImagesInitGen();
@@ -177,6 +205,9 @@ class $AssetsImagesCommonGen {
   AssetGenImage get car2 =>
       const AssetGenImage('assets/images/common/car2.png');
 
+  /// File path: assets/images/common/def.png
+  AssetGenImage get def => const AssetGenImage('assets/images/common/def.png');
+
   /// File path: assets/images/common/edit.png
   AssetGenImage get edit =>
       const AssetGenImage('assets/images/common/edit.png');
@@ -245,6 +276,7 @@ class $AssetsImagesCommonGen {
     add,
     car,
     car2,
+    def,
     edit,
     edit2,
     empty,
@@ -416,6 +448,21 @@ class $AssetsImagesHotGoodsGen {
   List<AssetGenImage> get values => [bg];
 }
 
+class $AssetsImagesIconsGen {
+  const $AssetsImagesIconsGen();
+
+  /// File path: assets/images/icons/app_icon.jpg
+  AssetGenImage get appIconJpg =>
+      const AssetGenImage('assets/images/icons/app_icon.jpg');
+
+  /// File path: assets/images/icons/app_icon.png
+  AssetGenImage get appIconPng =>
+      const AssetGenImage('assets/images/icons/app_icon.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [appIconJpg, appIconPng];
+}
+
 class $AssetsImagesInitGen {
   const $AssetsImagesInitGen();
 
@@ -451,8 +498,18 @@ class $AssetsImagesLiveGen {
   AssetGenImage get empty =>
       const AssetGenImage('assets/images/live/empty.png');
 
+  /// File path: assets/images/live/hf.png
+  AssetGenImage get hf => const AssetGenImage('assets/images/live/hf.png');
+
+  /// File path: assets/images/live/jjzb.png
+  AssetGenImage get jjzb => const AssetGenImage('assets/images/live/jjzb.png');
+
   /// File path: assets/images/live/like.png
   AssetGenImage get like => const AssetGenImage('assets/images/live/like.png');
+
+  /// File path: assets/images/live/liveing.png
+  AssetGenImage get liveing =>
+      const AssetGenImage('assets/images/live/liveing.png');
 
   /// File path: assets/images/live/liwu.png
   AssetGenImage get liwu => const AssetGenImage('assets/images/live/liwu.png');
@@ -470,7 +527,10 @@ class $AssetsImagesLiveGen {
     bq,
     cart,
     empty,
+    hf,
+    jjzb,
     like,
+    liveing,
     liwu,
     prohibit,
     share,
@@ -708,6 +768,9 @@ class $AssetsImagesUserGen {
   AssetGenImage get item9 =>
       const AssetGenImage('assets/images/user/item9.png');
 
+  /// File path: assets/images/user/jfsc.png
+  AssetGenImage get jfsc => const AssetGenImage('assets/images/user/jfsc.png');
+
   /// File path: assets/images/user/message_notif.png
   AssetGenImage get messageNotif =>
       const AssetGenImage('assets/images/user/message_notif.png');
@@ -769,6 +832,7 @@ class $AssetsImagesUserGen {
     item7,
     item8,
     item9,
+    jfsc,
     messageNotif,
     pendingPayment,
     pointsBg,
@@ -801,6 +865,7 @@ class Assets {
   static const String aEnv = '.env';
   static const String aEnvDev = '.env-dev';
   static const String aEnvProd = '.env-prod';
+  static const $AssetsFontGen font = $AssetsFontGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
 
   /// List of all assets

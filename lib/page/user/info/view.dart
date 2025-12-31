@@ -87,7 +87,9 @@ class SettingInfoView extends GetView<SettingInfoController> {
                         label: "所属门店",
                         readOnly: true,
                         defaultValue:
-                            userService.user.value.storeName ?? '暂无门店',
+                            userService.user.value.storeName?.isEmpty ?? true
+                            ? '暂无门店'
+                            : userService.user.value.storeName,
                       ),
                       _buildInput(
                         label: "账号注销",

@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/config/app_config.dart';
 import 'package:live/utils/live_message.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:video_player/video_player.dart';
@@ -27,11 +28,21 @@ class LivePlayController extends GetxController {
 
   final FocusNode focusNode = FocusNode();
   late final TextEditingController messageController;
+  final AuthService _authService = Get.find<AuthService>();
+  final UserService _userService = Get.find<UserService>();
+  final LiveService _liveService = Get.find<LiveService>();
 
   ScrollController scrollController = ScrollController();
   @override
   void onInit() async {
     super.onInit();
+
+    if (_authService.isLogin.value) {
+      await _liveService.login(
+        _userService.user.value.uid?.toString() ?? '',
+        _userService.user.value.nickname ?? '暂无用户名',
+      );
+    }
 
     messageController = TextEditingController(text: state.oldMessage);
     messageController.addListener(() {

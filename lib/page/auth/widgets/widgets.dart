@@ -24,7 +24,7 @@ Widget buildTextField({
           obscureText: obscureText,
           controller: TextEditingController(text: initValue),
           onChanged: onChanged,
-          keyboardType: TextInputType.none,
+
           decoration: InputDecoration(
             contentPadding: EdgeInsets.all(0),
             border: InputBorder.none,
@@ -52,8 +52,6 @@ Widget buildTextField({
   );
 }
 
-
-
 ///用户协议
 Widget buildAgreement({bool value = false, Function(bool value)? onChange}) {
   return Padding(
@@ -76,12 +74,12 @@ Widget buildAgreement({bool value = false, Function(bool value)? onChange}) {
                 ),
                 child: value
                     ? Center(
-                  child: Icon(
-                    Icons.check,
-                    size: 12,
-                    color: Color.fromRGBO(198, 101, 20, 1),
-                  ),
-                )
+                        child: Icon(
+                          Icons.check,
+                          size: 12,
+                          color: Color.fromRGBO(198, 101, 20, 1),
+                        ),
+                      )
                     : null,
               );
             },

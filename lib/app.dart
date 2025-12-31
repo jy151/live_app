@@ -24,7 +24,10 @@ class LiveApp extends StatelessWidget {
       ),
       child: GetMaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(useMaterial3: false),
+        theme: ThemeData(
+          useMaterial3: false,
+          fontFamily: 'PingFang SC-Regular',
+        ),
         builder: EasyLoading.init(),
 
         initialRoute: AppRouters.initPage,

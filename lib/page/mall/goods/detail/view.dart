@@ -171,7 +171,13 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                 style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
               ),
               Spacer(),
-              Text("查看全部", style: TextStyle(fontSize: 12, color: Colors.grey)),
+              GestureDetector(
+                onTap: () => controller.toReply(),
+                child: Text(
+                  "查看全部",
+                  style: TextStyle(fontSize: 12, color: Colors.grey),
+                ),
+              ),
               ImageIcon(
                 AssetImage(Assets.images.common.right.path),
                 size: 12,
@@ -502,7 +508,10 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                             var item = controller
                                 .state
                                 .storeInfo['store_label'][index];
-                            return GoodsTag(text: item['label_name'] ?? '');
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 10),
+                              child: GoodsTag(text: item['label_name'] ?? ''),
+                            );
                           },
                         );
                       },

@@ -22,6 +22,7 @@ class GoodsApi {
     int tid = 0,
     storeId,
     keyword,
+    store_label_id,
   }) async {
     return await http.get(
       '/api/products',
@@ -32,6 +33,7 @@ class GoodsApi {
         'sid': sid == 0 ? null : sid,
         'tid': tid == 0 ? null : tid,
         'store_id': storeId,
+        'store_label_id': store_label_id,
       },
     );
   }

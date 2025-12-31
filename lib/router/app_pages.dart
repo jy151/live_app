@@ -26,6 +26,7 @@ import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/setting/protocol/view.dart';
 import 'package:live/page/common/first_use/view.dart';
 import 'package:live/page/auth/login/controller.dart';
 import 'package:live/page/mall/sale/points/view.dart';
@@ -65,9 +66,11 @@ import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
 import 'package:live/page/user/balance/recharge/view.dart';
+import 'package:live/page/setting/protocol/controller.dart';
 import 'package:live/page/setting/platform_phone/view.dart';
 import 'package:live/page/mall/sale/points/controller.dart';
 import 'package:live/page/setting/comments/controller.dart';
+import 'package:live/page/mall/goods/detail/reply/view.dart';
 import 'package:live/page/mall/order/refund/controller.dart';
 import 'package:live/page/mall/order/verify/controller.dart';
 import 'package:live/page/mall/order/detail/controller.dart';
@@ -93,6 +96,7 @@ import 'package:live/page/mall/order/after_sale/controller.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/mall/goods/detail/reply/controler.dart';
 import 'package:live/page/mall/order/after_sale/detail/view.dart';
 import 'package:live/page/setting/platform_phone/controller.dart';
 import 'package:live/page/user/balance/recharge/method/view.dart';
@@ -223,6 +227,13 @@ class AppPages {
         ),
       ],
     ),
+    GetPage(
+      name: AppRouters.protocol,
+      page: () => ProtocolView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ProtocolController());
+      }),
+    ),
 
     ///修改密码
     GetPage(
@@ -248,6 +259,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => StorePhoneController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
     //平台电话
     GetPage(
@@ -256,6 +268,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => PlatformPhoneController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     ///绑定手机号
@@ -284,6 +297,7 @@ class AppPages {
           }),
         ),
       ],
+      middlewares: [AuthMiddleware()],
     ),
 
     ///余额
@@ -293,6 +307,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => BalanceController());
       }),
+      middlewares: [AuthMiddleware()],
       children: [
         /// 消费记录
         GetPage(
@@ -339,6 +354,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => CommentsController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     ///关注页面
@@ -348,6 +364,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => FollowController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
     GetPage(
       name: AppRouters.live_play,
@@ -375,6 +392,15 @@ class AppPages {
         Get.lazyPut(() => SkuController());
         Get.lazyPut(() => AllGoodsCartController());
       }),
+      children: [
+        GetPage(
+          name: "/reply",
+          page: () => ReplyView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => ReplyController());
+          }),
+        ),
+      ],
     ),
 
     /// 订单确认
@@ -419,6 +445,7 @@ class AppPages {
     GetPage(
       name: AppRouters.mall_order_after_sale,
       page: () => AfterSaleView(),
+      middlewares: [AuthMiddleware()],
       binding: BindingsBuilder(() {
         Get.lazyPut(() => AfterSaleController());
       }),
@@ -511,6 +538,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => MemberController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     /// 新人专享
@@ -520,6 +548,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => NewUserController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     /// 我的优惠券
@@ -529,6 +558,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => CouponController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     /// 支付
@@ -554,6 +584,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => OrderHistoryController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
   ];
 }

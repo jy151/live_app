@@ -1,5 +1,39 @@
 import 'package:get/get.dart';
+import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/common.dart';
+import 'package:live/service/user_service.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
-class CommentsController extends GetxController{
+class CommentsController extends GetxController {
+  final CommentsState state = CommentsState();
 
+  @override
+  void onInit() {
+    super.onInit();
+  }
+
+  void feedback() async {
+    try {
+      var userService = Get.find<UserService>();
+      var rela_name = userService.user.value.realName == null
+          ? userService.user.value.realName
+          : userService.user.value.nickname;
+      var phone = userService.user.value.phone ?? '';
+      EasyLoading.show(status: '反馈中...');
+      var res = await CommonApi.feedback(
+        rela_name ?? "保密",
+        phone,
+        state.content ?? '',
+      );
+      EasyLoading.dismiss();
+      Get.back();
+    } catch (e) {
+      showError(e, '反馈失败');
+    }
+  }
+}
+
+class CommentsState {
+  String? content;
+  bool? isAnonymous;
 }

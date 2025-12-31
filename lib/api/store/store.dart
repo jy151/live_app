@@ -4,8 +4,8 @@ class StoreApi {
   static final HttpService http = HttpService();
 
   /// 门店数据
-  static Future getStoreList() async {
-    return await http.get('/api/store/user/storePhone');
+  static Future getStorePhone() async {
+    return await http.get('/api/user/storePhone');
   }
 
   /// 获取门店详情

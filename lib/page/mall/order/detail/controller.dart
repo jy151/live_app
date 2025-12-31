@@ -153,6 +153,13 @@ class OrderDetailController extends GetxController {
       arguments: {'id': state.orderId, 'order_id': state.orderInfo['order_id']},
     );
   }
+
+  void toPay() {
+    Get.toNamed(
+      AppRouters.mall_order_pay,
+      arguments: {'orderId': state.orderInfo['order_id']},
+    );
+  }
 }
 
 class OrderDetailState {

@@ -8,52 +8,65 @@ import 'package:live/page/setting/platform_phone/controller.dart';
 class PlatformPhoneView extends GetView<PlatformPhoneController> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: _buildAppBar(),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: 22),
-            Text("有问题请随时联系我们", style: TextStyle(fontWeight: .w600)),
-            SizedBox(height: 10),
-            Container(
-              width: Get.width,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
-              ),
-              child: Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.all(10),
-                    child: Text("门店电话", style: TextStyle(fontWeight: .w500)),
+    return GetBuilder<PlatformPhoneController>(
+      builder: (controller) {
+        return Scaffold(
+          appBar: _buildAppBar(),
+          body: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: 22),
+                Text("有问题请随时联系我们", style: TextStyle(fontWeight: .w600)),
+                SizedBox(height: 10),
+                Container(
+                  width: Get.width,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(10),
                   ),
-                  Container(
-                    height: 1,
+                  child: Column(
+                    crossAxisAlignment: .start,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.all(10),
+                        child: Text(
+                          "门店电话",
+                          style: TextStyle(fontWeight: .w500),
+                        ),
+                      ),
+                      Container(
+                        height: 1,
 
-                    width: Get.width,
-                    color: fromCssColor("#E5E5E5"),
+                        width: Get.width,
+                        color: fromCssColor("#E5E5E5"),
+                      ),
+                      ListView.builder(
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: controller.list.length,
+                        itemBuilder: (context, index) {
+                          return _buildPhoneItem(controller.list[index]);
+                        },
+                      ),
+                    ],
                   ),
-                  _buildPhoneItem(),
-                  _buildPhoneItem(),
-                ],
-              ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          ),
+        );
+      },
     );
   }
 
-  _buildPhoneItem() {
+  _buildPhoneItem(item) {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 10, vertical: 16),
       child: Row(
         children: [
-          Text("门店电话：192293023892", style: TextStyle(color: Colors.grey)),
+          Text("门店电话：${item}", style: TextStyle(color: Colors.grey)),
           Spacer(),
           SizedBox(
             height: 30,
@@ -67,7 +80,9 @@ class PlatformPhoneView extends GetView<PlatformPhoneController> {
                   borderRadius: BorderRadius.all(Radius.circular(6)),
                 ),
               ),
-              onPressed: () {},
+              onPressed: () {
+                controller.callPhone(item);
+              },
               child: Row(
                 mainAxisAlignment: .spaceAround,
                 children: [
