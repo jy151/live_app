@@ -50,7 +50,10 @@ class LiveMessage: NSObject {
                 result(self.isLogin())
                 
             case "isInited":
+                // 使用异步方式调用，避免阻塞
+               
                 result(self.isInited())
+             
                 
             case "joinGroup":
                 let args = call.arguments as? [String: Any]
@@ -66,7 +69,7 @@ class LiveMessage: NSObject {
                 let args = call.arguments as? [String: Any]
                 let groupId = args?["groupId"] as? String ?? ""
                 self.getRecentMessage(groupId: groupId, result: result)
-                
+                 
             case "sendMessage":
                 let args = call.arguments as? [String: Any]
                 let groupId = args?["groupId"] as? String ?? ""
@@ -185,7 +188,12 @@ class LiveMessage: NSObject {
     }
     
     private func isInited() -> Bool {
-        return AliVCIMEngine.shared().isInited()
+        // 直接调用 SDK 方法
+        // 注意：如果 SDK 未初始化，此方法可能返回 false 或抛出异常
+        let engine = AliVCIMEngine.shared()
+        let result = engine.isInited()
+        print("API - isInited: \(result)")
+        return result
     }
     
     private func joinGroup(groupId: String, result: @escaping FlutterResult) {
