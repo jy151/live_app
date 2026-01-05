@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:live/page/init.dart';
 import 'package:flutter/material.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
@@ -122,6 +123,7 @@ import 'package:live/page/mall/order/after_sale/detail/return_goods/controller.d
 
 class AppPages {
   static final pages = [
+    GetPage(page: () => InitPage(), name: AppRouters.init),
     GetPage(
       page: () => FirstUseView(),
       name: AppRouters.first_use,

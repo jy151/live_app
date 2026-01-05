@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:live/wigets/category_tag_list.dart';
 import 'package:flutter/src/widgets/framework.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
@@ -32,7 +33,28 @@ class FlashSaleView extends GetView<FlashSaleController> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Container(height: 252, color: Colors.red),
+              // Container(height: 252, color: Colors.red),
+              AspectRatio(
+                aspectRatio: 375 / 252,
+                child: GetBuilder<FlashSaleController>(
+                  builder: (controller) {
+                    if (controller.state.imgs.isEmpty) {
+                      return SizedBox.shrink();
+                    }
+                    return Swiper(
+                      autoplay: true,
+                      itemCount: controller.state.imgs.length,
+                      itemBuilder: (context, index) {
+                        return CachedNetworkImage(
+                          fit: BoxFit.fill,
+                          imageUrl: controller.state.imgs[index] ?? '',
+                          errorWidget: (context, url, error) => Errorimage(),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
               Transform.translate(
                 offset: Offset(0, -20),
                 child: Container(
@@ -196,14 +218,14 @@ class FlashSaleView extends GetView<FlashSaleController> {
                                 child: LinearProgressIndicator(
                                   minHeight: 6,
                                   borderRadius: BorderRadius.circular(10),
-                                  value: 0.6,
+                                  value: item['percent'] * 0.01,
                                   backgroundColor: Colors.grey[300],
                                   color: Color(0xffEA4027),
                                 ),
                               ),
                               SizedBox(width: 10),
                               Text(
-                                "已抢 66%",
+                                "已抢 ${item['percent']}%",
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Color(0xffEA3D3F),
@@ -241,7 +263,7 @@ class FlashSaleView extends GetView<FlashSaleController> {
     if (item['status'] == 1) {
       return Container(
         decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
+          color: isSelected ? Color(0xfff6f6f6) : Colors.transparent,
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(10),
             topRight: Radius.circular(10),
@@ -272,7 +294,6 @@ class FlashSaleView extends GetView<FlashSaleController> {
                       Container(
                         width: 25,
                         height: 20,
-
                         decoration: BoxDecoration(
                           color: Colors.black,
                           borderRadius: BorderRadius.circular(2),
@@ -307,7 +328,7 @@ class FlashSaleView extends GetView<FlashSaleController> {
     }
     return Container(
       decoration: BoxDecoration(
-        color: isSelected ? Colors.white : Colors.transparent,
+        color: isSelected ? Color(0xfff6f6f6) : Colors.transparent,
         borderRadius: BorderRadius.only(
           topLeft: Radius.circular(10),
           topRight: Radius.circular(10),

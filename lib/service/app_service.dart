@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:live/api/store/address.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class AppService extends GetxService {
   static AppService get to => Get.find();
@@ -8,7 +9,12 @@ class AppService extends GetxService {
 
   Future<AppService> init() async {
     box = await Hive.openBox('app_box');
-    await initCityData();
+    box.listenable(keys: ['is_first_use']).addListener(() async {
+      if (isFirstUse()) {
+        await initCityData();
+      }
+    });
+
     return this;
   }
 

@@ -48,7 +48,6 @@ class BaseResponse<T> {
 class HttpService {
   static final HttpService _instance = HttpService._internal();
   factory HttpService() => _instance;
-  final UserService userService = Get.find();
 
   late final Dio dio;
   final Logger _logger = Logger();
@@ -81,7 +80,11 @@ class HttpService {
     if (token != null) {
       options.headers['authori-zation'] = 'Bearer $token';
       //门店 ID
-      options.headers['storeId'] = userService.user.value.belongStoreId;
+      /// 判断是否有 userService 有才执行
+      if (Get.isRegistered<UserService>()) {
+        UserService userService = Get.find();
+        options.headers['storeId'] = userService.user.value.belongStoreId;
+      }
     }
     handler.next(options);
   }

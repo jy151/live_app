@@ -452,7 +452,8 @@ class HomeView extends GetView<HomeController> {
                     ),
                     children: [
                       TextSpan(
-                        text: "距离结束：00:54:34",
+                        text:
+                            "距离结束：${controller.state.seckillTime?[0] ?? '00'}:${controller.state.seckillTime?[1] ?? '00'}:${controller.state.seckillTime?[2] ?? '00'}",
                         style: TextStyle(
                           fontSize: 12,
                           fontFamily: "PingFangSC-Regular",

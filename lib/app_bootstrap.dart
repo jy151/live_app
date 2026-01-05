@@ -6,25 +6,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 import 'package:live/utils/live_message.dart';
 import 'package:live/service/app_service.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 // WebViewEnvironment? webViewEnvironment;
-
+var start = false;
 Future<void> appBootstrap({required String env}) async {
   WidgetsFlutterBinding.ensureInitialized();
 
   ///初始化 Hive
   var path = (await getApplicationDocumentsDirectory()).path;
   Hive.init(path);
-  await SystemChrome.setPreferredOrientations([
-    DeviceOrientation.portraitUp,
-
-  ]);
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
   // final availableVersion = await WebViewEnvironment.getAvailableVersion();
   // assert(
@@ -40,18 +39,30 @@ Future<void> appBootstrap({required String env}) async {
   //   await InAppWebViewController.setWebContentsDebuggingEnabled(kDebugMode);
   // }
   //初始化应用配置
-  await AppConfig.initialization(env);
   configLoading();
+  await AppConfig.initialization(env);
   await initService();
   //初始化阿里直播互动消息 SDK
 }
 
 /// 初始化 GetService
 Future<void> initService() async {
-  await Get.putAsync<AuthService>(() async => AuthService().init());
-  await Get.putAsync<AppService>(() async => AppService().init());
-  await Get.putAsync<UserService>(() async => UserService().init());
-  await Get.putAsync<LiveService>(() async => LiveService().init());
+  var appService = await Get.putAsync<AppService>(
+    () async => AppService().init(),
+  );
+
+  appService.box.listenable(keys: ['is_first_use']).addListener(() async {
+    if (appService.box.containsKey("is_first_use")) {
+      await Get.putAsync<AuthService>(() async => AuthService().init());
+      await Get.putAsync<UserService>(() async => UserService().init());
+      await Get.putAsync<LiveService>(() async => LiveService().init());
+    }
+  });
+  if (appService.box.containsKey("is_first_use")) {
+    await Get.putAsync<AuthService>(() async => AuthService().init());
+    await Get.putAsync<UserService>(() async => UserService().init());
+    await Get.putAsync<LiveService>(() async => LiveService().init());
+  }
 }
 
 void configLoading() {

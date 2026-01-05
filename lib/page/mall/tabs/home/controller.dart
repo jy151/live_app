@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:flutter/material.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
+import 'package:live/api/store/seckill.dart';
 import 'package:live/api/store/coupons.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
@@ -45,11 +47,42 @@ class HomeController extends GetxController {
       await getHomeData();
       await getGoodsCategory();
       await getGoodsList();
+      await getSeckillTime();
       refreshController.refreshCompleted();
     } catch (e) {
       refreshController.refreshFailed();
       showError(e.toString(), "刷新失败");
     }
+  }
+
+  Future<void> getSeckillTime() async {
+    var data = await StoreSeckillApi.getIndex();
+    var seckillTime = data['seckillTime'] ?? [];
+    var seckillTimeIndex = data['seckillTimeIndex'] ?? 0;
+    var stop = seckillTime[seckillTimeIndex]['stop'];
+    state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
+      state.seckillTime =
+          countdown(DateTime.fromMillisecondsSinceEpoch(stop * 1000)) ??
+          ['00', '00', '00'];
+      update();
+    });
+  }
+
+  ///倒计时
+  List<String>? countdown(DateTime time) {
+    var now = DateTime.now();
+    var diff = time.difference(now);
+    if (diff.isNegative) {
+      return null;
+    }
+    var hours = diff.inHours;
+    var minutes = diff.inMinutes % 60;
+    var seconds = diff.inSeconds % 60;
+    return [
+      hours.toString().padLeft(2, '0'),
+      minutes.toString().padLeft(2, '0'),
+      seconds.toString().padLeft(2, '0'),
+    ];
   }
 
   Future<void> getHomeData() async {
@@ -81,13 +114,13 @@ class HomeController extends GetxController {
     update();
     //下拉到底部
 
-    await Future.delayed(Duration(milliseconds: 500), () {
-      scrollController.animateTo(
-        scrollController.position.maxScrollExtent,
-        duration: Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
-    });
+    // await Future.delayed(Duration(milliseconds: 500), () {
+    //   scrollController.animateTo(
+    //     scrollController.position.maxScrollExtent,
+    //     duration: Duration(milliseconds: 300),
+    //     curve: Curves.easeInOut,
+    //   );
+    // });
   }
 
   void onReceiveCoupon(int index) async {
@@ -117,6 +150,13 @@ class HomeController extends GetxController {
     TabsController tabController = Get.find();
     tabController.changeTab(2);
   }
+
+  @override
+  void onClose() {
+    state.timer.cancel();
+    // TODO: implement onClose
+    super.onClose();
+  }
 }
 
 class HomeState {
@@ -145,4 +185,8 @@ class HomeState {
   var limit = 10;
 
   var cid = 0;
+
+  List<String>? seckillTime = ['00', '00', '00'];
+
+  var timer;
 }

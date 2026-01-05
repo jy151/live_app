@@ -1,12 +1,14 @@
-
-import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/material.dart';
-import 'package:from_css_color/from_css_color.dart';
 import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:live/gen/assets.gen.dart';
-import 'package:live/page/user/balance/controller.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/wigets/loading_image.dart';
+import 'package:from_css_color/from_css_color.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
+import 'package:live/page/user/balance/controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class BalanceView extends GetView<BalanceController> {
   const BalanceView({super.key});
@@ -93,8 +95,15 @@ class BalanceView extends GetView<BalanceController> {
                       borderRadius: BorderRadius.all(Radius.circular(9)),
                     ),
                     child: CachedNetworkImage(
+                      progressIndicatorBuilder:
+                          (
+                            BuildContext context,
+                            String url,
+                            DownloadProgress progress,
+                          ) =>
+                              LoadingImage(width: double.infinity, height: 100),
                       imageUrl: index % 2 == 0
-                          ? "https://picsum.photos/100/100?random=1"
+                          ? "https://picsum.photos/200/100?random=${DateTime.now().millisecondsSinceEpoch}"
                           : "https://picsum.photos/200/300.jpg",
                       fit: BoxFit.fitWidth,
                     ),

@@ -126,7 +126,10 @@ class TodoView extends GetView<TodoController> {
                 Row(
                   children: [
                     Assets.images.todo.qdyl.image(width: 48, height: 48),
-                    Column(children: [Text("签到有礼"), Text("每日签到奖励3积分")]),
+                    Column(
+                      crossAxisAlignment: .start,
+                      children: [Text("签到有礼"), Text("每日签到奖励3积分")],
+                    ),
                     Spacer(),
                     ElevatedButton(
                       onPressed: () {},

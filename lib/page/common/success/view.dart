@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/page/common/success/controller.dart';
 
@@ -16,11 +16,18 @@ class SuccessView extends GetView<SuccessController> {
           body: Column(
             children: [
               SizedBox(height: 90),
-              Image.asset(Assets.images.common.success.path,width: 117,height: 70,),
-              SizedBox(height: 14,),
-              Text(
-                controller.label ?? "操作成功",
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+              Image.asset(
+                Assets.images.common.success.path,
+                width: 117,
+                height: 70,
+              ),
+              SizedBox(height: 14),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text(
+                  controller.label ?? "操作成功",
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
               ),
               Spacer(),
               Padding(

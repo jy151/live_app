@@ -2,6 +2,8 @@ PODS:
   - AliVCInteractionMessage (1.8.0):
     - AliVCInteractionMessage/Default (= 1.8.0)
   - AliVCInteractionMessage/Default (1.8.0)
+  - connectivity_plus (0.0.1):
+    - Flutter
   - Flutter (1.0.0)
   - flutter_inappwebview_ios (0.0.1):
     - Flutter
@@ -35,6 +37,7 @@ PODS:
 
 DEPENDENCIES:
   - AliVCInteractionMessage (~> 1.8.0)
+  - connectivity_plus (from `.symlinks/plugins/connectivity_plus/ios`)
   - Flutter (from `Flutter`)
   - flutter_inappwebview_ios (from `.symlinks/plugins/flutter_inappwebview_ios/ios`)
   - flutter_keyboard_visibility (from `.symlinks/plugins/flutter_keyboard_visibility/ios`)
@@ -54,6 +57,8 @@ SPEC REPOS:
     - SwiftyJSON
 
 EXTERNAL SOURCES:
+  connectivity_plus:
+    :path: ".symlinks/plugins/connectivity_plus/ios"
   Flutter:
     :path: Flutter
   flutter_inappwebview_ios:
@@ -77,6 +82,7 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   AliVCInteractionMessage: 84edc775865ab54a43e085d5b7660e345e8f80d0
+  connectivity_plus: 2a701ffec2c0ae28a48cf7540e279787e77c447d
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
   flutter_inappwebview_ios: 6f63631e2c62a7c350263b13fa5427aedefe81d4
   flutter_keyboard_visibility: 0339d06371254c3eb25eeb90ba8d17dca8f9c069

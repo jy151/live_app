@@ -61,6 +61,7 @@ class FlashSaleController extends GetxController {
     try {
       EasyLoading.show(status: "获取秒杀时间...");
       var res = await StoreSeckillApi.getIndex();
+      state.imgs = res['img'];
       state.seckillTime = res['seckillTime'];
       EasyLoading.dismiss();
       update();
@@ -88,6 +89,7 @@ class FlashSaleState {
   var list = [];
   var limit = 10;
   var page = 1;
+  var imgs = [];
 
   var timer;
 }

@@ -1,10 +1,12 @@
 import 'package:get/get.dart';
+import 'package:shimmer/shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/wigets/loading_image.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
@@ -42,6 +44,12 @@ class GoodsItem extends StatelessWidget {
                     borderRadius: BorderRadius.all(Radius.circular(9)),
                   ),
                   child: CachedNetworkImage(
+                    progressIndicatorBuilder:
+                        (
+                          BuildContext context,
+                          String url,
+                          DownloadProgress progress,
+                        ) => LoadingImage(width: double.infinity, height: 100),
                     errorWidget: (context, url, error) => Errorimage(),
                     imageUrl: item['image'] ?? "",
                     fit: BoxFit.fitWidth,

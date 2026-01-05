@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/common.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -27,6 +28,10 @@ class CommentsController extends GetxController {
       );
       EasyLoading.dismiss();
       Get.back();
+      await Get.toNamed(
+        AppRouters.common_success,
+        arguments: {'title': '反馈成功', 'label': '感谢您对望驼平台提出意见，我们会加以改正，做的更好～'},
+      );
     } catch (e) {
       showError(e, '反馈失败');
     }
