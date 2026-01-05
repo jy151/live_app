@@ -122,55 +122,100 @@ class TodoView extends GetView<TodoController> {
                   '做任务领积分',
                   style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
                 ),
-
-                Row(
-                  children: [
-                    Assets.images.todo.qdyl.image(width: 48, height: 48),
-                    Column(
-                      crossAxisAlignment: .start,
-                      children: [Text("签到有礼"), Text("每日签到奖励3积分")],
-                    ),
-                    Spacer(),
-                    ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        minimumSize: Size(74, 34),
-                        maximumSize: Size(74, 34),
-                        padding: EdgeInsets.zero,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(28),
-                        ),
-                        backgroundColor:
-                            Colors.transparent, // To support gradient
-                        elevation: 0,
-                      ),
-                      child: Ink(
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.topCenter,
-                            end: Alignment.bottomCenter,
-                            colors: [Color(0xFFEE8441), Color(0xFFE8563D)],
-                          ),
-                          borderRadius: BorderRadius.all(Radius.circular(28)),
-                        ),
-                        child: Container(
-                          alignment: Alignment.center,
-                          width: 74,
-                          height: 34,
-                          child: Text(
-                            "去完成",
-                            style: TextStyle(color: Colors.white),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+                SizedBox(height: 16),
+                _buildTodoItem(
+                  Assets.images.todo.qdyl.path,
+                  "签到有礼",
+                  "每日签到奖励3积分",
+                  () {},
                 ),
+                SizedBox(height: 16),
+                _buildTodoItem(
+                  Assets.images.todo.dtyl.path,
+                  "答题有礼",
+                  "每日签到奖励3积分",
+                  () {},
+                ),
+                SizedBox(height: 16),
+                _buildTodoItem(
+                  Assets.images.todo.zjyl.path,
+                  "转介有礼",
+                  "每日签到奖励3积分",
+                  () {},
+                ),
+                SizedBox(height: 16),
+                _buildTodoItem(
+                  Assets.images.todo.ksp.path,
+                  "看视频有礼",
+                  "每日签到奖励3积分",
+                  () {},
+                ),
+                SizedBox(height: 16),
               ],
             ),
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildTodoItem(
+    String image,
+    String title,
+    String desc,
+    VoidCallback onPressed,
+  ) {
+    return Row(
+      children: [
+        Image.asset(image, width: 48, height: 48),
+        Column(
+          crossAxisAlignment: .start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w500),
+            ),
+            Text(
+              desc,
+              style: TextStyle(
+                fontSize: 12,
+                color: Colors.grey,
+                fontWeight: FontWeight.w300,
+              ),
+            ),
+          ],
+        ),
+        Spacer(),
+        ElevatedButton(
+          onPressed: onPressed,
+          style: ElevatedButton.styleFrom(
+            minimumSize: Size(74, 34),
+            maximumSize: Size(74, 34),
+            padding: EdgeInsets.zero,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(28),
+            ),
+            backgroundColor: Colors.transparent, // To support gradient
+            elevation: 0,
+          ),
+          child: Ink(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [Color(0xFFEE8441), Color(0xFFE8563D)],
+              ),
+              borderRadius: BorderRadius.all(Radius.circular(28)),
+            ),
+            child: Container(
+              alignment: Alignment.center,
+              width: 74,
+              height: 34,
+              child: Text("去完成", style: TextStyle(color: Colors.white)),
+            ),
+          ),
+        ),
+      ],
     );
   }
 }

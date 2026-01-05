@@ -40,6 +40,7 @@ class SearchResultView extends GetView<SearchResultController> {
                   child: Column(
                     children: [
                       SafeArea(
+                        bottom: false,
                         child: Row(
                           children: [
                             IconButton(

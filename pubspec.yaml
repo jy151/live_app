@@ -138,6 +138,7 @@ flutter:
     - assets/images/search/
     - assets/images/init/
     - assets/images/icons/
+    - assets/images/message/
     - assets/images/flash_sale/
     - assets/images/todo/
     - assets/font/

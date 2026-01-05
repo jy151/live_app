@@ -103,4 +103,7 @@ class AppRouters {
 
   ///=============协议
   static final String protocol = '/protocol';
+
+  ///=============消息
+  static final String setting_message = '/setting/message';
 }

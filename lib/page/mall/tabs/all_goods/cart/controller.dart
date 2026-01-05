@@ -15,7 +15,11 @@ class AllGoodsCartController extends GetxController {
 
   Future<void> getValid() async {
     state.valid.clear();
-    var validdata = await CartApi.getCartList(1, 9999);
+    var validdata = await CartApi.getCartList(
+      1,
+      9999,
+      storeId: userService.user.value.belongStoreId,
+    );
     //购物车
     /// 有效列表
 
@@ -67,11 +71,13 @@ class AllGoodsCartController extends GetxController {
     } catch (e) {
       showError(e, "减少购物车数量失败");
     }
-  } 
+  }
 
   /// 获取购物车数量
   Future<void> getCartCount() async {
-    var data = await CartApi.getCartCount(storeId: userService.user.value.belongStoreId);
+    var data = await CartApi.getCartCount(
+      storeId: userService.user.value.belongStoreId,
+    );
     state.cartCount = data['count'] ?? 0;
     state.sumPrice = data['sum_price'].toString();
     state.cartListIds = data['ids'] ?? [];

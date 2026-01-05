@@ -52,6 +52,7 @@ class AllGoodsCartView extends GetView<AllGoodsCartController> {
                     child: GetBuilder<AllGoodsCartController>(
                       builder: (controller) {
                         return ListView.builder(
+                          padding: EdgeInsets.zero,
                           itemCount: controller.state.valid.length,
                           itemBuilder: (context, index) {
                             var item = controller.state.valid[index];

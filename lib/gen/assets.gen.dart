@@ -92,6 +92,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/member
   $AssetsImagesMemberGen get member => const $AssetsImagesMemberGen();
 
+  /// Directory path: assets/images/message
+  $AssetsImagesMessageGen get message => const $AssetsImagesMessageGen();
+
   /// Directory path: assets/images/new_products
   $AssetsImagesNewProductsGen get newProducts =>
       const $AssetsImagesNewProductsGen();
@@ -583,6 +586,20 @@ class $AssetsImagesMemberGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg, bg2, card, cardV1, cardV2, v1, v2];
+}
+
+class $AssetsImagesMessageGen {
+  const $AssetsImagesMessageGen();
+
+  /// File path: assets/images/message/common.png
+  AssetGenImage get common =>
+      const AssetGenImage('assets/images/message/common.png');
+
+  /// File path: assets/images/message/sys.png
+  AssetGenImage get sys => const AssetGenImage('assets/images/message/sys.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [common, sys];
 }
 
 class $AssetsImagesNewProductsGen {

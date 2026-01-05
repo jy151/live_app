@@ -22,6 +22,7 @@ import 'package:live/page/user/new_user/view.dart';
 import 'package:live/page/common/success/view.dart';
 import 'package:live/page/mall/order/pay/view.dart';
 import 'package:live/page/mall/sale/todo/view.dart';
+import 'package:live/page/setting/message/view.dart';
 import 'package:live/page/user/member/view_bak.dart';
 import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
@@ -61,6 +62,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/setting/message/controller.dart';
 import 'package:live/page/mall/goods/flash_sale/view.dart';
 import 'package:live/page/mall/order/after_sale/view.dart';
 import 'package:live/page/common/first_use/contrller.dart';
@@ -129,6 +131,14 @@ class AppPages {
       name: AppRouters.first_use,
       binding: BindingsBuilder(() {
         Get.lazyPut(() => FirstUseController());
+      }),
+    ),
+
+    GetPage(
+      page: () => MessageView(),
+      name: AppRouters.setting_message,
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => MessageController());
       }),
     ),
     GetPage(

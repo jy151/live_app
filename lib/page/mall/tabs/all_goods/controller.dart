@@ -168,6 +168,37 @@ class AllGoodsController extends GetxController {
     state.isAllExpanded = !state.isAllExpanded;
     update();
   }
+
+  void toPayment() async {
+    try {
+      EasyLoading.show(status: "去结算中...");
+
+      /// 获取有效商品
+      var validdata = await CartApi.getCartList(
+        1,
+        9999,
+        storeId: userService.user.value.belongStoreId,
+      );
+      var valid = validdata['valid'] ?? [];
+      var cartList = [];
+      for (var item in valid) {
+        var cart = item['cart'];
+        cartList.addAll(cart);
+      }
+      if (cartList.isEmpty) {
+        EasyLoading.showError("请选择商品");
+        return;
+      }
+      EasyLoading.dismiss();
+
+      Get.toNamed(
+        AppRouters.mall_order_confirm,
+        arguments: {'cartId': cartList.map((e) => e['id']).join(','), 'new': 0},
+      );
+    } catch (e) {
+      showError(e, "去结算失败");
+    }
+  }
 }
 
 class AllGoodsState {

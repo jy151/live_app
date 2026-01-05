@@ -272,21 +272,27 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                         errorWidget: (context, url, error) => Errorimage(),
                       );
                     }
-                    if (controller.state.sliderImage.isEmpty) {
-                      return SizedBox.shrink();
-                    }
-                    return Swiper(
-                      autoplay: true,
-                      itemCount: controller.state.sliderImage.length,
-                      itemBuilder: (context, index) {
-                        var item = controller.state.sliderImage;
-                        return CachedNetworkImage(
-                          errorWidget: (context, url, error) => Errorimage(),
-                          imageUrl: '$item',
-                          fit: BoxFit.fill,
-                        );
-                      },
+                    return CachedNetworkImage(
+                      imageUrl: controller.state.storeInfo['image'] ?? '',
+                      fit: BoxFit.fill,
+                      errorWidget: (context, url, error) => Errorimage(),
                     );
+
+                    // if (controller.state.sliderImage.isEmpty) {
+                    //   return SizedBox.shrink();
+                    // }
+                    // return Swiper(
+                    //   autoplay: true,
+                    //   itemCount: controller.state.sliderImage.length,
+                    //   itemBuilder: (context, index) {
+                    //     var item = controller.state.sliderImage;
+                    //     return CachedNetworkImage(
+                    //       errorWidget: (context, url, error) => Errorimage(),
+                    //       imageUrl: '$item',
+                    //       fit: BoxFit.fill,
+                    //     );
+                    //   },
+                    // );
                   },
                 ),
               ),

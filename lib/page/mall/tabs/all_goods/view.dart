@@ -257,7 +257,9 @@ class AllGoodsView extends GetView<AllGoodsController> {
                         shadowColor: Colors.transparent,
                         padding: EdgeInsets.symmetric(horizontal: 16),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        controller.toPayment();
+                      },
                       child: Text("去结算（${controller.state.cartCount}）"),
                     ),
                   ),

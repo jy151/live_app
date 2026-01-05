@@ -543,10 +543,15 @@ class UserView extends GetView<UserController> {
                     ),
                   ),
                   SizedBox(width: 16),
-                  Image.asset(
-                    Assets.images.user.messageNotif.path,
-                    width: 24,
-                    height: 24,
+                  GestureDetector(
+                    onTap: () {
+                      Get.toNamed(AppRouters.setting_message);
+                    },
+                    child: Image.asset(
+                      Assets.images.user.messageNotif.path,
+                      width: 24,
+                      height: 24,
+                    ),
                   ),
                 ],
               ),
