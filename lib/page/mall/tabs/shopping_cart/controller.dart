@@ -57,12 +57,11 @@ class ShoppingCartController extends GetxController {
     try {
       state.page = 1;
       state.goodsList = [];
+      await getGoodsList();
       if (authService.isLogin.value) {
         await getCartList();
         await getCartCompute();
       }
-
-      await getGoodsList();
 
       state.refreshController.refreshCompleted();
     } catch (e) {

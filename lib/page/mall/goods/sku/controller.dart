@@ -25,7 +25,6 @@ class SkuController extends GetxController {
       state.type = type;
       state.num = 1;
       state.belongStoreId = userService.user.value.belongStoreId ?? 0;
-
       if (state.id == null || state.id == 0) {
         EasyLoading.showError('商品信息异常');
         Get.back();

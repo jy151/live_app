@@ -49,7 +49,7 @@ class CouponView extends GetView<CouponController> {
               ),
               Expanded(
                 child: SmartRefresher(
-                  controller: controller.state.refreshController,
+                  controller: controller.refreshController,
                   onRefresh: controller.onRefresh,
                   onLoading: controller.onLoading,
                   enablePullDown: true,

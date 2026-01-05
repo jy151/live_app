@@ -60,6 +60,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/mall/goods/flash_sale/view.dart';
 import 'package:live/page/mall/order/after_sale/view.dart';
 import 'package:live/page/common/first_use/contrller.dart';
 import 'package:live/page/mall/order/pay/status/view.dart';
@@ -91,6 +92,7 @@ import 'package:live/page/user/address/detail/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
 import 'package:live/page/user/update_password/controller.dart';
+import 'package:live/page/mall/goods/flash_sale/controller.dart';
 import 'package:live/page/user/member/view.dart' hide MemberView;
 import 'package:live/page/mall/order/after_sale/controller.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
@@ -514,6 +516,13 @@ class AppPages {
       page: () => NewProductsView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => NewProductsController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_goods_flash_sale,
+      page: () => FlashSaleView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => FlashSaleController());
       }),
     ),
     GetPage(

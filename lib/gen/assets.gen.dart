@@ -67,6 +67,9 @@ class $AssetsImagesGen {
   $AssetsImagesExplosiveGoodsGen get explosiveGoods =>
       const $AssetsImagesExplosiveGoodsGen();
 
+  /// Directory path: assets/images/flash_sale
+  $AssetsImagesFlashSaleGen get flashSale => const $AssetsImagesFlashSaleGen();
+
   /// Directory path: assets/images/goods_detail
   $AssetsImagesGoodsDetailGen get goodsDetail =>
       const $AssetsImagesGoodsDetailGen();
@@ -108,6 +111,9 @@ class $AssetsImagesGen {
 
   /// Directory path: assets/images/tabs
   $AssetsImagesTabsGen get tabs => const $AssetsImagesTabsGen();
+
+  /// Directory path: assets/images/todo
+  $AssetsImagesTodoGen get todo => const $AssetsImagesTodoGen();
 
   /// Directory path: assets/images/user
   $AssetsImagesUserGen get user => const $AssetsImagesUserGen();
@@ -352,6 +358,17 @@ class $AssetsImagesExplosiveGoodsGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [bg];
+}
+
+class $AssetsImagesFlashSaleGen {
+  const $AssetsImagesFlashSaleGen();
+
+  /// File path: assets/images/flash_sale/qiang.png
+  AssetGenImage get qiang =>
+      const AssetGenImage('assets/images/flash_sale/qiang.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [qiang];
 }
 
 class $AssetsImagesGoodsDetailGen {
@@ -707,6 +724,29 @@ class $AssetsImagesTabsGen {
     user,
     userSelect,
   ];
+}
+
+class $AssetsImagesTodoGen {
+  const $AssetsImagesTodoGen();
+
+  /// File path: assets/images/todo/dtyl.png
+  AssetGenImage get dtyl => const AssetGenImage('assets/images/todo/dtyl.png');
+
+  /// File path: assets/images/todo/header.png
+  AssetGenImage get header =>
+      const AssetGenImage('assets/images/todo/header.png');
+
+  /// File path: assets/images/todo/ksp.png
+  AssetGenImage get ksp => const AssetGenImage('assets/images/todo/ksp.png');
+
+  /// File path: assets/images/todo/qdyl.png
+  AssetGenImage get qdyl => const AssetGenImage('assets/images/todo/qdyl.png');
+
+  /// File path: assets/images/todo/zjyl.png
+  AssetGenImage get zjyl => const AssetGenImage('assets/images/todo/zjyl.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [dtyl, header, ksp, qdyl, zjyl];
 }
 
 class $AssetsImagesUserGen {

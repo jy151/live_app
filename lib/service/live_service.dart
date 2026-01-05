@@ -1,27 +1,34 @@
 import 'package:logger/logger.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/config/app_config.dart';
 import 'package:live/utils/live_message.dart';
 import 'package:live/service/app_service.dart';
-import 'package:live/utils/app_util.dart' as EasyLoading;
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class LiveService {
   Logger _logger = Logger();
   Future<LiveService> init() async {
+    return this;
+  }
+
+  Future<void> initSdk() async {
     final isInited = await LiveMessageUtil.isInited();
     try {
       if (!isInited) {
-        // TODO 暂时注释掉
+        EasyLoading.show(status: "正在加载资源");
         await LiveMessageUtil.initSdk(
           appId: AppConfig.aliLiveMessageAppId,
           appSign: AppConfig.aliLiveMessageAppSign,
         );
       }
+      EasyLoading.dismiss();
       _logger.i('直播消息 SDK 初始化成功');
     } catch (e) {
-      _logger.e('初始化失败: $e');
+      EasyLoading.dismiss();
+      // showError(e, "初始化直播消息 SDK失败");
+      _logger.e('初始化直播消息 SDK失败: $e');
+      // rethrow;
     }
-
-    return this;
   }
 
   Future<void> login(String userId, String username) async {

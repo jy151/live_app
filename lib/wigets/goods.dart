@@ -102,7 +102,7 @@ class GoodsItem extends StatelessWidget {
                     children: [
                       // TextSpan(text: "折后价 "),
                       TextSpan(
-                        text: "${item['price']}",
+                        text: "¥ ${item['price']}",
                         style: TextStyle(
                           fontWeight: FontWeight.w600,
                           fontSize: 18,

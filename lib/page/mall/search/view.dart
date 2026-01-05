@@ -36,6 +36,7 @@ class SearchView extends GetView<AppSearchController> {
                   child: Column(
                     children: [
                       SafeArea(
+                        bottom: false,
                         child: Row(
                           children: [
                             IconButton(

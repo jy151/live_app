@@ -6,7 +6,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class CouponController extends GetxController {
   final CouponState state = CouponState();
-
+  RefreshController refreshController = RefreshController(initialRefresh: true);
   void changeStatus(int i) async {
     state.status = i;
     state.page = 1;
@@ -40,11 +40,12 @@ class CouponController extends GetxController {
       );
       state.list.addAll(data);
       if (data.length < state.limit) {
-        state.refreshController.loadNoData();
+        refreshController.loadNoData();
       } else {
-        state.refreshController.loadComplete();
+        refreshController.loadComplete();
       }
       EasyLoading.dismiss();
+      update();
     } catch (e) {
       showError(e, "获取优惠券失败");
     }
@@ -55,7 +56,7 @@ class CouponController extends GetxController {
     state.list = [];
     await getUserCouponsNum();
     await getList();
-    state.refreshController.refreshCompleted();
+    refreshController.refreshCompleted();
   }
 
   void onLoading() async {
@@ -71,6 +72,4 @@ class CouponState {
   var list = [];
 
   var numObj = {"not_used": 0, "used": 0, "expired": 0};
-
-  RefreshController refreshController = RefreshController(initialRefresh: true);
 }

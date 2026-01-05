@@ -85,9 +85,11 @@ dev_dependencies:
 
 
 launcher_name:
-  default: "望驼商城"
-  zh: "望驼商城"
-  cn: "望驼商城"
+  default: "望驼"
+  zh: "望驼"
+  cn: "望驼"
+  zho: "望驼"
+  chi: "望驼"
 
 
 
@@ -95,7 +97,7 @@ flutter_gen:
   output: lib/gen/ # Optional (default: lib/gen/)
   # line_length: 80 # Optional
   # Optional
-  integrations:
+  integrations: 
     image: true
     flutter_svg: true
     rive: true
@@ -134,6 +136,8 @@ flutter:
     - assets/images/search/
     - assets/images/init/
     - assets/images/icons/
+    - assets/images/flash_sale/
+    - assets/images/todo/
     - assets/font/
     - .env
     - .env-dev

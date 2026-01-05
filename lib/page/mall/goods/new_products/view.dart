@@ -18,7 +18,7 @@ class NewProductsView extends GetView<NewProductsController> {
       leadingInitialColor: Colors.white,
       leadingCollapsedColor: Colors.black,
       titleInitialColor: Colors.transparent,
-      backgroundColor: Colors.red,
+      backgroundColor: Colors.white,
       titleCollapsedColor: Colors.black,
       body: SmartRefresher(
         controller: controller.refreshController,
@@ -31,55 +31,63 @@ class NewProductsView extends GetView<NewProductsController> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               // 头图
-              Image.asset(
-                Assets.images.newProducts.bg.path,
-                fit: BoxFit.fitWidth,
-                width: double.infinity,
-                alignment: Alignment.topCenter,
+              Container(
+                color: Colors.red,
+                child: Image.asset(
+                  Assets.images.newProducts.bg.path,
+                  fit: BoxFit.fitWidth,
+                  width: double.infinity,
+                  alignment: Alignment.topCenter,
+                ),
               ),
               // 白色内容区
-              Container(
-                constraints: BoxConstraints(minHeight: Get.height - 232),
-                padding: EdgeInsets.only(top: 16),
-                decoration: const BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                ),
-                child: GetBuilder<NewProductsController>(
-                  builder: (controller) {
-                    return controller.state.list.isEmpty
-                        ? Column(
-                            children: [
-                              Column(
-                                children: [
-                                  Image.asset(
-                                    Assets.images.common.empty.path,
-                                    height: 200,
-                                    width: 200,
+              Transform.translate(
+                offset: Offset(0, -20),
+                child: Container(
+                  constraints: BoxConstraints(minHeight: Get.height - 232),
+                  padding: EdgeInsets.only(top: 16),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(20),
+                    ),
+                  ),
+                  child: GetBuilder<NewProductsController>(
+                    builder: (controller) {
+                      return controller.state.list.isEmpty
+                          ? Column(
+                              children: [
+                                Column(
+                                  children: [
+                                    Image.asset(
+                                      Assets.images.common.empty.path,
+                                      height: 200,
+                                      width: 200,
+                                    ),
+                                  ],
+                                ),
+                                SizedBox(height: 16),
+                                Text(
+                                  '暂无数据',
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    color: Colors.grey,
                                   ),
-                                ],
-                              ),
-                              SizedBox(height: 16),
-                              Text(
-                                '暂无数据',
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  color: Colors.grey,
                                 ),
-                              ),
-                            ],
-                          )
-                        : ListView.builder(
-                            physics: NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            padding: EdgeInsets.zero,
-                            itemBuilder: (context, index) =>
-                                HorizontalGoodsItem(
-                                  goods: controller.state.list[index],
-                                ),
-                            itemCount: controller.state.list.length,
-                          );
-                  },
+                              ],
+                            )
+                          : ListView.builder(
+                              physics: NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              padding: EdgeInsets.zero,
+                              itemBuilder: (context, index) =>
+                                  HorizontalGoodsItem(
+                                    goods: controller.state.list[index],
+                                  ),
+                              itemCount: controller.state.list.length,
+                            );
+                    },
+                  ),
                 ),
               ),
             ],

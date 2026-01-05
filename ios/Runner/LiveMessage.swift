@@ -11,7 +11,9 @@ import AliVCInteractionMessage
 import CommonCrypto
 import SwiftyJSON
 
-class LiveMessage: NSObject {
+class LiveMessage: NSObject  {
+    
+ 
     static let CHANNEL = "com.wangtuo.mall/liveMessage"
     static let CONNECT_LISTEN = "com.wangtuo.mall/connect_listen"
     static let MESSAGE_LISTEN = "com.wangtuo.mall/message"
@@ -36,7 +38,6 @@ class LiveMessage: NSObject {
                 let appId = args?["appId"] as? String ?? ""
                 let appSign = args?["appSign"] as? String ?? ""
                 self.initSDK(appId: appId, appSign: appSign, result: result)
-                
             case "login":
                 let args = call.arguments as? [String: Any]
                 let userId = args?["userId"] as? String ?? ""
@@ -44,13 +45,24 @@ class LiveMessage: NSObject {
                 let appId = args?["appId"] as? String ?? ""
                 let appKey = args?["appKey"] as? String ?? ""
                 let username = args?["username"] as? String ?? ""
-                self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
+                if(self.isLogin()){
+                    AliVCIMEngine.shared().logout { error in
+                        if((error) != nil){
+                            self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
+                        }else{
+                            result(FlutterError(code: " LOGIN_OUT_ERROR", message: "登录出失败",details:""))
+                        }
+                    }
+                }else{
+                    self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
+                }
+           
                 
             case "isLogin":
                 result(self.isLogin())
                 
             case "isInited":
-                // 使用异步方式调用，避免阻塞
+                // 使用异步方式调用，避免阻塞 
                
                 result(self.isInited())
              
@@ -142,6 +154,7 @@ class LiveMessage: NSObject {
     
     private func login(userId: String, role: String, appId: String, appKey: String, username: String, result: @escaping FlutterResult) {
         // 当前app登录的用户id，最长64位，仅限于A~Z,a~z, 0~9及"-", 不能包含其他字符
+    
         let user = AliVCIMUser()
         user.userId = userId
         
@@ -305,11 +318,11 @@ class LiveMessage: NSObject {
     /// 将消息对象转换为 SwiftyJSON 对象
     private func messageToJSON(_ message: AliVCIMMessage) -> JSON {
         var dict: [String: Any] = [:]
-        dict["messageId"] = message.messageId ?? ""
+        dict["messageId"] = message.messageId 
         dict["groupId"] = message.groupId ?? ""
-        dict["senderId"] = message.sender.userId ?? ""
+        dict["sender"] = ["userId":message.sender.userId,"userExtension":message.sender.userExtension]
         dict["type"] = message.type
-        dict["data"] = message.data ?? ""
+        dict["data"] = message.data 
         dict["timestamp"] = message.timestamp
         return JSON(dict)
     }

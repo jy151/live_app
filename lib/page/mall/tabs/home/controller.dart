@@ -5,6 +5,7 @@ import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/api/store/coupons.dart';
+import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
@@ -18,9 +19,11 @@ class HomeController extends GetxController {
   final Logger _logger = Logger();
 
   var scrollController = ScrollController();
+  LiveService liveService = Get.find<LiveService>();
 
   @override
-  void onInit() {
+  void onInit() async {
+    await liveService.initSdk();
     super.onInit();
   }
 

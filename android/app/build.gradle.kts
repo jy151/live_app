@@ -1,3 +1,5 @@
+import com.android.build.api.dsl.ApkSigningConfig
+
 plugins {
     id("com.android.application")
     id("kotlin-android")
@@ -28,14 +30,26 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
-      
+
     }
 
+    signingConfigs  {
+        create ("release") {
+            storeFile = file("app.jks") // 确认 jks 路径
+            storePassword = "112211"
+            keyAlias = "wangtuo"
+            keyPassword = "112211"
+        }
+    }
+
+
     buildTypes {
+
         release {
+            signingConfig = signingConfigs.getByName("release")
             // TODO: Add your own signing config for the release build.
             // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+//            signingConfig = signingConfigs.getByName("debug")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(

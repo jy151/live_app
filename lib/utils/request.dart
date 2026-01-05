@@ -4,6 +4,7 @@ import 'package:logger/logger.dart';
 import 'package:get/get.dart' hide Response;
 import 'package:live/config/app_config.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:get/get_utils/src/extensions/dynamic_extensions.dart';
@@ -47,6 +48,7 @@ class BaseResponse<T> {
 class HttpService {
   static final HttpService _instance = HttpService._internal();
   factory HttpService() => _instance;
+  final UserService userService = Get.find();
 
   late final Dio dio;
   final Logger _logger = Logger();
@@ -78,6 +80,8 @@ class HttpService {
     final token = authService.getToken();
     if (token != null) {
       options.headers['authori-zation'] = 'Bearer $token';
+      //门店 ID
+      options.headers['storeId'] = userService.user.value.belongStoreId;
     }
     handler.next(options);
   }

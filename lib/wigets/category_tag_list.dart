@@ -39,9 +39,15 @@ class _CategoryTagListState extends State<CategoryTagList> {
 }
 
 class CategoryTagItem extends StatefulWidget {
-  CategoryTagItem({super.key, this.label = '', this.select = false});
+  CategoryTagItem({
+    super.key,
+    this.label = '',
+    this.select = false,
+    this.borderRadius,
+  });
   String label;
   bool select;
+  BorderRadius? borderRadius;
 
   @override
   State<CategoryTagItem> createState() => _CategoryTagItemState();
@@ -65,7 +71,7 @@ class _CategoryTagItemState extends State<CategoryTagItem> {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 12, vertical: 4),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: widget.borderRadius ?? BorderRadius.circular(20),
         color: status?['backgroundColor'] as Color,
       ),
       child: Center(

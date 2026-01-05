@@ -191,20 +191,23 @@ class HomeView extends GetView<HomeController> {
               Align(
                 alignment: Alignment.topCenter,
                 child: SizedBox(
-                  height: 255,
                   width: Get.width,
-                  child: Builder(
-                    builder: (context) {
-                      if (controller.state.banner.isEmpty) {
-                        return SizedBox.shrink();
-                      }
-                      return Swiper(
-                        onIndexChanged: controller.onSwiperIndexChanged,
-                        autoplay: true,
-                        itemCount: controller.state.banner.length,
-                        itemBuilder: _buildSwiperItem,
-                      );
-                    },
+                  child: AspectRatio(
+                    aspectRatio: 375 / 255,
+
+                    child: Builder(
+                      builder: (context) {
+                        if (controller.state.banner.isEmpty) {
+                          return SizedBox.shrink();
+                        }
+                        return Swiper(
+                          onIndexChanged: controller.onSwiperIndexChanged,
+                          autoplay: true,
+                          itemCount: controller.state.banner.length,
+                          itemBuilder: _buildSwiperItem,
+                        );
+                      },
+                    ),
                   ),
                 ),
               ),
@@ -266,8 +269,8 @@ class HomeView extends GetView<HomeController> {
                           label: "任务大厅",
                           imagePath: Assets.images.home.menu4.path,
                           onTap: () {
-                            EasyLoading.showToast("暂未开放");
-                            // Get.toNamed(AppRouters.mall_sale_todo);
+                            // EasyLoading.showToast("暂未开放");
+                            Get.toNamed(AppRouters.mall_sale_todo);
                           },
                         ),
                         _buildSwiperMenuItem(
@@ -461,7 +464,12 @@ class HomeView extends GetView<HomeController> {
                 ),
               ),
               Spacer(),
-              Text("更多", style: TextStyle(color: Colors.grey)),
+              GestureDetector(
+                child: Text("更多", style: TextStyle(color: Colors.grey)),
+                onTap: () {
+                  Get.toNamed(AppRouters.mall_goods_flash_sale);
+                },
+              ),
               Icon(Icons.keyboard_arrow_right_sharp, color: Colors.grey),
             ],
           ),
@@ -590,7 +598,7 @@ class HomeView extends GetView<HomeController> {
                 "直播专场",
                 style: TextStyle(
                   fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                   color: fromCssColor("#F35240"),
                 ),
               ),
@@ -913,7 +921,7 @@ class HomeView extends GetView<HomeController> {
                           Text(
                             "￥${item['coupon_price']}",
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 12,
                               color: fromCssColor("#F25B29"),
                               fontWeight: FontWeight.bold,
                             ),
@@ -921,7 +929,7 @@ class HomeView extends GetView<HomeController> {
                           Text(
                             item['title'],
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 8,
                               color: fromCssColor("#F25B29"),
                             ),
                           ),

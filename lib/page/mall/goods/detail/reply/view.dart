@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'controler.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -7,7 +6,6 @@ import 'package:live/wigets/category_tag_list.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-
 
 class ReplyView extends GetView<ReplyController> {
   @override
@@ -89,14 +87,16 @@ class ReplyView extends GetView<ReplyController> {
                     GetBuilder<ReplyController>(
                       builder: (controller) {
                         if (controller.list.isEmpty) {
-                          return Column(children: [
-                            SizedBox(height: 100),
-                            Assets.images.common.empty.image(
-                              width: 200,
-                              height: 200,
-                            ),
-                            Text('暂无评价'),
-                          ],);
+                          return Column(
+                            children: [
+                              SizedBox(height: 100),
+                              Assets.images.common.empty.image(
+                                width: 200,
+                                height: 200,
+                              ),
+                              Text('暂无评价'),
+                            ],
+                          );
                         }
                         return ListView.builder(
                           itemCount: controller.list.length,

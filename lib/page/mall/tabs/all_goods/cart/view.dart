@@ -202,57 +202,60 @@ class AllGoodsCartView extends GetView<AllGoodsCartController> {
               return Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
-                  vertical: 10,
+                  vertical: 16,
                 ),
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Row(
-                  children: [
-                    Image.asset(
-                      Assets.images.common.car2.path,
-                      height: 32,
-                      width: 32,
-                    ),
-                    SizedBox(width: 25),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: "¥"),
-                          TextSpan(
-                            text: getPriceUnit(
-                              controller.state.sumPrice,
-                              type: 0,
-                            ),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
-                            ),
-                          ),
-                          TextSpan(
-                            text:
-                                ".${getPriceUnit(controller.state.sumPrice, type: 1)}",
-                          ),
-                        ],
+                child: SafeArea(
+                  top: false,
+                  child: Row(
+                    children: [
+                      Image.asset(
+                        Assets.images.common.car2.path,
+                        height: 32,
+                        width: 32,
                       ),
-                      style: TextStyle(color: fromCssColor("#F15D39")),
-                    ),
-                    Spacer(),
-                    SizedBox(
-                      height: 36,
-                      child: ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: fromCssColor("#C66518"),
-
-                          shadowColor: Colors.transparent,
-                          padding: EdgeInsets.symmetric(horizontal: 16),
+                      SizedBox(width: 25),
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(text: "¥"),
+                            TextSpan(
+                              text: getPriceUnit(
+                                controller.state.sumPrice,
+                                type: 0,
+                              ),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w600,
+                                fontSize: 20,
+                              ),
+                            ),
+                            TextSpan(
+                              text:
+                                  ".${getPriceUnit(controller.state.sumPrice, type: 1)}",
+                            ),
+                          ],
                         ),
-                        onPressed: () {},
-                        child: Text("去结算（${controller.state.cartCount}）"),
+                        style: TextStyle(color: fromCssColor("#F15D39")),
                       ),
-                    ),
-                  ],
+                      Spacer(),
+                      SizedBox(
+                        height: 36,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: fromCssColor("#C66518"),
+
+                            shadowColor: Colors.transparent,
+                            padding: EdgeInsets.symmetric(horizontal: 16),
+                          ),
+                          onPressed: () {},
+                          child: Text("去结算（${controller.state.cartCount}）"),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               );
             },

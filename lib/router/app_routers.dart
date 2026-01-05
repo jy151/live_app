@@ -94,6 +94,8 @@ class AppRouters {
   static final String mall_goods_hot_goods = '/mall/goods/hot_goods';
   //新品商品
   static final String mall_goods_new_products = '/mall/goods/new_products';
+  //限时秒杀
+  static final String mall_goods_flash_sale = '/mall/goods/flash_sale';
   //营销
   static final String mall_sale_points = '/mall/sale/points';
   static final String mall_sale_todo = '/mall/sale/todo';
