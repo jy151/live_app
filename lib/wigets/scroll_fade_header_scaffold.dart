@@ -88,9 +88,9 @@ class _ScrollFadeHeaderScaffoldState extends State<ScrollFadeHeaderScaffold> {
           // 底层可滚动内容：完整 body（内部可以自己包含头图 + 列表等）
           Positioned.fill(
             child: NotificationListener<ScrollNotification>(
-            onNotification: _handleScrollNotification,
-            child: _wrapBody(widget.body),
-          ),
+              onNotification: _handleScrollNotification,
+              child: _wrapBody(widget.body),
+            ),
           ),
           // 上层渐变 AppBar - 固定在顶部
           Positioned(
@@ -134,38 +134,38 @@ class _ScrollFadeHeaderScaffoldState extends State<ScrollFadeHeaderScaffold> {
           height: barHeight,
           padding: EdgeInsets.only(top: statusBarHeight),
           decoration: BoxDecoration(color: bgColor),
-          child: Row(
-            children: [
-              if (widget.showLeading)
-                IconButton(
-                  icon: Icon(Icons.arrow_back, color: leadingColor),
-                  onPressed: () => Navigator.maybePop(context),
-                )
-              else
-                const SizedBox(width: kToolbarHeight),
-              // 标题
-              Expanded(
-                child: Center(
-                  child: widget.title == null
-                      ? const SizedBox.shrink()
-                      : Text(
-                          widget.title!,
-                          style: TextStyle(
-                            color: titleColor,
-                            fontSize: 18,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                ),
-              ),
-              // actions 区域
-              if (widget.actions != null)
-                ...widget.actions!
-              else
-                const SizedBox(width: kToolbarHeight),
-            ],
+          child: NavigationToolbar(
+            centerMiddle: true,
+            leading: widget.showLeading
+                ? IconButton(
+                    icon: Icon(Icons.arrow_back, color: leadingColor),
+                    onPressed: () => Navigator.maybePop(context),
+                  )
+                : const SizedBox(width: kToolbarHeight),
+            middle: widget.title == null
+                ? const SizedBox.shrink()
+                : Text(
+                    widget.title!,
+                    style: TextStyle(
+                      color: titleColor,
+                      fontSize: 18,
+                      fontWeight: FontWeight.w600,
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+            trailing: widget.actions == null
+                ? const SizedBox(width: kToolbarHeight)
+                : IconTheme(
+                    data: IconThemeData(color: leadingColor),
+                    child: DefaultTextStyle(
+                      style: TextStyle(color: leadingColor),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: widget.actions!,
+                      ),
+                    ),
+                  ),
           ),
         );
       },

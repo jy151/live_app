@@ -2,14 +2,11 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/goods.dart';
-import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:card_swiper/card_swiper.dart';
-import 'package:live/router/app_routers.dart';
 import 'package:flutter_html/flutter_html.dart';
-import 'package:live/page/mall/goods/sku/view.dart';
-import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:live/wigets/loading_image.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -151,6 +148,22 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
         Html(
           data: controller.state.storeInfo['description'] ?? "",
           style: {"img": Style(width: Width(Get.width, Unit.percent))},
+          extensions: [
+            TagExtension(
+              tagsToExtend: {'img'},
+              builder: (context) {
+                final src = context.attributes['src'] ?? '';
+                if (src.isEmpty) return const SizedBox.shrink();
+                return CachedNetworkImage(
+                  imageUrl: src,
+                  width: Get.width,
+                  fit: BoxFit.cover,
+                  placeholder: (context, url) => LoadingImage(height: 100),
+                  errorWidget: (context, url, error) => Errorimage(),
+                );
+              },
+            ),
+          ],
         ),
       ],
     );
@@ -272,27 +285,24 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                         errorWidget: (context, url, error) => Errorimage(),
                       );
                     }
-                    return CachedNetworkImage(
-                      imageUrl: controller.state.storeInfo['image'] ?? '',
-                      fit: BoxFit.fill,
-                      errorWidget: (context, url, error) => Errorimage(),
-                    );
 
-                    // if (controller.state.sliderImage.isEmpty) {
-                    //   return SizedBox.shrink();
-                    // }
-                    // return Swiper(
-                    //   autoplay: true,
-                    //   itemCount: controller.state.sliderImage.length,
-                    //   itemBuilder: (context, index) {
-                    //     var item = controller.state.sliderImage;
-                    //     return CachedNetworkImage(
-                    //       errorWidget: (context, url, error) => Errorimage(),
-                    //       imageUrl: '$item',
-                    //       fit: BoxFit.fill,
-                    //     );
-                    //   },
-                    // );
+                    if (controller.state.sliderImage.isEmpty) {
+                      return SizedBox.shrink();
+                    }
+                    return Swiper(
+                      autoplay: true,
+                      itemCount: controller.state.sliderImage.length,
+                      itemBuilder: (context, index) {
+                        var item = controller.state.sliderImage[index];
+                        return CachedNetworkImage(
+                          progressIndicatorBuilder: (context, url, progress) =>
+                              LoadingImage(),
+                          errorWidget: (context, url, error) => Errorimage(),
+                          imageUrl: '$item',
+                          fit: BoxFit.fill,
+                        );
+                      },
+                    );
                   },
                 ),
               ),
@@ -364,13 +374,11 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                           Spacer(),
                           Builder(
                             builder: (context) {
-                              var sales =
-                                  controller.state.storeInfo['sales'] ?? 0;
-                              if (controller.state.selectType == 2) {
-                                sales = controller.state.skuSales;
-                              }
+                              final sales = controller.state.selectType == 2
+                                  ? controller.state.skuSales
+                                  : (controller.state.storeInfo['sales'] ?? 0);
                               return Text(
-                                "已售：${controller.state.skuSales}",
+                                "已售：$sales",
                                 style: TextStyle(fontSize: 12),
                               );
                             },

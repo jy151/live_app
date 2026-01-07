@@ -1,3 +1,4 @@
+import 'dart:math';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'config/app_config.dart';
@@ -56,6 +57,7 @@ Future<void> initService() async {
       await Get.putAsync<AuthService>(() async => AuthService().init());
       await Get.putAsync<UserService>(() async => UserService().init());
       await Get.putAsync<LiveService>(() async => LiveService().init());
+      await appService.box.put("init_service", Random().nextInt(1000000));
     }
   });
   if (appService.box.containsKey("is_first_use")) {

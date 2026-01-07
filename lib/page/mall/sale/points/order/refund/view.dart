@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:live/page/mall/sale/points/refund/controller.dart';
+import 'package:live/page/mall/sale/points/order/refund/controller.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class PointsOrderRefundView extends GetView<PointsOrderRefundController> {

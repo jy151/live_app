@@ -2,14 +2,22 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/auth_service.dart';
+import 'package:live/service/live_service.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:live/page/mall/tabs/user/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/controller.dart';
 
 class TabsController extends GetxController {
   TabsState state = TabsState();
+
   UserController userController = Get.find();
   AuthService authService = Get.find();
+  LiveService liveService = Get.find();
+
+  @override
+  void onInit() async {
+    super.onInit();
+  }
 
   var pageController = PageController(initialPage: 0);
   void changeTab(int index) {

@@ -114,6 +114,9 @@ class UserView extends GetView<UserController> {
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item6.path,
                                 title: "任务大厅",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.mall_sale_todo);
+                                },
                               ),
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item7.path,

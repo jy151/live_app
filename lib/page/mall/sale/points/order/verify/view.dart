@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:live/page/mall/sale/points/verify/controller.dart';
+import 'package:live/page/mall/sale/points/order/verify/controller.dart';
 
 class PointsOrderVerifyView extends GetView<PointsOrderVerifyController> {
   @override

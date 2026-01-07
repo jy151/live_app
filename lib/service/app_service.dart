@@ -14,6 +14,9 @@ class AppService extends GetxService {
         await initCityData();
       }
     });
+    if (!isFirstUse()) {
+      await initCityData();
+    }
 
     return this;
   }
@@ -25,8 +28,8 @@ class AppService extends GetxService {
   }
 
   //设置是否初次使用 APP
-  void setIsFirstUse() {
-    box.put('is_first_use', 1);
+  Future<void> setIsFirstUse() async {
+    await box.put('is_first_use', 1);
   }
 
   ///存储城市数据

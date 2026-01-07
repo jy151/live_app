@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/config/app_config.dart';
@@ -5,9 +6,10 @@ import 'package:live/utils/live_message.dart';
 import 'package:live/service/app_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
-class LiveService {
+class LiveService extends GetxService {
   Logger _logger = Logger();
   Future<LiveService> init() async {
+    await initSdk();
     return this;
   }
 
@@ -45,7 +47,6 @@ class LiveService {
       );
     } catch (e) {
       _logger.e('登录失败: $e');
-      rethrow;
     }
     _logger.i('登录成功');
   }

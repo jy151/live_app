@@ -32,4 +32,16 @@ class UserApi {
   static Future getProtocol(String type) async {
     return await http.get("/api/user_agreement/$type");
   }
+
+  /// 获取充值消费记录
+  static Future getMoneyList({
+    int type = 0,
+    int page = 1,
+    int limit = 10,
+  }) async {
+    return await http.get(
+      "/api/v2/user/money_list/$type",
+      queryParameters: {"page": page, "limit": limit},
+    );
+  }
 }

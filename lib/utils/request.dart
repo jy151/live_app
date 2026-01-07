@@ -51,7 +51,6 @@ class HttpService {
 
   late final Dio dio;
   final Logger _logger = Logger();
-  final AuthService authService = Get.find();
 
   HttpService._internal() {
     dio = Dio(
@@ -76,16 +75,20 @@ class HttpService {
     RequestOptions options,
     RequestInterceptorHandler handler,
   ) async {
-    final token = authService.getToken();
-    if (token != null) {
-      options.headers['authori-zation'] = 'Bearer $token';
-      //门店 ID
-      /// 判断是否有 userService 有才执行
-      if (Get.isRegistered<UserService>()) {
-        UserService userService = Get.find();
-        options.headers['storeId'] = userService.user.value.belongStoreId;
+    if (Get.isRegistered<UserService>()) {
+      final AuthService authService = Get.find();
+      final token = authService.getToken();
+      if (token != null) {
+        /// 判断是否有 userService 有才执行
+        if (Get.isRegistered<UserService>()) {
+          UserService userService = Get.find();
+          options.headers['storeId'] = userService.user.value.belongStoreId;
+        }
+
+        options.headers['authori-zation'] = 'Bearer $token';
       }
     }
+
     handler.next(options);
   }
 
@@ -152,8 +155,11 @@ class HttpService {
 
   void _handleAuthError() {
     _logger.w("认证失败，执行登出操作");
-    authService.logout();
-    Get.offAllNamed(AppRouters.auth_login);
+    if (Get.isRegistered<UserService>()) {
+      final AuthService authService = Get.find();
+      authService.logout();
+      Get.offAllNamed(AppRouters.auth_login);
+    }
   }
 
   Future<T?> get<T>(

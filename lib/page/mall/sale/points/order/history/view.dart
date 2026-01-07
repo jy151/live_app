@@ -7,7 +7,7 @@ import 'package:live/wigets/category_list.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:live/page/mall/sale/points/history/controller.dart';
+import 'package:live/page/mall/sale/points/order/history/controller.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class PointsOrderHistoryView extends GetView<PointsOrderHistoryController> {

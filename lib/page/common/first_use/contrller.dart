@@ -1,7 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/app_service.dart';
+import 'package:hive_flutter/hive_flutter.dart';
 
 class FirstUseController extends GetxController {
   // 页面控制器，供 PageView 使用
@@ -30,7 +31,6 @@ class FirstUseController extends GetxController {
 
   @override
   void onInit() {
-    Get.find<AppService>().setIsFirstUse();
     super.onInit();
     // TODO: Implement your initialization logic here
   }
@@ -51,10 +51,18 @@ class FirstUseController extends GetxController {
     }
   }
 
-  void onConfirm() {
+  void onConfirm() async {
     // 设置不是初次使用 APP
-
+    await Get.find<AppService>().setIsFirstUse();
     // 关闭当前页面
-    Get.offAllNamed(AppRouters.mall_tabs);
+    var listenable = Get.find<AppService>().box.listenable(
+      keys: ['init_service'],
+    );
+    listenable.addListener(() {
+      if (Get.find<AppService>().box.containsKey("init_service")) {
+        Get.offAllNamed(AppRouters.mall_tabs);
+        listenable.removeListener(() {});
+      }
+    });
   }
 }

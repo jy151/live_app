@@ -746,6 +746,10 @@ class $AssetsImagesTabsGen {
 class $AssetsImagesTodoGen {
   const $AssetsImagesTodoGen();
 
+  /// File path: assets/images/todo/calendar.png
+  AssetGenImage get calendar =>
+      const AssetGenImage('assets/images/todo/calendar.png');
+
   /// File path: assets/images/todo/dtyl.png
   AssetGenImage get dtyl => const AssetGenImage('assets/images/todo/dtyl.png');
 
@@ -756,14 +760,39 @@ class $AssetsImagesTodoGen {
   /// File path: assets/images/todo/ksp.png
   AssetGenImage get ksp => const AssetGenImage('assets/images/todo/ksp.png');
 
+  /// File path: assets/images/todo/point.png
+  AssetGenImage get point =>
+      const AssetGenImage('assets/images/todo/point.png');
+
   /// File path: assets/images/todo/qdyl.png
   AssetGenImage get qdyl => const AssetGenImage('assets/images/todo/qdyl.png');
+
+  /// File path: assets/images/todo/sign_header.png
+  AssetGenImage get signHeader =>
+      const AssetGenImage('assets/images/todo/sign_header.png');
+
+  /// File path: assets/images/todo/star.png
+  AssetGenImage get star => const AssetGenImage('assets/images/todo/star.png');
+
+  /// File path: assets/images/todo/yes.png
+  AssetGenImage get yes => const AssetGenImage('assets/images/todo/yes.png');
 
   /// File path: assets/images/todo/zjyl.png
   AssetGenImage get zjyl => const AssetGenImage('assets/images/todo/zjyl.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [dtyl, header, ksp, qdyl, zjyl];
+  List<AssetGenImage> get values => [
+    calendar,
+    dtyl,
+    header,
+    ksp,
+    point,
+    qdyl,
+    signHeader,
+    star,
+    yes,
+    zjyl,
+  ];
 }
 
 class $AssetsImagesUserGen {

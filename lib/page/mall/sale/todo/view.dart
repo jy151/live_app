@@ -2,11 +2,14 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/fonts.gen.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 
 class TodoView extends GetView<TodoController> {
-  const TodoView({super.key});
+  TodoView({super.key});
+  UserService userService = Get.find<UserService>();
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +22,24 @@ class TodoView extends GetView<TodoController> {
       leadingCollapsedColor: Colors.black,
       titleInitialColor: Colors.white,
       titleCollapsedColor: Colors.black,
+      actions: [
+        GestureDetector(
+          onTap: () {
+            // _showRandomCodeDialog(context);
+          },
+          child: Container(
+            margin: EdgeInsets.only(right: 16),
+            color: Colors.transparent,
+            child: Row(
+              children: [
+                Icon(Icons.help_outline, size: 20, color: Colors.white),
+                SizedBox(width: 4),
+                Text('积分规则', style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          ),
+        ),
+      ],
       body: Column(
         children: [
           Stack(
@@ -46,24 +67,26 @@ class TodoView extends GetView<TodoController> {
                             color: Colors.white,
                           ),
                         ),
-                        Text(
-                          "2000",
-                          textAlign: TextAlign.left,
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 36,
-                            color: Colors.white,
-                            height: 50 / 36,
-                            letterSpacing: 2,
-                            shadows: [
-                              Shadow(
-                                color: Color.fromRGBO(211, 56, 0, 0.86),
-                                offset: Offset(0, 2),
-                                blurRadius: 4,
-                              ),
-                            ],
-                            fontStyle: FontStyle.normal,
-                            // text-transform: none is default in Flutter Text
+                        Obx(
+                          () => Text(
+                            "${userService.user.value.integral ?? 0}",
+                            textAlign: TextAlign.left,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 36,
+                              color: Colors.white,
+                              height: 50 / 36,
+                              letterSpacing: 2,
+                              shadows: [
+                                Shadow(
+                                  color: Color.fromRGBO(211, 56, 0, 0.86),
+                                  offset: Offset(0, 2),
+                                  blurRadius: 4,
+                                ),
+                              ],
+                              fontStyle: FontStyle.normal,
+                              // text-transform: none is default in Flutter Text
+                            ),
                           ),
                         ),
                         Container(height: 1, width: 218, color: Colors.white),
@@ -89,24 +112,6 @@ class TodoView extends GetView<TodoController> {
                   ),
                 ),
               ),
-              Positioned(
-                top: 18,
-
-                right: 16,
-                child: SafeArea(
-                  bottom: false,
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Row(
-                      children: [
-                        Icon(Icons.help_outline, size: 20, color: Colors.white),
-                        SizedBox(width: 4),
-                        Text('积分规则', style: TextStyle(color: Colors.white)),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
             ],
           ),
           Container(
@@ -127,7 +132,9 @@ class TodoView extends GetView<TodoController> {
                   Assets.images.todo.qdyl.path,
                   "签到有礼",
                   "每日签到奖励3积分",
-                  () {},
+                  () {
+                    controller.toSignIn();
+                  },
                 ),
                 SizedBox(height: 16),
                 _buildTodoItem(
@@ -148,7 +155,9 @@ class TodoView extends GetView<TodoController> {
                   Assets.images.todo.ksp.path,
                   "看视频有礼",
                   "每日签到奖励3积分",
-                  () {},
+                  () {
+                    Get.toNamed("${Get.currentRoute}/video");
+                  },
                 ),
                 SizedBox(height: 16),
               ],
@@ -216,6 +225,74 @@ class TodoView extends GetView<TodoController> {
           ),
         ),
       ],
+    );
+  }
+
+  _showRule() {
+    Get.bottomSheet(
+      Container(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        child: Column(mainAxisSize: MainAxisSize.min, children: [Text('积分规则')]),
+      ),
+    );
+  }
+
+  _showRandomCodeDialog(BuildContext context) async {
+    await showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) {
+        return Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 48.0),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+            ),
+            padding: EdgeInsets.symmetric(vertical: 24),
+            child: Column(
+              children: [
+                Text(
+                  "身份验证",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                Container(
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: Color(0xFFF0F0F0),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: Row(
+                    children: [
+                      TextField(
+                        decoration: InputDecoration(
+                          isCollapsed: true,
+                          border: OutlineInputBorder(),
+                          hintText: '请输入验证码',
+                        ),
+                      ),
+                      Container(height: 42, color: Colors.grey),
+                      Text(
+                        "6666",
+                        style: TextStyle(
+                          color: Color(0xffFF623C),
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
     );
   }
 }

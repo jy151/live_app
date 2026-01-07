@@ -67,9 +67,24 @@ class LiveMessage {
                         val appId = call.argument<String>("appId") ?: ""
                         val appKey = call.argument<String>("appKey") ?: ""
                         val username = call.argument<String>("username") ?: ""
-                        login(result,userId,role,appId,appKey,username)
+
+                        if (isLogin()){
+                            AliVCIMEngine.instance().logout( object : ImSdkCallback {
+                                override fun onSuccess() {
+                                    login(result,userId,role,appId,appKey,username,context)
+                                }
+
+                                override fun onFailure(p0: Error?) {
+                                    TODO("Not yet implemented")
+                                }
+                            })
+                        }else{
+                            login(result,userId,role,appId,appKey,username,context)
+                        }
+
                     }
                     "isLogin"->{
+
                         result.success(isLogin())
                     }
                     "isInited"->{
@@ -207,7 +222,8 @@ class LiveMessage {
     /**
      * 直播用户登录
      */
-    fun login(result: MethodChannel.Result ,userId: String,role: String,appId : String, appKey:String,username: String){
+    fun login(result: MethodChannel.Result ,userId: String,role: String,appId : String, appKey:String,username: String,context: Context){
+
         val req = ImLoginReq()
 
         req.user.userId = userId

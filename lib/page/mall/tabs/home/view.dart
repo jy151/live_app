@@ -53,8 +53,7 @@ class HomeView extends GetView<HomeController> {
                             _buildCouponList(),
                             SizedBox(height: 8),
                             _buildFlashSaleGoods(),
-                            //限时秒杀
-                            SizedBox(height: 16),
+
                             _buildLiveData(),
                             SizedBox(height: 16),
 
@@ -424,84 +423,92 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget _buildFlashSaleGoods() {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(8),
-        color: Colors.white,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        children: [
-          Row(
+    return Builder(
+      builder: (context) {
+        if (controller.state.seckillTimeIndex == -1) {
+          return SizedBox.shrink();
+        }
+        return Container(
+          margin: EdgeInsets.only(bottom: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+            color: Colors.white,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              Container(
-                padding: EdgeInsets.only(left: 10, top: 4),
-                width: 207,
-                height: 32,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                    image: AssetImage(Assets.images.home.seckillTime.path),
-                  ),
-                ),
-                child: Text.rich(
-                  TextSpan(
-                    text: "限时秒杀 ",
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontFamily: "PangMenZhengDao",
-                    ),
-                    children: [
-                      TextSpan(
-                        text:
-                            "距离结束：${controller.state.seckillTime?[0] ?? '00'}:${controller.state.seckillTime?[1] ?? '00'}:${controller.state.seckillTime?[2] ?? '00'}",
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontFamily: "PingFangSC-Regular",
-                        ),
+              Row(
+                children: [
+                  Container(
+                    padding: EdgeInsets.only(left: 10, top: 4),
+                    width: 207,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      image: DecorationImage(
+                        image: AssetImage(Assets.images.home.seckillTime.path),
                       ),
-                    ],
+                    ),
+                    child: Text.rich(
+                      TextSpan(
+                        text: "限时秒杀 ",
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontFamily: "PangMenZhengDao",
+                        ),
+                        children: [
+                          TextSpan(
+                            text:
+                                "距离结束：${controller.state.seckillTime?[0] ?? '00'}:${controller.state.seckillTime?[1] ?? '00'}:${controller.state.seckillTime?[2] ?? '00'}",
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontFamily: "PingFangSC-Regular",
+                            ),
+                          ),
+                        ],
+                      ),
+                      style: TextStyle(color: Colors.white),
+                    ),
                   ),
-                  style: TextStyle(color: Colors.white),
+                  Spacer(),
+                  GestureDetector(
+                    child: Text("更多", style: TextStyle(color: Colors.grey)),
+                    onTap: () {
+                      Get.toNamed(AppRouters.mall_goods_flash_sale);
+                    },
+                  ),
+                  Icon(Icons.keyboard_arrow_right_sharp, color: Colors.grey),
+                ],
+              ),
+              // SizedBox(height: 8),
+              // SizedBox(
+              //   height: 111,
+              //   child: Row(
+              //     children: [
+              //       _buildFlashSaleGoodsItem(),
+              //       _buildFlashSaleGoodsItem(),
+              //       _buildFlashSaleGoodsItem(),
+              //       _buildFlashSaleGoodsItem(),
+              //     ],
+              //   ),
+              // ),
+
+              // // ),
+              SizedBox(
+                height: 120,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: controller.state.flashSaleGoods.length,
+                  itemBuilder: (context, index) => SizedBox(
+                    height: 120,
+                    width: 83,
+                    child: _buildFlashSaleGoodsItem(index),
+                  ),
                 ),
               ),
-              Spacer(),
-              GestureDetector(
-                child: Text("更多", style: TextStyle(color: Colors.grey)),
-                onTap: () {
-                  Get.toNamed(AppRouters.mall_goods_flash_sale);
-                },
-              ),
-              Icon(Icons.keyboard_arrow_right_sharp, color: Colors.grey),
             ],
           ),
-          // SizedBox(height: 8),
-          // SizedBox(
-          //   height: 111,
-          //   child: Row(
-          //     children: [
-          //       _buildFlashSaleGoodsItem(),
-          //       _buildFlashSaleGoodsItem(),
-          //       _buildFlashSaleGoodsItem(),
-          //       _buildFlashSaleGoodsItem(),
-          //     ],
-          //   ),
-          // ),
-
-          // // ),
-          SizedBox(
-            height: 120,
-            child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: controller.state.flashSaleGoods.length,
-              itemBuilder: (context, index) => SizedBox(
-                height: 120,
-                width: 83,
-                child: _buildFlashSaleGoodsItem(index),
-              ),
-            ),
-          ),
-        ],
-      ),
+        );
+      },
     );
   }
 

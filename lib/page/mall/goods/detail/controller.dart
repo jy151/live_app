@@ -41,7 +41,7 @@ class GoodsDetailController extends GetxController {
       state.productAttr = data['productAttr'] ?? [];
       state.storeInfo = data['storeInfo'] ?? {};
       state.replyCount = data['replyCount'] ?? 0;
-      // state.sliderImage = data['storeInfo']['slider_image'] ?? [];
+      state.sliderImage = data['storeInfo']['slider_image'] ?? [];
       EasyLoading.dismiss();
       update();
     } catch (e) {

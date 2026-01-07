@@ -19,13 +19,10 @@ class HomeController extends GetxController {
   final UserService userService = Get.find<UserService>();
   RefreshController refreshController = RefreshController(initialRefresh: true);
   final Logger _logger = Logger();
-
   var scrollController = ScrollController();
-  LiveService liveService = Get.find<LiveService>();
 
   @override
   void onInit() async {
-    await liveService.initSdk();
     super.onInit();
   }
 
@@ -59,6 +56,9 @@ class HomeController extends GetxController {
     var data = await StoreSeckillApi.getIndex();
     var seckillTime = data['seckillTime'] ?? [];
     var seckillTimeIndex = data['seckillTimeIndex'] ?? 0;
+    if (seckillTimeIndex == -1) {
+      return;
+    }
     var stop = seckillTime[seckillTimeIndex]['stop'];
     state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
       state.seckillTime =
@@ -189,4 +189,6 @@ class HomeState {
   List<String>? seckillTime = ['00', '00', '00'];
 
   var timer;
+
+  var seckillTimeIndex = -1;
 }
