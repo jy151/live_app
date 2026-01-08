@@ -31,7 +31,7 @@ class LiveApp extends StatelessWidget {
         builder: EasyLoading.init(),
 
         initialRoute: AppRouters.init,
-        getPages: AppPages.pages,
+        getPages: AppPages.getPages(),
       ),
     );
   }

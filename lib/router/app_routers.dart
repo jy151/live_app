@@ -106,4 +106,7 @@ class AppRouters {
 
   ///=============消息
   static final String setting_message = '/setting/message';
+
+  ///=============优惠券中心
+  static final String user_coupon_center = '/user/coupon/center';
 }

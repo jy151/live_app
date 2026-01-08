@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/community.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class QuestionController extends GetxController {
   QuestionState state = QuestionState();
@@ -16,7 +18,7 @@ class QuestionController extends GetxController {
   }
 
   /// 下一题
-  void nextQuestion() {
+  void nextQuestion() async {
     // 获取当前题目
     var item = state.question[state.questionIndex];
     var content = item['content'];
@@ -34,8 +36,15 @@ class QuestionController extends GetxController {
 
     if (state.questionIndex == state.question.length - 1) {
       /// 答题完成提交
-      Get.back();
-      return;
+      try {
+        EasyLoading.show(status: '提交中...');
+        await CommunityApi.submitAnswer();
+        EasyLoading.showSuccess('答题完成');
+        Get.back();
+        return;
+      } catch (e) {
+        showError(e, "提交失败，请联系管理员");
+      }
     }
     state.questionIndex++;
     state.answerIndex = -1;

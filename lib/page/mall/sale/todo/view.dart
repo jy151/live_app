@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:live/gen/fonts.gen.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
@@ -24,7 +25,9 @@ class TodoView extends GetView<TodoController> {
       titleCollapsedColor: Colors.black,
       actions: [
         GestureDetector(
-          onTap: () {},
+          onTap: () {
+            _showRule();
+          },
           child: Container(
             margin: EdgeInsets.only(right: 16),
             color: Colors.transparent,
@@ -87,23 +90,23 @@ class TodoView extends GetView<TodoController> {
                             ),
                           ),
                         ),
-                        Container(height: 1, width: 218, color: Colors.white),
+                        // Container(height: 1, width: 218, color: Colors.white),
                         SizedBox(height: 12),
-                        DefaultTextStyle(
-                          style: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w300,
-                            color: Colors.white,
-                            fontFamily: FontFamily.pingFangSC,
-                          ),
-                          child: Row(
-                            children: [
-                              Text("累计积分：102020"),
-                              SizedBox(width: 8),
-                              Text("累计积分：102020"),
-                            ],
-                          ),
-                        ),
+                        // DefaultTextStyle(
+                        //   style: TextStyle(
+                        //     fontSize: 12,
+                        //     fontWeight: FontWeight.w300,
+                        //     color: Colors.white,
+                        //     fontFamily: FontFamily.pingFangSC,
+                        //   ),
+                        //   child: Row(
+                        //     children: [
+                        //       Text("累计积分：102020"),
+                        //       SizedBox(width: 8),
+                        //       Text("累计积分：102020"),
+                        //     ],
+                        //   ),
+                        // ),
                         SizedBox(height: 14),
                       ],
                     ),
@@ -233,8 +236,54 @@ class TodoView extends GetView<TodoController> {
   _showRule() {
     Get.bottomSheet(
       Container(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
         padding: EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [Text('积分规则')]),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "积分规则",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 16),
+            Html(data: controller.state.pointsRule),
+            SizedBox(height: 16),
+            Center(
+              child: SafeArea(
+                child: SizedBox(
+                  width: 316,
+                  height: 40,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Color(0xFFC66518),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      elevation: 0,
+                      padding: EdgeInsets.zero,
+                    ),
+                    onPressed: () {
+                      Get.back();
+                    },
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          '返回',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

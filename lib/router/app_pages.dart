@@ -42,6 +42,7 @@ import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/user/coupon/controller.dart';
 import 'package:live/page/user/member/controller.dart';
+import 'package:live/page/user/coupon/center/view.dart';
 import 'package:live/page/mall/order/express/view.dart';
 import 'package:live/page/mall/order/history/view.dart';
 import 'package:live/page/mall/search/result/view.dart';
@@ -87,6 +88,8 @@ import 'package:live/page/mall/order/detail/controller.dart';
 import 'package:live/page/mall/goods/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/view.dart';
 import 'package:live/page/user/balance/withdrawal/view.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/page/user/coupon/center/controller.dart';
 import 'package:live/page/user/info/cancel_account/view.dart';
 import 'package:live/page/mall/order/express/controller.dart';
 import 'package:live/page/mall/order/refund/reason/view.dart';
@@ -135,7 +138,44 @@ import 'package:live/page/mall/order/after_sale/detail/return_goods/view.dart';
 import 'package:live/page/mall/order/after_sale/detail/return_goods/controller.dart';
 
 class AppPages {
-  static final pages = [
+  static List<GetPage> getPages() {
+    //给每个页面都配置上全局拦截
+    return setGlobalInterceptor(_pages);
+  }
+
+  static List<GetPage> setGlobalInterceptor(List<GetPage> pages) {
+    return pages.map((page) {
+      List<GetMiddleware> middlewares = page.middlewares ?? [];
+      // 避免重复添加
+      if (!middlewares.any((m) => m is GlobalInterceptor)) {
+        middlewares = [GlobalInterceptor(), ...middlewares];
+      }
+      return GetPage(
+        name: page.name,
+        page: page.page,
+        title: page.title,
+        binding: page.binding,
+        bindings: page.bindings,
+        children: page.children,
+        middlewares: middlewares,
+        participatesInRootNavigator: page.participatesInRootNavigator,
+        fullscreenDialog: page.fullscreenDialog,
+        curve: page.curve,
+        customTransition: page.customTransition,
+        gestureWidth: page.gestureWidth,
+        maintainState: page.maintainState,
+        opaque: page.opaque,
+        parameters: page.parameters,
+        popGesture: page.popGesture,
+        preventDuplicates: page.preventDuplicates,
+        transition: page.transition,
+        transitionDuration: page.transitionDuration,
+        unknownRoute: page.unknownRoute,
+      );
+    }).toList();
+  }
+
+  static final _pages = [
     GetPage(page: () => InitPage(), name: AppRouters.init),
     GetPage(
       page: () => FirstUseView(),
@@ -146,6 +186,7 @@ class AppPages {
     ),
 
     GetPage(
+      middlewares: [GlobalInterceptor()],
       page: () => MessageView(),
       name: AppRouters.setting_message,
       binding: BindingsBuilder(() {
@@ -153,6 +194,7 @@ class AppPages {
       }),
     ),
     GetPage(
+      middlewares: [GlobalInterceptor()],
       page: () => LoginView(),
       name: AppRouters.auth_login,
       binding: BindingsBuilder(() {
@@ -161,6 +203,7 @@ class AppPages {
     ),
     //注册
     GetPage(
+      middlewares: [GlobalInterceptor()],
       page: () => RegisterView(),
       name: AppRouters.auth_register,
       binding: BindingsBuilder(() {
@@ -169,6 +212,7 @@ class AppPages {
     ),
     // 找回密码
     GetPage(
+      middlewares: [GlobalInterceptor()],
       page: () => ResetPasswordView(),
       name: AppRouters.auth_reset_password,
       binding: BindingsBuilder(() {
@@ -177,6 +221,7 @@ class AppPages {
     ),
     // 设置密码
     GetPage(
+      middlewares: [GlobalInterceptor()],
       page: () => SettingPasswordView(),
       name: AppRouters.auth_setting_password,
       binding: BindingsBuilder(() {
@@ -196,7 +241,7 @@ class AppPages {
         Get.lazyPut(() => CouponsController());
         Get.lazyPut(() => AllGoodsCartController());
       }),
-      middlewares: [FirstUseMiddleware()],
+      middlewares: [FirstUseMiddleware(), GlobalInterceptor()],
     ),
 
     ///搜索页面
@@ -206,6 +251,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => AppSearchController());
       }),
+      middlewares: [GlobalInterceptor()],
     ),
 
     ///搜索结果页面
@@ -215,6 +261,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => SearchResultController());
       }),
+      middlewares: [GlobalInterceptor()],
     ),
 
     GetPage(
@@ -223,7 +270,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => SettingController());
       }),
-      middlewares: [AuthMiddleware()],
+      middlewares: [AuthMiddleware(), GlobalInterceptor()],
     ),
 
     ///个人信息
@@ -233,6 +280,7 @@ class AppPages {
       binding: BindingsBuilder(() {
         Get.lazyPut(() => SettingInfoController());
       }),
+      middlewares: [GlobalInterceptor()],
       children: [
         GetPage(
           name: "/cancel_account",
@@ -251,6 +299,15 @@ class AppPages {
           ],
         ),
       ],
+    ),
+
+    /// 优惠券中心
+    GetPage(
+      name: AppRouters.user_coupon_center,
+      page: () => CouponCenterView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => CouponCenterController());
+      }),
     ),
     GetPage(
       name: AppRouters.protocol,
@@ -682,5 +739,17 @@ class FirstUseMiddleware extends GetMiddleware {
       return RouteSettings(name: AppRouters.first_use);
     }
     return null; // 放行
+  }
+}
+
+//全局拦截器
+class GlobalInterceptor extends GetMiddleware {
+  @override
+  RouteSettings? redirect(String? route) {
+    // 返回页面必须先关闭EasyLoading
+    if (EasyLoading.isShow) {
+      EasyLoading.dismiss();
+    }
+    return null;
   }
 }

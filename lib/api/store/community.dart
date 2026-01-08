@@ -21,4 +21,8 @@ class CommunityApi {
       queryParameters: {'type': type},
     );
   }
+
+  static Future submitAnswer() async {
+    return await http.get('/api/task/questions/submitAnswer');
+  }
 }

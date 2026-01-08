@@ -308,6 +308,10 @@ class $AssetsImagesCommonGen {
 class $AssetsImagesCouponGen {
   const $AssetsImagesCouponGen();
 
+  /// File path: assets/images/coupon/coupon_header.png
+  AssetGenImage get couponHeader =>
+      const AssetGenImage('assets/images/coupon/coupon_header.png');
+
   /// File path: assets/images/coupon/empty.png
   AssetGenImage get empty =>
       const AssetGenImage('assets/images/coupon/empty.png');
@@ -321,7 +325,7 @@ class $AssetsImagesCouponGen {
       const AssetGenImage('assets/images/coupon/un_select.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [empty, select, unSelect];
+  List<AssetGenImage> get values => [couponHeader, empty, select, unSelect];
 }
 
 class $AssetsImagesEvaluateGen {

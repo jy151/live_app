@@ -308,7 +308,7 @@ class HttpService {
     } catch (e) {
       e.printError();
       _logger.e("$method请求失败: $path, 错误: $e");
-      rethrow;
+      throw e;
     }
   }
 
@@ -339,7 +339,7 @@ class HttpService {
       if (e is FormatException) {
         _logger.e("JSON格式错误 - 位置: ${e.offset}, 源: ${e.source}");
       }
-      rethrow;
+      throw e;
     }
   }
 }

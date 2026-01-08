@@ -922,90 +922,82 @@ class HomeView extends GetView<HomeController> {
   Widget _buildCouponItem(int index) {
     var item = controller.state.store_coupon[index];
     var types = {0: '通用券', 1: '品类券', 2: '商品券', 3: '品牌券'};
-    return AspectRatio(
-      aspectRatio: 109 / 60,
-      child: Container(
-        margin: EdgeInsets.only(right: 8),
-        decoration: BoxDecoration(
-          color: fromCssColor("#fff8d1"),
-          borderRadius: BorderRadius.circular(6),
-        ),
-        child: Column(
-          children: [
-            SizedBox(height: 4),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            "￥${item['coupon_price']}",
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: fromCssColor("#F25B29"),
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            item['title'],
-                            style: TextStyle(
-                              fontSize: 8,
-                              color: fromCssColor("#F25B29"),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => controller.onReceiveCoupon(index),
-                      child: Container(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: 3,
-                          vertical: 1,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                            colors: [
-                              fromCssColor("#F55E29"),
-                              fromCssColor('#E34055'),
-                            ],
-                          ),
-                          borderRadius: BorderRadius.circular(100),
-                        ),
-                        child: Text(
-                          "领取",
-                          style: TextStyle(color: Colors.white, fontSize: 12),
+    return Container(
+      constraints: BoxConstraints(maxWidth: 109),
+      height: 60,
+      margin: EdgeInsets.only(right: 8),
+      decoration: BoxDecoration(
+        color: fromCssColor("#fff8d1"),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Column(
+        children: [
+          SizedBox(height: 4),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "￥${item['coupon_price']}",
+                        style: TextStyle(
+                          fontSize: 12,
+                          color: fromCssColor("#F25B29"),
+                          fontWeight: FontWeight.bold,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            Container(
-              height: 16,
-              decoration: BoxDecoration(
-                color: fromCssColor("#F9EB7E"),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Center(
-                child: Text(
-                  types[item['type']] ?? '',
-                  style: TextStyle(
-                    fontSize: 10,
-                    color: fromCssColor("#A8891F"),
+                      Text(
+                        item['title'],
+                        style: TextStyle(
+                          fontSize: 8,
+                          color: fromCssColor("#F25B29"),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
+                  GestureDetector(
+                    onTap: () => controller.onReceiveCoupon(index),
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          begin: Alignment.centerLeft,
+                          end: Alignment.centerRight,
+                          colors: [
+                            fromCssColor("#F55E29"),
+                            fromCssColor('#E34055'),
+                          ],
+                        ),
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+                      child: Text(
+                        "领取",
+                        style: TextStyle(color: Colors.white, fontSize: 12),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
-        ),
+          ),
+          Container(
+            height: 16,
+            decoration: BoxDecoration(
+              color: fromCssColor("#F9EB7E"),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            child: Center(
+              child: Text(
+                types[item['type']] ?? '',
+                style: TextStyle(fontSize: 10, color: fromCssColor("#A8891F")),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

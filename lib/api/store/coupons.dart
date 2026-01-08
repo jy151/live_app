@@ -40,4 +40,26 @@ class CouponsApi {
   static Future getUserCouponsNum() async {
     return await http.get('/api/coupons/user/num');
   }
+
+  /// 获取优惠券列表
+  static Future getCouponsList(
+    int page,
+    int limit, {
+    int? type,
+    int? defaultOrder,
+    int? timerOrder,
+    int? priceOrder,
+  }) async {
+    return await http.get(
+      '/api/v2/coupons',
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+        'type': type,
+        'defaultOrder': defaultOrder,
+        'timerOrder': timerOrder,
+        'priceOrder': priceOrder,
+      },
+    );
+  }
 }

@@ -49,4 +49,9 @@ class UserApi {
       queryParameters: {"page": page, "limit": limit},
     );
   }
+
+  /// 获取积分规则
+  static Future getPointsRule() async {
+    return await http.get("/api/user_agreement/points_rule");
+  }
 }
