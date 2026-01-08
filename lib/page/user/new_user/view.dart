@@ -69,7 +69,7 @@ class NewUserView extends GetView<NewUserController> {
                   _buildGoodsItem(),
                   _buildGoodsItem(),
                 ],
-              ),
+              ), 
             ),
           ],
         ),

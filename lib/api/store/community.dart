@@ -10,4 +10,11 @@ class CommunityApi {
   static Future getVideoList() async {
     return await http.get('/api/community/video_list');
   }
+
+  static Future rewarded({String type = 'live'}) async {
+    return await http.get(
+      '/api/community/video_rewarded',
+      queryParameters: {'type': type},
+    );
+  }
 }

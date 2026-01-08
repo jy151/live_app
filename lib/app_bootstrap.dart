@@ -2,10 +2,7 @@ import 'dart:math';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'config/app_config.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/foundation.dart';
-import 'package:live/utils/live_message.dart';
 import 'package:live/service/app_service.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live/service/live_service.dart';
@@ -13,8 +10,6 @@ import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
-import 'package:internet_connection_checker_plus/internet_connection_checker_plus.dart';
 
 // WebViewEnvironment? webViewEnvironment;
 var start = false;
@@ -24,7 +19,7 @@ Future<void> appBootstrap({required String env}) async {
   ///初始化 Hive
   var path = (await getApplicationDocumentsDirectory()).path;
   Hive.init(path);
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  // await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   // if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
   // final availableVersion = await WebViewEnvironment.getAvailableVersion();
   // assert(

@@ -24,9 +24,7 @@ class TodoView extends GetView<TodoController> {
       titleCollapsedColor: Colors.black,
       actions: [
         GestureDetector(
-          onTap: () {
-            // _showRandomCodeDialog(context);
-          },
+          onTap: () {},
           child: Container(
             margin: EdgeInsets.only(right: 16),
             color: Colors.transparent,
@@ -238,61 +236,75 @@ class TodoView extends GetView<TodoController> {
   }
 
   _showRandomCodeDialog(BuildContext context) async {
-    await showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (context) {
-        return Dialog(
-          backgroundColor: Colors.transparent,
-          insetPadding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 48.0),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-            ),
-            padding: EdgeInsets.symmetric(vertical: 24),
-            child: Column(
-              children: [
-                Text(
-                  "身份验证",
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
+    Get.dialog(
+      AlertDialog(
+        content: Container(
+          height: 200,
+          width: Get.width,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+          ),
+
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                "身份验证 ",
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+              ),
+              SizedBox(height: 16),
+              Text("请输入正确的验证码后，继续观看"),
+              SizedBox(height: 16),
+              Container(
+                height: 42,
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                decoration: BoxDecoration(
+                  color: Color(0xFFF0F0F0),
+                  borderRadius: BorderRadius.circular(4),
                 ),
-                Container(
-                  height: 42,
-                  decoration: BoxDecoration(
-                    color: Color(0xFFF0F0F0),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Row(
-                    children: [
-                      TextField(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
                         decoration: InputDecoration(
                           isCollapsed: true,
-                          border: OutlineInputBorder(),
+                          border: InputBorder.none,
                           hintText: '请输入验证码',
                         ),
                       ),
-                      Container(height: 42, color: Colors.grey),
-                      Text(
-                        "6666",
-                        style: TextStyle(
-                          color: Color(0xffFF623C),
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
+                    ),
+                    SizedBox(width: 5),
+                    Container(height: 30, width: 1, color: Colors.grey),
+                    SizedBox(width: 5),
+                    Text(
+                      "6666",
+                      style: TextStyle(
+                        color: Color(0xffFF623C),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              Spacer(),
+              ElevatedButton(
+                onPressed: () {},
+                style: ElevatedButton.styleFrom(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadiusGeometry.circular(16),
+                  ),
+                  minimumSize: Size(190, 38),
+                  elevation: 0,
+                  backgroundColor: Color(0xffC66518),
+                ),
+                child: Text("确定"),
+              ),
+            ],
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 }

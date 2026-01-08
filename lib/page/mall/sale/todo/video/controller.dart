@@ -1,7 +1,10 @@
 import 'dart:math';
+import 'dart:async';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/wigets/view.dart';
 import 'package:flutter/material.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/community.dart';
 import 'package:video_player/video_player.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -44,8 +47,44 @@ class SaleTodoVideoController extends GetxController {
       await videoController!.play();
       //监听视频播放完成
       videoController!.addListener(() async {
-        if (videoController!.value.isCompleted) {}
+        if (!state.isCompleted && videoController!.value.isCompleted) {
+          //提交
+          try {
+            if (state.isCompleted) return;
+            state.timer?.cancel();
+            state.isCompleted = true;
+            // 如果一次都没有验证 , 则完成的时候验证一次
+            if (!state.isVerified) {
+              bool isSuccess = await verifyCode();
+              if (!isSuccess) {
+                EasyLoading.showToast('验证码错误');
+                Get.back(result: false);
+                return;
+              }
+            }
+            await CommunityApi.rewarded(type: 'video');
+            EasyLoading.showToast('奖励成功');
+            Get.back();
+          } catch (e) {
+            showError(e, "网络异常");
+            throw e;
+          }
+        }
       });
+
+      state.timer = Timer.periodic(Duration(seconds: state.verification_time), (
+        timer,
+      ) async {
+        if (state.verifiedIng) return;
+        bool isSuccess = await verifyCode();
+        if (!isSuccess) {
+          EasyLoading.showToast('验证码错误');
+          Get.back(result: false);
+        } else {
+          state.verifiedIng = false;
+        }
+      });
+
       update();
     } catch (e) {
       EasyLoading.showToast('暂无视频请联系管理员!');
@@ -54,17 +93,41 @@ class SaleTodoVideoController extends GetxController {
     }
   }
 
-  ///生成四位数验证码
-  void generateRandomCode() {
-    state.randomCode = Random().nextInt(10000).toString().padLeft(4, '0');
+  Future<bool> verifyCode() async {
+    state.verifiedIng = true;
+    if (!(videoController?.value.isCompleted ?? true)) {
+      videoController?.pause();
+    }
+
+    return await showRandomCodeDialog(
+      Get.context!,
+      onConfirm: (bool isSuccess) async {
+        if (!isSuccess) {
+          EasyLoading.showToast('验证码错误');
+
+          Get.back(result: false);
+        } else {
+          if (!(videoController?.value.isCompleted ?? true)) {
+            videoController?.play();
+          }
+
+          state.isVerified = true;
+          Get.back(result: true);
+        }
+      },
+    );
   }
 
   @override
   void onClose() {
+    videoController?.removeListener(() {});
     videoController?.dispose();
     videoController = null;
+    state.timer?.cancel();
     super.onClose();
   }
+
+  ///
 }
 
 class SaleTodoVideoState {
@@ -76,5 +139,11 @@ class SaleTodoVideoState {
 
   var randomCode = "";
 
-  //当前视频索引
+  var timer;
+
+  var isCompleted = false;
+
+  //验证
+  var isVerified = false;
+  var verifiedIng = false;
 }

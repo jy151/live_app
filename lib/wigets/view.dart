@@ -1,3 +1,5 @@
+import 'dart:math';
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 
 /// 确认对话框配置
@@ -221,6 +223,91 @@ Future<T?> showConfirmDialog<T>({
       ),
       onConfirm: onConfirm,
       onCancel: onCancel,
+    ),
+  );
+}
+
+showRandomCodeDialog(
+  BuildContext context, {
+  required Function(bool) onConfirm,
+}) async {
+  String code = Random().nextInt(10000).toString().padLeft(4, '0');
+  String inputCode = '';
+
+  return await Get.dialog(
+    barrierDismissible: false,
+    AlertDialog(
+      content: Container(
+        height: 200,
+        width: Get.width,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
+
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(
+              "身份验证 ",
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            SizedBox(height: 16),
+            Text("请输入正确的验证码后，继续观看"),
+            SizedBox(height: 16),
+            Container(
+              height: 42,
+              padding: EdgeInsets.symmetric(horizontal: 16),
+              decoration: BoxDecoration(
+                color: Color(0xFFF0F0F0),
+                borderRadius: BorderRadius.circular(4),
+              ),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      onChanged: (value) {
+                        inputCode = value;
+                      },
+                      decoration: InputDecoration(
+                        isCollapsed: true,
+                        border: InputBorder.none,
+                        hintText: '请输入验证码',
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 5),
+                  Container(height: 30, width: 1, color: Colors.grey),
+                  SizedBox(width: 5),
+                  Text(
+                    "$code",
+                    style: TextStyle(
+                      color: Color(0xffFF623C),
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            Spacer(),
+            ElevatedButton(
+              onPressed: () {
+                onConfirm(inputCode == code);
+              },
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadiusGeometry.circular(16),
+                ),
+                minimumSize: Size(190, 38),
+                elevation: 0,
+                backgroundColor: Color(0xffC66518),
+              ),
+              child: Text("确定"),
+            ),
+          ],
+        ),
+      ),
     ),
   );
 }

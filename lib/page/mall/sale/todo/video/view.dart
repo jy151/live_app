@@ -10,6 +10,7 @@ class SaleTodoVideoView extends GetView<SaleTodoVideoController> {
     return GetBuilder<SaleTodoVideoController>(
       builder: (controller) {
         return Scaffold(
+          resizeToAvoidBottomInset: false,
           backgroundColor: Colors.black,
           appBar: _buildAppbar(),
           body: Column(
