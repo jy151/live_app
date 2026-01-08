@@ -345,15 +345,16 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
               child: Builder(
                 builder: (context) {
                   var price = '0.00';
-                  var otPrice = '0.00';
+                  // var otPrice = '0.00';
                   if (controller.state.selectType == 1) {
                     price = controller.state.storeInfo['price'] ?? '0.00';
-                    otPrice = controller.state.storeInfo['ot_price'] ?? '0.00';
+                    // otPrice = controller.state.storeInfo['ot_price'] ?? '0.00';
                   } else {
                     price = controller.state.skuPrice;
-                    otPrice = controller.state.skuOtPrice;
+                    // otPrice = controller.state.skuOtPrice;
                   }
                   return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       Row(
                         children: [
@@ -385,24 +386,24 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                           ),
                         ],
                       ),
-                      Spacer(),
-                      Row(
-                        children: [
-                          Text(
-                            "¥$otPrice",
-                            style: TextStyle(
-                              decoration: TextDecoration.lineThrough,
-                            ),
-                          ),
-                          Text("原价", style: TextStyle(fontSize: 12)),
-                          Spacer(),
-                          Image.asset(
-                            Assets.images.common.right.path,
-                            width: 14,
-                            height: 14,
-                          ),
-                        ],
-                      ),
+                      // Spacer(),
+                      // Row(
+                      //   children: [
+                      //     Text(
+                      //       "¥$otPrice",
+                      //       style: TextStyle(
+                      //         decoration: TextDecoration.lineThrough,
+                      //       ),
+                      //     ),
+                      //     Text("原价", style: TextStyle(fontSize: 12)),
+                      //     Spacer(),
+                      //     Image.asset(
+                      //       Assets.images.common.right.path,
+                      //       width: 14,
+                      //       height: 14,
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   );
                 },

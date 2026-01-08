@@ -47,12 +47,19 @@ class LiveMessage: NSObject  {
                 let username = args?["username"] as? String ?? ""
                 if(self.isLogin()){
                     AliVCIMEngine.shared().logout { error in
-                        if((error) != nil){
-                            self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
-                        }else{
+                        if let error = error {
+                             // 失败
                             result(FlutterError(code: " LOGIN_OUT_ERROR", message: "登录出失败",details:""))
-                        }
+       
+                         } else {
+                             // 成功
+                             self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
+
+                         }
+                           
                     }
+                   
+
                 }else{
                     self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
                 }
@@ -60,6 +67,9 @@ class LiveMessage: NSObject  {
                 
             case "isLogin":
                 result(self.isLogin())
+                
+            case "loginOut":
+              self.loginout(result: result)
                 
             case "isInited":
                 // 使用异步方式调用，避免阻塞 
@@ -111,6 +121,12 @@ class LiveMessage: NSObject  {
     }
      
     // MARK: - SDK Methods
+    
+    private func loginout (result: @escaping FlutterResult){
+  
+        
+        
+    }
     
     private func initSDK(appId: String, appSign: String, result: @escaping FlutterResult) {
         // setup初始化

@@ -73,9 +73,8 @@ class LiveMessage {
                                 override fun onSuccess() {
                                     login(result,userId,role,appId,appKey,username,context)
                                 }
-
                                 override fun onFailure(p0: Error?) {
-                                    TODO("Not yet implemented")
+                                    result.error("退出登录失败",null,null);
                                 }
                             })
                         }else{

@@ -73,80 +73,80 @@ class AllGoodsView extends GetView<AllGoodsController> {
                   color: Colors.white,
                   child: Row(
                     children: [
-                      Container(
-                        color: fromCssColor("#F7F7F7"),
-                        width: 94,
-                        child: GetBuilder<AllGoodsController>(
-                          builder: (controller) {
-                            return ListView.builder(
-                              padding: EdgeInsets.only(bottom: 80),
-                              itemCount:
-                                  controller.state.subCategoryList.length,
-                              itemBuilder: (context, index) => GestureDetector(
-                                onTap: () =>
-                                    controller.changeSubCategory(index),
-                                child: _buildSubCategory(index),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
+                      // Container(
+                      //   color: fromCssColor("#F7F7F7"),
+                      //   width: 94,
+                      //   child: GetBuilder<AllGoodsController>(
+                      //     builder: (controller) {
+                      //       return ListView.builder(
+                      //         padding: EdgeInsets.only(bottom: 80),
+                      //         itemCount:
+                      //             controller.state.subCategoryList.length,
+                      //         itemBuilder: (context, index) => GestureDetector(
+                      //           onTap: () =>
+                      //               controller.changeSubCategory(index),
+                      //           child: _buildSubCategory(index),
+                      //         ),
+                      //       );
+                      //     },
+                      //   ),
+                      // ),
                       Expanded(
                         child: Column(
                           children: [
                             SizedBox(height: 12),
 
                             ///三级 分类
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 16),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 12,
-                                ),
-                                height: 26,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: GetBuilder<AllGoodsController>(
-                                        builder: (controller) {
-                                          return ListView.builder(
-                                            scrollDirection: Axis.horizontal,
-                                            itemCount: controller
-                                                .state
-                                                .thirdCategoryList
-                                                .length,
-                                            itemBuilder: (context, index) {
-                                              var item = controller
-                                                  .state
-                                                  .thirdCategoryList[index];
-                                              return GestureDetector(
-                                                onTap: () => controller
-                                                    .changeThirdCategory(index),
-                                                child: Container(
-                                                  margin: EdgeInsets.only(
-                                                    right: 8,
-                                                  ),
-                                                  child: CategoryTagItem(
-                                                    label:
-                                                        item['cate_name'] ?? '',
-                                                    select:
-                                                        controller
-                                                            .state
-                                                            .thirdCategorySelectedId ==
-                                                        item['id'],
-                                                  ),
-                                                ),
-                                              );
-                                            },
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    Icon(Icons.keyboard_arrow_down, size: 18),
-                                  ],
-                                ),
-                              ),
-                            ),
+                            // Padding(
+                            //   padding: const EdgeInsets.only(bottom: 16),
+                            //   child: Container(
+                            //     padding: const EdgeInsets.symmetric(
+                            //       horizontal: 12,
+                            //     ),
+                            //     height: 26,
+                            //     child: Row(
+                            //       children: [
+                            //         Expanded(
+                            //           child: GetBuilder<AllGoodsController>(
+                            //             builder: (controller) {
+                            //               return ListView.builder(
+                            //                 scrollDirection: Axis.horizontal,
+                            //                 itemCount: controller
+                            //                     .state
+                            //                     .thirdCategoryList
+                            //                     .length,
+                            //                 itemBuilder: (context, index) {
+                            //                   var item = controller
+                            //                       .state
+                            //                       .thirdCategoryList[index];
+                            //                   return GestureDetector(
+                            //                     onTap: () => controller
+                            //                         .changeThirdCategory(index),
+                            //                     child: Container(
+                            //                       margin: EdgeInsets.only(
+                            //                         right: 8,
+                            //                       ),
+                            //                       child: CategoryTagItem(
+                            //                         label:
+                            //                             item['cate_name'] ?? '',
+                            //                         select:
+                            //                             controller
+                            //                                 .state
+                            //                                 .thirdCategorySelectedId ==
+                            //                             item['id'],
+                            //                       ),
+                            //                     ),
+                            //                   );
+                            //                 },
+                            //               );
+                            //             },
+                            //           ),
+                            //         ),
+                            //         Icon(Icons.keyboard_arrow_down, size: 18),
+                            //       ],
+                            //     ),
+                            //   ),
+                            // ),
                             //===========商品列表
                             Expanded(
                               child: GetBuilder<AllGoodsController>(

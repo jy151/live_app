@@ -66,6 +66,7 @@ dependencies:
   shimmer: ^3.0.0
   table_calendar: ^3.2.0
   flick_video_player: ^0.9.0
+  image_gallery_saver: ^2.0.3
 
 #  flutter_livepush_plugin: ^7.0.0
 

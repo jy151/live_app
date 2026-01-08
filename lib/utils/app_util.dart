@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
+import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 Future<T?> showAppBottomSheet<T extends Object?>(
@@ -120,5 +121,18 @@ Future<T?> showTopSheet<T>({
         child: child,
       );
     },
+  );
+}
+
+/// 保存网络图片
+Future<void> saveNetworkImage(String url) async {
+  var response = await Dio().get(
+    url,
+    options: Options(responseType: ResponseType.bytes),
+  );
+  await ImageGallerySaver.saveImage(
+    Uint8List.fromList(response.data),
+
+    name: DateTime.now().millisecondsSinceEpoch.toString(),
   );
 }

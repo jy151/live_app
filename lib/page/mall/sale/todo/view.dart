@@ -139,14 +139,18 @@ class TodoView extends GetView<TodoController> {
                   Assets.images.todo.dtyl.path,
                   "答题有礼",
                   "每日签到奖励3积分",
-                  () {},
+                  () {
+                    Get.toNamed("${Get.currentRoute}/question");
+                  },
                 ),
                 SizedBox(height: 16),
                 _buildTodoItem(
                   Assets.images.todo.zjyl.path,
                   "转介有礼",
                   "每日签到奖励3积分",
-                  () {},
+                  () {
+                    Get.toNamed("${Get.currentRoute}/share");
+                  },
                 ),
                 SizedBox(height: 16),
                 _buildTodoItem(

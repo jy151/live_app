@@ -33,6 +33,11 @@ class UserApi {
     return await http.get("/api/user_agreement/$type");
   }
 
+  /// 获取协议
+  static Future getSpreadInfo() async {
+    return await http.get("/api/user/spread_info");
+  }
+
   /// 获取充值消费记录
   static Future getMoneyList({
     int type = 0,

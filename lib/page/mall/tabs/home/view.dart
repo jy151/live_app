@@ -51,7 +51,7 @@ class HomeView extends GetView<HomeController> {
                           children: [
                             //----------------领卷购物
                             _buildCouponList(),
-                            SizedBox(height: 8),
+
                             _buildFlashSaleGoods(),
 
                             _buildLiveData(),
@@ -514,71 +514,80 @@ class HomeView extends GetView<HomeController> {
 
   // 领券中心
   Widget _buildCouponList() {
-    return AspectRatio(
-      aspectRatio: 335 / 88,
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(8),
-          image: DecorationImage(
-            image: AssetImage(Assets.images.home.flashSaleBg.path),
-          ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(5.0),
-          child: Row(
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+    return Builder(
+      builder: (context) {
+        if (controller.state.store_coupon.isEmpty) {
+          return SizedBox.shrink();
+        }
+        return AspectRatio(
+          aspectRatio: 335 / 88,
+          child: Container(
+            margin: EdgeInsets.only(bottom: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(8),
+              image: DecorationImage(
+                image: AssetImage(Assets.images.home.flashSaleBg.path),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(5.0),
+              child: Row(
                 children: [
-                  Text(
-                    "先领券 再购物",
-                    style: TextStyle(
-                      fontSize: 12,
-                      fontFamily: "YouSheBiaoTiHei",
-                      color: Colors.white,
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        "先领券 再购物",
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontFamily: "YouSheBiaoTiHei",
+                          color: Colors.white,
+                        ),
+                      ),
+                      Text(
+                        "领取下单·享购物优惠",
+                        style: TextStyle(fontSize: 11, color: Colors.white),
+                      ),
+                    ],
+                  ),
+                  SizedBox(width: 4),
+                  Expanded(
+                    child: GetBuilder<HomeController>(
+                      builder: (context) {
+                        return ListView.builder(
+                          itemCount: controller.state.store_coupon.length,
+                          scrollDirection: Axis.horizontal,
+                          padding: EdgeInsets.symmetric(vertical: 8),
+                          itemBuilder: (context, index) =>
+                              _buildCouponItem(index),
+                        );
+                      },
                     ),
                   ),
-                  Text(
-                    "领取下单·享购物优惠",
-                    style: TextStyle(fontSize: 11, color: Colors.white),
-                  ),
+                  // Expanded(
+                  //   child: Row(
+                  //     // children: [
+                  //     //   //优惠券
+                  //     //   _buildCouponItem(
+                  //     //     price: "￥20",
+                  //     //     remark: "满127可用",
+                  //     //     type: "无门槛",
+                  //     //   ),
+                  //     //   SizedBox(width: 8),
+                  //     //   _buildCouponItem(
+                  //     //     price: "￥20",
+                  //     //     remark: "满127可用",
+                  //     //     type: "无门槛",
+                  //     //   ),
+                  //     ],
+                  //   ),
+                  // ),
                 ],
               ),
-              SizedBox(width: 4),
-              Expanded(
-                child: GetBuilder<HomeController>(
-                  builder: (context) {
-                    return ListView.builder(
-                      itemCount: controller.state.store_coupon.length,
-                      scrollDirection: Axis.horizontal,
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      itemBuilder: (context, index) => _buildCouponItem(index),
-                    );
-                  },
-                ),
-              ),
-              // Expanded(
-              //   child: Row(
-              //     // children: [
-              //     //   //优惠券
-              //     //   _buildCouponItem(
-              //     //     price: "￥20",
-              //     //     remark: "满127可用",
-              //     //     type: "无门槛",
-              //     //   ),
-              //     //   SizedBox(width: 8),
-              //     //   _buildCouponItem(
-              //     //     price: "￥20",
-              //     //     remark: "满127可用",
-              //     //     type: "无门槛",
-              //     //   ),
-              //     ],
-              //   ),
-              // ),
-            ],
+            ),
           ),
-        ),
-      ),
+        );
+      },
     );
   }
 
@@ -620,37 +629,44 @@ class HomeView extends GetView<HomeController> {
           ),
           SizedBox(height: 8),
           // 直播专场轮播图
-          Stack(
-            children: [
-              AspectRatio(
-                aspectRatio: 347 / 74,
-                child: Builder(
-                  builder: (context) {
-                    if (controller.state.liveBanner.isEmpty) {
-                      return SizedBox.shrink();
-                    }
-                    return Swiper(
-                      itemCount: controller.state.liveBanner.length,
-                      autoplay: true,
-                      //指示器
-                      onIndexChanged: (value) =>
-                          controller.onChangeLiveSwiperIndex,
-                      itemBuilder: (context, index) => Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(6),
-                          image: DecorationImage(
-                            fit: BoxFit.fill,
-                            image: CachedNetworkImageProvider(
-                              controller.state.liveBanner[index],
+          Builder(
+            builder: (context) {
+              if (controller.state.liveBanner.isEmpty) {
+                return SizedBox.shrink();
+              }
+              return Stack(
+                children: [
+                  AspectRatio(
+                    aspectRatio: 347 / 74,
+                    child: Builder(
+                      builder: (context) {
+                        if (controller.state.liveBanner.isEmpty) {
+                          return SizedBox.shrink();
+                        }
+                        return Swiper(
+                          itemCount: controller.state.liveBanner.length,
+                          autoplay: true,
+                          //指示器
+                          onIndexChanged: (value) =>
+                              controller.onChangeLiveSwiperIndex,
+                          itemBuilder: (context, index) => Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(6),
+                              image: DecorationImage(
+                                fit: BoxFit.fill,
+                                image: CachedNetworkImageProvider(
+                                  controller.state.liveBanner[index],
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
+                        );
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
           SizedBox(height: 6),
           GetBuilder<HomeController>(

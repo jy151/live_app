@@ -34,9 +34,9 @@ class LiveService extends GetxService {
   }
 
   Future<void> login(String userId, String username) async {
-    if (await LiveMessageUtil.isLogin()) {
-      return;
-    }
+    // if (await LiveMessageUtil.isLogin()) {
+    //   return;
+    // }
     try {
       await LiveMessageUtil.login(
         appId: AppConfig.aliLiveMessageAppId,

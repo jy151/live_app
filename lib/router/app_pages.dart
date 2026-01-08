@@ -55,6 +55,7 @@ import 'package:live/page/mall/tabs/live_list/view.dart';
 import 'package:live/page/setting/about/controller.dart';
 import 'package:live/page/user/address/detail/view.dart';
 import 'package:live/page/user/new_user/controller.dart';
+import 'package:live/page/mall/sale/todo/share/view.dart';
 import 'package:live/page/mall/sale/todo/video/view.dart';
 import 'package:live/page/mall/tabs/user/controller.dart';
 import 'package:live/page/common/success/controller.dart';
@@ -77,6 +78,7 @@ import 'package:live/page/setting/protocol/controller.dart';
 import 'package:live/page/setting/platform_phone/view.dart';
 import 'package:live/page/mall/sale/points/controller.dart';
 import 'package:live/page/setting/comments/controller.dart';
+import 'package:live/page/mall/sale/todo/question/view.dart';
 import 'package:live/page/mall/sale/points/detail/view.dart';
 import 'package:live/page/mall/goods/detail/reply/view.dart';
 import 'package:live/page/mall/order/refund/controller.dart';
@@ -96,6 +98,7 @@ import 'package:live/page/user/address/select/controller.dart';
 import 'package:live/page/setting/store_phone/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
+import 'package:live/page/mall/sale/todo/share/controller.dart';
 import 'package:live/page/mall/sale/todo/video/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
@@ -111,6 +114,7 @@ import 'package:live/page/mall/goods/detail/reply/controler.dart';
 import 'package:live/page/mall/order/after_sale/detail/view.dart';
 import 'package:live/page/setting/platform_phone/controller.dart';
 import 'package:live/page/user/balance/recharge/method/view.dart';
+import 'package:live/page/mall/sale/todo/question/controller.dart';
 import 'package:live/page/mall/sale/points/detail/controller.dart';
 import 'package:live/page/mall/goods/new_products/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/controller.dart';
@@ -568,6 +572,13 @@ class AppPages {
         Get.lazyPut(() => TodoController());
       }),
       children: [
+        GetPage(
+          name: "/question",
+          page: () => QuestionView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => QuestionController());
+          }),
+        ),
         //签到
         GetPage(
           name: "/signIn",
@@ -581,6 +592,13 @@ class AppPages {
           page: () => SaleTodoVideoView(),
           binding: BindingsBuilder(() {
             Get.lazyPut(() => SaleTodoVideoController());
+          }),
+        ),
+        GetPage(
+          name: "/share",
+          page: () => TodoShareView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => TodoShareController());
           }),
         ),
       ],

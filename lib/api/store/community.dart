@@ -11,6 +11,10 @@ class CommunityApi {
     return await http.get('/api/community/video_list');
   }
 
+  static Future getRandomQuestions() async {
+    return await http.get('/api/task/questions/getRandomQuestions');
+  }
+
   static Future rewarded({String type = 'live'}) async {
     return await http.get(
       '/api/community/video_rewarded',
