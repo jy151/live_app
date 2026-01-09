@@ -56,6 +56,8 @@ import 'package:live/page/mall/tabs/live_list/view.dart';
 import 'package:live/page/setting/about/controller.dart';
 import 'package:live/page/user/address/detail/view.dart';
 import 'package:live/page/user/new_user/controller.dart';
+import 'package:live/page/live/play/cart/controller.dart';
+import 'package:live/page/live/play/gift/controller.dart';
 import 'package:live/page/mall/sale/todo/share/view.dart';
 import 'package:live/page/mall/sale/todo/video/view.dart';
 import 'package:live/page/mall/tabs/user/controller.dart';
@@ -66,6 +68,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/live/play/goods/controller.dart';
 import 'package:live/page/mall/sale/todo/signIn/view.dart';
 import 'package:live/page/setting/message/controller.dart';
 import 'package:live/page/mall/goods/flash_sale/view.dart';
@@ -453,6 +456,9 @@ class AppPages {
       page: () => LivePlayView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => LivePlayController());
+        Get.lazyPut(() => LivePlayGiftController());
+        Get.lazyPut(() => LivePlayCartController());
+        Get.lazyPut(() => LivePlayGoodsController());
       }),
     ),
 

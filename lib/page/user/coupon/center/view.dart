@@ -37,35 +37,54 @@ class CouponCenterView extends GetView<CouponCenterController> {
                     aspectRatio: 374 / 185,
                     child: Assets.images.coupon.couponHeader.image(),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Row(
-                      children: [
-                        GestureDetector(
-                          onTap: () => controller.changeDefaultSort(),
-                          child: CategoryItem(
-                            label: "默认排序",
-                            select: controller.state.defaultOrder == 1,
+                  Builder(
+                    builder: (context) {
+                      if (controller.state.list.isEmpty) {
+                        return Center(
+                          child: Column(
+                            children: [
+                              SizedBox(height: 100),
+                              Assets.images.coupon.empty.image(
+                                width: 200,
+                                height: 200,
+                              ),
+                              SizedBox(height: 20),
+                              Text("暂无优惠券"),
+                            ],
                           ),
+                        );
+                      }
+                      return Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            GestureDetector(
+                              onTap: () => controller.changeDefaultSort(),
+                              child: CategoryItem(
+                                label: "默认排序",
+                                select: controller.state.defaultOrder == 1,
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                            GestureDetector(
+                              onTap: () => controller.changeTimeSort(),
+                              child: CategoryItem(
+                                label: "时间升序",
+                                select: controller.state.timeOrder == 1,
+                              ),
+                            ),
+                            SizedBox(width: 10),
+                            GestureDetector(
+                              onTap: () => controller.changeAmountSort(),
+                              child: CategoryItem(
+                                label: "金额升序",
+                                select: controller.state.amountOrder == 1,
+                              ),
+                            ),
+                          ],
                         ),
-                        SizedBox(width: 10),
-                        GestureDetector(
-                          onTap: () => controller.changeTimeSort(),
-                          child: CategoryItem(
-                            label: "时间升序",
-                            select: controller.state.timeOrder == 1,
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        GestureDetector(
-                          onTap: () => controller.changeAmountSort(),
-                          child: CategoryItem(
-                            label: "金额升序",
-                            select: controller.state.amountOrder == 1,
-                          ),
-                        ),
-                      ],
-                    ),
+                      );
+                    },
                   ),
                   ListView.builder(
                     padding: EdgeInsets.symmetric(horizontal: 16),

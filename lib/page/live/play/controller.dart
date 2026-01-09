@@ -5,38 +5,41 @@ import 'package:logger/logger.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/config/app_config.dart';
 import 'package:live/utils/live_message.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:video_player/video_player.dart';
-import 'package:live/utils/app_util.dart' as EasyLoading;
+import 'package:live/page/live/play/cart/view.dart';
+import 'package:live/page/live/play/gift/view.dart';
+import 'package:live/page/live/play/goods/view.dart';
+import 'package:live/page/live/play/cart/controller.dart';
+import 'package:live/page/live/play/gift/controller.dart';
+import 'package:live/page/live/play/goods/controller.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class LivePlayController extends GetxController {
   final state = LivePlayState();
   VideoPlayerController? videoController;
 
-  final LiveService _listService = Get.find<LiveService>();
   final Logger _logger = Logger();
-
   static const _channel = EventChannel('com.wangtuo.mall/message');
   StreamSubscription? _subscription;
-
   final LiveWss live = LiveWss();
 
   final FocusNode focusNode = FocusNode();
-  late final TextEditingController messageController;
+  final TextEditingController messageController = TextEditingController();
   final AuthService _authService = Get.find<AuthService>();
   final UserService _userService = Get.find<UserService>();
   final LiveService _liveService = Get.find<LiveService>();
 
   ScrollController scrollController = ScrollController();
+
   @override
   void onInit() async {
-    super.onInit();
-
     if (_authService.isLogin.value) {
       await _liveService.login(
         _userService.user.value.uid?.toString() ?? '',
@@ -44,7 +47,20 @@ class LivePlayController extends GetxController {
       );
     }
 
-    messageController = TextEditingController(text: state.oldMessage);
+    ///礼物播放定时器
+    state.giftTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+      if (state.playingGiftList.isNotEmpty && !state.isPlayingGift) {
+        //取第一条进行播放
+        var gift = state.playingGiftList.first;
+        state.currentGiftUrl = gift['file'];
+        state.isPlayingGift = true;
+        _logger.i("准备播放礼物动画，URL: ${state.currentGiftUrl}");
+        update(['gift_animation']);
+      }
+    });
+    await joinMessageGroup();
+    await getRecentMessages();
+    await getRoomDetail();
     messageController.addListener(() {
       state.oldMessage = messageController.text;
     });
@@ -58,57 +74,46 @@ class LivePlayController extends GetxController {
       }
     });
 
-    state.liveId = Get.arguments['id'];
-    if (state.liveId == null) {
-      EasyLoading.showError('直播不存在', '请重新选择直播');
-      Get.back();
-      return;
-    }
-
     ///初始化WebSocket连接
     live.init(state.liveId!);
 
-    ///加入群组
-    try {
-      await LiveMessageUtil.joinGroup(groupId: state.liveId.toString());
-      await getRecentMessages();
+    await rePlay();
 
+    update();
+    super.onInit();
+  }
+
+  /// 加入消息组
+  Future<void> joinMessageGroup() async {
+    try {
+      /// 加载直播间基础消息
+      state.liveId = Get.arguments['id'];
+      if (state.liveId == null) {
+        EasyLoading.showError('直播不存在');
+        Get.back();
+        return;
+      }
+      await LiveMessageUtil.joinGroup(groupId: state.liveId.toString());
       _logger.i('加入群组成功');
     } catch (e) {
-      EasyLoading.showError('加入群组失败', '请重新加入');
+      EasyLoading.showError('加入群组失败');
+      throw Exception(e);
     }
+  }
 
+  /// 获取直播间详情消息
+  Future<void> getRoomDetail() async {
+    ///直播间基本消息
     var liveRoomDetail = await LiveApi.getLiveRoomDetail(state.liveId!);
 
     state.avatar = liveRoomDetail['anchor_img'];
     state.name = liveRoomDetail['name'];
     state.m3u8 = liveRoomDetail['m3u8'];
+    state.anchor_id = liveRoomDetail['anchor_id'];
+    state.isLike = liveRoomDetail['is_like'];
 
-    //监听数据
-    _subscription = _channel.receiveBroadcastStream().listen((message) {
-      _logger.i("接收到消息$message");
-      var messageJson = jsonDecode(message);
-
-      try {
-        jsonDecode(messageJson['sender']['userExtension']);
-        state.recentMessages.add(messageJson);
-      } catch (e) {
-        _logger.e('解析 sender 失败: $e');
-        return;
-      }
-
-      update();
-      //两秒后
-      Future.delayed(Duration(milliseconds: 500), () {
-        scrollController.animateTo(
-          scrollController.position.maxScrollExtent,
-          duration: Duration(milliseconds: 300),
-          curve: Curves.easeInOut,
-        );
-      });
-    });
-
-    await rePlay();
+    /// 获取直播间礼物列表
+    state.giftList = await LiveApi.getLiveGiftList() ?? [];
 
     update();
   }
@@ -118,14 +123,19 @@ class LivePlayController extends GetxController {
     state.playingError = false;
     update();
     videoController?.dispose();
-    videoController = VideoPlayerController.networkUrl(Uri.parse(state.m3u8!))
-      ..addListener(() {
-        final value = videoController!.value;
-        if (value.hasError) {
-          state.playingError = true;
-          // 可以在这里做 UI 提示或重试
-        }
-      });
+    videoController =
+        VideoPlayerController.networkUrl(
+          Uri.parse(
+            "http://test.pull.hnlinghou.com/lives2/testlives2.m3u8?auth_key=1767923034-0-0-d793bf61fbb3ca9d2c753b2699a81e8a",
+          ),
+        )..addListener(() {
+          final value = videoController!.value;
+          if (value.hasError) {
+            state.playingError = true;
+            // 可以在这里做 UI 提示或重试
+            update();
+          }
+        });
     try {
       await videoController?.initialize();
       await videoController?.play();
@@ -176,11 +186,94 @@ class LivePlayController extends GetxController {
     } catch (e) {
       _logger.e('获取最近消息失败: $e');
     }
+
+    /// 监听消息
+    _subscription = _channel.receiveBroadcastStream().listen((message) {
+      var messageJson = jsonDecode(message);
+      try {
+        jsonDecode(messageJson['sender']['userExtension']);
+
+        ///礼物消息
+        if (messageJson['type'] == 999) {
+          //获取礼物
+          var giftData = jsonDecode(messageJson['data']);
+          _logger.i("收到礼物消息: $giftData");
+          state.playingGiftList.add(giftData);
+        }
+        state.recentMessages.add(messageJson);
+        update();
+      } catch (e) {
+        _logger.e('解析 sender 失败: $e');
+        return;
+      }
+
+      //两秒后
+      Future.delayed(Duration(milliseconds: 500), () {
+        scrollController.animateTo(
+          scrollController.position.maxScrollExtent,
+          duration: Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+        );
+      });
+    });
+  }
+
+  void showSend() {
+    state.sending = true;
+    update();
+    focusNode.requestFocus();
+  }
+
+  /// 礼物动画播放完成
+  void giftComlete() {
+    //删除第一条礼物
+    if (state.playingGiftList.isNotEmpty) {
+      state.playingGiftList.removeAt(0);
+      state.isPlayingGift = false;
+      update(['gift_animation']);
+    }
+  }
+
+  ///关注直播间
+  void followLive() async {
+    try {
+      EasyLoading.show();
+      var isLike = state.isLike == 1 ? 0 : 1;
+      await LiveApi.followTheAnchor(id: state.liveId!, status: isLike);
+      await getRoomDetail();
+      EasyLoading.dismiss();
+    } catch (e) {
+      _logger.e('关注直播间失败: $e');
+      showError(e, "关注直播间失败");
+    }
+  }
+
+  ///显示礼物
+  void showGift() async {
+    var data = await showAppBottomSheet(
+      Get.context!,
+      LivePlayGiftView(),
+      initController: () async {
+        await Get.find<LivePlayGiftController>().init();
+      },
+    );
+    if (data != null) {
+      try {
+        await LiveMessageUtil.sendMessage(
+          groupId: state.liveId.toString(),
+          message: jsonEncode(data),
+          type: 999,
+        );
+      } catch (e) {
+        _logger.e('发送礼物失败: $e');
+      }
+    }
   }
 
   @override
   void onClose() async {
     live.close();
+    state.giftTimer?.cancel();
     _subscription?.cancel();
     videoController?.dispose();
     messageController.dispose();
@@ -195,11 +288,17 @@ class LivePlayController extends GetxController {
     super.onClose();
   }
 
-  void showSend() {
-    state.sending = true;
-
-    update();
-    focusNode.requestFocus();
+  void showGoods() async {
+    await showAppBottomSheet(
+      Get.context!,
+      LivePlayGoodsView(),
+      initController: () async {
+        await Get.find<LivePlayGoodsController>().init(
+          state.topGoodsId,
+          state.liveId!,
+        );
+      },
+    );
   }
 }
 
@@ -228,6 +327,26 @@ class LivePlayState {
 
   /// 播放地址
   String? m3u8;
+
+  //是否在播放礼物动画
+  var isPlayingGift = false;
+
+  ///礼物列表
+  var giftList = [];
+
+  var playingGiftList = [];
+
+  /// 当前播放的礼物URL
+  String? currentGiftUrl;
+
+  ///礼物播放
+  Timer? giftTimer;
+
+  var anchor_id = 0;
+
+  var isLike = 0;
+
+  var topGoodsId = -1;
 }
 
 /// WebSocket管理类（用于直播通讯与保活）
@@ -294,7 +413,7 @@ class LiveWss {
     // 监听WebSocket消息流
     channel!.stream.listen(
       (message) {
-        _logger.i('接收到消息: $message');
+        // _logger.i('接收到消息: $message');
         // 可以在这里处理心跳超时重置等逻辑
         handleMessage(message);
       },
@@ -349,7 +468,7 @@ class LiveWss {
   void sendMessage(Map message) {
     try {
       channel?.sink.add(jsonEncode(message));
-      _logger.i('发送消息成功: $message');
+      // _logger.i('发送消息成功: $message');
     } catch (e) {
       _logger.e('发送消息失败: $e');
     }
@@ -361,7 +480,6 @@ class LiveWss {
       var messageJson = jsonDecode(message);
       var messageType = messageJson['type'];
       var data = messageJson['data'];
-
       if (messageType == 'ping') {
         /// 获取直播间人数
         num_people.value = data['num_people'];

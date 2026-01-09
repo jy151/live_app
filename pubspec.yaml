@@ -66,8 +66,9 @@ dependencies:
   shimmer: ^3.0.0
   table_calendar: ^3.2.0
   flick_video_player: ^0.9.0
-  image_gallery_saver: ^2.0.3
+  # image_gallery_saver: ^2.0.3
   lottie: ^3.3.2
+  image_gallery_saver_plus: ^4.0.1
 
 #  flutter_livepush_plugin: ^7.0.0
 
@@ -119,6 +120,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/home/
+    - assets/lottie/
     - assets/images/all_goods/
     - assets/images/common/
     - assets/images/shopping_cart/

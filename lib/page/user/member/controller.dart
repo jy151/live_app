@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:get/get.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/api/store/goods.dart';
+import 'package:live/api/store/member.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 
 class MemberController extends GetxController {
@@ -18,6 +19,14 @@ class MemberController extends GetxController {
   void onClose() {
     refreshController.dispose();
     super.onClose();
+  }
+
+  Future<void> getMemberInfo() async {
+    var data = await MemberApi.getMemberInfo();
+    state.levelList = data['level_list'] ?? [];
+    state.allLevels = state.levelList.map((e) => e['name']).toList();
+    state.userInfo = data['user'] ?? {};
+    update();
   }
 
   Future<void> getList() async {
@@ -41,6 +50,7 @@ class MemberController extends GetxController {
     state.page = 1;
     state.goodsList = [];
     await getList();
+    await getMemberInfo();
     refreshController.refreshCompleted();
   }
 
@@ -56,12 +66,24 @@ class MemberState {
   var limt = 10;
   var goodsList = [];
 
+  var levelList = [];
+
   ///等级索引
   int currentIndex = 0;
 
-  /// vip样式
-  List vipStyles = [
-    {"path": Assets.images.member.cardV1.path, "color": Color(0xff864F2B)},
-    {"path": Assets.images.member.cardV2.path, "color": Color(0xff98a1bb)},
-  ];
+  var userInfo = {};
+
+  List<String> getNodeLabels() {
+    // 获取第一个节点
+    var one = (currentIndex - 1) < 0 ? '' : allLevels[(currentIndex - 1)];
+    //第二个节点
+    var two = allLevels[currentIndex];
+    //第三个节点
+    var three = (currentIndex + 1) >= allLevels.length
+        ? ''
+        : allLevels[(currentIndex + 1)];
+    return [one, two, three];
+  }
+
+  var allLevels = [];
 }

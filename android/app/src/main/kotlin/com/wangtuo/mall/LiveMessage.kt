@@ -105,7 +105,8 @@ class LiveMessage {
                     "sendMessage"->{
                         val groupId = call.argument<String>("groupId") ?: ""
                         val message = call.argument<String>("message") ?: ""
-                        sendMessage(result = result, groupId = groupId,message=message)
+                        val type = call.argument<Int>("type") ?: 888
+                        sendMessage(result = result, groupId = groupId,message=message, type = type)
                     }
                 }}
 
@@ -329,9 +330,9 @@ class LiveMessage {
     /**
      * 发送消息
      */
-    fun sendMessage(result: MethodChannel.Result,groupId:String, message: String){
+    fun sendMessage(result: MethodChannel.Result,groupId:String, message: String,type: Int){
         val req = ImSendMessageToGroupReq();
-        req.type = 88888;
+        req.type = type;
         req.data = message;
         req.groupId = groupId;
         AliVCIMEngine.instance().messageManager.sendGroupMessage(req,object : ImSdkValueCallback<ImSendMessageToGroupRsp>{

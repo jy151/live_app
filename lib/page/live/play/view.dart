@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
 import 'package:get/state_manager.dart';
 import 'package:live/gen/assets.gen.dart';
@@ -68,7 +69,7 @@ class LivePlayView extends GetView<LivePlayController> {
               },
             ),
             Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
-            Positioned(bottom: 70, left: 0, child: _buildMessageList()),
+            Positioned(bottom: 100, left: 0, child: _buildMessageList()),
             Positioned(
               bottom: 0,
               left: 0,
@@ -79,6 +80,28 @@ class LivePlayView extends GetView<LivePlayController> {
                     return _buildSend();
                   }
                   return _buildBottom();
+                },
+              ),
+            ),
+            //礼物展示
+            Positioned(
+              bottom: 100,
+              left: 0,
+              right: 0,
+              child: GetBuilder<LivePlayController>(
+                id: 'gift_animation',
+                builder: (controller) {
+                  // 如果没有正在播放的礼物或 URL 为空，不显示
+                  if (!controller.state.isPlayingGift) {
+                    return const SizedBox.shrink();
+                  }
+                  return GiftAnimation(
+                    key: UniqueKey(),
+                    url: controller.state.currentGiftUrl!,
+                    onComplete: () {
+                      controller.giftComlete();
+                    },
+                  );
                 },
               ),
             ),
@@ -102,8 +125,50 @@ class LivePlayView extends GetView<LivePlayController> {
               try {
                 var item = controller.state.recentMessages[index];
                 var data = item['data'];
+                var type = item['type'];
                 var senderJsonStr = item['sender']['userExtension'];
                 var sender = jsonDecode(senderJsonStr);
+                if (type == 999) {
+                  var giftData = jsonDecode(data);
+                  return Container(
+                    margin: EdgeInsets.symmetric(vertical: 2),
+                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Flexible(
+                          fit: FlexFit.loose,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(0, 0, 0, 0.36),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text:
+                                        "${sender['username']}送了${giftData['title']}",
+                                    style: TextStyle(
+                                      color: Color(0xff8DE9FF),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              maxLines: null,
+                              overflow: TextOverflow.visible,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }
                 return Container(
                   margin: EdgeInsets.symmetric(vertical: 2),
                   padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
@@ -132,7 +197,7 @@ class LivePlayView extends GetView<LivePlayController> {
                                   ),
                                 ),
                                 TextSpan(
-                                  text: "${data}",
+                                  text: "$data",
                                   style: TextStyle(
                                     color: Colors.white,
                                     fontSize: 12,
@@ -222,11 +287,35 @@ class LivePlayView extends GetView<LivePlayController> {
               ),
             ),
             SizedBox(width: 10),
-            Image.asset(Assets.images.live.cart.path, width: 38, height: 38),
+
+            ///显示购物车
+            GestureDetector(
+              onTap: () => controller.showGoods(),
+              child: Image.asset(
+                Assets.images.live.cart.path,
+                width: 38,
+                height: 38,
+              ),
+            ),
             SizedBox(width: 10),
-            Image.asset(Assets.images.live.like.path, width: 38, height: 38),
+            GestureDetector(
+              child: Image.asset(
+                Assets.images.live.like.path,
+                width: 38,
+                height: 38,
+              ),
+            ),
             SizedBox(width: 10),
-            Image.asset(Assets.images.live.liwu.path, width: 38, height: 38),
+
+            ///显示礼物
+            GestureDetector(
+              onTap: () => controller.showGift(),
+              child: Image.asset(
+                Assets.images.live.liwu.path,
+                width: 38,
+                height: 38,
+              ),
+            ),
             SizedBox(width: 10),
             Image.asset(Assets.images.live.share.path, width: 38, height: 38),
           ],
@@ -295,10 +384,10 @@ class LivePlayView extends GetView<LivePlayController> {
                       ),
                       GestureDetector(
                         onTap: () {
-                          // 添加关注逻辑
+                          controller.followLive();
                         },
                         child: Container(
-                          width: 50,
+                          padding: EdgeInsets.symmetric(horizontal: 10),
                           height: 30,
                           alignment: Alignment.center,
                           decoration: BoxDecoration(
@@ -313,13 +402,27 @@ class LivePlayView extends GetView<LivePlayController> {
                             ),
                             borderRadius: BorderRadius.circular(15),
                           ),
-                          child: Text(
-                            '关注',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
+                          child: Builder(
+                            builder: (context) {
+                              if (controller.state.isLike == 1) {
+                                return Text(
+                                  '取消关注',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                );
+                              }
+                              return Text(
+                                '关注',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              );
+                            },
                           ),
                         ),
                       ),
@@ -366,6 +469,75 @@ class LivePlayView extends GetView<LivePlayController> {
           );
         },
       ),
+    );
+  }
+}
+
+class GiftAnimation extends StatefulWidget {
+  const GiftAnimation({super.key, this.onComplete, this.url = ""});
+  final Function? onComplete;
+  final String url;
+
+  @override
+  // ignore: library_private_types_in_public_api
+  _GiftAnimationState createState() => _GiftAnimationState();
+}
+
+class _GiftAnimationState extends State<GiftAnimation>
+    with TickerProviderStateMixin {
+  late final AnimationController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    // 先创建一个临时的 duration，稍后会在 onLoaded 中更新
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 3), // 临时 duration
+    );
+
+    _controller.addListener(() {
+      if (_controller.isCompleted) {
+        widget.onComplete?.call();
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(GiftAnimation oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 当 URL 改变时，重置 controller 并准备重新播放
+    if (oldWidget.url != widget.url && widget.url.isNotEmpty) {
+      // 重置 controller 到初始状态
+      _controller.reset();
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    // 使用 url 作为 key，确保 URL 改变时 Lottie widget 会重新创建
+    return Lottie.network(
+      widget.url,
+      controller: _controller,
+      repeat: false,
+      onLoaded: (composition) {
+        // 当 Lottie 文件加载完成后，更新 controller 的 duration
+        _controller.duration = composition.duration;
+        // 重置并启动动画（确保每次加载都从头开始）
+        _controller.reset();
+        _controller.forward();
+        print("Lottie 动画加载完成，开始播放: ${widget.url}");
+      },
+      errorBuilder: (context, error, stackTrace) {
+        print("Lottie 加载失败: $error, URL: ${widget.url}");
+        return const SizedBox.shrink();
+      },
     );
   }
 }

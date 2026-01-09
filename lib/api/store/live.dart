@@ -53,4 +53,22 @@ class LiveApi {
       data: {'id': id, 'status': status},
     );
   }
+
+  /// 获取礼物列表
+  static Future getLiveGiftList() async {
+    return await http.get('/api/live/getLiveGift');
+  }
+
+  ///获取直播间商品
+  static Future getLiveGoodsList({
+    int page = 1,
+    int limit = 20,
+    String keyword = "",
+    required int liveId,
+  }) async {
+    return await http.get(
+      '/api/live/liveRoomGoods/${liveId}',
+      queryParameters: {'page': page, 'limit': limit, 'keyword': keyword},
+    );
+  }
 }

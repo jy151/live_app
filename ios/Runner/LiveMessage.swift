@@ -96,7 +96,8 @@ class LiveMessage: NSObject  {
                 let args = call.arguments as? [String: Any]
                 let groupId = args?["groupId"] as? String ?? ""
                 let message = args?["message"] as? String ?? ""
-                self.sendMessage(groupId: groupId, message: message, result: result)
+                let type = args?["type"] as? Int ?? 888
+                self.sendMessage(groupId: groupId, message: message,type: type, result: result)
                 
             default:
                 result(FlutterMethodNotImplemented)
@@ -280,14 +281,14 @@ class LiveMessage: NSObject  {
         }
     }
     
-    private func sendMessage(groupId: String, message: String, result: @escaping FlutterResult) {
+    private func sendMessage(groupId: String, message: String,type: Int, result: @escaping FlutterResult) {
         guard let messageManager = AliVCIMEngine.shared().getMessageManager() else {
             result(FlutterError(code: "SEND_MESSAGE_FAILED", message: "消息管理器未初始化", details: nil))
             return
         }
         
         let req = AliVCIMSendMessageToGroupReq()
-        req.type = 88888
+        req.type = Int32(type)
         req.data = message
         req.groupId = groupId
         

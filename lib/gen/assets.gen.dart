@@ -10,6 +10,7 @@
 // ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
 import 'package:flutter/widgets.dart';
+import 'package:lottie/lottie.dart' as _lottie;
 
 class $AssetsFontGen {
   const $AssetsFontGen();
@@ -120,6 +121,17 @@ class $AssetsImagesGen {
 
   /// Directory path: assets/images/user
   $AssetsImagesUserGen get user => const $AssetsImagesUserGen();
+}
+
+class $AssetsLottieGen {
+  const $AssetsLottieGen();
+
+  /// File path: assets/lottie/rocket.json
+  LottieGenImage get rocket =>
+      const LottieGenImage('assets/lottie/rocket.json');
+
+  /// List of all assets
+  List<LottieGenImage> get values => [rocket];
 }
 
 class $AssetsImagesAddressGen {
@@ -518,12 +530,20 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/cart.png
   AssetGenImage get cart => const AssetGenImage('assets/images/live/cart.png');
 
+  /// File path: assets/images/live/cart2.png
+  AssetGenImage get cart2 =>
+      const AssetGenImage('assets/images/live/cart2.png');
+
   /// File path: assets/images/live/empty.png
   AssetGenImage get empty =>
       const AssetGenImage('assets/images/live/empty.png');
 
   /// File path: assets/images/live/hf.png
   AssetGenImage get hf => const AssetGenImage('assets/images/live/hf.png');
+
+  /// File path: assets/images/live/jiangjie.png
+  AssetGenImage get jiangjie =>
+      const AssetGenImage('assets/images/live/jiangjie.png');
 
   /// File path: assets/images/live/jjzb.png
   AssetGenImage get jjzb => const AssetGenImage('assets/images/live/jjzb.png');
@@ -538,6 +558,10 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/liwu.png
   AssetGenImage get liwu => const AssetGenImage('assets/images/live/liwu.png');
 
+  /// File path: assets/images/live/order.png
+  AssetGenImage get order =>
+      const AssetGenImage('assets/images/live/order.png');
+
   /// File path: assets/images/live/prohibit.png
   AssetGenImage get prohibit =>
       const AssetGenImage('assets/images/live/prohibit.png');
@@ -550,12 +574,15 @@ class $AssetsImagesLiveGen {
   List<AssetGenImage> get values => [
     bq,
     cart,
+    cart2,
     empty,
     hf,
+    jiangjie,
     jjzb,
     like,
     liveing,
     liwu,
+    order,
     prohibit,
     share,
   ];
@@ -582,6 +609,14 @@ class $AssetsImagesMemberGen {
   AssetGenImage get cardV2 =>
       const AssetGenImage('assets/images/member/card_v2.png');
 
+  /// File path: assets/images/member/icon1.png
+  AssetGenImage get icon1 =>
+      const AssetGenImage('assets/images/member/icon1.png');
+
+  /// File path: assets/images/member/icon2.png
+  AssetGenImage get icon2 =>
+      const AssetGenImage('assets/images/member/icon2.png');
+
   /// File path: assets/images/member/v1.png
   AssetGenImage get v1 => const AssetGenImage('assets/images/member/v1.png');
 
@@ -589,7 +624,17 @@ class $AssetsImagesMemberGen {
   AssetGenImage get v2 => const AssetGenImage('assets/images/member/v2.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [bg, bg2, card, cardV1, cardV2, v1, v2];
+  List<AssetGenImage> get values => [
+    bg,
+    bg2,
+    card,
+    cardV1,
+    cardV2,
+    icon1,
+    icon2,
+    v1,
+    v2,
+  ];
 }
 
 class $AssetsImagesMessageGen {
@@ -957,6 +1002,7 @@ class Assets {
   static const String aEnvProd = '.env-prod';
   static const $AssetsFontGen font = $AssetsFontGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+  static const $AssetsLottieGen lottie = $AssetsLottieGen();
 
   /// List of all assets
   static List<String> get values => [aEnv, aEnvDev, aEnvProd];
@@ -1048,4 +1094,71 @@ class AssetGenImageAnimation {
   final bool isAnimation;
   final Duration duration;
   final int frames;
+}
+
+class LottieGenImage {
+  const LottieGenImage(this._assetName, {this.flavors = const {}});
+
+  final String _assetName;
+  final Set<String> flavors;
+
+  _lottie.LottieBuilder lottie({
+    Animation<double>? controller,
+    bool? animate,
+    _lottie.FrameRate? frameRate,
+    bool? repeat,
+    bool? reverse,
+    _lottie.LottieDelegates? delegates,
+    _lottie.LottieOptions? options,
+    void Function(_lottie.LottieComposition)? onLoaded,
+    _lottie.LottieImageProviderFactory? imageProviderFactory,
+    Key? key,
+    AssetBundle? bundle,
+    Widget Function(BuildContext, Widget, _lottie.LottieComposition?)?
+    frameBuilder,
+    ImageErrorWidgetBuilder? errorBuilder,
+    double? width,
+    double? height,
+    BoxFit? fit,
+    AlignmentGeometry? alignment,
+    String? package,
+    bool? addRepaintBoundary,
+    FilterQuality? filterQuality,
+    void Function(String)? onWarning,
+    _lottie.LottieDecoder? decoder,
+    _lottie.RenderCache? renderCache,
+    bool? backgroundLoading,
+  }) {
+    return _lottie.Lottie.asset(
+      _assetName,
+      controller: controller,
+      animate: animate,
+      frameRate: frameRate,
+      repeat: repeat,
+      reverse: reverse,
+      delegates: delegates,
+      options: options,
+      onLoaded: onLoaded,
+      imageProviderFactory: imageProviderFactory,
+      key: key,
+      bundle: bundle,
+      frameBuilder: frameBuilder,
+      errorBuilder: errorBuilder,
+      width: width,
+      height: height,
+      fit: fit,
+      alignment: alignment,
+      package: package,
+      addRepaintBoundary: addRepaintBoundary,
+      filterQuality: filterQuality,
+      onWarning: onWarning,
+      decoder: decoder,
+      renderCache: renderCache,
+      backgroundLoading: backgroundLoading,
+    );
+  }
+
+  String get path => _assetName;
+
+  String get keyName => _assetName;
 }

@@ -153,7 +153,7 @@ class HomeController extends GetxController {
 
   @override
   void onClose() {
-    state.timer.cancel();
+    state.timer?.cancel();
     // TODO: implement onClose
     super.onClose();
   }

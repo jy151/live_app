@@ -223,7 +223,7 @@ class LiveListView extends GetView<LiveListController> {
                   children: [
                     CircleAvatar(
                       backgroundImage: CachedNetworkImageProvider(
-                        item['anchor_img'],
+                        item['anchor_img'] ?? "",
                       ),
                       radius: 12,
                     ),

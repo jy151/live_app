@@ -5,8 +5,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:modal_bottom_sheet/modal_bottom_sheet.dart';
-import 'package:image_gallery_saver/image_gallery_saver.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:image_gallery_saver_plus/image_gallery_saver_plus.dart';
 
 Future<T?> showAppBottomSheet<T extends Object?>(
   BuildContext context,
@@ -130,7 +130,7 @@ Future<void> saveNetworkImage(String url) async {
     url,
     options: Options(responseType: ResponseType.bytes),
   );
-  await ImageGallerySaver.saveImage(
+  await ImageGallerySaverPlus.saveImage(
     Uint8List.fromList(response.data),
 
     name: DateTime.now().millisecondsSinceEpoch.toString(),

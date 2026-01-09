@@ -58,14 +58,17 @@ class LiveMessageUtil {
     return _channel.invokeMethod('leaveGroup', {'groupId': groupId});
   }
 
-  /// 发送消息
+  /// 发送消息 888是普通消息
+  /// 999是礼物消息
   static Future sendMessage({
     required String groupId,
     required String message,
+    int? type = 888,
   }) async {
     return _channel.invokeMethod('sendMessage', {
       'groupId': groupId,
       'message': message,
+      'type': type,
     });
   }
 }

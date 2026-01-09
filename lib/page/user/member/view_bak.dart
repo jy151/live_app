@@ -1,12 +1,16 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:card_swiper/card_swiper.dart';
+import 'package:live/service/user_service.dart';
+import 'package:from_css_color/from_css_color.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/page/user/member/controller.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class MemberView extends StatefulWidget {
   const MemberView({super.key});
@@ -17,6 +21,7 @@ class MemberView extends StatefulWidget {
 
 class _MemberViewState extends State<MemberView> {
   final MemberController controller = Get.find();
+  final UserService userService = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -138,11 +143,15 @@ class _MemberViewState extends State<MemberView> {
               ),
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 SafeArea(
                   bottom: false,
                   child: GetBuilder<MemberController>(
                     builder: (context) {
+                      if (controller.state.levelList.isEmpty) {
+                        return Center(child: CupertinoActivityIndicator());
+                      }
                       var index = controller.state.currentIndex;
                       return AnimatedSwitcher(
                         duration: const Duration(milliseconds: 500), // 动画时长，可调
@@ -158,10 +167,14 @@ class _MemberViewState extends State<MemberView> {
                           aspectRatio: 375 / 25,
                           child: CustomPaint(
                             painter: ArcLinePainter(
+                              nodeLabels: controller.state.getNodeLabels(),
                               leftNodeVisible: true,
                               rightNodeVisible: true,
                               curveHeight: 60,
-                              color: controller.state.vipStyles[index]['color'],
+                              color: fromCssColor(
+                                controller.state.levelList[index]['color'] ??
+                                    '#000000',
+                              ),
                             ),
                           ),
                         ),
@@ -171,63 +184,186 @@ class _MemberViewState extends State<MemberView> {
                 ),
                 AspectRatio(
                   aspectRatio: 341 / 165,
-                  child: Swiper(
-                    itemCount: controller.state.vipStyles.length,
-                    onIndexChanged: controller.onIndexChanged,
-                    itemBuilder: (BuildContext context, int index) => Container(
-                      padding: EdgeInsets.only(top: 32, left: 16, bottom: 16),
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          fit: BoxFit.fitWidth,
-                          image: AssetImage(
-                            controller.state.vipStyles[index]['path'],
-                          ),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                  child: GetBuilder<MemberController>(
+                    builder: (controller) {
+                      if (controller.state.levelList.isEmpty) {
+                        return Center(child: CupertinoActivityIndicator());
+                      }
+                      return Swiper(
+                        itemCount: controller.state.levelList.length,
+                        onIndexChanged: controller.onIndexChanged,
+                        itemBuilder: (BuildContext context, int index) {
+                          var item = controller.state.levelList[index];
+                          return Container(
+                            padding: EdgeInsets.only(
+                              top: 32,
+                              left: 16,
+                              bottom: 16,
+                            ),
+                            decoration: BoxDecoration(
+                              image: DecorationImage(
+                                fit: BoxFit.fitWidth,
+                                image: CachedNetworkImageProvider(
+                                  item['image'] ?? '',
+                                ),
+                              ),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
 
-                        children: [
-                          Row(
-                            children: [
-                              CircleAvatar(
-                                backgroundColor: Colors.grey,
-                                radius: 18,
-                              ),
-                              SizedBox(width: 8),
-                              DefaultTextStyle(
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w500,
+                              children: [
+                                Row(
+                                  children: [
+                                    CircleAvatar(
+                                      backgroundColor: Colors.grey,
+                                      radius: 18,
+                                      backgroundImage:
+                                          CachedNetworkImageProvider(
+                                            controller.state.userInfo['avatar'],
+                                          ),
+                                    ),
+                                    SizedBox(width: 8),
+                                    DefaultTextStyle(
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            '${controller.state.userInfo['nickname'] ?? ''}',
+                                            style: TextStyle(fontSize: 16),
+                                          ),
+                                          SizedBox(height: 4),
+                                          Text(
+                                            '${item['name'] ?? ''}',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w400,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
                                 ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [Text("用户名"), Text("白银会员")],
-                                ),
-                              ),
-                            ],
-                          ),
-                          Spacer(),
-                          SizedBox(
-                            height: 32,
-                            width: 117,
-                            child: ElevatedButton(
-                              style: ElevatedButton.styleFrom(
-                                backgroundColor: Colors.white,
-                                elevation: 0,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadiusGeometry.circular(
-                                    20,
+                                Spacer(),
+                                SizedBox(
+                                  height: 32,
+                                  width: 117,
+                                  child: ElevatedButton(
+                                    style: ElevatedButton.styleFrom(
+                                      backgroundColor: Colors.white,
+                                      elevation: 0,
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadiusGeometry.circular(20),
+                                      ),
+                                    ),
+                                    onPressed: () {},
+                                    child: Text(
+                                      "带解锁",
+                                      style: TextStyle(
+                                        color: fromCssColor(
+                                          item['color'] ?? '#000000',
+                                        ),
+                                      ),
+                                    ),
                                   ),
                                 ),
+                              ],
+                            ),
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+                SizedBox(height: 16),
+                Builder(
+                  builder: (context) {
+                    if (controller.state.levelList.isEmpty) {
+                      return Center(child: CupertinoActivityIndicator());
+                    }
+                    return Text(
+                      "${controller.state.levelList[controller.state.currentIndex]['name']}专享会员特权",
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: .w500,
+                        fontSize: 16,
+                      ),
+                    );
+                  },
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Stack(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              left: 16,
+                              right: 16,
+                              top: 20,
+                              bottom: 0,
+                            ),
+                            child: Row(
+                              children: [
+                                Assets.images.member.icon1.image(
+                                  width: 34,
+                                  height: 34,
+                                ),
+                                SizedBox(width: 8),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "专属标志",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w500,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                    Text(
+                                      "基础特权大礼包",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          Positioned(
+                            top: 0,
+                            left: 0,
+                            child: Container(
+                              width: 52,
+                              height: 16,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(8),
+                                gradient: LinearGradient(
+                                  begin: Alignment.centerLeft,
+                                  end: Alignment.centerRight,
+                                  colors: [
+                                    Color(0xFFEBBD8C),
+                                    Color(0xFFF7D9B5),
+                                  ],
+                                ),
                               ),
-                              onPressed: () {},
-                              child: Text(
-                                "带解锁",
-                                style: TextStyle(
-                                  color: controller
-                                      .state
-                                      .vipStyles[index]['color'],
+                              child: Center(
+                                child: Text(
+                                  "推荐特权",
+                                  style: TextStyle(
+                                    color: Color(0xff7D5121),
+                                    fontSize: 10,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ),
@@ -235,7 +371,29 @@ class _MemberViewState extends State<MemberView> {
                         ],
                       ),
                     ),
-                  ),
+                    Expanded(
+                      child: Column(
+                        children: [
+                          Assets.images.member.icon2.image(
+                            width: 34,
+                            height: 34,
+                          ),
+                          Text(
+                            "敬请期待",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.w500,
+                              fontSize: 13,
+                            ),
+                          ),
+                          Text(
+                            "会员权益更新中",
+                            style: TextStyle(color: Colors.white, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ],
             ),
