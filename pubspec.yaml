@@ -150,6 +150,7 @@ flutter:
     - assets/images/admin/
     - assets/images/points/
     - assets/images/points/goods/
+    - assets/html/
     - assets/font/
     - .env
     - .env-dev

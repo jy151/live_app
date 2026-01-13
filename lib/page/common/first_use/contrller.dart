@@ -1,7 +1,12 @@
+import 'dart:io';
 import 'package:get/get.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:live/wigets/view.dart';
+import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/app_service.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class FirstUseController extends GetxController {
@@ -13,6 +18,62 @@ class FirstUseController extends GetxController {
 
   // 轮播图数量（根据资源修改）
   final int itemCount = 3;
+
+  var appService = Get.find<AppService>();
+
+  @override
+  void onInit() async {
+    //初次启动协议弹窗弹窗
+    if (appService.isFirstUse()) {
+      // 读取文件字符串· assets/html/agreement.html
+      var htmlStr = await DefaultAssetBundle.of(
+        Get.context!,
+      ).loadString('assets/html/agreement.html');
+      showDialog(
+        context: Get.context!,
+        barrierDismissible: false,
+        builder: (context) {
+          return Dialog(
+            clipBehavior: Clip.antiAlias,
+            child: Container(
+              width: 300,
+              height: 300,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(child: Html(data: htmlStr)),
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      TextButton(
+                        onPressed: () {
+                          //退出应用
+                          SystemNavigator.pop();
+                        },
+                        child: Text('不同意'),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          Get.back();
+                        },
+                        child: Text('同意'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      );
+    }
+    super.onInit();
+  }
 
   // 页面切换回调
   void onPageChanged(int index) {
@@ -27,12 +88,6 @@ class FirstUseController extends GetxController {
       duration: Duration(milliseconds: 300),
       curve: Curves.easeInOut,
     );
-  }
-
-  @override
-  void onInit() {
-    super.onInit();
-    // TODO: Implement your initialization logic here
   }
 
   @override

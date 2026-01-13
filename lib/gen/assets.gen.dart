@@ -37,6 +37,16 @@ class $AssetsFontGen {
   ];
 }
 
+class $AssetsHtmlGen {
+  const $AssetsHtmlGen();
+
+  /// File path: assets/html/agreement.html
+  String get agreement => 'assets/html/agreement.html';
+
+  /// List of all assets
+  List<String> get values => [agreement];
+}
+
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
@@ -1076,6 +1086,7 @@ class Assets {
   static const String aEnvDev = '.env-dev';
   static const String aEnvProd = '.env-prod';
   static const $AssetsFontGen font = $AssetsFontGen();
+  static const $AssetsHtmlGen html = $AssetsHtmlGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
 

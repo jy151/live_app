@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 
 /// 确认对话框配置
 class ConfirmDialogConfig {
@@ -107,10 +108,11 @@ class ConfirmView extends StatelessWidget {
   Widget _buildContent() {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      child: Text(
-        config.content,
-        style: TextStyle(fontSize: 16, color: Colors.black87, height: 1.5),
-        textAlign: TextAlign.center,
+      child: Html(
+        data: config.content,
+        style: {
+          'body': Style(fontSize: FontSize(16), color: Color(0xff333333)),
+        },
       ),
     );
   }

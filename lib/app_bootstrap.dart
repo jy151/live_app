@@ -15,6 +15,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 var start = false;
 Future<void> appBootstrap({required String env}) async {
   WidgetsFlutterBinding.ensureInitialized();
+  configLoading();
 
   ///初始化 Hive
   var path = (await getApplicationDocumentsDirectory()).path;
@@ -35,7 +36,7 @@ Future<void> appBootstrap({required String env}) async {
   //   await InAppWebViewController.setWebContentsDebuggingEnabled(kDebugMode);
   // }
   //初始化应用配置
-  configLoading();
+
   await AppConfig.initialization(env);
   await initService();
   //初始化阿里直播互动消息 SDK

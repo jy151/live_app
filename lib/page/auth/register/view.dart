@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:live/page/auth/widgets/widgets.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
-
 ///注册
 class RegisterView extends GetView<RegisterController> {
   const RegisterView({super.key});
@@ -54,7 +53,9 @@ class RegisterView extends GetView<RegisterController> {
                       }
                       return Text(
                         "获取验证码",
-                        style: TextStyle(color: Color.fromRGBO(244, 130, 103, 1)),
+                        style: TextStyle(
+                          color: Color.fromRGBO(244, 130, 103, 1),
+                        ),
                       );
                     },
                   ),
@@ -75,7 +76,10 @@ class RegisterView extends GetView<RegisterController> {
                       child: GetBuilder<RegisterController>(
                         builder: (context) {
                           if (controller.state.showPassword) {
-                            return Icon(Icons.visibility_off, color: Colors.grey);
+                            return Icon(
+                              Icons.visibility_off,
+                              color: Colors.grey,
+                            );
                           }
                           return Icon(Icons.visibility, color: Colors.grey);
                         },
@@ -100,7 +104,10 @@ class RegisterView extends GetView<RegisterController> {
                       child: GetBuilder<RegisterController>(
                         builder: (context) {
                           if (controller.state.showConfirmPassword) {
-                            return Icon(Icons.visibility_off, color: Colors.grey);
+                            return Icon(
+                              Icons.visibility_off,
+                              color: Colors.grey,
+                            );
                           }
                           return Icon(Icons.visibility, color: Colors.grey);
                         },
@@ -109,18 +116,18 @@ class RegisterView extends GetView<RegisterController> {
                   );
                 },
               ),
-              SizedBox(height: 32),
-              GetBuilder<RegisterController>(
-                builder: (context) {
-                  return buildTextField(
-                    initValue: controller.state.spread,
-                    onChanged: (value) => controller.state.spread = value,
-                    hitText: "邀请码（选填）",
-                    keyboardType: TextInputType.text,
-                    label: "邀请码（选填）",
-                  );
-                },
-              ),
+              // SizedBox(height: 32),
+              // GetBuilder<RegisterController>(
+              //   builder: (context) {
+              //     return buildTextField(
+              //       initValue: controller.state.spread,
+              //       onChanged: (value) => controller.state.spread = value,
+              //       hitText: "邀请码（选填）",
+              //       keyboardType: TextInputType.text,
+              //       label: "邀请码（选填）",
+              //     );
+              //   },
+              // ),
               Spacer(),
               SizedBox(
                 width: Get.width,
