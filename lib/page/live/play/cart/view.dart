@@ -248,7 +248,7 @@ class LivePlayCartView extends GetView<LivePlayCartController> {
                             shadowColor: Colors.transparent,
                             padding: EdgeInsets.symmetric(horizontal: 16),
                           ),
-                          onPressed: () {},
+                          onPressed: () => controller.toConfirmOrder(),
                           child: Text("去结算（${controller.state.cartCount}）"),
                         ),
                       ),

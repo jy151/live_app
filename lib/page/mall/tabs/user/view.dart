@@ -30,13 +30,18 @@ class UserView extends GetView<UserController> {
                   /// 订单菜单
                   _orderStatusList(),
                   SizedBox(height: 16),
-                  AspectRatio(
-                    aspectRatio: 350 / 60,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        image: DecorationImage(
-                          image: Assets.images.user.jfsc.provider(),
-                          fit: BoxFit.fill,
+                  GestureDetector(
+                    onTap: () => controller.toPoints(),
+                    child: GestureDetector(
+                      child: AspectRatio(
+                        aspectRatio: 350 / 60,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            image: DecorationImage(
+                              image: Assets.images.user.jfsc.provider(),
+                              fit: BoxFit.fill,
+                            ),
+                          ),
                         ),
                       ),
                     ),
@@ -189,6 +194,9 @@ class UserView extends GetView<UserController> {
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item11.path,
                                 title: "门店管理",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.admin);
+                                },
                               ),
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item11.path,

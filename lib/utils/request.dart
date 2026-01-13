@@ -52,6 +52,8 @@ class HttpService {
   late final Dio dio;
   final Logger _logger = Logger();
 
+  String get baseApi => AppConfig.baseApi;
+
   HttpService._internal() {
     dio = Dio(
       BaseOptions(

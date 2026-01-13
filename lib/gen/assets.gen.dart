@@ -43,6 +43,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/address
   $AssetsImagesAddressGen get address => const $AssetsImagesAddressGen();
 
+  /// Directory path: assets/images/admin
+  $AssetsImagesAdminGen get admin => const $AssetsImagesAdminGen();
+
   /// Directory path: assets/images/after_sale
   $AssetsImagesAfterSaleGen get afterSale => const $AssetsImagesAfterSaleGen();
 
@@ -106,6 +109,9 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/order
   $AssetsImagesOrderGen get order => const $AssetsImagesOrderGen();
 
+  /// Directory path: assets/images/points
+  $AssetsImagesPointsGen get points => const $AssetsImagesPointsGen();
+
   /// Directory path: assets/images/search
   $AssetsImagesSearchGen get search => const $AssetsImagesSearchGen();
 
@@ -147,6 +153,50 @@ class $AssetsImagesAddressGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [addressEmpty];
+}
+
+class $AssetsImagesAdminGen {
+  const $AssetsImagesAdminGen();
+
+  /// File path: assets/images/admin/bg.png
+  AssetGenImage get bg => const AssetGenImage('assets/images/admin/bg.png');
+
+  /// File path: assets/images/admin/exit.png
+  AssetGenImage get exit => const AssetGenImage('assets/images/admin/exit.png');
+
+  /// File path: assets/images/admin/goods.png
+  AssetGenImage get goods =>
+      const AssetGenImage('assets/images/admin/goods.png');
+
+  /// File path: assets/images/admin/haibao.png
+  AssetGenImage get haibao =>
+      const AssetGenImage('assets/images/admin/haibao.png');
+
+  /// File path: assets/images/admin/hexiao.png
+  AssetGenImage get hexiao =>
+      const AssetGenImage('assets/images/admin/hexiao.png');
+
+  /// File path: assets/images/admin/qrcode.png
+  AssetGenImage get qrcode =>
+      const AssetGenImage('assets/images/admin/qrcode.png');
+
+  /// File path: assets/images/admin/scan.png
+  AssetGenImage get scan => const AssetGenImage('assets/images/admin/scan.png');
+
+  /// File path: assets/images/admin/user.png
+  AssetGenImage get user => const AssetGenImage('assets/images/admin/user.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [
+    bg,
+    exit,
+    goods,
+    haibao,
+    hexiao,
+    qrcode,
+    scan,
+    user,
+  ];
 }
 
 class $AssetsImagesAfterSaleGen {
@@ -712,6 +762,20 @@ class $AssetsImagesOrderGen {
   ];
 }
 
+class $AssetsImagesPointsGen {
+  const $AssetsImagesPointsGen();
+
+  /// Directory path: assets/images/points/goods
+  $AssetsImagesPointsGoodsGen get goods => const $AssetsImagesPointsGoodsGen();
+
+  /// File path: assets/images/points/header.png
+  AssetGenImage get header =>
+      const AssetGenImage('assets/images/points/header.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [header];
+}
+
 class $AssetsImagesSearchGen {
   const $AssetsImagesSearchGen();
 
@@ -992,6 +1056,17 @@ class $AssetsImagesAddressDetailGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [text];
+}
+
+class $AssetsImagesPointsGoodsGen {
+  const $AssetsImagesPointsGoodsGen();
+
+  /// File path: assets/images/points/goods/store_icon.png
+  AssetGenImage get storeIcon =>
+      const AssetGenImage('assets/images/points/goods/store_icon.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [storeIcon];
 }
 
 class Assets {

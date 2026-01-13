@@ -11,9 +11,7 @@ class LiveApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RefreshConfiguration(
-      headerBuilder: () => MaterialClassicHeader(
-        color: Color(0xffc05313),
-      ), // Configure the default header indicator. If you have the same header indicator for each page, you need to set this
+      headerBuilder: () => MaterialClassicHeader(color: Color(0xffc05313)),
       footerBuilder: () => ClassicFooter(
         loadStyle: LoadStyle.ShowWhenLoading,
         noDataText: "没有更多数据了",
@@ -29,7 +27,6 @@ class LiveApp extends StatelessWidget {
           fontFamily: 'PingFang SC-Regular',
         ),
         builder: EasyLoading.init(),
-
         initialRoute: AppRouters.init,
         getPages: AppPages.getPages(),
       ),

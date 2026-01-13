@@ -44,12 +44,15 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
                     ),
                   ),
                   SizedBox(width: 16),
-                  Column(
-                    children: [
-                      Assets.images.live.order.image(width: 20, height: 20),
+                  GestureDetector(
+                    onTap: () => controller.toOrder(),
+                    child: Column(
+                      children: [
+                        Assets.images.live.order.image(width: 20, height: 20),
 
-                      Text("订单", style: TextStyle(fontSize: 10)),
-                    ],
+                        Text("订单", style: TextStyle(fontSize: 10)),
+                      ],
+                    ),
                   ),
                 ],
               ),
@@ -80,7 +83,7 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
   Widget _buildGoodsItem(BuildContext context, int index) {
     var item = controller.state.list[index];
     return GestureDetector(
-      onTap: () => controller.toGoodsDetail(item['id']),
+      onTap: () => controller.toGoodsDetail(item['product']['id']),
       child: Container(
         margin: EdgeInsets.only(bottom: 16),
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -195,8 +198,7 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
                       Spacer(),
                       GestureDetector(
                         onTap: () {
-                          // TODO: 实现加入购物车的逻辑，比如回调控制器的 addToCart 方法
-                          // controller.addToCart(item['id']);
+                          controller.toCart(item['product']['id']);
                         },
                         child: Container(
                           width: 70,
@@ -219,9 +221,8 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
                       SizedBox(width: 5),
 
                       GestureDetector(
-                        onTap: () {
-                          // TODO: 实现抢购逻辑，比如调用 controller.quickBuy(item['id'])，如果有相关方法
-                        },
+                        onTap: () =>
+                            controller.toGoodsDetail(item['product']['id']),
                         child: Container(
                           width: 52,
                           height: 26,

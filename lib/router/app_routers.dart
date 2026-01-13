@@ -97,9 +97,12 @@ class AppRouters {
   static final String mall_goods_new_products = '/mall/goods/new_products';
   //限时秒杀
   static final String mall_goods_flash_sale = '/mall/goods/flash_sale';
+
+  // 任务大厅
+  static final String mall_sale_todo = '/mall/sale/todo';
+
   //营销
   static final String mall_sale_points = '/mall/sale/points';
-  static final String mall_sale_todo = '/mall/sale/todo';
 
   ///=============协议
   static final String protocol = '/protocol';
@@ -109,4 +112,7 @@ class AppRouters {
 
   ///=============优惠券中心
   static final String user_coupon_center = '/user/coupon/center';
+
+  ///=============管理员
+  static final String admin = '/admin';
 }

@@ -147,6 +147,9 @@ flutter:
     - assets/images/message/
     - assets/images/flash_sale/
     - assets/images/todo/
+    - assets/images/admin/
+    - assets/images/points/
+    - assets/images/points/goods/
     - assets/font/
     - .env
     - .env-dev

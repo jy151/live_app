@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -83,6 +84,18 @@ class LivePlayCartController extends GetxController {
     state.sumPrice = data['sum_price'].toString();
     state.cartListIds = data['ids'] ?? [];
     update();
+  }
+
+  //去结算
+  void toConfirmOrder() {
+    if (state.cartListIds.isEmpty) {
+      EasyLoading.showError("请选择要结算的商品");
+      return;
+    }
+    Get.toNamed(
+      AppRouters.mall_order_confirm,
+      arguments: {"cart_ids": state.cartListIds.join(","), 'new': '0'},
+    );
   }
 }
 
