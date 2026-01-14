@@ -272,14 +272,14 @@ class HomeView extends GetView<HomeController> {
                             Get.toNamed(AppRouters.mall_sale_todo);
                           },
                         ),
-                        // _buildSwiperMenuItem(
-                        //   label: "积分商城",
-                        //   imagePath: Assets.images.home.menu5.path,
-                        //   onTap: () {
-                        //     EasyLoading.showToast("暂未开放");
-                        //     // Get.toNamed(AppRouters.mall_sale_points);
-                        //   },
-                        // ),
+                        _buildSwiperMenuItem(
+                          label: "积分商城",
+                          imagePath: Assets.images.home.menu5.path,
+                          onTap: () {
+                            EasyLoading.showToast("暂未开放");
+                            // Get.toNamed(AppRouters.mall_sale_points);
+                          },
+                        ),
                       ],
                     ),
                   ),
