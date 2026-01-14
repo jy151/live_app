@@ -1,4 +1,6 @@
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/router/app_routers.dart';
 
 /// 构建输入框
 Widget buildTextField({
@@ -53,7 +55,12 @@ Widget buildTextField({
 }
 
 ///用户协议
-Widget buildAgreement({bool value = false, Function(bool value)? onChange}) {
+Widget buildAgreement({
+  bool value = false,
+  Function(bool value)? onChange,
+  Function()? onUserAgreement,
+  Function()? onPrivacyPolicy,
+}) {
   return Padding(
     padding: const EdgeInsets.symmetric(horizontal: 16),
     child: Row(
@@ -86,24 +93,44 @@ Widget buildAgreement({bool value = false, Function(bool value)? onChange}) {
           ),
         ),
         SizedBox(width: 8),
-        Text.rich(
-          TextSpan(
+        RichText(
+          text: TextSpan(
             children: [
               TextSpan(
                 text: "我已同意",
                 style: TextStyle(color: Colors.grey),
               ),
-              TextSpan(
-                text: "《用户协议》",
-                style: TextStyle(color: Color.fromRGBO(198, 101, 20, 1)),
+              WidgetSpan(
+                child: GestureDetector(
+                  onTap: () {
+                    onUserAgreement?.call();
+                  },
+                  child: Text(
+                    "《用户协议》",
+                    style: TextStyle(
+                      color: Color.fromRGBO(198, 101, 20, 1),
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
               ),
               TextSpan(
                 text: "和",
                 style: TextStyle(color: Colors.grey),
               ),
-              TextSpan(
-                text: "《隐私协议》",
-                style: TextStyle(color: Color.fromRGBO(198, 101, 20, 1)),
+              WidgetSpan(
+                child: GestureDetector(
+                  onTap: () {
+                    onPrivacyPolicy?.call();
+                  },
+                  child: Text(
+                    "《隐私协议》",
+                    style: TextStyle(
+                      color: Color.fromRGBO(198, 101, 20, 1),
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

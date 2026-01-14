@@ -84,6 +84,8 @@ class LoginView extends GetView<LoginController> {
                 builder: (controller) => buildAgreement(
                   value: controller.state.agree,
                   onChange: controller.changeAgree,
+                  onUserAgreement: () => controller.toPrivacyPolicy('user'),
+                  onPrivacyPolicy: () => controller.toPrivacyPolicy('privacy'),
                 ),
               ),
               Spacer(),

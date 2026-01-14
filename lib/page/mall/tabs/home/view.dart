@@ -272,14 +272,14 @@ class HomeView extends GetView<HomeController> {
                             Get.toNamed(AppRouters.mall_sale_todo);
                           },
                         ),
-                        _buildSwiperMenuItem(
-                          label: "积分商城",
-                          imagePath: Assets.images.home.menu5.path,
-                          onTap: () {
-                            EasyLoading.showToast("暂未开放");
-                            // Get.toNamed(AppRouters.mall_sale_points);
-                          },
-                        ),
+                        // _buildSwiperMenuItem(
+                        //   label: "积分商城",
+                        //   imagePath: Assets.images.home.menu5.path,
+                        //   onTap: () {
+                        //     EasyLoading.showToast("暂未开放");
+                        //     // Get.toNamed(AppRouters.mall_sale_points);
+                        //   },
+                        // ),
                       ],
                     ),
                   ),
@@ -676,9 +676,11 @@ class HomeView extends GetView<HomeController> {
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   padding: EdgeInsets.zero,
-
                   itemCount: controller.state.live_data.length,
-                  itemBuilder: (context, index) => _buildLiveDataItem(index),
+                  itemBuilder: (context, index) => Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: _buildLiveDataItem(index),
+                  ),
                 ),
               );
             },

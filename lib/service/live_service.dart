@@ -17,16 +17,14 @@ class LiveService extends GetxService {
     final isInited = await LiveMessageUtil.isInited();
     try {
       if (!isInited) {
-        EasyLoading.show(status: "正在加载资源");
         await LiveMessageUtil.initSdk(
           appId: AppConfig.aliLiveMessageAppId,
           appSign: AppConfig.aliLiveMessageAppSign,
         );
       }
-      EasyLoading.dismiss();
+
       _logger.i('直播消息 SDK 初始化成功');
     } catch (e) {
-      EasyLoading.dismiss();
       // showError(e, "初始化直播消息 SDK失败");
       _logger.e('初始化直播消息 SDK失败: $e');
       // rethrow;

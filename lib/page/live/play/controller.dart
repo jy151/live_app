@@ -79,6 +79,9 @@ class LivePlayController extends GetxController {
 
     await rePlay();
 
+    /// 获取直播间礼物列表
+    state.giftList = await LiveApi.getLiveGiftList() ?? [];
+
     update();
     super.onInit();
   }
@@ -112,9 +115,6 @@ class LivePlayController extends GetxController {
     state.anchor_id = liveRoomDetail['anchor_id'];
     state.isLike = liveRoomDetail['is_like'];
 
-    /// 获取直播间礼物列表
-    state.giftList = await LiveApi.getLiveGiftList() ?? [];
-
     update();
   }
 
@@ -124,18 +124,15 @@ class LivePlayController extends GetxController {
     update();
     videoController?.dispose();
     videoController =
-        VideoPlayerController.networkUrl(
-          Uri.parse(
-            "http://test.pull.hnlinghou.com/lives2/testlives2.m3u8?auth_key=1767923034-0-0-d793bf61fbb3ca9d2c753b2699a81e8a",
-          ),
-        )..addListener(() {
-          final value = videoController!.value;
-          if (value.hasError) {
-            state.playingError = true;
-            // 可以在这里做 UI 提示或重试
-            update();
-          }
-        });
+        VideoPlayerController.networkUrl(Uri.parse(state.m3u8 ?? ''))
+          ..addListener(() {
+            final value = videoController!.value;
+            if (value.hasError) {
+              state.playingError = true;
+              // 可以在这里做 UI 提示或重试
+              update();
+            }
+          });
     try {
       await videoController?.initialize();
       await videoController?.play();

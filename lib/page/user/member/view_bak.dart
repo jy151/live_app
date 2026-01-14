@@ -264,7 +264,7 @@ class _MemberViewState extends State<MemberView> {
                                     ),
                                     onPressed: () {},
                                     child: Text(
-                                      "带解锁",
+                                      "待解锁",
                                       style: TextStyle(
                                         color: fromCssColor(
                                           item['color'] ?? '#000000',

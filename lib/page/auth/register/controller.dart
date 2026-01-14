@@ -2,7 +2,9 @@ import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/api/store/user.dart';
 import 'package:live/api/store/auth.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class RegisterController extends GetxController {
@@ -97,6 +99,26 @@ class RegisterController extends GetxController {
     state.isTimerRunning = false;
     state.timer?.cancel();
     update();
+  }
+
+  void toPrivacyPolicy(String s) async {
+    var data = await UserApi.getProtocol(s);
+    var title = '';
+    switch (s) {
+      case 'user':
+        title = '用户协议';
+        break;
+      case 'privacy':
+        title = '隐私协议';
+        break;
+      case 'cancel':
+        title = '注销协议';
+        break;
+    }
+    Get.toNamed(
+      AppRouters.protocol,
+      arguments: {'content': data['content'], 'title': title},
+    );
   }
 
   @override

@@ -152,6 +152,8 @@ class RegisterView extends GetView<RegisterController> {
                 builder: (controller) => buildAgreement(
                   value: controller.state.agree,
                   onChange: controller.changeAgree,
+                  onUserAgreement: () => controller.toPrivacyPolicy('user'),
+                  onPrivacyPolicy: () => controller.toPrivacyPolicy('privacy'),
                 ),
               ),
               Spacer(),

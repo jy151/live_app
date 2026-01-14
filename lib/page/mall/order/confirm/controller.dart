@@ -106,6 +106,7 @@ class OrderConfirmController extends GetxController {
     state.contactsTel = userService.user.value.phone ?? '';
     var position;
     try {
+      Get.snackbar('获取定位信息', '因为需要获取门店信息，请允许获取定位权限');
       position = await getCurrentLocation();
       _logger.d("######定位信息${position.latitude},${position.longitude}");
     } catch (e) {
