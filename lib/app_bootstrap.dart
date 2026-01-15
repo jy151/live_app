@@ -2,7 +2,9 @@ import 'dart:math';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'config/app_config.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:live/service/app_service.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:live/service/live_service.dart';
@@ -10,8 +12,9 @@ import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-// WebViewEnvironment? webViewEnvironment;
+WebViewEnvironment? webViewEnvironment;
 var start = false;
 Future<void> appBootstrap({required String env}) async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,22 +23,31 @@ Future<void> appBootstrap({required String env}) async {
   ///初始化 Hive
   var path = (await getApplicationDocumentsDirectory()).path;
   Hive.init(path);
-  // await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
-  // if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
-  // final availableVersion = await WebViewEnvironment.getAvailableVersion();
-  // assert(
-  //   availableVersion != null,
-  //   'Failed to find an installed WebView2 Runtime or non-stable Microsoft Edge installation.',
-  // );
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
+    final availableVersion = await WebViewEnvironment.getAvailableVersion();
+    assert(
+      availableVersion != null,
+      'Failed to find an installed WebView2 Runtime or non-stable Microsoft Edge installation.',
+    );
 
-  // webViewEnvironment = await WebViewEnvironment.create(
-  //     settings: WebViewEnvironmentSettings(userDataFolder: 'YOUR_CUSTOM_PATH'));
-  // }
+    webViewEnvironment = await WebViewEnvironment.create(
+      settings: WebViewEnvironmentSettings(userDataFolder: 'YOUR_CUSTOM_PATH'),
+    );
+  }
 
-  // if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
-  //   await InAppWebViewController.setWebContentsDebuggingEnabled(kDebugMode);
-  // }
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    await InAppWebViewController.setWebContentsDebuggingEnabled(kDebugMode);
+  }
   //初始化应用配置
+
+  var localhostServer = InAppLocalhostServer(
+    port: 9991,
+    directoryIndex: 'index.html',
+    documentRoot: 'assets/web/dist/build/h5',
+  );
+
+  await localhostServer.start();
 
   await AppConfig.initialization(env);
   await initService();

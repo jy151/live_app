@@ -85,6 +85,11 @@ class LiveListController extends GetxController {
   void toLivePlay(item) {
     Get.toNamed(AppRouters.live_play, arguments: {'id': item['id']});
   }
+
+  /// 预览
+  void previewLive(item) {
+    Get.toNamed(AppRouters.live_preview);
+  }
 }
 
 class LiveListState {

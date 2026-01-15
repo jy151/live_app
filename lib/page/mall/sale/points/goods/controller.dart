@@ -1,9 +1,13 @@
 import 'package:get/get.dart';
+import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/store.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/api/store/store_integral.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/page/mall/sale/points/goods/sku/view.dart';
+import 'package:live/page/mall/sale/points/goods/sku/controller.dart';
 
 class PointsGoodsController extends GetxController {
   var state = PointsGoodsState();
@@ -29,16 +33,43 @@ class PointsGoodsController extends GetxController {
     } catch (e) {
       showError(e, "加载商品信息失败");
     }
-
-    /// 获取当前门店
-    var store = await StoreApi.getStoreDetail(
-      storeId: userService.user.value.belongStoreId ?? 0,
-    );
+    try {
+      /// 获取当前门店
+      var store = await StoreApi.getStoreDetail(
+        storeId: userService.user.value.belongStoreId ?? 0,
+      );
+      state.storeObj = store['info'] ?? {};
+      update();
+    } catch (e) {
+      showError(e, "加载门店信息失败");
+    }
   }
 
-  void confirmBuy() {}
-
-  void toReply() {}
+  void confirmBuy() async {
+    var data = await showAppBottomSheet<Map<String, dynamic>>(
+      Get.context!,
+      PointsGoodsSkuView(),
+      initController: () async => await Get.find<PointsGoodsSkuController>()
+          .initWith(state.id, '0', isCart: false),
+    );
+    // 确认订单
+    if (data != null) {
+      var result = await CartApi.addCart(
+        productId: state.storeInfo['product_id'].toString(),
+        cartNum: data['num'],
+        deliveryType: "2",
+        newAdd: 1,
+        uniqueId: data['sku']['unique'],
+        storeIntegralId: state.id,
+        store_id: userService.user.value.belongStoreId?.toString(),
+      );
+      //进入确认页面
+      Get.toNamed(
+        AppRouters.mall_order_confirm,
+        arguments: {'cartId': result['cartId'], 'new': 1},
+      );
+    }
+  }
 
   void changeSelectType(int i) {
     state.selectType = i;
@@ -78,4 +109,6 @@ class PointsGoodsState {
   var sliderImage = [];
 
   var integral = "0.00";
+
+  var storeObj = {};
 }

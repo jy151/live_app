@@ -44,6 +44,9 @@ class UserService extends GetxService {
 
       user.value = User.fromJson(data ?? {});
       await box.put('user', user.value.toJson());
+
+      ///打印门店 ID
+      logger.d("门店 ID: ${user.value.belongStoreId}");
     } catch (e) {
       showError(e, "同步用户信息失败");
     }

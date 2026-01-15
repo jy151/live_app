@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:live/api/admin/user.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/store.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class AdminController extends GetxController {
@@ -8,23 +9,44 @@ class AdminController extends GetxController {
 
   @override
   void onInit() async {
-    await getUserInfo();
+    await getStaffInfo();
     super.onInit();
   }
 
-  getUserInfo() async {
+  Future<void> getStaging() async {
     try {
       EasyLoading.show();
-      var data = await UserApi.getUser();
-      state.user = data;
+      var data = await StoreApi.getStaging(is_manager: state.is_manager);
+      state.data = data['statistics'];
       update();
       EasyLoading.dismiss();
     } catch (e) {
       showError(e, "获取用户信息失败");
     }
   }
+
+  Future<void> getStaffInfo() async {
+    try {
+      EasyLoading.show();
+      var data = await StoreApi.getStaffInfo();
+      state.userInfo = data;
+      update();
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "获取员工信息失败");
+    }
+  }
 }
 
 class AdminState {
-  var user = {};
+  var data = {};
+  var userInfo = {};
+
+  var roles = {"9": "店长", "8": "店员"};
+
+  get is_manager {
+    return userInfo['role'] == 9 ? 1 : 0;
+  }
+
+  var role = "9";
 }

@@ -6,4 +6,8 @@ class IntegralApi {
   static Future getList(int page, int limit) async {
     return await http.get('/api/integral/list?page=$page&limit=$limit');
   }
+
+  static Future getDetail(int id) async {
+    return await http.get('/api/store_integral/detail/$id');
+  }
 }

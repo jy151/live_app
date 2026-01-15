@@ -15,11 +15,13 @@ import 'package:video_player/video_player.dart';
 import 'package:live/page/live/play/cart/view.dart';
 import 'package:live/page/live/play/gift/view.dart';
 import 'package:live/page/live/play/goods/view.dart';
+import 'package:live/page/live/play/lucky_bag/view.dart';
 import 'package:live/page/live/play/cart/controller.dart';
 import 'package:live/page/live/play/gift/controller.dart';
 import 'package:live/page/live/play/goods/controller.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:live/page/live/play/lucky_bag/controller.dart';
 
 class LivePlayController extends GetxController {
   final state = LivePlayState();
@@ -294,6 +296,16 @@ class LivePlayController extends GetxController {
           state.topGoodsId,
           state.liveId!,
         );
+      },
+    );
+  }
+
+  void showLuckyBag() async {
+    await showAppBottomSheet(
+      Get.context!,
+      LuckyBagView(),
+      initController: () async {
+        await Get.find<LuckyBagController>().init();
       },
     );
   }

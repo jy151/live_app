@@ -71,4 +71,9 @@ class LiveApi {
       queryParameters: {'page': page, 'limit': limit, 'keyword': keyword},
     );
   }
+
+  /// 获取直播 token
+  static Future getLiveToken(int uid) async {
+    return await http.get('/api/live/create_base64_token/$uid');
+  }
 }

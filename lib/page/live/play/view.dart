@@ -20,56 +20,17 @@ class LivePlayView extends GetView<LivePlayController> {
         backgroundColor: Color(0xff111123),
         body: Stack(
           children: [
-            GetBuilder<LivePlayController>(
-              builder: (controller) {
-                if (controller.state.playingError) {
-                  return Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          '主播未开播或直播已结束',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                        //刷新
-                        OutlinedButton(
-                          onPressed: () => controller.rePlay(),
-                          child: Text('刷新'),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                if (controller.videoController == null ||
-                    !controller.videoController!.value.isInitialized) {
-                  return const Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircularProgressIndicator(),
-                        SizedBox(height: 10),
-                        Text(
-                          '正在加载直播画面...',
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      ],
-                    ),
-                  );
-                }
-                //获取视频的宽高
-                final Size size = controller.videoController!.value.size;
-                final double width = size.width;
-                final double height = size.height;
-                return Center(
-                  child: AspectRatio(
-                    aspectRatio: width / height,
-                    child: VideoPlayer(controller.videoController!),
-                  ),
-                );
-              },
-            ),
+            _buildLivePlayer(),
+            //顶部主播信息和观看人数信息
             Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
+
+            ///福袋展示
+            Positioned(top: 80, left: 16, right: 0, child: _buildLuckyBag()),
+
+            ///客户消息列表信息
             Positioned(bottom: 100, left: 0, child: _buildMessageList()),
+
+            ///消息发送和底部操作栏
             Positioned(
               bottom: 0,
               left: 0,
@@ -111,6 +72,73 @@ class LivePlayView extends GetView<LivePlayController> {
     );
   }
 
+  Widget _buildLivePlayer() {
+    return GetBuilder<LivePlayController>(
+      builder: (controller) {
+        /// 连麦直播
+
+        /// 视频直播
+        if (controller.state.playingError) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text('主播未开播或直播已结束', style: TextStyle(color: Colors.white)),
+                //刷新
+                OutlinedButton(
+                  onPressed: () => controller.rePlay(),
+                  child: Text('刷新'),
+                ),
+              ],
+            ),
+          );
+        }
+        if (controller.videoController == null ||
+            !controller.videoController!.value.isInitialized) {
+          return const Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 10),
+                Text('正在加载直播画面...', style: TextStyle(color: Colors.white)),
+              ],
+            ),
+          );
+        }
+        //获取视频的宽高
+        final Size size = controller.videoController!.value.size;
+        final double width = size.width;
+        final double height = size.height;
+        return Center(
+          child: AspectRatio(
+            aspectRatio: width / height,
+            child: VideoPlayer(controller.videoController!),
+          ),
+        );
+      },
+    );
+  }
+
+  ///构建福袋
+  Widget _buildLuckyBag() {
+    return SafeArea(
+      child: SizedBox(
+        width: Get.width,
+        child: Column(
+          crossAxisAlignment: .start,
+          children: [
+            GestureDetector(
+              onTap: () => controller.showLuckyBag(),
+              child: Assets.images.live.fudai.image(width: 38, height: 38),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  /// 构建消息列表
   Widget _buildMessageList() {
     return GetBuilder<LivePlayController>(
       builder: (controller) {

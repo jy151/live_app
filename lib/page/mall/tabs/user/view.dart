@@ -29,23 +29,34 @@ class UserView extends GetView<UserController> {
 
                   /// 订单菜单
                   _orderStatusList(),
-                  // SizedBox(height: 16),
-                  // GestureDetector(
-                  //   onTap: () => controller.toPoints(),
-                  //   child: GestureDetector(
-                  //     child: AspectRatio(
-                  //       aspectRatio: 350 / 60,
-                  //       child: Container(
-                  //         decoration: BoxDecoration(
-                  //           image: DecorationImage(
-                  //             image: Assets.images.user.jfsc.provider(),
-                  //             fit: BoxFit.fill,
-                  //           ),
-                  //         ),
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
+
+                  Obx(() {
+                    var user = controller.userService.user.value;
+                    if (user.belongStoreId == null || user.belongStoreId == 0) {
+                      return SizedBox.shrink();
+                    }
+                    return Column(
+                      children: [
+                        SizedBox(height: 16),
+                        GestureDetector(
+                          onTap: () => controller.toPoints(),
+                          child: GestureDetector(
+                            child: AspectRatio(
+                              aspectRatio: 350 / 60,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  image: DecorationImage(
+                                    image: Assets.images.user.jfsc.provider(),
+                                    fit: BoxFit.fill,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  }),
                   SizedBox(height: 16),
                   Container(
                     width: MediaQuery.of(context).size.width,
@@ -102,13 +113,13 @@ class UserView extends GetView<UserController> {
                                   Get.toNamed(AppRouters.user_address);
                                 },
                               ),
-                              // _buildMenuItem(
-                              //   iconPath: Assets.images.user.item4.path,
-                              //   title: "我的余额",
-                              //   onTap: () {
-                              //     Get.toNamed(AppRouters.user_balance);
-                              //   },
-                              // ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item4.path,
+                                title: "我的余额",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_balance);
+                                },
+                              ),
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item5.path,
                                 title: "新人专享",
@@ -191,13 +202,13 @@ class UserView extends GetView<UserController> {
                                 onTap: () =>
                                     Get.toNamed(AppRouters.setting_store_phone),
                               ),
-                              // _buildMenuItem(
-                              //   iconPath: Assets.images.user.item11.path,
-                              //   title: "门店管理",
-                              //   onTap: () {
-                              //     Get.toNamed(AppRouters.admin);
-                              //   },
-                              // ),
+                              _buildMenuItem(
+                                iconPath: Assets.images.user.item11.path,
+                                title: "门店管理",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.admin);
+                                },
+                              ),
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item11.path,
                                 title: "平台电话",

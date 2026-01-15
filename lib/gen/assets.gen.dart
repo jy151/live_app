@@ -594,9 +594,19 @@ class $AssetsImagesLiveGen {
   AssetGenImage get cart2 =>
       const AssetGenImage('assets/images/live/cart2.png');
 
+  /// File path: assets/images/live/dot.png
+  AssetGenImage get dot => const AssetGenImage('assets/images/live/dot.png');
+
   /// File path: assets/images/live/empty.png
   AssetGenImage get empty =>
       const AssetGenImage('assets/images/live/empty.png');
+
+  /// File path: assets/images/live/fudai.png
+  AssetGenImage get fudai =>
+      const AssetGenImage('assets/images/live/fudai.png');
+
+  /// File path: assets/images/live/gift.png
+  AssetGenImage get gift => const AssetGenImage('assets/images/live/gift.png');
 
   /// File path: assets/images/live/hf.png
   AssetGenImage get hf => const AssetGenImage('assets/images/live/hf.png');
@@ -635,7 +645,10 @@ class $AssetsImagesLiveGen {
     bq,
     cart,
     cart2,
+    dot,
     empty,
+    fudai,
+    gift,
     hf,
     jiangjie,
     jjzb,

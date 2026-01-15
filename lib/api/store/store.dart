@@ -23,4 +23,13 @@ class StoreApi {
       },
     );
   }
+
+  /// 获取门店首页信息
+  static Future getStaging({is_manager = 1}) async {
+    return await http.get('/api/store/staff/staging?is_manager=$is_manager');
+  }
+
+  static Future getStaffInfo() async {
+    return await http.get('/api/store/staff/info');
+  }
 }

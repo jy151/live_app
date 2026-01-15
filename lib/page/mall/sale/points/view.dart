@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/wigets/category_list.dart';
 import 'package:live/wigets/loading_image.dart';
 import 'package:from_css_color/from_css_color.dart';
@@ -13,7 +14,8 @@ import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
 class PointsView extends GetView<PointsController> {
-  const PointsView({super.key});
+  PointsView({super.key});
+  final userService = Get.find<UserService>();
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +39,49 @@ class PointsView extends GetView<PointsController> {
             child: SingleChildScrollView(
               child: Column(
                 children: [
-                  Assets.images.points.header.image(fit: BoxFit.fitWidth),
+                  Stack(
+                    children: [
+                      Assets.images.points.header.image(fit: BoxFit.fitWidth),
+                      Positioned(
+                        bottom: 16,
+                        left: 16,
+                        child: Column(
+                          crossAxisAlignment: .start,
+                          children: [
+                            Text(
+                              "积分兑好物",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              "${userService.user.value.integral ?? '0'}",
+                              textAlign: TextAlign.left,
+                              style: TextStyle(
+                                color: Color(0xFFFFFFFF),
+                                fontSize: 36,
+                                fontWeight: FontWeight.w600,
+                                height:
+                                    50 / 36, // line-height divided by font-size
+                                letterSpacing: 2,
+                                shadows: [
+                                  Shadow(
+                                    offset: Offset(0, 2),
+                                    blurRadius: 4,
+                                    color: Color.fromRGBO(211, 56, 0, 0.86),
+                                  ),
+                                ],
+                                fontStyle: FontStyle.normal,
+                                // Not transforming the text for text-transform: none
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
                   SizedBox(
                     height: 40,
                     width: MediaQuery.of(context).size.width,

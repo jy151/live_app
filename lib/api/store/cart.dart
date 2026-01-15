@@ -76,6 +76,7 @@ class CartApi {
     String? address,
     String? store_id,
     int? is_set,
+    int? storeIntegralId,
     key,
   }) async {
     return http.post(
@@ -89,6 +90,7 @@ class CartApi {
         "address": address ?? '',
         "store_id": store_id ?? '',
         "is_set": is_set,
+        "storeIntegralId": storeIntegralId,
         "key": key,
       },
     );

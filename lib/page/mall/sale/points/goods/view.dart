@@ -135,10 +135,15 @@ class PointsGoodsView extends GetView<PointsGoodsController> {
       child: Row(
         children: [
           Assets.images.points.goods.storeIcon.image(width: 24, height: 24),
+          SizedBox(width: 10),
           Column(
+            crossAxisAlignment: .start,
             children: [
-              Text(controller.state.storeInfo['store_name'] ?? ''),
-              Text(controller.state.storeInfo['store_address'] ?? ''),
+              Text(controller.state.storeObj['name'] ?? ''),
+              Text(
+                controller.state.storeObj['address'] ?? '',
+                style: TextStyle(fontSize: 12, color: Colors.grey),
+              ),
             ],
           ),
         ],
@@ -171,7 +176,7 @@ class PointsGoodsView extends GetView<PointsGoodsController> {
                       return SizedBox.shrink();
                     }
                     return Swiper(
-                      autoplay: true,
+                      autoplay: false,
                       itemCount: controller.state.sliderImage.length,
                       itemBuilder: (context, index) {
                         var item = controller.state.sliderImage[index];

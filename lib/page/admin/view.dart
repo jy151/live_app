@@ -39,7 +39,7 @@ class AdminView extends GetView<AdminController> {
                             CircleAvatar(
                               radius: 23,
                               backgroundImage: CachedNetworkImageProvider(
-                                userService.user.value.avatar ?? '',
+                                controller.state.userInfo['avatar'] ?? '',
                               ),
                             ),
                             SizedBox(width: 10),
@@ -50,7 +50,10 @@ class AdminView extends GetView<AdminController> {
                                   Row(
                                     children: [
                                       Text(
-                                        controller.state.user['nickname'] ?? '',
+                                        controller
+                                                .state
+                                                .userInfo['staff_name'] ??
+                                            '',
                                         style: TextStyle(
                                           fontSize: 16,
                                           fontWeight: .w500,
@@ -71,7 +74,8 @@ class AdminView extends GetView<AdminController> {
                                   Row(
                                     children: [
                                       Text(
-                                        controller.state.user['nickname'] ?? '',
+                                        controller.state.userInfo['phone'] ??
+                                            '',
                                         style: TextStyle(
                                           fontSize: 12,
                                           color: Color(0xff999999),
@@ -91,7 +95,10 @@ class AdminView extends GetView<AdminController> {
                                         ),
 
                                         child: Text(
-                                          "店长",
+                                          controller.state.roles[controller
+                                                  .state
+                                                  .role] ??
+                                              '',
                                           style: TextStyle(
                                             fontSize: 12,
                                             color: fromCssColor("#C66518"),

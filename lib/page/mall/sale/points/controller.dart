@@ -10,6 +10,7 @@ class PointsController extends GetxController {
 
   void selectRange(int index) {
     state.rangeIndex = index;
+    onRefresh();
     update();
   }
 

@@ -115,4 +115,7 @@ class AppRouters {
 
   ///=============管理员
   static final String admin = '/admin';
+
+  ///=============预览
+  static final String live_preview = '/live/preview';
 }

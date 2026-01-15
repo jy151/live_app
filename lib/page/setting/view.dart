@@ -76,12 +76,12 @@ class SettingView extends GetView<SettingController> {
                   children: [
                     GestureDetector(
                       onTap: () => controller.toPrivacyPolicy('user'),
-                      child: _buildSettingItem("隐私协议"),
+                      child: _buildSettingItem("用户协议"),
                     ),
                     _buildDivider(),
                     GestureDetector(
                       onTap: () => controller.toPrivacyPolicy('privacy'),
-                      child: _buildSettingItem("用户协议"),
+                      child: _buildSettingItem("隐私协议"),
                     ),
                     _buildDivider(),
                     GestureDetector(

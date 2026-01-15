@@ -152,6 +152,9 @@ flutter:
     - assets/images/points/goods/
     - assets/html/
     - assets/font/
+    - assets/web/dist/build/h5/
+    - assets/web/dist/build/h5/assets/
+    - assets/web/dist/build/h5/static/ 
     - .env
     - .env-dev
     - .env-prod

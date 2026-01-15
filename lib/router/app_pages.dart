@@ -16,6 +16,7 @@ import 'package:live/page/admin/controller.dart';
 import 'package:live/page/live/follow/view.dart';
 import 'package:live/page/mall/search/view.dart';
 import 'package:live/page/user/coupon/view.dart';
+import 'package:live/page/live/preview/view.dart';
 import 'package:live/page/user/address/view.dart';
 import 'package:live/page/user/balance/view.dart';
 import 'package:live/page/setting/controller.dart';
@@ -45,6 +46,7 @@ import 'package:live/page/live/follow/controller.dart';
 import 'package:live/page/mall/goods/detail/view.dart';
 import 'package:live/page/user/coupon/controller.dart';
 import 'package:live/page/user/member/controller.dart';
+import 'package:live/page/live/preview/controller.dart';
 import 'package:live/page/user/coupon/center/view.dart';
 import 'package:live/page/mall/order/express/view.dart';
 import 'package:live/page/mall/order/history/view.dart';
@@ -105,6 +107,7 @@ import 'package:live/page/mall/order/refund/reason/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/live/play/lucky_bag/controller.dart';
 import 'package:live/page/mall/order/evaluate/controller.dart';
 import 'package:live/page/user/address/select/controller.dart';
 import 'package:live/page/setting/store_phone/controller.dart';
@@ -136,6 +139,7 @@ import 'package:live/page/user/info/cancel_account/controller.dart';
 import 'package:live/page/mall/order/refund/reason/controller.dart';
 import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
+import 'package:live/page/mall/sale/points/goods/sku/controller.dart';
 import 'package:live/page/user/info/cancel_account/confirm/view.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
@@ -467,6 +471,7 @@ class AppPages {
         Get.lazyPut(() => LivePlayCartController());
         Get.lazyPut(() => LivePlayGoodsController());
         Get.lazyPut(() => LivePlayOrderController());
+        Get.lazyPut(() => LuckyBagController());
         Get.lazyPut(() => SkuController());
       }),
     ),
@@ -750,9 +755,19 @@ class AppPages {
           page: () => PointsGoodsView(),
           binding: BindingsBuilder(() {
             Get.lazyPut(() => PointsGoodsController());
+            Get.lazyPut(() => PointsGoodsSkuController());
           }),
         ),
       ],
+    ),
+
+    /// 预览
+    GetPage(
+      name: AppRouters.live_preview,
+      page: () => LivePreviewView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LivePreviewController());
+      }),
     ),
   ];
 }
@@ -785,9 +800,7 @@ class GlobalInterceptor extends GetMiddleware {
   @override
   RouteSettings? redirect(String? route) {
     // 返回页面必须先关闭EasyLoading
-    if (EasyLoading.isShow) {
-      EasyLoading.dismiss();
-    }
+    EasyLoading.dismiss();
     return null;
   }
 }
