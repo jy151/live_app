@@ -215,6 +215,10 @@ class $AssetsImagesAdminGen {
   AssetGenImage get hexiao =>
       const AssetGenImage('assets/images/admin/hexiao.png');
 
+  /// File path: assets/images/admin/integral.png
+  AssetGenImage get integral =>
+      const AssetGenImage('assets/images/admin/integral.png');
+
   /// File path: assets/images/admin/qrcode.png
   AssetGenImage get qrcode =>
       const AssetGenImage('assets/images/admin/qrcode.png');
@@ -232,6 +236,7 @@ class $AssetsImagesAdminGen {
     goods,
     haibao,
     hexiao,
+    integral,
     qrcode,
     scan,
     user,

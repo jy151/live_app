@@ -121,83 +121,117 @@ class AdminView extends GetView<AdminController> {
                         ),
                       ),
                       SizedBox(height: 16),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
+                      GridView.builder(
+                        padding: EdgeInsets.zero,
+                        shrinkWrap: true,
+                        physics: NeverScrollableScrollPhysics(),
+                        itemCount: controller.state.data.length,
+
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 4,
+                          childAspectRatio: 1.8,
+                          mainAxisSpacing: 0,
+                          crossAxisSpacing: 0,
+                        ),
+                        itemBuilder: (context, index) {
+                          var item = controller.state.data[index];
+                          return Column(
                             children: [
                               Text(
-                                "100",
+                                "${item['value']}${item['key']}",
                                 style: TextStyle(
                                   fontSize: 15,
                                   fontWeight: .w500,
                                 ),
                               ),
                               Text(
-                                "兑换总订单",
+                                "${item['title']}",
                                 style: TextStyle(
                                   fontSize: 12,
                                   color: Color(0xff999999),
                                 ),
                               ),
                             ],
-                          ),
-                          Column(
-                            children: [
-                              Text(
-                                "100",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: .w500,
-                                ),
-                              ),
-                              Text(
-                                "兑换总订单",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xff999999),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Column(
-                            children: [
-                              Text(
-                                "100",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: .w500,
-                                ),
-                              ),
-                              Text(
-                                "兑换总订单",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xff999999),
-                                ),
-                              ),
-                            ],
-                          ),
-                          Column(
-                            children: [
-                              Text(
-                                "100",
-                                style: TextStyle(
-                                  fontSize: 15,
-                                  fontWeight: .w500,
-                                ),
-                              ),
-                              Text(
-                                "兑换总订单",
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Color(0xff999999),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
+                          );
+                        },
                       ),
+                      // Row(
+                      //   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      //   children: [
+                      //     Column(
+                      //       children: [
+                      //         Text(
+                      //           "100",
+                      //           style: TextStyle(
+                      //             fontSize: 15,
+                      //             fontWeight: .w500,
+                      //           ),
+                      //         ),
+                      //         Text(
+                      //           "兑换总订单",
+                      //           style: TextStyle(
+                      //             fontSize: 12,
+                      //             color: Color(0xff999999),
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //     Column(
+                      //       children: [
+                      //         Text(
+                      //           "100",
+                      //           style: TextStyle(
+                      //             fontSize: 15,
+                      //             fontWeight: .w500,
+                      //           ),
+                      //         ),
+                      //         Text(
+                      //           "兑换总订单",
+                      //           style: TextStyle(
+                      //             fontSize: 12,
+                      //             color: Color(0xff999999),
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //     Column(
+                      //       children: [
+                      //         Text(
+                      //           "100",
+                      //           style: TextStyle(
+                      //             fontSize: 15,
+                      //             fontWeight: .w500,
+                      //           ),
+                      //         ),
+                      //         Text(
+                      //           "兑换总订单",
+                      //           style: TextStyle(
+                      //             fontSize: 12,
+                      //             color: Color(0xff999999),
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //     Column(
+                      //       children: [
+                      //         Text(
+                      //           "100",
+                      //           style: TextStyle(
+                      //             fontSize: 15,
+                      //             fontWeight: .w500,
+                      //           ),
+                      //         ),
+                      //         Text(
+                      //           "兑换总订单",
+                      //           style: TextStyle(
+                      //             fontSize: 12,
+                      //             color: Color(0xff999999),
+                      //           ),
+                      //         ),
+                      //       ],
+                      //     ),
+                      //   ],
+                      // ),
                       SizedBox(height: 16),
                       SizedBox(
                         height: 60,
@@ -209,7 +243,7 @@ class AdminView extends GetView<AdminController> {
                             child: Row(
                               children: [
                                 Text(
-                                  "今日总兑换额（积分）",
+                                  "今日总销售额",
                                   style: TextStyle(
                                     fontSize: 12,
                                     color: Color(0xffFCDABE),
@@ -224,9 +258,9 @@ class AdminView extends GetView<AdminController> {
                                 ),
                                 SizedBox(width: 8),
                                 Text(
-                                  "20200202积分",
+                                  "${controller.state.todayPrice}元",
                                   style: TextStyle(
-                                    fontSize: 12,
+                                    fontSize: 18,
                                     color: Color(0xffFCDABE),
                                   ),
                                 ),
@@ -303,23 +337,31 @@ class AdminView extends GetView<AdminController> {
                                 Text("我的推广海报", style: TextStyle(fontSize: 12)),
                               ],
                             ),
-                            Column(
-                              children: [
-                                Assets.images.admin.user.image(
-                                  width: 40,
-                                  height: 40,
-                                ),
-                                Text("用户管理", style: TextStyle(fontSize: 12)),
-                              ],
+                            GestureDetector(
+                              onTap: () {
+                                Get.toNamed("${AppRouters.admin}/user");
+                              },
+                              child: Column(
+                                children: [
+                                  Assets.images.admin.user.image(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  Text("用户管理", style: TextStyle(fontSize: 12)),
+                                ],
+                              ),
                             ),
-                            Column(
-                              children: [
-                                Assets.images.admin.exit.image(
-                                  width: 40,
-                                  height: 40,
-                                ),
-                                Text("退出", style: TextStyle(fontSize: 12)),
-                              ],
+                            GestureDetector(
+                              onTap: () => Get.back(),
+                              child: Column(
+                                children: [
+                                  Assets.images.admin.exit.image(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  Text("退出", style: TextStyle(fontSize: 12)),
+                                ],
+                              ),
                             ),
                           ],
                         ),

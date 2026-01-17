@@ -1,4 +1,10 @@
 import 'package:get/get.dart';
+import 'package:live/page/admin/goods_list/integral/controller.dart';
+import 'package:live/page/admin/goods_list/integral/view.dart';
+import 'package:live/page/admin/goods_list/stock/controller.dart';
+import 'package:live/page/admin/goods_list/stock/view.dart';
+import 'package:live/page/admin/user/controller.dart';
+import 'package:live/page/admin/user/view.dart';
 import 'package:live/page/init.dart';
 import 'package:flutter/material.dart';
 import 'package:live/page/admin/view.dart';
@@ -746,11 +752,34 @@ class AppPages {
       }),
       children: [
         GetPage(
+          name: "/user",
+          page: () => AdminUserView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => AdminUserController());
+          }),
+        ),
+        GetPage(
           name: "/goods_list",
           page: () => AdminGoodsListView(),
           binding: BindingsBuilder(() {
             Get.lazyPut(() => AdminGoodsListController());
           }),
+          children: [
+            GetPage(
+              name: "/integral",
+              page: () => AdminGoodsIntegralView(),
+              binding: BindingsBuilder(() {
+                Get.lazyPut(() => AdminGoodsIntegralController());
+              }),
+            ),
+            GetPage(
+              name: "/stock",
+              page: () => AdminGoodsStockView(),
+              binding: BindingsBuilder(() {
+                Get.lazyPut(() => AdminGoodsStockController());
+              }),
+            ),
+          ],
         ),
         GetPage(
           name: "/goods",
