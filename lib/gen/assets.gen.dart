@@ -661,6 +661,10 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/like.png
   AssetGenImage get like => const AssetGenImage('assets/images/live/like.png');
 
+  /// File path: assets/images/live/live_start.png
+  AssetGenImage get liveStart =>
+      const AssetGenImage('assets/images/live/live_start.png');
+
   /// File path: assets/images/live/liveing.png
   AssetGenImage get liveing =>
       const AssetGenImage('assets/images/live/liveing.png');
@@ -696,6 +700,7 @@ class $AssetsImagesLiveGen {
     jiangjie,
     jjzb,
     like,
+    liveStart,
     liveing,
     liwu,
     order,

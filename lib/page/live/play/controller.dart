@@ -30,7 +30,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 class LivePlayController extends GetxController {
   final state = LivePlayState();
-  VideoPlayerController? videoController;
+
 
   final Logger _logger = Logger();
   static const _channel = EventChannel('com.wangtuo.mall/message');
@@ -238,31 +238,6 @@ class LivePlayController extends GetxController {
     update();
   }
 
-  ///重新播放
-  Future<void> rePlay() async {
-    state.playingError = false;
-    update();
-    videoController?.dispose();
-    videoController =
-        VideoPlayerController.networkUrl(Uri.parse(state.m3u8 ?? ''))
-          ..addListener(() {
-            final value = videoController!.value;
-            if (value.hasError) {
-              state.playingError = true;
-              // 可以在这里做 UI 提示或重试
-              update();
-            }
-          });
-    try {
-      await videoController?.initialize();
-      await videoController?.play();
-    } catch (e) {
-      state.playingError = true;
-    }
-
-    update();
-  }
-
   ///发送消息
   Future<void> sendMessage(String message) async {
     try {
@@ -456,7 +431,7 @@ class LivePlayController extends GetxController {
 
     state.giftTimer?.cancel();
     _subscription?.cancel();
-    videoController?.dispose();
+
     messageController.dispose();
     focusNode.dispose();
     scrollController.dispose();

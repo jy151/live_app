@@ -153,8 +153,6 @@ class LivePlayView extends GetView<LivePlayController> {
               children: [
                 InAppWebView(
                   initialUrlRequest: URLRequest(
-                    // url: WebUri('http://127.0.0.1:9991/index.html'),
-                    // url: WebUri('http://127.0.0.1:9992/index.html'),
                     url: WebUri('https://wangtuomall.com/live/index.html'),
                   ),
                   // Android WebRTC 权限桥接：必须实现，否则页面里请求相机/麦克风会被默认拒绝或黑屏
@@ -169,17 +167,6 @@ class LivePlayView extends GetView<LivePlayController> {
                   initialSettings: InAppWebViewSettings(
                     mediaPlaybackRequiresUserGesture: false,
                     allowsInlineMediaPlayback: true,
-                    // javaScriptEnabled: true,
-                    // // iOS 特定设置
-                    // allowsAirPlayForMediaPlayback: true,
-                    // allowsPictureInPictureMediaPlayback: true,
-                    // // iOS WebRTC 需要这些设置
-                    // allowsBackForwardNavigationGestures: false,
-                    // // 允许自动播放媒体
-                    // allowsLinkPreview: false,
-                    // // iOS 需要允许访问媒体设备
-                    // iframeAllow: "camera; microphone",
-                    // iframeAllowFullscreen: true,
                   ),
                   onLoadStop: (webViewController, url) {
                     controller.initWebViewController(webViewController);
@@ -303,52 +290,6 @@ class LivePlayView extends GetView<LivePlayController> {
               ],
             );
           },
-        );
-      },
-    );
-  }
-
-  Widget _buildLivePlayerback() {
-    return GetBuilder<LivePlayController>(
-      builder: (controller) {
-        /// 视频直播
-        if (controller.state.playingError) {
-          return Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text('主播未开播或直播已结束', style: TextStyle(color: Colors.white)),
-                //刷新
-                OutlinedButton(
-                  onPressed: () => controller.rePlay(),
-                  child: Text('刷新'),
-                ),
-              ],
-            ),
-          );
-        }
-        if (controller.videoController == null ||
-            !controller.videoController!.value.isInitialized) {
-          return const Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 10),
-                Text('正在加载直播画面...', style: TextStyle(color: Colors.white)),
-              ],
-            ),
-          );
-        }
-        //获取视频的宽高
-        final Size size = controller.videoController!.value.size;
-        final double width = size.width;
-        final double height = size.height;
-        return Center(
-          child: AspectRatio(
-            aspectRatio: width / height,
-            child: VideoPlayer(controller.videoController!),
-          ),
         );
       },
     );

@@ -17,11 +17,7 @@ class LiveListView extends GetView<LiveListController> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Color(0xffe26e25),
-        onPressed: () => controller.previewLive(null),
-        child: Center(child: Text("开播")),
-      ),
+      floatingActionButton: Assets.images.live.liveStart.image(width: 48, height: 67),
       backgroundColor: fromCssColor("#F8F7F5"),
       body: Column(
         children: [
