@@ -11,6 +11,7 @@ import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
@@ -18,6 +19,8 @@ WebViewEnvironment? webViewEnvironment;
 var start = false;
 Future<void> appBootstrap({required String env}) async {
   WidgetsFlutterBinding.ensureInitialized();
+    await Permission.camera.request();
+  await Permission.microphone.request();
   configLoading();
 
   ///初始化 Hive
@@ -44,10 +47,13 @@ Future<void> appBootstrap({required String env}) async {
   var localhostServer = InAppLocalhostServer(
     port: 9991,
     directoryIndex: 'index.html',
-    documentRoot: 'assets/web/dist/build/h5',
+    documentRoot: 'assets/web',
   );
 
+
+
   await localhostServer.start();
+
 
   await AppConfig.initialization(env);
   await initService();

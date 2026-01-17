@@ -19,9 +19,11 @@ import 'package:live/page/live/play/lucky_bag/view.dart';
 import 'package:live/page/live/play/cart/controller.dart';
 import 'package:live/page/live/play/gift/controller.dart';
 import 'package:live/page/live/play/goods/controller.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/page/live/play/lucky_bag/controller.dart';
+import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 class LivePlayController extends GetxController {
   final state = LivePlayState();
@@ -32,16 +34,68 @@ class LivePlayController extends GetxController {
   StreamSubscription? _subscription;
   final LiveWss live = LiveWss();
 
-  final FocusNode focusNode = FocusNode();
-  final TextEditingController messageController = TextEditingController();
+  late FocusNode focusNode;
+  late TextEditingController messageController;
   final AuthService _authService = Get.find<AuthService>();
   final UserService _userService = Get.find<UserService>();
   final LiveService _liveService = Get.find<LiveService>();
 
-  ScrollController scrollController = ScrollController();
+  late ScrollController scrollController;
+
+  InAppWebViewController? webViewController;
+
+  /// 是否是主播
+  bool get isAnchor =>
+      _userService.user.value.uid?.toString() == state.anchor_id.toString();
+
+  void initWebViewController(InAppWebViewController? controller) {
+    webViewController = controller;
+
+    /// 加入频道
+    joinChannel(
+      state.liveId.toString(),
+      _userService.user.value.uid!.toString(),
+      'communication',
+    );
+  }
+
+  /// 加入频道
+  void joinChannel(
+    String channelId,
+    String userId,
+    String channelProfile,
+  ) async {
+    state.watchType = Get.arguments['watchType'] ?? 0;
+    if (state.watchType == 0) {
+      await callWebViewMethod('joinChannel', {
+        'channelId': state.liveId.toString(),
+        'userId': _userService.user.value.uid!.toString(),
+        'channelProfile': 'interactive_live',
+        'anchorId': state.anchor_id.toString(),
+      });
+    } else {
+      await callWebViewMethod('joinChannel', {
+        'channelId': state.liveId.toString(),
+        'userId': _userService.user.value.uid!.toString(),
+        'channelProfile': 'communication',
+        'anchorId': state.anchor_id.toString(),
+      });
+    }
+  }
+
+  ///调用wevview 方法
+  Future<void> callWebViewMethod(String method, Map? params) async {
+    await webViewController?.evaluateJavascript(
+      source: 'window.$method(${jsonEncode(params)})',
+    );
+  }
 
   @override
   void onInit() async {
+    focusNode = FocusNode();
+    messageController = TextEditingController();
+    scrollController = ScrollController();
+
     if (_authService.isLogin.value) {
       await _liveService.login(
         _userService.user.value.uid?.toString() ?? '',
@@ -60,6 +114,7 @@ class LivePlayController extends GetxController {
         update(['gift_animation']);
       }
     });
+
     await joinMessageGroup();
     await getRecentMessages();
     await getRoomDetail();
@@ -75,17 +130,68 @@ class LivePlayController extends GetxController {
         update();
       }
     });
+    await checkPermission();
+    await getLiveToken();
 
     ///初始化WebSocket连接
     live.init(state.liveId!);
 
-    await rePlay();
+    // await rePlay();
 
     /// 获取直播间礼物列表
     state.giftList = await LiveApi.getLiveGiftList() ?? [];
 
     update();
     super.onInit();
+  }
+
+  Future<void> checkPermission() async {
+    /// 只有安卓需要检查权限
+    if (!GetPlatform.isAndroid) {
+      return;
+    }
+    // 检查相机权限
+    var cameraStatus = await Permission.camera.status;
+    if (!cameraStatus.isGranted) {
+      if (cameraStatus.isPermanentlyDenied) {
+        EasyLoading.showError('请在设置中授予相机权限');
+        await openAppSettings();
+        Get.back();
+        return;
+      }
+      var cameraPermission = await Permission.camera.request();
+      if (!cameraPermission.isGranted) {
+        EasyLoading.showError('请授予相机权限');
+        Get.back();
+        return;
+      }
+    }
+
+    // 检查麦克风权限
+    var microphoneStatus = await Permission.microphone.status;
+    if (!microphoneStatus.isGranted) {
+      if (microphoneStatus.isPermanentlyDenied) {
+        EasyLoading.showError('请在设置中授予麦克风权限');
+        await openAppSettings();
+        Get.back();
+        return;
+      }
+      var microphonePermission = await Permission.microphone.request();
+      if (!microphonePermission.isGranted) {
+        EasyLoading.showError('请授予麦克风权限');
+        Get.back();
+        return;
+      }
+    }
+  }
+
+  Future<void> getLiveToken() async {
+    var token = await LiveApi.getLiveToken(_userService.user.value.uid!);
+    //将 json 装换成 url参数
+    token['userId'] = _userService.user.value.uid!;
+    var url = Uri.encodeComponent(json.encode(token));
+    state.liveParams = url;
+    update(['live_player_back']);
   }
 
   /// 加入消息组
@@ -110,13 +216,11 @@ class LivePlayController extends GetxController {
   Future<void> getRoomDetail() async {
     ///直播间基本消息
     var liveRoomDetail = await LiveApi.getLiveRoomDetail(state.liveId!);
-
     state.avatar = liveRoomDetail['anchor_img'];
     state.name = liveRoomDetail['name'];
     state.m3u8 = liveRoomDetail['m3u8'];
-    state.anchor_id = liveRoomDetail['anchor_id'];
+    state.anchor_id = liveRoomDetail['uid'];
     state.isLike = liveRoomDetail['is_like'];
-
     update();
   }
 
@@ -187,7 +291,7 @@ class LivePlayController extends GetxController {
     }
 
     /// 监听消息
-    _subscription = _channel.receiveBroadcastStream().listen((message) {
+    _subscription = _channel.receiveBroadcastStream().listen((message) async {
       var messageJson = jsonDecode(message);
       try {
         jsonDecode(messageJson['sender']['userExtension']);
@@ -199,6 +303,31 @@ class LivePlayController extends GetxController {
           _logger.i("收到礼物消息: $giftData");
           state.playingGiftList.add(giftData);
         }
+
+        ///上连麦申请
+        if (messageJson['type'] == 998) {
+          var linkMicData = jsonDecode(messageJson['data']);
+          state.linkMicWaitingList.add(linkMicData['userId']);
+        }
+
+        ///上麦消息
+        if (messageJson['type'] == 997) {
+          var userId = messageJson['data'];
+          if (_userService.user.value.uid?.toString() == userId) {
+            //上麦开启直播模式
+            ///先退出再开启连麦
+            await callWebViewMethod('leaveChannel', null);
+
+            await callWebViewMethod('joinChannel', {
+              'channelId': state.liveId.toString(),
+              'userId': _userService.user.value.uid!.toString(),
+              'channelProfile': 'interactive_live',
+              'anchorId': state.anchor_id.toString(),
+            });
+          }
+          state.linkMicWaitingList.remove(userId);
+        }
+
         state.recentMessages.add(messageJson);
         update();
       } catch (e) {
@@ -272,12 +401,14 @@ class LivePlayController extends GetxController {
   @override
   void onClose() async {
     live.close();
+
     state.giftTimer?.cancel();
     _subscription?.cancel();
     videoController?.dispose();
     messageController.dispose();
     focusNode.dispose();
     scrollController.dispose();
+
     try {
       await LiveMessageUtil.leaveGroup(groupId: state.liveId.toString());
       _logger.i('退出群组成功');
@@ -308,6 +439,66 @@ class LivePlayController extends GetxController {
         await Get.find<LuckyBagController>().init();
       },
     );
+  }
+
+  /// 退出直播间（带确认对话框）
+  Future<void> exitLive() async {
+    final result = await Get.dialog<bool>(
+      AlertDialog(
+        title: Text('确认退出'),
+        content: Text('确定要退出直播间吗？'),
+        actions: [
+          TextButton(
+            onPressed: () => Get.back(result: false),
+            child: Text('取消'),
+          ),
+          TextButton(
+            onPressed: () async {
+              await callWebViewMethod('leaveChannel', null);
+              Get.back(result: true);
+            },
+            child: Text('退出'),
+          ),
+        ],
+      ),
+    );
+    if (result == true) {
+      Get.back();
+    }
+  }
+
+  /// 开播 下播
+  void changeDowncast(var args) {
+    update(['live_player_stop']);
+  }
+
+  void addRemoteUser(var args) {
+    state.remoteUserList.add(args[0]);
+    update(['live_player_num']);
+  }
+
+  void removeRemoteUser(var args) {
+    state.remoteUserList.remove(args[0]);
+    update(['live_player_num']);
+  }
+
+  void addLinkMic() {
+    LiveMessageUtil.sendMessage(
+      groupId: state.liveId.toString(),
+      message: "1",
+      type: 998,
+    );
+    update(['live_player_link_mic']);
+  }
+
+  void addLinkMicUser(List<dynamic> args) {
+    state.linkMicUserList.add(args[0]);
+    update(['live_player_link_mic', 'live_player_stop']);
+  }
+
+  void removeLinkMicUser(List<dynamic> args) {
+    state.linkMicUserList.remove(args[0]);
+    update(['live_player_link_mic', 'live_player_stop']);
   }
 }
 
@@ -356,6 +547,26 @@ class LivePlayState {
   var isLike = 0;
 
   var topGoodsId = -1;
+
+  var liveParams = '';
+
+  ///   0 主播 1.观众
+  var watchType = 0;
+
+  /// 在线用户 id 列表 Set
+  var remoteUserList = Set();
+
+  /// 连麦列表等待处理
+  var linkMicWaitingList = Set();
+
+  /// 麦上用户 id 列表 Set
+  var linkMicUserList = Set();
+
+  /// 是否在申请连麦
+  var isApplyingLinkMic = false;
+
+  /// 主播是否正常推流
+  var isHealthy = true;
 }
 
 /// WebSocket管理类（用于直播通讯与保活）
@@ -377,8 +588,6 @@ class LiveWss {
 
   /// 当前直播间ID
   int? _liveId;
-
-  RxInt num_people = 0.obs;
 
   /// 是否手动关闭，防止自动重连
   bool _manuallyClosed = false;
@@ -489,10 +698,6 @@ class LiveWss {
       var messageJson = jsonDecode(message);
       var messageType = messageJson['type'];
       var data = messageJson['data'];
-      if (messageType == 'ping') {
-        /// 获取直播间人数
-        num_people.value = data['num_people'];
-      }
     } catch (e) {
       _logger.e('消息处理失败: $e');
     }

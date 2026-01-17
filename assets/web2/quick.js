@@ -130,6 +130,7 @@ function listenEvents() {
 $("#loginForm").submit(async (e) => {
   // 防止表单默认提交动作
   e.preventDefault();
+  alert(111222)
   const channelId = $("#channelId").val();
   const userId = $("#userId").val();
   const timestamp = Math.floor(Date.now() / 1000) + 3600 * 3;
@@ -171,7 +172,9 @@ $("#loginForm").submit(async (e) => {
     $("#leaveBtn").prop("disabled", false);
 
     // 预览
+    alert("预览");
     aliRtcEngine.setLocalViewConfig("localPreviewer", 1);
+    alert("加入频道成功");
   } catch (error) {
     console.log("加入频道失败", error);
     showToast("loginToast", "加入频道失败");
@@ -194,3 +197,67 @@ $("#leaveBtn").click(async () => {
   $("#leaveBtn").prop("disabled", true);
   showToast("loginToast", "已离开频道");
 });
+
+
+// 加入频道 interactive_live 互动直播（仅观看） communication(连麦模式)
+async function joinChannel(data) {
+  try {
+    // alert("joinChannel" + JSON.stringify(data));
+    const { channelId, userId, channelProfile, anchorId } = data;
+    const timestamp = Math.floor(Date.now() / 1000) + 3600 * 3;
+    aliRtcEngine = AliRtcEngine.getInstance();
+    listenEvents(anchorId, channelProfile);
+    const token = await generateToken(
+      appId,
+      appKey,
+      channelId,
+      userId,
+      timestamp
+    );
+    ///连接模式 默认为
+    aliRtcEngine.setChannelProfile(channelProfile);
+
+    // iOS WebView 需要先设置本地预览，再加入频道
+    if (channelProfile === "communication") {
+      // 先设置本地预览视图
+  
+      aliRtcEngine.setLocalViewConfig("localPreviewer", 1);
+      // 启动本地预览（iOS WebView 必需，确保相机权限已授予）
+      try {
+        await aliRtcEngine.startPreview();
+        console.log("本地预览启动成功");
+      } catch (error) {
+        console.error("启动本地预览失败:", error);
+        // 如果启动预览失败，可能是权限问题
+        alert("无法启动相机预览，请检查权限设置");
+      }
+    }
+
+    // 加入频道（发布流会在 joinChannelResult 回调中处理）
+    aliRtcEngine.joinChannel(
+      {
+        channelId,
+        userId,
+        appId,
+        token,
+        timestamp,
+      },
+      userId
+    );
+  } catch (error) {
+    alert(error.message);
+    console.error(error);
+  }
+}
+
+$(function(){ 
+  alert(11122233)
+
+  joinChannel({
+    channelId: "6",
+    userId: "12123123",
+    channelProfile: "interactive_live",
+    anchorId: "6",
+  })
+
+})
