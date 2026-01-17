@@ -73,6 +73,7 @@ import 'package:live/page/mall/order/pay/controller.dart';
 import 'package:live/page/mall/sale/todo/controller.dart';
 import 'package:live/page/mall/tabs/home/controller.dart';
 import 'package:live/page/user/update_password/view.dart';
+import 'package:live/page/live/play/micro/controller.dart';
 import 'package:live/page/live/play/order/controller.dart';
 import 'package:live/page/live/play/goods/controller.dart';
 import 'package:live/page/mall/sale/todo/signIn/view.dart';
@@ -473,6 +474,7 @@ class AppPages {
         Get.lazyPut(() => LivePlayOrderController());
         Get.lazyPut(() => LuckyBagController());
         Get.lazyPut(() => SkuController());
+        Get.lazyPut(() => LivePlayMicroController());
       }),
     ),
 

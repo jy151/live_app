@@ -76,4 +76,9 @@ class LiveApi {
   static Future getLiveToken(int uid) async {
     return await http.get('/api/live/create_base64_token/$uid');
   }
+
+  /// 获取用户信息
+  static Future getUserInfos(var uids) async {
+    return await http.get('/api/user/liveUidName',queryParameters: {'ids': uids});
+  }
 }

@@ -31,7 +31,7 @@ class LiveService extends GetxService {
     }
   }
 
-  Future<void> login(String userId, String username) async {
+  Future<void> login(String userId, String username, String avatar) async {
     // if (await LiveMessageUtil.isLogin()) {
     //   return;
     // }
@@ -41,6 +41,7 @@ class LiveService extends GetxService {
         appKey: AppConfig.aliLiveMessageAppKey,
         userId: userId,
         username: username,
+        avatar: avatar,
         role: 'user',
       );
     } catch (e) {

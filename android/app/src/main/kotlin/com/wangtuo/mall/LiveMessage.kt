@@ -67,18 +67,19 @@ class LiveMessage {
                         val appId = call.argument<String>("appId") ?: ""
                         val appKey = call.argument<String>("appKey") ?: ""
                         val username = call.argument<String>("username") ?: ""
+                        val avatar = call.argument<String>("avatar") ?: ""
 
                         if (isLogin()){
                             AliVCIMEngine.instance().logout( object : ImSdkCallback {
                                 override fun onSuccess() {
-                                    login(result,userId,role,appId,appKey,username,context)
+                                    login(result,userId,role,appId,appKey,username,avatar,context)
                                 }
                                 override fun onFailure(p0: Error?) {
                                     result.error("退出登录失败",null,null);
                                 }
                             })
                         }else{
-                            login(result,userId,role,appId,appKey,username,context)
+                            login(result,userId,role,appId,appKey,username,avatar,context)
                         }
 
                     }
@@ -222,7 +223,7 @@ class LiveMessage {
     /**
      * 直播用户登录
      */
-    fun login(result: MethodChannel.Result ,userId: String,role: String,appId : String, appKey:String,username: String,context: Context){
+    fun login(result: MethodChannel.Result ,userId: String,role: String,appId : String, appKey:String,username: String,avatar: String,context: Context){
 
         val req = ImLoginReq()
 
@@ -231,6 +232,8 @@ class LiveMessage {
         //透传业务额外信息
         val data: MutableMap<String?, Any?> = HashMap<String?, Any?>()
         data["username"] = username
+        data["avatar"] = avatar
+        data["userId"] = userId
         req.user.userExtension = JSONUtil.toJsonStr(data)
         val nonce = DateTime.now().time.toString();
         val timestamp = DateTime.now().time;

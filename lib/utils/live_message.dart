@@ -22,6 +22,7 @@ class LiveMessageUtil {
     required String username,
     required String appId,
     required String appKey,
+    required String avatar,
     String role = 'user',
   }) async {
     return _channel.invokeMethod('login', {
@@ -29,6 +30,7 @@ class LiveMessageUtil {
       'username': username,
       'appId': appId,
       'appKey': appKey,
+      'avatar': avatar,
       'role': role,
     });
   }

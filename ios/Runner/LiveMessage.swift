@@ -45,6 +45,7 @@ class LiveMessage: NSObject  {
                 let appId = args?["appId"] as? String ?? ""
                 let appKey = args?["appKey"] as? String ?? ""
                 let username = args?["username"] as? String ?? ""
+                let avatar = args?["avatar"] as? String ?? ""
                 if(self.isLogin()){
                     AliVCIMEngine.shared().logout { error in
                         if let error = error {
@@ -53,7 +54,7 @@ class LiveMessage: NSObject  {
        
                          } else {
                              // 成功
-                             self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
+                             self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username,avatar:avatar, result: result)
 
                          }
                            
@@ -61,7 +62,7 @@ class LiveMessage: NSObject  {
                    
 
                 }else{
-                    self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username, result: result)
+                    self.login(userId: userId, role: role, appId: appId, appKey: appKey, username: username,avatar:avatar, result: result)
                 }
            
                 
@@ -169,14 +170,14 @@ class LiveMessage: NSObject  {
         result("ok")
     }
     
-    private func login(userId: String, role: String, appId: String, appKey: String, username: String, result: @escaping FlutterResult) {
+    private func login(userId: String, role: String, appId: String, appKey: String, username: String, avatar: String, result: @escaping FlutterResult) {
         // 当前app登录的用户id，最长64位，仅限于A~Z,a~z, 0~9及"-", 不能包含其他字符
     
         let user = AliVCIMUser()
         user.userId = userId
         
         // 用户扩展信息，可以是头像、昵称等封装为json字符串
-        let userExtension: [String: Any] = ["username": username]
+        let userExtension: [String: Any] = ["username": username,"userId":userId,"avatar":avatar]
         if let jsonData = try? JSONSerialization.data(withJSONObject: userExtension),
            let jsonString = String(data: jsonData, encoding: .utf8) {
             user.userExtension = jsonString

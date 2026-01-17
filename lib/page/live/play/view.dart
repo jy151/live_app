@@ -41,6 +41,9 @@ class LivePlayView extends GetView<LivePlayController> {
               ///客户消息列表信息
               Positioned(bottom: 100, left: 0, child: _buildMessageList()),
 
+              ///连麦申请提示
+              Positioned(top: 120, left: 0, right: 0, child: _buildLinkMicApply()),
+
               ///消息发送和底部操作栏
               Positioned(
                 bottom: 0,
@@ -81,6 +84,39 @@ class LivePlayView extends GetView<LivePlayController> {
           ),
         ),
       ),
+    );
+  }
+
+  ///构建连麦申请提示
+  Widget _buildLinkMicApply() {
+    var userService = Get.find<UserService>();
+    return GetBuilder<LivePlayController>(
+      id: 'link_mic_apply',
+      builder: (controller) {
+        if(controller.state.isApplyingLinkMic){
+          return SafeArea(
+            child: Center(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                width: 130,
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Center(child: Builder(
+                  builder: (context) {
+                    if(!controller.isAnchor && controller.state.linkMicUserList.contains(userService.user.value.uid?.toString() ?? '')){
+                      return Text('正在连麦中...', style: TextStyle(color: Colors.white));
+                    }
+                    return Text('申请连麦中...', style: TextStyle(color: Colors.white));
+                  }
+                )),
+              ),
+            ),
+          );
+        }
+        return SizedBox.shrink();
+      },
     );
   }
 
@@ -133,17 +169,17 @@ class LivePlayView extends GetView<LivePlayController> {
                   initialSettings: InAppWebViewSettings(
                     mediaPlaybackRequiresUserGesture: false,
                     allowsInlineMediaPlayback: true,
-                    javaScriptEnabled: true,
-                    // iOS 特定设置
-                    allowsAirPlayForMediaPlayback: true,
-                    allowsPictureInPictureMediaPlayback: true,
-                    // iOS WebRTC 需要这些设置
-                    allowsBackForwardNavigationGestures: false,
-                    // 允许自动播放媒体
-                    allowsLinkPreview: false,
-                    // iOS 需要允许访问媒体设备
-                    iframeAllow: "camera; microphone",
-                    iframeAllowFullscreen: true,
+                    // javaScriptEnabled: true,
+                    // // iOS 特定设置
+                    // allowsAirPlayForMediaPlayback: true,
+                    // allowsPictureInPictureMediaPlayback: true,
+                    // // iOS WebRTC 需要这些设置
+                    // allowsBackForwardNavigationGestures: false,
+                    // // 允许自动播放媒体
+                    // allowsLinkPreview: false,
+                    // // iOS 需要允许访问媒体设备
+                    // iframeAllow: "camera; microphone",
+                    // iframeAllowFullscreen: true,
                   ),
                   onLoadStop: (webViewController, url) {
                     controller.initWebViewController(webViewController);
@@ -190,12 +226,8 @@ class LivePlayView extends GetView<LivePlayController> {
                         controller.removeLinkMicUser(args);
                       },
                     );
-                    webViewController.addJavaScriptHandler(
-                      handlerName: 'showToast',
-                      callback: (args) {
-                        EasyLoading.showToast(args[0]);
-                      },
-                    );
+                    
+                 
                   },
 
                   onConsoleMessage: (controller, consoleMessage) {
@@ -204,16 +236,13 @@ class LivePlayView extends GetView<LivePlayController> {
                       '[WebView Console ${consoleMessage.messageLevel}]: ${consoleMessage.message}',
                     );
                   },
-
-                  // iOS SSL 证书验证处理
-                  // 必须明确处理所有 SSL 证书验证请求，否则会导致连接失败
                   onReceivedServerTrustAuthRequest:
                       (controller, challenge) async {
                         final protectionSpace = challenge.protectionSpace;
                         final host = protectionSpace.host;
                         final sslError = protectionSpace.sslError;
                         final sslCertificate = protectionSpace.sslCertificate;
-                        
+
                         // 记录 SSL 证书验证请求
                         print(
                           '[SSL] 证书验证请求: host=$host, '
@@ -223,57 +252,54 @@ class LivePlayView extends GetView<LivePlayController> {
                           'sslErrorMessage=${sslError?.message}, '
                           'hasCertificate=${sslCertificate != null}',
                         );
-                        
-                        // iOS 需要明确接受证书，即使证书验证成功
-                        // 对于所有 HTTPS 连接，明确返回 PROCEED
-                        // 特别是 akamai.com 等 CDN 域名
+
                         print('[SSL] 明确接受证书并继续连接: $host');
                         return ServerTrustAuthResponse(
                           action: ServerTrustAuthResponseAction.PROCEED,
                         );
                       },
                 ),
-                // Positioned.fill(
-                //   child: GetBuilder<LivePlayController>(
-                //     id: 'live_player_stop',
-                //     builder: (controller) {
-                //       var userService = Get.find<UserService>();
+                Positioned.fill(
+                  child: GetBuilder<LivePlayController>(
+                    id: 'live_player_stop',
+                    builder: (controller) {
+                      var userService = Get.find<UserService>();
 
-                //       var uid = userService.user.value.uid;
+                      var uid = userService.user.value.uid;
 
-                //       var anchorId = controller.state.anchor_id;
-                //       // 主播不在在线用户中
-                //       var isAnchorOnline = controller.state.linkMicUserList
-                //           .contains(anchorId.toString());
+                      var anchorId = controller.state.anchor_id;
+                      // 主播不在在线用户中
+                      var isAnchorOnline = controller.state.linkMicUserList
+                          .contains(anchorId.toString());
 
-                //       /// 如果当前用户不在连麦用户列表中，并且当前用户不是主播，则显示主播未开播或直播已结束
-                //       if ((!isAnchorOnline && anchorId != uid)) {
-                //         return Container(
-                //           width: Get.width,
-                //           height: Get.height,
-                //           color: Color(0xff111123),
-                //           child: Center(
-                //             child: Column(
-                //               mainAxisAlignment: MainAxisAlignment.center,
-                //               children: [
-                //                 Text(
-                //                   '主播未开播或直播已结束',
-                //                   style: TextStyle(color: Colors.white),
-                //                 ),
-                //                 //刷新
-                //                 OutlinedButton(
-                //                   onPressed: () => controller.exitLive(),
-                //                   child: Text('退出'),
-                //                 ),
-                //               ],
-                //             ),
-                //           ),
-                //         );
-                //       }
-                //       return SizedBox.shrink();
-                //     },
-                //   ),
-                // ),
+                      /// 如果当前用户不在连麦用户列表中，并且当前用户不是主播，则显示主播未开播或直播已结束
+                      if ((!isAnchorOnline && anchorId != uid)) {
+                        return Container(
+                          width: Get.width,
+                          height: Get.height,
+                          color: Color(0xff111123),
+                          child: Center(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Text(
+                                  '主播未开播或直播已结束',
+                                  style: TextStyle(color: Colors.white),
+                                ),
+                                //刷新
+                                OutlinedButton(
+                                  onPressed: () => controller.exitLive(),
+                                  child: Text('退出'),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+                      return SizedBox.shrink();
+                    },
+                  ),
+                ),
               ],
             );
           },
@@ -285,8 +311,6 @@ class LivePlayView extends GetView<LivePlayController> {
   Widget _buildLivePlayerback() {
     return GetBuilder<LivePlayController>(
       builder: (controller) {
-        /// 连麦直播
-
         /// 视频直播
         if (controller.state.playingError) {
           return Center(
@@ -366,6 +390,8 @@ class LivePlayView extends GetView<LivePlayController> {
                 var type = item['type'];
                 var senderJsonStr = item['sender']['userExtension'];
                 var sender = jsonDecode(senderJsonStr);
+
+                /// 礼物消息
                 if (type == 999) {
                   var giftData = jsonDecode(data);
                   return Container(
@@ -407,6 +433,66 @@ class LivePlayView extends GetView<LivePlayController> {
                     ),
                   );
                 }
+                /// 系统消息
+                else if (type == 998 || type == 997) {
+                  return Container(
+                    margin: EdgeInsets.symmetric(vertical: 2),
+                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Flexible(
+                          fit: FlexFit.loose,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(0, 0, 0, 0.36),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  ...(() {
+                                    switch (type) {
+                                      case 998:
+                                        return [
+                                          TextSpan(
+                                            text: "${sender['username']}申请连麦",
+                                            style: TextStyle(
+                                              color: Color(0xff8DE9FF),
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ];
+                                      case 997:
+                                        return [
+                                          TextSpan(
+                                            text: "${sender['username']}同意上麦",
+                                            style: TextStyle(
+                                              color: Color(0xff8DE9FF),
+                                              fontSize: 12,
+                                            ),
+                                          ),
+                                        ];
+                                      default:
+                                        return [TextSpan(text: "")];
+                                    }
+                                  })(),
+                                ],
+                              ),
+                              maxLines: null,
+                              overflow: TextOverflow.visible,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }else if(type == 888){
+/// 普通消息
                 return Container(
                   margin: EdgeInsets.symmetric(vertical: 2),
                   padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
@@ -451,6 +537,11 @@ class LivePlayView extends GetView<LivePlayController> {
                     ],
                   ),
                 );
+                }else{
+                  return SizedBox.shrink();
+                }
+
+                
               } catch (e) {
                 return SizedBox.shrink();
               }
@@ -524,33 +615,48 @@ class LivePlayView extends GetView<LivePlayController> {
                 ),
               ),
             ),
-            SizedBox(width: 10),
 
             ///显示购物车
-            GestureDetector(
-              onTap: () => controller.showGoods(),
-              child: Image.asset(
-                Assets.images.live.cart.path,
-                width: 38,
-                height: 38,
-              ),
-            ),
-            SizedBox(width: 10),
             Builder(
               builder: (context) {
                 if (controller.isAnchor) {
                   return SizedBox.shrink();
                 }
                 return GestureDetector(
-                  child: Image.asset(
-                    Assets.images.live.like.path,
-                    width: 38,
-                    height: 38,
+                  onTap: () => controller.showGoods(),
+                  child: Row(
+                    children: [
+                      SizedBox(width: 10),
+                      Image.asset(
+                        Assets.images.live.cart.path,
+                        width: 38,
+                        height: 38,
+                      ),
+                    ],
                   ),
+                );
+              }
+            ),
+
+            Builder(
+              builder: (context) {
+                if (controller.isAnchor) {
+                  return SizedBox.shrink();
+                }
+                return Row(
+                  children: [
+                    SizedBox(width: 10),
+                    GestureDetector(
+                      child: Image.asset(
+                        Assets.images.live.like.path,
+                        width: 38,
+                        height: 38,
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
-            SizedBox(width: 10),
 
             ///显示礼物
             Builder(
@@ -558,37 +664,38 @@ class LivePlayView extends GetView<LivePlayController> {
                 if (controller.isAnchor) {
                   return SizedBox.shrink();
                 }
-                return GestureDetector(
-                  onTap: () => controller.showGift(),
-                  child: Image.asset(
-                    Assets.images.live.liwu.path,
-                    width: 38,
-                    height: 38,
-                  ),
+                return Row(
+                  children: [
+                    SizedBox(width: 10),
+                    GestureDetector(
+                      onTap: () => controller.showGift(),
+                      child: Image.asset(
+                        Assets.images.live.liwu.path,
+                        width: 38,
+                        height: 38,
+                      ),
+                    ),
+                  ],
                 );
               },
             ),
-            SizedBox(width: 10),
 
             ///连麦列表按钮
-            Builder(
-              builder: (context) {
-                if (controller.isAnchor) {
-                  return SizedBox.shrink();
-                }
-                return GestureDetector(
-                  child: Icon(Icons.call, color: Colors.white),
-                );
-              },
+            SizedBox(width: 10),
+            GestureDetector(
+              onTap: () => controller.showLinkMic(),
+              child: GetBuilder<LivePlayController>(
+                builder: (controller) {
+                  if(controller.state.isApplyingLinkMic){
+                    return Assets.images.live.calling.image(width: 38, height: 38);
+                  }
+                  return Assets.images.live.call.image(width: 38, height: 38);
+                },
+              ),
             ),
 
-            ///连麦
-            GestureDetector(
-              onTap: () => controller.addLinkMic(),
-              child: Icon(Icons.mic, color: Colors.white),
-            ),
-            SizedBox(width: 10),
-            Image.asset(Assets.images.live.share.path, width: 38, height: 38),
+            // SizedBox(width: 10),
+            // Image.asset(Assets.images.live.share.path, width: 38, height: 38),
           ],
         ),
       ),

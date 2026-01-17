@@ -150,6 +150,35 @@ class $AssetsLottieGen {
   List<LottieGenImage> get values => [rocket];
 }
 
+class $AssetsWebGen {
+  const $AssetsWebGen();
+
+  /// File path: assets/web/index.html
+  String get index => 'assets/web/index.html';
+
+  /// File path: assets/web/quick.js
+  String get quick => 'assets/web/quick.js';
+
+  /// File path: assets/web/归档.zip
+  String get a => 'assets/web/归档.zip';
+
+  /// List of all assets
+  List<String> get values => [index, quick, a];
+}
+
+class $AssetsWeb2Gen {
+  const $AssetsWeb2Gen();
+
+  /// File path: assets/web2/index.html
+  String get index => 'assets/web2/index.html';
+
+  /// File path: assets/web2/quick.js
+  String get quick => 'assets/web2/quick.js';
+
+  /// List of all assets
+  List<String> get values => [index, quick];
+}
+
 class $AssetsImagesAddressGen {
   const $AssetsImagesAddressGen();
 
@@ -587,12 +616,23 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/bq.png
   AssetGenImage get bq => const AssetGenImage('assets/images/live/bq.png');
 
+  /// File path: assets/images/live/call.png
+  AssetGenImage get call => const AssetGenImage('assets/images/live/call.png');
+
+  /// File path: assets/images/live/calling.png
+  AssetGenImage get calling =>
+      const AssetGenImage('assets/images/live/calling.png');
+
   /// File path: assets/images/live/cart.png
   AssetGenImage get cart => const AssetGenImage('assets/images/live/cart.png');
 
   /// File path: assets/images/live/cart2.png
   AssetGenImage get cart2 =>
       const AssetGenImage('assets/images/live/cart2.png');
+
+  /// File path: assets/images/live/close.png
+  AssetGenImage get close =>
+      const AssetGenImage('assets/images/live/close.png');
 
   /// File path: assets/images/live/dot.png
   AssetGenImage get dot => const AssetGenImage('assets/images/live/dot.png');
@@ -643,8 +683,11 @@ class $AssetsImagesLiveGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     bq,
+    call,
+    calling,
     cart,
     cart2,
+    close,
     dot,
     empty,
     fudai,
@@ -1102,6 +1145,8 @@ class Assets {
   static const $AssetsHtmlGen html = $AssetsHtmlGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
   static const $AssetsLottieGen lottie = $AssetsLottieGen();
+  static const $AssetsWebGen web = $AssetsWebGen();
+  static const $AssetsWeb2Gen web2 = $AssetsWeb2Gen();
 
   /// List of all assets
   static List<String> get values => [aEnv, aEnvDev, aEnvProd];

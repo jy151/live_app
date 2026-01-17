@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/wigets/view.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
@@ -14,10 +15,12 @@ import 'package:live/service/live_service.dart';
 import 'package:video_player/video_player.dart';
 import 'package:live/page/live/play/cart/view.dart';
 import 'package:live/page/live/play/gift/view.dart';
+import 'package:live/page/live/play/micro/view.dart';
 import 'package:live/page/live/play/goods/view.dart';
 import 'package:live/page/live/play/lucky_bag/view.dart';
 import 'package:live/page/live/play/cart/controller.dart';
 import 'package:live/page/live/play/gift/controller.dart';
+import 'package:live/page/live/play/micro/controller.dart';
 import 'package:live/page/live/play/goods/controller.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -48,7 +51,12 @@ class LivePlayController extends GetxController {
   bool get isAnchor =>
       _userService.user.value.uid?.toString() == state.anchor_id.toString();
 
-  void initWebViewController(InAppWebViewController? controller) {
+  void initWebViewController(InAppWebViewController? controller) async {
+    // 清空连麦用户列表
+    state.linkMicWaitingList.clear();
+    state.linkMicUserList.clear();
+    state.isApplyingLinkMic = false;
+    await refreshLinkMicList();
     webViewController = controller;
 
     /// 加入频道
@@ -56,22 +64,25 @@ class LivePlayController extends GetxController {
       state.liveId.toString(),
       _userService.user.value.uid!.toString(),
       'communication',
-    );
+      Get.arguments['watchType'] ?? 0,
+    ); 
   }
 
   /// 加入频道
-  void joinChannel(
+  Future<void> joinChannel(
     String channelId,
     String userId,
     String channelProfile,
+    int watchType,
   ) async {
-    state.watchType = Get.arguments['watchType'] ?? 0;
-    if (state.watchType == 0) {
+    if (watchType == 0) {
       await callWebViewMethod('joinChannel', {
         'channelId': state.liveId.toString(),
         'userId': _userService.user.value.uid!.toString(),
         'channelProfile': 'interactive_live',
         'anchorId': state.anchor_id.toString(),
+        'userName': _userService.user.value.nickname ?? '',
+        'avatar': _userService.user.value.avatar ?? '',
       });
     } else {
       await callWebViewMethod('joinChannel', {
@@ -79,6 +90,8 @@ class LivePlayController extends GetxController {
         'userId': _userService.user.value.uid!.toString(),
         'channelProfile': 'communication',
         'anchorId': state.anchor_id.toString(),
+        'userName': _userService.user.value.nickname ?? '',
+        'avatar': _userService.user.value.avatar ?? '',
       });
     }
   }
@@ -100,6 +113,7 @@ class LivePlayController extends GetxController {
       await _liveService.login(
         _userService.user.value.uid?.toString() ?? '',
         _userService.user.value.nickname ?? '暂无用户名',
+        _userService.user.value.avatar ?? '',
       );
     }
 
@@ -306,28 +320,66 @@ class LivePlayController extends GetxController {
 
         ///上连麦申请
         if (messageJson['type'] == 998) {
-          var linkMicData = jsonDecode(messageJson['data']);
-          state.linkMicWaitingList.add(linkMicData['userId']);
+          if (isAnchor) {
+            var userExtension = jsonDecode(
+              messageJson['sender']['userExtension'],
+            );
+            userExtension['createTime'] = DateTime.now().millisecondsSinceEpoch;
+            userExtension['messageId'] = messageJson['messageId'];
+            state.linkMicWaitingList[userExtension['userId']] = userExtension;
+            _logger.i('收到上连麦申请: $userExtension');
+            refreshLinkMicList();
+          }
         }
 
-        ///上麦消息
+        ///同意上麦
         if (messageJson['type'] == 997) {
           var userId = messageJson['data'];
           if (_userService.user.value.uid?.toString() == userId) {
-            //上麦开启直播模式
-            ///先退出再开启连麦
-            await callWebViewMethod('leaveChannel', null);
-
-            await callWebViewMethod('joinChannel', {
-              'channelId': state.liveId.toString(),
-              'userId': _userService.user.value.uid!.toString(),
-              'channelProfile': 'interactive_live',
-              'anchorId': state.anchor_id.toString(),
-            });
+            EasyLoading.show();
+            try {
+              await callWebViewMethod('joinChannel', {
+                'channelId': state.liveId.toString(),
+                'userId': _userService.user.value.uid!.toString(),
+                'channelProfile': 'communication',
+                'anchorId': state.anchor_id.toString(),
+                'userName': _userService.user.value.nickname ?? '',
+                'avatar': _userService.user.value.avatar ?? '',
+              });
+            } catch (e) {
+              Get.showSnackbar(GetSnackBar(message: '连麦失败'));
+            } finally {
+              EasyLoading.dismiss();
+            }
           }
-          state.linkMicWaitingList.remove(userId);
         }
 
+        /// 踢出排队 或者主动退出连麦
+        if (messageJson['type'] == 996) {
+          if (isAnchor) {
+            //用户主动退出连麦
+            state.linkMicWaitingList.remove(messageJson['data']);
+            refreshLinkMicList();
+          }
+
+          /// 如果当前用户不是主播并且在连麦模式的话那么则退出连麦
+          var userId = messageJson['data'];
+          if (_userService.user.value.uid?.toString() == userId) {
+     
+              await callWebViewMethod('joinChannel', {
+                'channelId': state.liveId.toString(),
+                'userId': _userService.user.value.uid!.toString(),
+                'channelProfile': 'interactive_live',
+                'anchorId': state.anchor_id.toString(),
+                'userName': _userService.user.value.nickname ?? '',
+                'avatar': _userService.user.value.avatar ?? '',
+              });
+              state.isApplyingLinkMic = false;
+              Get.snackbar("提示", "你被主播请下麦了",backgroundColor: Colors.white);
+              update();
+           
+          }
+        }
         state.recentMessages.add(messageJson);
         update();
       } catch (e) {
@@ -477,8 +529,12 @@ class LivePlayController extends GetxController {
     update(['live_player_num']);
   }
 
-  void removeRemoteUser(var args) {
+  void removeRemoteUser(var args) async {
     state.remoteUserList.remove(args[0]);
+    state.linkMicWaitingList.remove(args[0]);
+    state.linkMicUserList.remove(args[0]);
+    
+    await refreshLinkMicList();
     update(['live_player_num']);
   }
 
@@ -491,14 +547,72 @@ class LivePlayController extends GetxController {
     update(['live_player_link_mic']);
   }
 
-  void addLinkMicUser(List<dynamic> args) {
+  void addLinkMicUser(List<dynamic> args) async {
+    try{
+      var userInfos = await LiveApi.getUserInfos(args);
+      await callWebViewMethod('setUserInfos', {"list":userInfos});
+    }catch(e){
+      _logger.e('添加连麦用户失败: $e');
+    }
     state.linkMicUserList.add(args[0]);
-    update(['live_player_link_mic', 'live_player_stop']);
+    if (isAnchor) {
+      await refreshLinkMicList();
+    }
+    update(['live_player_link_mic', 'live_player_stop','link_mic_apply']);
   }
 
-  void removeLinkMicUser(List<dynamic> args) {
+  void removeLinkMicUser(List<dynamic> args) async {
     state.linkMicUserList.remove(args[0]);
-    update(['live_player_link_mic', 'live_player_stop']);
+    if (isAnchor) {
+      await refreshLinkMicList();
+    }
+    update(['live_player_link_mic', 'live_player_stop','link_mic_apply']);
+  }
+
+  void showLinkMic() {
+    ///如果是主播则打开的是连麦申请列表，用户则发送连麦申请
+    if (isAnchor) {
+      showAppBottomSheet(
+        Get.context!,
+        LivePlayMicroView(),
+        initController: () async {
+          await refreshLinkMicList();
+        },
+      );
+    } else {
+      if (!state.isApplyingLinkMic) {
+        LiveMessageUtil.sendMessage(
+          groupId: state.liveId.toString(),
+          message: "1",
+          type: 998,
+        );
+        state.isApplyingLinkMic = true;
+      } else {
+        /// 取消连麦申请
+        showConfirmDialog(
+          context: Get.context!,
+          title: '取消连麦申请',
+          content: '确定要取消连麦申请吗？',
+          onConfirm: () {
+            LiveMessageUtil.sendMessage(
+              groupId: state.liveId.toString(),
+              message: _userService.user.value.uid!.toString(),
+              type: 996,
+            );
+            state.isApplyingLinkMic = false;
+          },
+        );
+      }
+    }
+  }
+
+  /// 刷新连麦列表
+  refreshLinkMicList() async {
+    await Get.find<LivePlayMicroController>().init(
+      state.linkMicWaitingList,
+      state.linkMicUserList,
+      state.liveId!,
+    );
   }
 }
 
@@ -557,7 +671,7 @@ class LivePlayState {
   var remoteUserList = Set();
 
   /// 连麦列表等待处理
-  var linkMicWaitingList = Set();
+  var linkMicWaitingList = {};
 
   /// 麦上用户 id 列表 Set
   var linkMicUserList = Set();
