@@ -118,4 +118,7 @@ class AppRouters {
 
   ///=============预览
   static final String live_preview = '/live/preview';
+
+  ///=============扫码
+  static final String common_scanner = '/common/scanner';
 }

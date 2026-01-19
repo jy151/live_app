@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:get/state_manager.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
@@ -42,7 +43,15 @@ class LivePlayView extends GetView<LivePlayController> {
               Positioned(bottom: 100, left: 0, child: _buildMessageList()),
 
               ///连麦申请提示
-              Positioned(top: 120, left: 0, right: 0, child: _buildLinkMicApply()),
+              Positioned(
+                top: 120,
+                left: 0,
+                right: 0,
+                child: _buildLinkMicApply(),
+              ),
+
+              ///热销商品展示
+              Positioned(bottom: 80, right: 16, child: _buildHotGoods()),
 
               ///消息发送和底部操作栏
               Positioned(
@@ -93,7 +102,7 @@ class LivePlayView extends GetView<LivePlayController> {
     return GetBuilder<LivePlayController>(
       id: 'link_mic_apply',
       builder: (controller) {
-        if(controller.state.isApplyingLinkMic){
+        if (controller.state.isApplyingLinkMic) {
           return SafeArea(
             child: Center(
               child: Container(
@@ -103,14 +112,25 @@ class LivePlayView extends GetView<LivePlayController> {
                   color: Colors.black.withOpacity(0.5),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Center(child: Builder(
-                  builder: (context) {
-                    if(!controller.isAnchor && controller.state.linkMicUserList.contains(userService.user.value.uid?.toString() ?? '')){
-                      return Text('正在连麦中...', style: TextStyle(color: Colors.white));
-                    }
-                    return Text('申请连麦中...', style: TextStyle(color: Colors.white));
-                  }
-                )),
+                child: Center(
+                  child: Builder(
+                    builder: (context) {
+                      if (!controller.isAnchor &&
+                          controller.state.linkMicUserList.contains(
+                            userService.user.value.uid?.toString() ?? '',
+                          )) {
+                        return Text(
+                          '正在连麦中...',
+                          style: TextStyle(color: Colors.white),
+                        );
+                      }
+                      return Text(
+                        '申请连麦中...',
+                        style: TextStyle(color: Colors.white),
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
           );
@@ -131,18 +151,30 @@ class LivePlayView extends GetView<LivePlayController> {
     return GetBuilder<LivePlayController>(
       id: 'live_player_back',
       builder: (controller) {
-        if (controller.state.liveParams.isEmpty) {
-          return const Center(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CircularProgressIndicator(),
-                SizedBox(height: 10),
-                Text('正在加载直播画面...', style: TextStyle(color: Colors.white)),
-              ],
-            ),
-          );
-        }
+        // if(controller.state.liveId == null){
+        //    return const Center(
+        //     child: Column(
+        //       mainAxisAlignment: MainAxisAlignment.center,
+        //       children: [
+        //         CircularProgressIndicator(),
+        //         SizedBox(height: 10),
+        //         Text('正在加载直播画面...', style: TextStyle(color: Colors.white)),
+        //       ],
+        //     ),
+        //   );
+        // }
+        // if (controller.state.liveParams.isEmpty) {
+        //   return const Center(
+        //     child: Column(
+        //       mainAxisAlignment: MainAxisAlignment.center,
+        //       children: [
+        //         CircularProgressIndicator(),
+        //         SizedBox(height: 10),
+        //         Text('正在加载直播画面...', style: TextStyle(color: Colors.white)),
+        //       ],
+        //     ),
+        //   );
+        // }
         return FutureBuilder(
           future: _ensureCameraAndMicPermission(),
           builder: (context, snapshot) {
@@ -213,8 +245,13 @@ class LivePlayView extends GetView<LivePlayController> {
                         controller.removeLinkMicUser(args);
                       },
                     );
-                    
-                 
+
+                    webViewController.addJavaScriptHandler(
+                      handlerName: 'connectionStatusChange',
+                      callback: (args) {
+                        controller.connectionStatusChange(args);
+                      },
+                    );
                   },
 
                   onConsoleMessage: (controller, consoleMessage) {
@@ -248,8 +285,49 @@ class LivePlayView extends GetView<LivePlayController> {
                 ),
                 Positioned.fill(
                   child: GetBuilder<LivePlayController>(
-                    id: 'live_player_stop',
+                    id: 'live_player_status',
                     builder: (controller) {
+                      if (controller.state.loading['status'] == 'connecting' ||
+                          controller.state.loading['status'] ==
+                              'reconnecting') {
+                        return Center(
+                          child: Column(
+                            children: [
+                              CupertinoActivityIndicator(),
+                              SizedBox(height: 10),
+                              Text(controller.state.loading['title'] ?? ''),
+                            ],
+                          ),
+                        );
+                      }
+
+                      if (controller.state.loading['status'] ==
+                          'disconnected') {
+                        return Center(
+                          child: Column(
+                            children: [
+                              Text(controller.state.loading['title'] ?? ''),
+                              OutlinedButton(
+                                onPressed: () => controller.exitLive(),
+                                child: Text('退出'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      if (controller.state.loading['status'] == 'failed') {
+                        return Center(
+                          child: Column(
+                            children: [
+                              Text(controller.state.loading['title'] ?? ''),
+                              OutlinedButton(
+                                onPressed: () => controller.exitLive(),
+                                child: Text('退出'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
                       var userService = Get.find<UserService>();
 
                       var uid = userService.user.value.uid;
@@ -260,7 +338,10 @@ class LivePlayView extends GetView<LivePlayController> {
                           .contains(anchorId.toString());
 
                       /// 如果当前用户不在连麦用户列表中，并且当前用户不是主播，则显示主播未开播或直播已结束
-                      if ((!isAnchorOnline && anchorId != uid)) {
+                      if (((!isAnchorOnline && anchorId != uid) ||
+                              (controller.state.watchType == 0 &&
+                                  controller.isAnchor)) ||
+                          controller.state.anchor_id == 0) {
                         return Container(
                           width: Get.width,
                           height: Get.height,
@@ -272,11 +353,6 @@ class LivePlayView extends GetView<LivePlayController> {
                                 Text(
                                   '主播未开播或直播已结束',
                                   style: TextStyle(color: Colors.white),
-                                ),
-                                //刷新
-                                OutlinedButton(
-                                  onPressed: () => controller.exitLive(),
-                                  child: Text('退出'),
                                 ),
                               ],
                             ),
@@ -298,17 +374,53 @@ class LivePlayView extends GetView<LivePlayController> {
   ///构建福袋
   Widget _buildLuckyBag() {
     return SafeArea(
-      child: SizedBox(
-        width: Get.width,
-        child: Column(
-          crossAxisAlignment: .start,
-          children: [
-            GestureDetector(
-              onTap: () => controller.showLuckyBag(),
-              child: Assets.images.live.fudai.image(width: 38, height: 38),
+      child: GetBuilder<LivePlayController>(
+        id: 'live_player_lucky_bag',
+        builder: (controller) {
+          return SizedBox(
+            height: 38,
+            width: Get.width,
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  ListView.builder( 
+                    shrinkWrap: true,
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: controller.state.luckyBag.values.toList().length,
+                    itemBuilder: (context, index) {
+                      var item = controller.state.luckyBag.values.toList()[index];
+                      return GestureDetector(
+                        onTap: () => controller.showLuckyBag(item['id']),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: Assets.images.live.fudai.image(width: 38, height: 38),
+                        ),
+                      );
+                    },
+                  ),
+                  ListView.builder( 
+                    shrinkWrap: true,
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    scrollDirection: Axis.horizontal,
+                    itemCount: controller.state.redBag.values.toList().length,
+                    itemBuilder: (context, index) {
+                      var item = controller.state.redBag.values.toList()[index];
+                      return GestureDetector(
+                        onTap: () => controller.receiveRedBag(item['id']),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: 10),
+                          child: Assets.images.live.hongbao.image(width: 38, height: 38),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
-          ],
-        ),
+          );
+        }
       ),
     );
   }
@@ -432,57 +544,55 @@ class LivePlayView extends GetView<LivePlayController> {
                       ],
                     ),
                   );
-                }else if(type == 888){
-/// 普通消息
-                return Container(
-                  margin: EdgeInsets.symmetric(vertical: 2),
-                  padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Flexible(
-                        fit: FlexFit.loose,
-                        child: Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: Color.fromRGBO(0, 0, 0, 0.36),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Text.rich(
-                            TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: "${sender['username']}：",
-                                  style: TextStyle(
-                                    color: Color(0xff8DE9FF),
-                                    fontSize: 12,
-                                  ),
-                                ),
-                                TextSpan(
-                                  text: "$data",
-                                  style: TextStyle(
-                                    color: Colors.white,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
+                } else if (type == 888) {
+                  /// 普通消息
+                  return Container(
+                    margin: EdgeInsets.symmetric(vertical: 2),
+                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Flexible(
+                          fit: FlexFit.loose,
+                          child: Container(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 2,
                             ),
-                            maxLines: null,
-                            overflow: TextOverflow.visible,
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(0, 0, 0, 0.36),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Text.rich(
+                              TextSpan(
+                                children: [
+                                  TextSpan(
+                                    text: "${sender['username']}：",
+                                    style: TextStyle(
+                                      color: Color(0xff8DE9FF),
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                  TextSpan(
+                                    text: "$data",
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 12,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              maxLines: null,
+                              overflow: TextOverflow.visible,
+                            ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                );
-                }else{
+                      ],
+                    ),
+                  );
+                } else {
                   return SizedBox.shrink();
                 }
-
-                
               } catch (e) {
                 return SizedBox.shrink();
               }
@@ -576,7 +686,7 @@ class LivePlayView extends GetView<LivePlayController> {
                     ],
                   ),
                 );
-              }
+              },
             ),
 
             Builder(
@@ -627,8 +737,11 @@ class LivePlayView extends GetView<LivePlayController> {
               onTap: () => controller.showLinkMic(),
               child: GetBuilder<LivePlayController>(
                 builder: (controller) {
-                  if(controller.state.isApplyingLinkMic){
-                    return Assets.images.live.calling.image(width: 38, height: 38);
+                  if (controller.state.isApplyingLinkMic) {
+                    return Assets.images.live.calling.image(
+                      width: 38,
+                      height: 38,
+                    );
                   }
                   return Assets.images.live.call.image(width: 38, height: 38);
                 },
@@ -752,12 +865,12 @@ class LivePlayView extends GetView<LivePlayController> {
                 Spacer(),
                 Row(
                   children: [
-                    CircleAvatar(radius: 12, backgroundColor: Colors.grey),
-                    SizedBox(width: 4),
-                    CircleAvatar(radius: 12, backgroundColor: Colors.grey),
-                    SizedBox(width: 4),
-                    CircleAvatar(radius: 12, backgroundColor: Colors.grey),
-                    SizedBox(width: 4),
+                    // CircleAvatar(radius: 12, backgroundColor: Colors.grey),
+                    // SizedBox(width: 4),
+                    // CircleAvatar(radius: 12, backgroundColor: Colors.grey),
+                    // SizedBox(width: 4),
+                    // CircleAvatar(radius: 12, backgroundColor: Colors.grey),
+                    // SizedBox(width: 4),
                     Container(
                       height: 25,
                       padding: EdgeInsets.symmetric(horizontal: 10),
@@ -794,6 +907,93 @@ class LivePlayView extends GetView<LivePlayController> {
           );
         },
       ),
+    );
+  }
+
+  /// 当前直播间热销商品
+  _buildHotGoods() {
+    return GetBuilder<LivePlayController>(
+      id: 'live_player_hot_goods',
+      builder: (controller) {
+        var hotGoods = controller.state.hotGoods;
+        if (hotGoods.isEmpty) {
+          return SizedBox.shrink();
+        }
+        var storeInfo = hotGoods['storeInfo'];
+        return Stack(
+          children: [
+            SafeArea(
+              top: false,
+              child: Container(
+                width: 135,
+                clipBehavior: Clip.hardEdge,
+              
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  children: [
+                    CachedNetworkImage(
+                      imageUrl: storeInfo['image'] ?? "",
+                      errorWidget: (context, url, error) => Errorimage(),
+                      fit: BoxFit.fitWidth,
+                    ),
+                    SizedBox(height: 10),
+                    Text(
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      storeInfo['store_name'] ?? "",
+                      style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    ),
+                    SizedBox(height: 10),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 10),
+                      child: GestureDetector(
+                        onTap: () {
+                          controller.toDetail(storeInfo['id']);
+                        },
+                        child: Container(
+                          alignment: Alignment.center,
+                          width: double.infinity,
+                          padding: EdgeInsets.symmetric(
+                            vertical: 6,
+                            horizontal: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: Color(0xfffc5b08),
+                            borderRadius: BorderRadius.circular(33),
+                          ),
+                          child: Text(
+                            "${storeInfo['price']}元 抢购",
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: 10),
+                  ],
+                ),
+              ),
+            ),
+            Positioned(
+              top: 5,
+              right: 5,
+              child: GestureDetector(
+                onTap: () {
+                  controller.state.hotGoods = {};
+                  controller.update(['live_player_hot_goods']);
+                },
+                child: Icon(Icons.close, color: Colors.black),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

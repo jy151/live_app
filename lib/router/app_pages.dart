@@ -1,10 +1,4 @@
 import 'package:get/get.dart';
-import 'package:live/page/admin/goods_list/integral/controller.dart';
-import 'package:live/page/admin/goods_list/integral/view.dart';
-import 'package:live/page/admin/goods_list/stock/controller.dart';
-import 'package:live/page/admin/goods_list/stock/view.dart';
-import 'package:live/page/admin/user/controller.dart';
-import 'package:live/page/admin/user/view.dart';
 import 'package:live/page/init.dart';
 import 'package:flutter/material.dart';
 import 'package:live/page/admin/view.dart';
@@ -15,6 +9,7 @@ import 'package:live/service/app_service.dart';
 import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/user/info/view.dart';
+import 'package:live/page/admin/user/view.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:live/page/auth/login/view.dart';
@@ -29,6 +24,7 @@ import 'package:live/page/setting/controller.dart';
 import 'package:live/page/auth/register/view.dart';
 import 'package:live/page/setting/about/view.dart';
 import 'package:live/page/user/new_user/view.dart';
+import 'package:live/page/common/scanner/view.dart';
 import 'package:live/page/common/success/view.dart';
 import 'package:live/page/mall/order/pay/view.dart';
 import 'package:live/page/mall/sale/todo/view.dart';
@@ -38,6 +34,7 @@ import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/admin/user/controller.dart';
 import 'package:live/page/admin/goods_list/view.dart';
 import 'package:live/page/setting/protocol/view.dart';
 import 'package:live/page/common/first_use/view.dart';
@@ -67,6 +64,7 @@ import 'package:live/page/mall/tabs/live_list/view.dart';
 import 'package:live/page/setting/about/controller.dart';
 import 'package:live/page/user/address/detail/view.dart';
 import 'package:live/page/user/new_user/controller.dart';
+import 'package:live/page/common/scanner/controller.dart';
 import 'package:live/page/live/play/cart/controller.dart';
 import 'package:live/page/live/play/gift/controller.dart';
 import 'package:live/page/mall/sale/todo/share/view.dart';
@@ -91,6 +89,7 @@ import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
 import 'package:live/page/user/balance/recharge/view.dart';
+import 'package:live/page/admin/goods_list/stock/view.dart';
 import 'package:live/page/mall/sale/points/goods/view.dart';
 import 'package:live/page/admin/goods_list/controller.dart';
 import 'package:live/page/setting/protocol/controller.dart';
@@ -114,6 +113,7 @@ import 'package:live/page/mall/order/refund/reason/view.dart';
 import 'package:live/page/mall/order/history/controller.dart';
 import 'package:live/page/mall/order/confirm/controller.dart';
 import 'package:live/page/mall/search/result/controller.dart';
+import 'package:live/page/admin/goods_list/integral/view.dart';
 import 'package:live/page/live/play/lucky_bag/controller.dart';
 import 'package:live/page/mall/order/evaluate/controller.dart';
 import 'package:live/page/user/address/select/controller.dart';
@@ -132,6 +132,7 @@ import 'package:live/page/mall/order/after_sale/controller.dart';
 import 'package:live/page/mall/order/pay/status/controller.dart';
 import 'package:live/page/auth/setting_password/controller.dart';
 import 'package:live/page/user/balance/recharge/controller.dart';
+import 'package:live/page/admin/goods_list/stock/controller.dart';
 import 'package:live/page/mall/sale/points/goods/controller.dart';
 import 'package:live/page/mall/goods/detail/reply/controler.dart';
 import 'package:live/page/mall/order/after_sale/detail/view.dart';
@@ -146,6 +147,8 @@ import 'package:live/page/user/info/cancel_account/controller.dart';
 import 'package:live/page/mall/order/refund/reason/controller.dart';
 import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
+import 'package:live/page/admin/goods_list/integral/controller.dart';
+import 'package:live/page/mall/tabs/live_list/start/controller.dart';
 import 'package:live/page/mall/sale/points/goods/sku/controller.dart';
 import 'package:live/page/user/info/cancel_account/confirm/view.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
@@ -261,6 +264,7 @@ class AppPages {
         Get.lazyPut(() => SkuController());
         Get.lazyPut(() => CouponsController());
         Get.lazyPut(() => AllGoodsCartController());
+        Get.lazyPut(() => LiveListStartController());
       }),
       middlewares: [FirstUseMiddleware(), GlobalInterceptor()],
     ),
@@ -401,6 +405,14 @@ class AppPages {
         ),
       ],
       middlewares: [AuthMiddleware()],
+    ),
+
+    GetPage(
+      name: AppRouters.common_scanner,
+      page: () => ScannerView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ScannerController());
+      }),
     ),
 
     ///余额

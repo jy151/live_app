@@ -14,119 +14,123 @@ import 'package:cached_network_image/cached_network_image.dart';
 class LivePlayOrderView extends GetView<LivePlayOrderController> {
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(horizontal: 16),
-      height: Get.height * 0.7,
-      width: Get.width,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(10),
-          topRight: Radius.circular(10),
-        ),
-      ),
-      child: Column(
-        children: [
-          SizedBox(height: 16),
-          SearchInput(
-            hintText: "请输入商品名称",
-            initialValue: controller.state.search,
-            onChanged: (value) {
-              controller.state.search = value;
-            },
-          ),
-          SizedBox(height: 8),
-          GetBuilder<LivePlayOrderController>(
-            builder: (controller) {
-              return Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 8,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    GestureDetector(
-                      onTap: () => controller.setStatus(-1),
-                      child: CategoryItem(
-                        label: "全部",
-                        select: controller.state.status == -1,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => controller.setStatus(0),
-                      child: CategoryItem(
-                        label: "待付款",
-                        select: controller.state.status == 0,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => controller.setStatus(1),
-                      child: CategoryItem(
-                        label: "待发货",
-                        select: controller.state.status == 1,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => controller.setStatus(10),
-                      child: CategoryItem(
-                        label: "待收货/核销",
-                        select: controller.state.status == 10,
-                      ),
-                    ),
-                    GestureDetector(
-                      onTap: () => controller.setStatus(3),
-                      child: CategoryItem(
-                        label: "待评价",
-                        select: controller.state.status == 3,
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            },
-          ),
-          Expanded(
-            child: SmartRefresher(
-              controller: controller.refreshController,
-              onRefresh: () => controller.onRefresh(),
-              onLoading: () => controller.onLoading(),
-              enablePullDown: false,
-              enablePullUp: true,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Builder(
-                      builder: (context) {
-                        if (controller.state.list.isNotEmpty) {
-                          return ListView.builder(
-                            shrinkWrap: true,
-                            physics: NeverScrollableScrollPhysics(),
-                            padding: EdgeInsets.all(8),
-                            itemCount: controller.state.list.length,
-                            itemBuilder: (context, index) {
-                              return _buildOrderItem(index);
-                            },
-                          );
-                        }
-                        return Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.common.empty.path,
-                              width: 200,
-                              height: 200,
-                            ),
-                            Text("暂无订单", style: TextStyle(color: Colors.grey)),
-                          ],
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
+    return GetBuilder<LivePlayOrderController>(
+      builder: (controller) {
+        return Container(
+          padding: EdgeInsets.symmetric(horizontal: 16),
+          height: Get.height * 0.7,
+          width: Get.width,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(10),
+              topRight: Radius.circular(10),
             ),
           ),
-        ],
-      ),
+          child: Column(
+            children: [
+              SizedBox(height: 16),
+              SearchInput(
+                hintText: "请输入商品名称",
+                initialValue: controller.state.search,
+                onChanged: (value) {
+                  controller.state.search = value;
+                },
+              ),
+              SizedBox(height: 8),
+              GetBuilder<LivePlayOrderController>(
+                builder: (controller) {
+                  return Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        GestureDetector(
+                          onTap: () => controller.setStatus(-1),
+                          child: CategoryItem(
+                            label: "全部",
+                            select: controller.state.status == -1,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => controller.setStatus(0),
+                          child: CategoryItem(
+                            label: "待付款",
+                            select: controller.state.status == 0,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => controller.setStatus(1),
+                          child: CategoryItem(
+                            label: "待发货",
+                            select: controller.state.status == 1,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => controller.setStatus(10),
+                          child: CategoryItem(
+                            label: "待收货/核销",
+                            select: controller.state.status == 10,
+                          ),
+                        ),
+                        GestureDetector(
+                          onTap: () => controller.setStatus(3),
+                          child: CategoryItem(
+                            label: "待评价",
+                            select: controller.state.status == 3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+              Expanded(
+                child: SmartRefresher(
+                  controller: controller.refreshController,
+                  onRefresh: () => controller.onRefresh(),
+                  onLoading: () => controller.onLoading(),
+                  enablePullDown: false,
+                  enablePullUp: true,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Builder(
+                          builder: (context) {
+                            if (controller.state.list.isNotEmpty) {
+                              return ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                padding: EdgeInsets.all(8),
+                                itemCount: controller.state.list.length,
+                                itemBuilder: (context, index) {
+                                  return _buildOrderItem(index);
+                                },
+                              );
+                            }
+                            return Column(
+                              children: [
+                                Image.asset(
+                                  Assets.images.common.empty.path,
+                                  width: 200,
+                                  height: 200,
+                                ),
+                                Text("暂无订单", style: TextStyle(color: Colors.grey)),
+                              ],
+                            );
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      }
     );
   }
 

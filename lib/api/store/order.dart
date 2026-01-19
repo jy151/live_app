@@ -218,4 +218,11 @@ class OrderApi {
       },
     );
   }
+
+
+  /// 确认收货
+  /// 
+  static Future orderTake(String orderId) async {
+    return http.post("/api/order/take",data: {'uni': orderId});
+  }
 }

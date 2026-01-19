@@ -66,7 +66,7 @@ class PointsGoodsController extends GetxController {
       //进入确认页面
       Get.toNamed(
         AppRouters.mall_order_confirm,
-        arguments: {'cartId': result['cartId'], 'new': 1},
+        arguments: {'cartId': result['cartId'], 'new': 1, 'isPoints': true},
       );
     }
   }

@@ -216,29 +216,48 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
                                       child: Text(attrInfo['suk'] ?? ''),
                                     ),
                                     Spacer(),
-                                    Text.rich(
-                                      TextSpan(
-                                        children: [
-                                          TextSpan(text: "¥"),
+                                    Builder(
+                                      builder: (context) {
+                                        if (controller.state.type == 4) {
+                                          return Row(
+                                            children: [
+                                              Assets.images.order.jf.image(
+                                                width: 16,
+                                                height: 16,
+                                              ),
+                                              SizedBox(width: 4),
+                                              Text(
+                                                "${item['pay_integral']}积分",
+                                                style: TextStyle(color: fromCssColor("#F15D39")),
+                                              ),
+                                            ],
+                                          );
+                                        }
+                                        return Text.rich(
                                           TextSpan(
-                                            text: getPriceUnit(
-                                              cart['pay_price'],
-                                              type: 0,
-                                            ),
-                                            style: TextStyle(
-                                              fontWeight: FontWeight.w600,
-                                              fontSize: 18,
-                                            ),
+                                            children: [
+                                              TextSpan(text: "¥"),
+                                              TextSpan(
+                                                text: getPriceUnit(
+                                                  cart['pay_price'],
+                                                  type: 0,
+                                                ),
+                                                style: TextStyle(
+                                                  fontWeight: FontWeight.w600,
+                                                  fontSize: 18,
+                                                ),
+                                              ),
+                                              TextSpan(
+                                                text:
+                                                    ".${getPriceUnit(cart['pay_price'], type: 1)}",
+                                              ),
+                                            ],
                                           ),
-                                          TextSpan(
-                                            text:
-                                                ".${getPriceUnit(cart['pay_price'], type: 1)}",
+                                          style: TextStyle(
+                                            color: fromCssColor("#F15D39"),
                                           ),
-                                        ],
-                                      ),
-                                      style: TextStyle(
-                                        color: fromCssColor("#F15D39"),
-                                      ),
+                                        );
+                                      }
                                     ),
                                   ],
                                 ),

@@ -14,17 +14,17 @@ class LoginView extends GetView<LoginController> {
 
   @override
   Widget build(BuildContext context) {
-    return KeyboardDismissOnTap(
-      child: Scaffold(
-        resizeToAvoidBottomInset: false,
-        backgroundColor: Color.fromRGBO(255, 255, 255, 1),
-        appBar: _buildAppBar(),
-        body: Padding(
+    return Scaffold(
+         
+      backgroundColor: Color.fromRGBO(255, 255, 255, 1),
+      appBar: _buildAppBar(),
+      body: SingleChildScrollView(
+        child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Spacer(),
+              SizedBox(height: 32),
               GetBuilder<LoginController>(
                 builder: (context) {
                   return Text(
@@ -63,6 +63,7 @@ class LoginView extends GetView<LoginController> {
                     suffix: GestureDetector(
                       onTap: () => controller.sendCaptcha(),
                       child: GetBuilder<LoginController>(
+                        id: 'captcha',
                         builder: (controller) {
                           return Text(
                             controller.state.isTimerRunning
@@ -88,7 +89,7 @@ class LoginView extends GetView<LoginController> {
                   onPrivacyPolicy: () => controller.toPrivacyPolicy('privacy'),
                 ),
               ),
-              Spacer(),
+             SizedBox(height: 100),
               SizedBox(
                 width: Get.width,
                 height: 54,

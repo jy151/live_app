@@ -79,7 +79,7 @@ class RegisterController extends GetxController {
       update();
       state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
         state.timerSeconds--;
-        update();
+        update(['captcha']);
         if (state.timerSeconds == 0) {
           cancelTimer();
         }

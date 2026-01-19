@@ -71,6 +71,7 @@ dependencies:
   lottie: ^3.3.2
   image_gallery_saver_plus: ^4.0.1
   camera: ^0.11.3
+  mobile_scanner: ^7.1.4
 
 #  flutter_livepush_plugin: ^7.0.0
 

@@ -25,6 +25,7 @@ class OrderConfirmController extends GetxController {
     var arguments = Get.arguments;
     state.cartId = arguments['cartId'];
     state.newType = arguments['new'] ?? 1;
+    state.isPoints = arguments['isPoints'] ?? false;
     if (state.cartId == null) {
       Get.back();
       return;
@@ -167,6 +168,7 @@ class OrderConfirmController extends GetxController {
   Future<void> computedOrder() async {
     await orderConfirm();
     //获取优惠券列表
+
     var data = await OrderApi.computedOrder(state.orderKey, {
       "shipping_type": state.shippingType + 1,
       'payType': "weixin",
@@ -184,6 +186,7 @@ class OrderConfirmController extends GetxController {
     state.integral_price = data['result']['deduction_price'] ?? 0;
     // 设置优惠券价格
     state.coupon_price = data['result']['coupon_price'] ?? 0;
+    state.pay_integral = data['result']['pay_integral'] ?? 0;
     // 设置促销详情
     state.promotions_detail = data['result']['promotions_detail'];
     // 设置积分：如果使用积分则用剩余积分，否则用用户积分
@@ -200,7 +203,10 @@ class OrderConfirmController extends GetxController {
         : data['result']['pay_postage'] ?? 0;
     state.priceGroup['storePostageDiscount'] =
         data['result']['storePostageDiscount'] ?? 0;
-    await getOrderCoupons();
+    if (!state.isPoints) {
+      await getOrderCoupons();
+    }
+
     update();
   }
 
@@ -352,6 +358,7 @@ class OrderConfirmState {
   var totalIntegral = 0; // 总积分
   var integral_price = 0; // 积分抵扣价格
   var coupon_price = 0; // 优惠券价格
+  var pay_integral = 0; // 支付积分
   var promotions_detail = []; // 促销详情
   var integral = 0; // 积分
 
@@ -360,4 +367,6 @@ class OrderConfirmState {
 
   var contacts = ''; //联系人
   var contactsTel = ''; //联系人电话
+  /// 是否是积分视频
+  var isPoints = false;
 }

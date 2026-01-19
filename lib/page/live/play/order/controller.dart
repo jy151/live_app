@@ -85,8 +85,8 @@ class LivePlayOrderController extends GetxController {
     state.page = 1;
     state.search = '';
     state.list = [];
-    getOrderList();
-    update();
+    await getOrderList();
+    update(); 
   }
 }
 

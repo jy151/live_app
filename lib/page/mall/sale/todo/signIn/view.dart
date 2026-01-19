@@ -50,18 +50,20 @@ class SignInView extends GetView<SignInController> {
                                 style: TextStyle(color: Colors.white),
                                 child: Padding(
                                   padding: EdgeInsets.symmetric(horizontal: 16),
-                                  child: Row(
-                                    children: [
-                                      Text(
-                                        "${userService.user.value.integral}",
-                                        style: TextStyle(
-                                          fontSize: 24,
-                                          fontWeight: .w600,
+                                  child: Obx(
+                                    () => Row(
+                                      children: [
+                                        Text(
+                                          "${userService.user.value.integral}",
+                                          style: TextStyle(
+                                            fontSize: 24,
+                                            fontWeight: .w600,
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(width: 10),
-                                      Text("积分"),
-                                    ],
+                                        SizedBox(width: 10),
+                                        Text("积分"),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ),

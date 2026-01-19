@@ -8,6 +8,7 @@ import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:live/wigets/search_input.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:live/wigets/category_list.dart';
 import 'package:live/wigets/category_tag_list.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
@@ -18,8 +19,8 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 ///商城首页
 class HomeView extends GetView<HomeController> {
-  const HomeView({super.key});
-
+  HomeView({super.key});
+  final AuthService authService = Get.find<AuthService>();
   @override
   Widget build(BuildContext context) {
     // 确保 controller 已初始化
@@ -276,8 +277,8 @@ class HomeView extends GetView<HomeController> {
                           label: "积分商城",
                           imagePath: Assets.images.home.menu5.path,
                           onTap: () {
-                            EasyLoading.showToast("暂未开放");
-                            // Get.toNamed(AppRouters.mall_sale_points);
+                            // EasyLoading.showToast("暂未开放");
+                            Get.toNamed(AppRouters.mall_sale_points);
                           },
                         ),
                       ],
@@ -592,6 +593,10 @@ class HomeView extends GetView<HomeController> {
   }
 
   Widget _buildLiveData() {
+    if (!authService.isLogin.value || controller.state.live_data.isEmpty) {
+      return SizedBox.shrink();
+    }
+
     return //直播专场
     Container(
       padding: EdgeInsets.all(6),
@@ -670,21 +675,21 @@ class HomeView extends GetView<HomeController> {
           ),
           SizedBox(height: 6),
           GetBuilder<HomeController>(
-            builder: (controller) {
-              return SizedBox(
-                height: 160,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  padding: EdgeInsets.zero,
-                  itemCount: controller.state.live_data.length,
-                  itemBuilder: (context, index) => Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: _buildLiveDataItem(index),
+              builder: (controller) {
+                return SizedBox(
+                  height: 160,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    padding: EdgeInsets.zero,
+                    itemCount: controller.state.live_data.length,
+                    itemBuilder: (context, index) => Padding(
+                      padding: const EdgeInsets.only(right: 8),
+                      child: _buildLiveDataItem(index),
+                    ),
                   ),
-                ),
-              );
-            },
-          ),
+                );
+              },
+            )
         ],
       ),
     );

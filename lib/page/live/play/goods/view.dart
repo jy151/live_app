@@ -49,7 +49,6 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
                     child: Column(
                       children: [
                         Assets.images.live.order.image(width: 20, height: 20),
-
                         Text("订单", style: TextStyle(fontSize: 10)),
                       ],
                     ),
@@ -111,35 +110,42 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
                   left: 0,
                   right: 0,
                   bottom: 0,
-                  child: Container(
-                    width: 52,
-                    height: 24,
-                    decoration: BoxDecoration(
-                      color: Color.fromRGBO(255, 89, 89, 0.59),
-                      borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(8),
-                        bottomRight: Radius.circular(8),
-                      ),
-                    ),
-                    alignment: Alignment.center,
-                    child: Row(
-                      mainAxisAlignment: .center,
-                      children: [
-                        Assets.images.live.jiangjie.image(
-                          width: 12,
-                          height: 12,
-                        ),
-                        SizedBox(width: 4),
-                        Text(
-                          "讲解中",
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 12,
-                            fontWeight: FontWeight.bold,
+                  child: Builder(
+                    builder: (context) {
+                      if (controller.state.topGoodsId != item['product']['id']) {
+                        return SizedBox.shrink();
+                      }
+                      return Container(
+                        width: 52,
+                        height: 24,
+                        decoration: BoxDecoration(
+                          color: Color.fromRGBO(255, 89, 89, 0.59),
+                          borderRadius: BorderRadius.only(
+                            bottomLeft: Radius.circular(8),
+                            bottomRight: Radius.circular(8),
                           ),
                         ),
-                      ],
-                    ),
+                        alignment: Alignment.center,
+                        child: Row(
+                          mainAxisAlignment: .center,
+                          children: [
+                            Assets.images.live.jiangjie.image(
+                              width: 12,
+                              height: 12,
+                            ),
+                            SizedBox(width: 4),
+                            Text(
+                              "讲解中",
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      );
+                    }
                   ),
                 ),
               ],
@@ -188,7 +194,7 @@ class LivePlayGoodsView extends GetView<LivePlayGoodsController> {
                               text: item['price'] ?? "",
                               style: TextStyle(
                                 fontWeight: FontWeight.w600,
-                                fontSize: 20,
+                                fontSize: 12,
                               ),
                             ),
                           ],

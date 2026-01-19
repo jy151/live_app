@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/search_input.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/wigets/category_list.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:live/wigets/category_tag_list.dart';
@@ -14,10 +15,22 @@ class LiveListView extends GetView<LiveListController> {
   @override
   final LiveListController controller = Get.put(LiveListController());
 
+  UserService userService = Get.find<UserService>();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: Assets.images.live.liveStart.image(width: 48, height: 67),
+      floatingActionButton: GetBuilder<LiveListController>(
+        builder: (controller) {
+          if (userService.user.value.is_anchor == 1) {
+            return GestureDetector(
+              onTap: () => controller.toLiveStart(),
+              child: Assets.images.live.liveStart.image(width: 48, height: 67),
+            );
+          } else {
+            return SizedBox.shrink();
+          }
+        },
+      ),
       backgroundColor: fromCssColor("#F8F7F5"),
       body: Column(
         children: [

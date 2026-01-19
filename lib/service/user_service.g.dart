@@ -32,6 +32,7 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
   couponNum: (json['coupon_num'] as num?)?.toInt(),
   visitNum: (json['visit_num'] as num?)?.toInt(),
   storeName: json['store_name'] as String?,
+  is_anchor: (json['is_anchor'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
@@ -60,4 +61,5 @@ Map<String, dynamic> _$UserToJson(User instance) => <String, dynamic>{
   'coupon_num': instance.couponNum,
   'visit_num': instance.visitNum,
   'store_name': instance.storeName,
+  'is_anchor': instance.is_anchor,
 };

@@ -114,7 +114,7 @@ Widget buildAgreement({
                   ),
                 ),
               ),
-              TextSpan(
+              TextSpan( 
                 text: "和",
                 style: TextStyle(color: Colors.grey),
               ),

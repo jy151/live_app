@@ -20,7 +20,7 @@ class AddressSelectController extends GetxController {
   }
 
   /// 下拉刷新
-  void onRefresh() async {
+  Future<void> onRefresh() async {
     try {
       state.page = 1;
       state.addressList = [];
@@ -64,7 +64,7 @@ class AddressSelectController extends GetxController {
   void toDetail() async {
     var res = await Get.toNamed("${AppRouters.user_address}/detail");
     if (res) {
-      refreshController.requestRefresh();
+      await onRefresh();
     }
   }
 }

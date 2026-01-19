@@ -226,9 +226,19 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text("商品总价："),
-              Text(
-                "￥${((double.tryParse(orderInfo['total_price'].toString()) ?? 0) + (double.tryParse(orderInfo['vip_true_price'].toString()) ?? 0)).toStringAsFixed(2)}",
-                style: TextStyle(fontWeight: FontWeight.w600),
+              Builder(
+                builder: (context) {
+                  if (controller.state.isPoints) {
+                    return Text( 
+                      "${orderInfo['pay_integral']}积分",
+                      style: TextStyle(fontWeight: FontWeight.w600),
+                    );
+                  }
+                  return Text(
+                    "￥${((double.tryParse(orderInfo['total_price'].toString()) ?? 0) + (double.tryParse(orderInfo['vip_true_price'].toString()) ?? 0)).toStringAsFixed(2)}",
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  );
+                }
               ),
             ],
           ),
@@ -290,9 +300,19 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
               SizedBox(height: 16),
               Row(
                 children: [
-                  Text(
-                    "￥${cart['pay_price']}",
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                  Builder(
+                    builder: (context) {
+                      if (controller.state.isPoints) {
+                        return Text(
+                          "${cart['integral']}积分",
+                          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                        );
+                      }
+                      return Text(
+                        "￥${cart['pay_price']}",
+                        style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      );
+                    }
                   ),
                   Spacer(),
                   Builder(

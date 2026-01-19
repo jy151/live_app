@@ -47,8 +47,12 @@ class PointsController extends GetxController {
   void toGoods(int index) {
     Get.toNamed(
       "${AppRouters.admin}/goods",
-      arguments: {"id": state.list[index]['id']},
+      arguments: {"id": state.list[index]['id'], 'isPoints': true, 'new': 1},
     );
+  }
+
+  void toHistory() {
+    Get.toNamed(AppRouters.mall_order_history, arguments: {'status': -1, 'type': 4});
   }
 }
 

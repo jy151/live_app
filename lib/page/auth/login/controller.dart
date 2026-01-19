@@ -83,10 +83,10 @@ class LoginController extends GetxController {
       _logger.d("发送验证码: ${state.account}");
       await StoreAuthApi.verify(state.account!, "login", key['key']);
       state.isTimerRunning = true;
-      update();
+      update(['captcha']);
       state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
         state.timerSeconds--;
-        update();
+        update(['captcha']);
         if (state.timerSeconds == 0) {
           cancelTimer();
         }

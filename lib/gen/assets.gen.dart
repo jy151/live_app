@@ -639,6 +639,10 @@ class $AssetsImagesLiveGen {
   AssetGenImage get close =>
       const AssetGenImage('assets/images/live/close.png');
 
+  /// File path: assets/images/live/close2.png
+  AssetGenImage get close2 =>
+      const AssetGenImage('assets/images/live/close2.png');
+
   /// File path: assets/images/live/dot.png
   AssetGenImage get dot => const AssetGenImage('assets/images/live/dot.png');
 
@@ -655,6 +659,10 @@ class $AssetsImagesLiveGen {
 
   /// File path: assets/images/live/hf.png
   AssetGenImage get hf => const AssetGenImage('assets/images/live/hf.png');
+
+  /// File path: assets/images/live/hongbao.png
+  AssetGenImage get hongbao =>
+      const AssetGenImage('assets/images/live/hongbao.png');
 
   /// File path: assets/images/live/jiangjie.png
   AssetGenImage get jiangjie =>
@@ -697,11 +705,13 @@ class $AssetsImagesLiveGen {
     cart,
     cart2,
     close,
+    close2,
     dot,
     empty,
     fudai,
     gift,
     hf,
+    hongbao,
     jiangjie,
     jjzb,
     like,
@@ -804,6 +814,9 @@ class $AssetsImagesOrderGen {
   /// File path: assets/images/order/from.png
   AssetGenImage get from => const AssetGenImage('assets/images/order/from.png');
 
+  /// File path: assets/images/order/jf.png
+  AssetGenImage get jf => const AssetGenImage('assets/images/order/jf.png');
+
   /// File path: assets/images/order/kefu.png
   AssetGenImage get kefu => const AssetGenImage('assets/images/order/kefu.png');
 
@@ -829,6 +842,7 @@ class $AssetsImagesOrderGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     from,
+    jf,
     kefu,
     local,
     pgone,
@@ -946,6 +960,10 @@ class $AssetsImagesTodoGen {
   AssetGenImage get header =>
       const AssetGenImage('assets/images/todo/header.png');
 
+  /// File path: assets/images/todo/hongbao.png
+  AssetGenImage get hongbao =>
+      const AssetGenImage('assets/images/todo/hongbao.png');
+
   /// File path: assets/images/todo/ksp.png
   AssetGenImage get ksp => const AssetGenImage('assets/images/todo/ksp.png');
 
@@ -974,6 +992,7 @@ class $AssetsImagesTodoGen {
     calendar,
     dtyl,
     header,
+    hongbao,
     ksp,
     point,
     qdyl,

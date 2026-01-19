@@ -9,12 +9,13 @@ class OrderVerifyController extends GetxController {
   @override
   void onInit() async {
     var arguments = Get.arguments;
-    if (arguments == null) {
+    if (arguments == null || arguments['id'] == null) {
       EasyLoading.showError("获取订单信息失败");
       Get.back();
       return;
     }
-    state.orderId = arguments;
+    state.isPoints = arguments['isPoints'] ?? false;
+    state.orderId = arguments['id'];
     await getOrderInfo();
     super.onInit();
   }
@@ -85,4 +86,5 @@ class OrderVerifyController extends GetxController {
 class OrderVerifyState {
   var orderId = 0;
   var orderInfo = {};
+  var isPoints = false;
 }

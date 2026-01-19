@@ -2,6 +2,9 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/wigets/errorImage.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+
 
 
 
@@ -40,7 +43,10 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
                       children: [
                         Text("${index + 1}"),
                         SizedBox(width: 10),
-                        ClipRRect(borderRadius: BorderRadius.circular(100), child: Image.network(controller.state.list[index]['avatar'], width: 40, height: 40)),
+                        ClipRRect(borderRadius: BorderRadius.circular(100), child:CachedNetworkImage(
+                          errorWidget: (context, url, error) => Errorimage(),
+                          
+                          imageUrl: controller.state.list[index]['avatar'], width: 40, height: 40)),
                         SizedBox(width: 10),
                         Text(controller.state.list[index]['username']),
                         Spacer(),

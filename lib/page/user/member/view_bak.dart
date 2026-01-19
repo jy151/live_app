@@ -145,43 +145,43 @@ class _MemberViewState extends State<MemberView> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SafeArea(
-                  bottom: false,
-                  child: GetBuilder<MemberController>(
-                    builder: (context) {
-                      if (controller.state.levelList.isEmpty) {
-                        return Center(child: CupertinoActivityIndicator());
-                      }
-                      var index = controller.state.currentIndex;
-                      return AnimatedSwitcher(
-                        duration: const Duration(milliseconds: 500), // 动画时长，可调
-                        transitionBuilder: (child, animation) {
-                          // 使用 FadeTransition 实现淡入淡出
-                          return FadeTransition(
-                            opacity: animation,
-                            child: child,
-                          );
-                        },
-                        child: AspectRatio(
-                          key: ValueKey(index), // 每次 index 变化都会触发切换
-                          aspectRatio: 375 / 25,
-                          child: CustomPaint(
-                            painter: ArcLinePainter(
-                              nodeLabels: controller.state.getNodeLabels(),
-                              leftNodeVisible: true,
-                              rightNodeVisible: true,
-                              curveHeight: 60,
-                              color: fromCssColor(
-                                controller.state.levelList[index]['color'] ??
-                                    '#000000',
-                              ),
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  ),
-                ),
+                // SafeArea(
+                //   bottom: false,
+                //   child: GetBuilder<MemberController>(
+                //     builder: (context) {
+                //       if (controller.state.levelList.isEmpty) {
+                //         return Center(child: CupertinoActivityIndicator());
+                //       }
+                //       var index = controller.state.currentIndex;
+                //       return AnimatedSwitcher(
+                //         duration: const Duration(milliseconds: 500), // 动画时长，可调
+                //         transitionBuilder: (child, animation) {
+                //           // 使用 FadeTransition 实现淡入淡出
+                //           return FadeTransition(
+                //             opacity: animation,
+                //             child: child,
+                //           );
+                //         },
+                //         child: AspectRatio(
+                //           key: ValueKey(index), // 每次 index 变化都会触发切换
+                //           aspectRatio: 375 / 25,
+                //           child: CustomPaint(
+                //             painter: ArcLinePainter(
+                //               nodeLabels: controller.state.getNodeLabels(),
+                //               leftNodeVisible: true,
+                //               rightNodeVisible: true,
+                //               curveHeight: 60,
+                //               color: fromCssColor(
+                //                 controller.state.levelList[index]['color'] ??
+                //                     '#000000',
+                //               ),
+                //             ),
+                //           ),
+                //         ),
+                //       );
+                //     },
+                //   ),
+                // ),
                 AspectRatio(
                   aspectRatio: 341 / 165,
                   child: GetBuilder<MemberController>(
@@ -201,6 +201,7 @@ class _MemberViewState extends State<MemberView> {
                               bottom: 16,
                             ),
                             decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
                               image: DecorationImage(
                                 fit: BoxFit.fitWidth,
                                 image: CachedNetworkImageProvider(
@@ -282,21 +283,21 @@ class _MemberViewState extends State<MemberView> {
                   ),
                 ),
                 SizedBox(height: 16),
-                Builder(
-                  builder: (context) {
-                    if (controller.state.levelList.isEmpty) {
-                      return Center(child: CupertinoActivityIndicator());
-                    }
-                    return Text(
-                      "${controller.state.levelList[controller.state.currentIndex]['name']}专享会员特权",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: .w500,
-                        fontSize: 16,
-                      ),
-                    );
-                  },
-                ),
+                // Builder(
+                //   builder: (context) {
+                //     if (controller.state.levelList.isEmpty) {
+                //       return Center(child: CupertinoActivityIndicator());
+                //     }
+                //     return Text(
+                //       "${controller.state.levelList[controller.state.currentIndex]['name']}专享会员特权",
+                //       style: TextStyle(
+                //         color: Colors.white,
+                //         fontWeight: .w500,
+                //         fontSize: 16,
+                //       ),
+                //     );
+                //   },
+                // ),
                 Row(
                   children: [
                     Expanded(

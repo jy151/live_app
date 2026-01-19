@@ -146,7 +146,7 @@ class SkuView extends GetView<SkuController> {
                       children: [
                         Visibility(
                           visible: controller.state.belongStoreId != 0,
-                          child: _buildTagItem(label: "到店审核", select: true),
+                          child: _buildTagItem(label: "到店自提", select: true),
                         ),
                         Visibility(
                           visible: controller.state.belongStoreId == 0,

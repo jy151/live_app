@@ -45,7 +45,14 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                       _buildComment(),
                       //价格明细
                       SizedBox(height: 12),
-                      _buildPriceDetail(context),
+                      Builder(
+                        builder: (context) {
+                          if (controller.state.isPoints) {
+                            return SizedBox.shrink();
+                          }
+                          return _buildPriceDetail(context);
+                        }
+                      ),
                       SizedBox(height: 120),
                     ],
                   ),
@@ -68,13 +75,23 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
         top: false,
         child: Row(
           children: [
-            Text(
-              "￥${controller.state.totalPrice}",
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-                color: Color(0xffFF6700),
-              ),
+            Builder(
+              builder: (context) {
+                if (controller.state.isPoints) {
+                  return Text(
+                    "积分：${controller.state.totalIntegral}",
+                    style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                  );
+                }
+                return Text(
+                  "￥${controller.state.totalPrice}", 
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
+                    color: Color(0xffFF6700),
+                  ),
+                );
+              }
             ),
             Spacer(),
             SizedBox(
@@ -343,45 +360,62 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                 Spacer(),
                 Row(
                   children: [
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(text: "¥"),
+                    Builder(
+                      builder: (context) {
+                        if (controller.state.isPoints) {
+                          return Text( 
+                            "${productInfo['attrInfo']['integral']}积分",
+                            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
+                          );
+                        }
+                        return Text.rich(
                           TextSpan(
-                            text: getPriceUnit(
-                              productInfo['attrInfo']['price'],
-                              type: 0,
-                            ),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 20,
-                            ),
+                            children: [
+                              TextSpan(text: "¥"),
+                              TextSpan(
+                                text: getPriceUnit(
+                                  productInfo['attrInfo']['price'],
+                                  type: 0,
+                                ),
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 20,
+                                ),
+                              ),
+                              TextSpan(
+                                text:
+                                    ".${getPriceUnit(productInfo['attrInfo']['price'], type: 1)}",
+                              ),
+                            ],
                           ),
-                          TextSpan(
-                            text:
-                                ".${getPriceUnit(productInfo['attrInfo']['price'], type: 1)}",
-                          ),
-                        ],
-                      ),
-                      style: TextStyle(color: fromCssColor("#F15D39")),
+                          style: TextStyle(color: fromCssColor("#F15D39")),
+                        );
+                      }
                     ),
                     Spacer(),
-                    Visibility(
-                      visible: item['cart_num'] > 1,
-                      child: GestureDetector(
-                        onTap: () => controller.subNum(item),
-                        child: Image.asset(
-                          Assets.images.common.minus.path,
-                          width: 16,
-                          height: 16,
-                        ),
-                      ),
+                    Builder(
+                      builder: (context) {
+                        if (controller.state.isPoints) {
+                          return SizedBox.shrink();
+                        }
+                        return Visibility(
+                          visible: item['cart_num'] > 1,
+                          child: GestureDetector(
+                            onTap: () => controller.subNum(item),
+                            child: Image.asset(
+                              Assets.images.common.minus.path,
+                              width: 16,
+                              height: 16,
+                            ),
+                          ),
+                        );
+                      }
                     ),
 
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
-                        "${item['cart_num'] ?? 1}",
+                        "${item['cart_num'] ?? 1} 件",
                         style: TextStyle(
                           fontWeight: FontWeight.w500,
                           fontSize: 16,
@@ -389,13 +423,20 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                       ),
                     ),
 
-                    GestureDetector(
-                      onTap: () => controller.addNum(item),
-                      child: Image.asset(
-                        Assets.images.common.add.path,
-                        width: 16,
-                        height: 16,
-                      ),
+                    Builder(
+                      builder: (context) {
+                        if (controller.state.isPoints) {
+                          return SizedBox.shrink();
+                        }
+                        return GestureDetector(
+                          onTap: () => controller.addNum(item),
+                          child: Image.asset(
+                            Assets.images.common.add.path,
+                            width: 16,
+                            height: 16,
+                          ),
+                        );
+                      }
                     ),
                   ],
                 ),
@@ -500,7 +541,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                         children: [
                           Expanded(
                             child: Text(
-                              "${controller.state.address['detail'] ?? ''}",
+                              "${controller.state.address['detail'] ?? '暂无地址'}",
                               style: TextStyle(fontWeight: FontWeight.w500),
                             ),
                           ),

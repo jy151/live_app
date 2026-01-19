@@ -136,3 +136,18 @@ Future<void> saveNetworkImage(String url) async {
     name: DateTime.now().millisecondsSinceEpoch.toString(),
   );
 }
+
+
+List<String> formatTimestampToHMS(int timestamp) {
+  // 假设传入的时间戳单位是秒
+  int hours = timestamp ~/ 3600;
+  int minutes = (timestamp % 3600) ~/ 60;
+  int seconds = timestamp % 60;
+
+  String twoDigits(int n) => n.toString().padLeft(2, '0');
+  return [
+    twoDigits(hours),
+    twoDigits(minutes),
+    twoDigits(seconds),
+  ];
+}

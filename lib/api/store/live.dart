@@ -79,6 +79,49 @@ class LiveApi {
 
   /// 获取用户信息
   static Future getUserInfos(var uids) async {
-    return await http.get('/api/user/liveUidName',queryParameters: {'ids': uids});
+    return await http.get(
+      '/api/user/liveUidName',
+      queryParameters: {'ids': uids},
+    );
+  }
+
+  /// 获取直播场次列表
+  static Future getLiveAnchorList({
+    int page = 1,
+    int limit = 20,
+    int? live_status = 100,
+    int? class_id = 100,
+  }) async {
+    return await http.get(
+      '/api/live/listAnchor',
+      queryParameters: {
+        'live_status': live_status,
+        'page': page,
+        'limit': limit,
+        'class': class_id,
+      },
+    );
+  }
+
+  static Future getLuckyBagInfo(id) async {
+    return await http.get(
+      '/api/live/grabDetail',
+      queryParameters: {'fudai_id': id},
+    );
+  }
+
+  static Future luckyBagGrab(id) async {
+    return await http.post('/api/live/grab', data: {'fudai_id': id});
+  }
+
+  static Future grabRedEnvelopes(id) async {
+    return await http.post('/api/live/grabRedEnvelopes', data: {'red_id': id});
+  }
+
+  static Future startRecording(userId, liveId,channelid) async {
+    return await http.post(
+      '/api/live/startRecording',
+      data: {'userId': userId, 'live_id': liveId, 'channelid': channelid},
+    );
   }
 }

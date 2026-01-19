@@ -30,6 +30,15 @@ class PointsView extends GetView<PointsController> {
           leadingCollapsedColor: Colors.black,
           titleInitialColor: Colors.white,
           titleCollapsedColor: Colors.black,
+          actions: [
+            GestureDetector(
+              onTap: () => controller.toHistory(),
+              child: Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: Text("兑换记录"),
+              )
+            ),
+          ],
           body: SmartRefresher(
             controller: controller.refreshController,
             onRefresh: () => controller.onRefresh(),

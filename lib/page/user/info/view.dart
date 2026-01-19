@@ -22,29 +22,33 @@ class SettingInfoView extends GetView<SettingInfoController> {
           child: Column(
             children: [
               SizedBox(height: 12),
-              Stack(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      _showAvatarPicker();
-                    },
-                    child: CircleAvatar(
-                      radius: 50,
-                      backgroundImage: CachedNetworkImageProvider(
-                        controller.state.avatar,
+              GetBuilder<SettingInfoController>(
+                builder: (context) {
+                  return Stack(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          _showAvatarPicker();
+                        },
+                        child: CircleAvatar(
+                          radius: 50,
+                          backgroundImage: CachedNetworkImageProvider(
+                            controller.state.avatar,
+                          ),
+                        ),
                       ),
-                    ),
-                  ),
-                  Positioned(
-                    right: 0,
-                    bottom: 0,
-                    child: Image.asset(
-                      Assets.images.common.edit2.path,
-                      width: 32,
-                      height: 32,
-                    ),
-                  ),
-                ],
+                      Positioned(
+                        right: 0,
+                        bottom: 0,
+                        child: Image.asset(
+                          Assets.images.common.edit2.path,
+                          width: 32,
+                          height: 32,
+                        ),
+                      ),
+                    ],
+                  );
+                }
               ),
               Obx(
                 () => Padding(

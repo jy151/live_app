@@ -141,7 +141,7 @@ class UserView extends GetView<UserController> {
                                   Get.toNamed(AppRouters.user_coupon_center);
                                 },
                               ),
-                              _buildMenuItem(
+                              _buildMenuItem( 
                                 iconPath: Assets.images.user.item8.path,
                                 title: "售后/退款",
                                 onTap: () {
@@ -516,7 +516,11 @@ class UserView extends GetView<UserController> {
 
                           Text(
                             "会员中心 查看会员权益 ",
-                            style: TextStyle(color: fromCssColor("#FCDABE")),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              
+                              color: fromCssColor("#FCDABE")),
                           ),
                           Spacer(),
                           Container(

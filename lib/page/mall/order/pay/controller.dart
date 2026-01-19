@@ -3,11 +3,14 @@ import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class PayController extends GetxController {
   var state = PayState();
   var timer;
+
+  UserService userService = Get.find<UserService>();
 
   @override
   void onInit() async {
@@ -81,6 +84,7 @@ class PayController extends GetxController {
           "quitUrl": "",
         });
         EasyLoading.dismiss();
+        userService.syncUserInfo();
         Get.back();
         await Get.toNamed("${AppRouters.mall_order_pay}/status");
       } catch (e) {

@@ -220,6 +220,32 @@ function listenEvents(anchorId, channelProfile) {
       }
     }
   );
+
+
+  aliRtcEngine.on('connectionStatusChange', (status, reason) => {
+    console.log('连接状态变化:', status, reason);
+    switch (status) {
+      case AliRtcEngine.AliRtcConnectionStatus.AliRtcConnectionStatusConnecting:
+        handleWebViewEvent("connectionStatusChange",{status: "connecting", reason: reason});
+        break;
+      case AliRtcEngine.AliRtcConnectionStatus.AliRtcConnectionStatusConnected:
+        handleWebViewEvent("connectionStatusChange",{status: "connected", reason: reason});
+        break;
+      case AliRtcEngine.AliRtcConnectionStatus.AliRtcConnectionStatusDisconnected:
+        handleWebViewEvent("connectionStatusChange",{status: "disconnected", reason: reason});
+        break;
+      case AliRtcEngine.AliRtcConnectionStatus.AliRtcConnectionStatusReconnecting:
+        handleWebViewEvent("connectionStatusChange",{status: "reconnecting", reason: reason});
+        break;
+      case AliRtcEngine.AliRtcConnectionStatus.AliRtcConnectionStatusFailed:
+        handleWebViewEvent("connectionStatusChange",{status: "failed", reason: reason});
+        break;
+    }
+  });
+
+
+
+  
 }
 
 /// 离开频道 
@@ -325,6 +351,26 @@ function setUserInfos(data) {
     document.getElementById(`avatar_${user.uid}`).src = user.avatar;
     document.getElementById(`nickname_${user.uid}`).textContent = user.nickname;
   });
+}
 
-  //TODO 设置用户头像信息
+
+/// 切换摄像头
+async function switchCamera(data) {
+  const {index} = data;
+  const cameras = await AliRtcEngine.getCameraList();
+  const cameraId = cameras[index].deviceId;
+  await aliRtcEngine.switchCamera(cameraId);
+}
+ 
+/// 关闭摄像头
+async function enableCamera(data) {
+  const {enable} = data;
+  await aliRtcEngine.enableLocalVideo(enable);
+
+}
+
+/// 开关麦克风
+async function enableMicrophone(data) {
+  const {enable} = data;
+  await aliRtcEngine.muteLocalMic(enable);
 }

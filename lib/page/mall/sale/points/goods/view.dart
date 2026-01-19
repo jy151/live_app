@@ -58,25 +58,50 @@ class PointsGoodsView extends GetView<PointsGoodsController> {
                           ],
                         ),
                         SizedBox(width: 10),
-                        Expanded(
-                          child: GestureDetector(
-                            onTap: () => controller.confirmBuy(),
-                            child: Container(
-                              padding: EdgeInsets.symmetric(
-                                horizontal: 32,
-                                vertical: 8,
-                              ),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Color(0xffFF0022),
-                              ),
-                              child: Center(
-                                child: Text(
-                                  "积分兑换",
-                                  style: TextStyle(color: Colors.white),
+                        Expanded(   
+                          child: Builder(
+                            builder: (context) {
+                              if (controller.state.storeInfo.isEmpty) {
+                                return SizedBox.shrink();
+                              }
+                              if (controller.state.storeInfo['quota'] <= 0 || controller.state.storeInfo['stock'] <= 0) {
+                               return Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 32,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: Colors.grey,
+                                  ),
+                                  child: Center(
+                                    child: Text(  
+                                      "已售罄",
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ),
+                                );
+                              }
+                              return GestureDetector(
+                                onTap: () => controller.confirmBuy(),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: 32,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(10),
+                                    color: Color(0xffFF0022),
+                                  ),
+                                  child: Center(
+                                    child: Text(
+                                      "积分兑换",
+                                      style: TextStyle(color: Colors.white),
+                                    ),
+                                  ),
                                 ),
-                              ),
-                            ),
+                              );
+                            }
                           ),
                         ),
                       ],

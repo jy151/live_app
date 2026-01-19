@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:live/api/store/sign.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/service/user_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -8,7 +9,7 @@ class SignInController extends GetxController {
   final SignInState state = SignInState();
 
   RefreshController refreshController = RefreshController(initialRefresh: true);
-
+  UserService userService = Get.find<UserService>();
   @override
   void onInit() {
     super.onInit();
@@ -55,6 +56,7 @@ class SignInController extends GetxController {
     try {
       EasyLoading.show();
       await SignApi.signIn();
+      userService.syncUserInfo();
       EasyLoading.dismiss();
       await refreshController.requestRefresh();
     } catch (e) {

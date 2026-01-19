@@ -20,8 +20,8 @@ class LivePlayGoodsController extends GetxController {
     initialRefresh: true,
   );
 
-  Future<void> init(int topGoodsId, int liveId) async {
-    state.topGoodsId = topGoodsId;
+  Future<void> init(var topGoodsId, int liveId) async {
+    state.topGoodsId = topGoodsId ?? -1;
     state.liveId = liveId;
     state.page = 1;
     onRefresh();

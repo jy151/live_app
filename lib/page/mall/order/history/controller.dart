@@ -12,7 +12,11 @@ class OrderHistoryController extends GetxController {
   @override
   void onInit() {
     var status = Get.arguments['status'];
-    if (status != null) {
+    var type = Get.arguments['type'];
+    if (type != null) {
+      state.type = type;
+    }
+    if (status != null) { 
       state.status = status;
     }
     super.onInit();
@@ -37,6 +41,7 @@ class OrderHistoryController extends GetxController {
       state.limit,
       status: state.status == -1 ? null : state.status,
       search: state.search,
+      type: state.type == 0 ? null : state.type,
     );
     state.list.addAll(data);
     if (data.length < state.limit) {
@@ -62,7 +67,7 @@ class OrderHistoryController extends GetxController {
 
     //带核销
     if (type == 5) {
-      Get.toNamed(AppRouters.mall_order_verify, arguments: item['id']);
+      Get.toNamed(AppRouters.mall_order_verify, arguments: {'id': item['id'], 'isPoints': state.type == 4});
     }
     //待发货
     if (type == 1 ||
@@ -71,7 +76,7 @@ class OrderHistoryController extends GetxController {
         type == -2 ||
         type == 4 ||
         type == 0) {
-      Get.toNamed(AppRouters.mall_order_detail, arguments: item['id']);
+      Get.toNamed(AppRouters.mall_order_detail, arguments: {'id': item['id'], 'isPoints': state.type == 4});
     }
   }
 
@@ -90,6 +95,6 @@ class OrderState {
   var list = [];
 
   var status = -1;
-
+  var type = 0;
   var search = '';
 }

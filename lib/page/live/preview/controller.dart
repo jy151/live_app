@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:camera/camera.dart';
+import 'package:logger/logger.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/router/app_routers.dart';
@@ -14,11 +15,19 @@ class LivePreviewController extends GetxController {
   final LivePreviewState state = LivePreviewState();
   late List<CameraDescription> _cameras;
   CameraController? controller;
+  var logger = Logger();
 
   var userService = Get.find<UserService>();
 
   @override
   void onInit() async {
+    if (Get.arguments == null || Get.arguments['id'] == null) {
+      EasyLoading.showError('参数错误');
+      Get.back();
+      return;
+    }
+
+    state.liveId = Get.arguments['id'];
     await checkPermission();
     await getLiveToken();
     await _initializeCamera();
@@ -103,6 +112,9 @@ class LivePreviewController extends GetxController {
 
     // 创建新相机
     controller = CameraController(state.camera!, ResolutionPreset.high);
+
+    //相机 id
+    logger.d('相机 id: ${state.camera!.name}');
     await controller!.initialize();
     update();
   }
@@ -113,23 +125,32 @@ class LivePreviewController extends GetxController {
     state.isCountdown = true;
     state.countdown = 3;
     update(["countdown"]);
-    state.countdownTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+    state.countdownTimer = Timer.periodic(Duration(seconds: 1), (timer) async {
       state.countdown--;
       update(["countdown"]);
       if (state.countdown <= 0) {
         state.countdownTimer?.cancel();
         state.isCountdown = false;
         update(["countdown"]);
-
-        ///进入直播页面
-        Get.back();
-        Get.toNamed(
-          AppRouters.live_play,
-          arguments: {
-            'id': 6, //测试id
-            'watchType': 1, //0观看模式 1连麦模式
-          },
-        );
+        try {
+          ///进入直播页面
+          await LiveApi.startRecording(
+            userService.user.value.uid!,
+            state.liveId,
+            state.liveId,
+          );
+          Get.back();
+          Get.toNamed(
+            AppRouters.live_play,
+            arguments: {
+              'id': state.liveId, //测试id
+              'watchType': 1, //0观看模式 1连麦模式
+              'camera': state.camera!.name,
+            },
+          );
+        } catch (e) {
+          showError(e, "开始直播失败");
+        }
       }
     });
   }
@@ -143,4 +164,5 @@ class LivePreviewState {
   int countdown = 3;
   Timer? countdownTimer;
   bool isCountdown = false;
+  var liveId = 0;
 }

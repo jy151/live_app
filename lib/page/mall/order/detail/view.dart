@@ -99,6 +99,7 @@ class OrderDetailView extends GetView<OrderDetailController> {
                 return ElevatedButton(
                   onPressed: () {
                     // 确认收货按钮点击事件
+                    controller.orderTake();
                   },
                   style: ElevatedButton.styleFrom(
                     minimumSize: Size(80, 31),

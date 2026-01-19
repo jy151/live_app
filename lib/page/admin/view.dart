@@ -319,14 +319,19 @@ class AdminView extends GetView<AdminController> {
                                 ],
                               ),
                             ),
-                            Column(
-                              children: [
-                                Assets.images.admin.hexiao.image(
-                                  width: 40,
-                                  height: 40,
-                                ),
-                                Text("扫码核销", style: TextStyle(fontSize: 12)),
-                              ],
+                            GestureDetector(
+                              onTap: () {
+                                Get.toNamed(AppRouters.common_scanner);
+                              },
+                              child: Column(
+                                children: [
+                                  Assets.images.admin.hexiao.image(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  Text("扫码核销", style: TextStyle(fontSize: 12)),
+                                ],
+                              ),
                             ),
                             Column(
                               children: [

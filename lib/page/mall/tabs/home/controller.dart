@@ -2,11 +2,13 @@ import 'dart:async';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:flutter/material.dart';
+import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/api/store/seckill.dart';
 import 'package:live/api/store/coupons.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/page/mall/tabs/controller.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 class HomeController extends GetxController {
   HomeState state = HomeState();
   final UserService userService = Get.find<UserService>();
+  final AuthService authService = Get.find<AuthService>();
   RefreshController refreshController = RefreshController(initialRefresh: true);
   final Logger _logger = Logger();
   var scrollController = ScrollController();
@@ -92,7 +95,16 @@ class HomeController extends GetxController {
     state.banner = indexData["index_carousel"];
     state.liveBanner = indexData['live_carousel'];
     state.store_coupon = indexData['store_coupon'];
-    state.live_data = indexData['live_data'];
+    if (authService.isLogin.value) {
+        state.live_data = await LiveApi.getLiveList(
+      1,
+      10,
+      live_status: 100,
+      class_id: 100,
+    );
+    }
+  
+
     //秒杀
     state.flashSaleGoods = indexData['miaosha'];
     update();

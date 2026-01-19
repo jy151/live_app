@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/wigets/view.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
 import 'package:live/router/app_routers.dart';
@@ -11,12 +12,12 @@ class OrderDetailController extends GetxController {
   @override
   void onInit() async {
     var arguments = Get.arguments;
-    if (arguments == null) {
+    if (arguments == null || arguments['id'] == null) {
       EasyLoading.showError("获取订单信息失败");
       Get.back();
       return;
     }
-    state.orderId = arguments;
+    state.orderId = arguments['id'];
     await getOrderInfo();
     super.onInit();
   }
@@ -159,6 +160,22 @@ class OrderDetailController extends GetxController {
       AppRouters.mall_order_pay,
       arguments: {'orderId': state.orderInfo['order_id']},
     );
+  }
+
+  void orderTake() async {
+    try {
+      showConfirmDialog(
+        context: Get.context!,
+        title: "确认收货",
+        content: "确认收货后，订单状态将变为已收货",
+        onConfirm: () async {
+          await OrderApi.orderTake(state.orderInfo['order_id']);
+          await getOrderInfo();
+        },
+      );
+    } catch (e) {
+      showError(e, "确认收货失败");
+    }
   }
 }
 

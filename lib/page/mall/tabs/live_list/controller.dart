@@ -7,6 +7,8 @@ import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
+import 'package:live/page/mall/tabs/live_list/start/view.dart';
+import 'package:live/page/mall/tabs/live_list/start/controller.dart';
 
 class LiveListController extends GetxController {
   RefreshController refreshController = RefreshController(initialRefresh: true);
@@ -89,6 +91,14 @@ class LiveListController extends GetxController {
   /// 预览
   void previewLive(item) {
     Get.toNamed(AppRouters.live_preview);
+  }
+
+  void toLiveStart() {
+    showAppBottomSheet(Get.context!, LiveListStartView(),
+      initController: () async {
+        await Get.find<LiveListStartController>().init();
+      },
+    );
   }
 }
 
