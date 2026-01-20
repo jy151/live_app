@@ -47,8 +47,6 @@ class LivePlayState {
 
   // var liveParams = '';
 
-  ///   0 主播 1.观众
-  var watchType = 0;
 
   /// 在线用户 id 列表 Set
   var remoteUserList = Set();
@@ -90,8 +88,16 @@ class LivePlayState {
    /// 已完成消息任务的福袋
    var messageTaskLuckyBagIds = Set();
 
+   var isLoading = false;
 
+   var gz_id = 0;
 
+  /// 美颜
+  var whiteningLevel = 0.0;
+  /// 磨皮
+  var smoothnessLevel = 0.0;
+  /// 频道类型
+  var channelProfile = 'communication';
 
+  var voice_chat = 0;
 }
-

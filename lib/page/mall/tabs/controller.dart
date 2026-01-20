@@ -38,6 +38,9 @@ class TabsController extends GetxController {
     if (index == 3) {
       _checkLogin();
     }
+    if (index == 4) {
+      Get.find<UserController>().init();
+    }
     update();
   }
 

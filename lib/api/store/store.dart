@@ -31,5 +31,10 @@ class StoreApi {
 
   static Future getStaffInfo() async {
     return await http.get('/api/store/staff/info');
+  } 
+
+  /// 管理商品列表
+  static Future getGoodsList() async {
+    return await http.get('/api/store/product/admin_list');
   }
 }

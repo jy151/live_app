@@ -9,18 +9,17 @@ class UserController extends GetxController {
   UserService userService = Get.find();
 
   UserState state = UserState();
+  
 
   Logger logger = Logger();
-  // void init() {
-  //   final token = authService.getToken();
-  //   state.isLogin = token != null;
-  //   logger.d("isLogin: ${state.isLogin}");
-  //   update();
-  // }
+  void init() async {
+    await userService.syncUserInfo();
+    update();
+  }
 
   @override
   void onInit() async {
-    await userService.syncUserInfo();
+ 
 
     super.onInit();
   }

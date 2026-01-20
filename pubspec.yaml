@@ -157,7 +157,6 @@ flutter:
     - assets/font/
     - assets/web/
     - assets/web2/
-
     - .env
     - .env-dev
     - .env-prod

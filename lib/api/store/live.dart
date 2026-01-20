@@ -3,9 +3,9 @@ import 'package:live/utils/request.dart';
 class LiveApi {
   static HttpService http = HttpService();
 
-  // static Future getLiveConfig() async {
-  //   return await http.get('/api/live_config');
-  // }
+  static Future getLiveConfig() async {
+    return await http.get('/api/live_config');
+  }
 
   static Future getLiveList(
     int page,

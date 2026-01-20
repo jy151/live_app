@@ -621,6 +621,9 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/bq.png
   AssetGenImage get bq => const AssetGenImage('assets/images/live/bq.png');
 
+  /// File path: assets/images/live/but.png
+  AssetGenImage get but => const AssetGenImage('assets/images/live/but.png');
+
   /// File path: assets/images/live/call.png
   AssetGenImage get call => const AssetGenImage('assets/images/live/call.png');
 
@@ -642,6 +645,10 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/close2.png
   AssetGenImage get close2 =>
       const AssetGenImage('assets/images/live/close2.png');
+
+  /// File path: assets/images/live/close3.png
+  AssetGenImage get close3 =>
+      const AssetGenImage('assets/images/live/close3.png');
 
   /// File path: assets/images/live/dot.png
   AssetGenImage get dot => const AssetGenImage('assets/images/live/dot.png');
@@ -685,6 +692,18 @@ class $AssetsImagesLiveGen {
   /// File path: assets/images/live/liwu.png
   AssetGenImage get liwu => const AssetGenImage('assets/images/live/liwu.png');
 
+  /// File path: assets/images/live/luck_ok.png
+  AssetGenImage get luckOk =>
+      const AssetGenImage('assets/images/live/luck_ok.png');
+
+  /// File path: assets/images/live/lucky_bg.png
+  AssetGenImage get luckyBg =>
+      const AssetGenImage('assets/images/live/lucky_bg.png');
+
+  /// File path: assets/images/live/lucky_but.png
+  AssetGenImage get luckyBut =>
+      const AssetGenImage('assets/images/live/lucky_but.png');
+
   /// File path: assets/images/live/order.png
   AssetGenImage get order =>
       const AssetGenImage('assets/images/live/order.png');
@@ -693,6 +712,14 @@ class $AssetsImagesLiveGen {
   AssetGenImage get prohibit =>
       const AssetGenImage('assets/images/live/prohibit.png');
 
+  /// File path: assets/images/live/red_icon.png
+  AssetGenImage get redIcon =>
+      const AssetGenImage('assets/images/live/red_icon.png');
+
+  /// File path: assets/images/live/reg_bg.png
+  AssetGenImage get regBg =>
+      const AssetGenImage('assets/images/live/reg_bg.png');
+
   /// File path: assets/images/live/share.png
   AssetGenImage get share =>
       const AssetGenImage('assets/images/live/share.png');
@@ -700,12 +727,14 @@ class $AssetsImagesLiveGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     bq,
+    but,
     call,
     calling,
     cart,
     cart2,
     close,
     close2,
+    close3,
     dot,
     empty,
     fudai,
@@ -718,8 +747,13 @@ class $AssetsImagesLiveGen {
     liveStart,
     liveing,
     liwu,
+    luckOk,
+    luckyBg,
+    luckyBut,
     order,
     prohibit,
+    redIcon,
+    regBg,
     share,
   ];
 }

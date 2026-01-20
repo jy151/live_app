@@ -232,8 +232,10 @@ Future<T?> showConfirmDialog<T>({
 showRandomCodeDialog(
   BuildContext context, {
   required Function(bool) onConfirm,
+  isback=false,
 }) async {
-  String code = Random().nextInt(10000).toString().padLeft(4, '0');
+  var code = "".obs;
+  code.value = Random().nextInt(10000).toString().padLeft(2, '0');
   String inputCode = '';
 
   return await Get.dialog(
@@ -281,8 +283,8 @@ showRandomCodeDialog(
                   SizedBox(width: 5),
                   Container(height: 30, width: 1, color: Colors.grey),
                   SizedBox(width: 5),
-                  Text(
-                    "$code",
+                  Text( 
+                    "$code.value",
                     style: TextStyle(
                       color: Color(0xffFF623C),
                       fontSize: 16,
@@ -295,7 +297,14 @@ showRandomCodeDialog(
             Spacer(),
             ElevatedButton(
               onPressed: () {
-                onConfirm(inputCode == code);
+
+                if(!isback && inputCode != code.value){
+                  //刷新验证码
+                  code.value = Random().nextInt(10000).toString().padLeft(2, '0');
+                  return;
+                }
+                onConfirm(inputCode == code.value);
+           
               },
               style: ElevatedButton.styleFrom(
                 shape: RoundedRectangleBorder(

@@ -5,20 +5,20 @@ import 'package:live/utils/app_util.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class LuckyBagController extends GetxController {
+  final int id;
+  LuckyBagController({required this.id});
   final LuckyBagState state = LuckyBagState();
   var timer;
+
   @override
-  void onInit() {
+  void onInit() async {
+    await getLuckyBagInfo();
     super.onInit();
   }
 
-  @override
-  Future<void> init(id, isMessageTask, isLike) async {
-    timer?.cancel();
+  Future<void> getLuckyBagInfo() async {
     var data = await LiveApi.getLuckyBagInfo(id);
     state.info = data['info'];
-    state.isMessageTask = isMessageTask;
-    state.isLike = isLike == 1;
     update();
     timer = Timer.periodic(Duration(seconds: 1), (timer) {
       /// 离结束时间还有多少秒
@@ -33,7 +33,6 @@ class LuckyBagController extends GetxController {
         minutes.toString().padLeft(2, '0'),
         seconds.toString().padLeft(2, '0'),
       ];
-
       update(['lucky_bag_countdown']);
     });
     update();
@@ -41,22 +40,18 @@ class LuckyBagController extends GetxController {
 
   Future<void> toParticipate() async {
     try {
-      if (!state.isLike || !state.isMessageTask) {
-        EasyLoading.showError("您未完成任务，无法参与");
-     
-        return;
-      }
       EasyLoading.show(status: '加载中...');
-    var id = state.info['id'];
+      var id = state.info['id'];
       await LiveApi.luckyBagGrab(id);
-    
-      EasyLoading.showSuccess("参与成功");
-      Get.back();
+      state.applyStatus = 1;
+      update();
+      EasyLoading.dismiss();
     } catch (e) {
-      showError(e, " 参与失败");
+      state.applyStatus = 0;
+      update();
+      EasyLoading.dismiss();
     }
   }
-
   @override
   void onClose() {
     timer?.cancel();
@@ -71,7 +66,7 @@ class LuckyBagState {
 
   var time_end = 0;
 
-  var isMessageTask = false;
+  var applyStatus = -1;  // 0: 未参与 1: 已参与 2: 已开奖
 
-  var isLike = false;
+
 }

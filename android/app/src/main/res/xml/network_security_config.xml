@@ -1,6 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <network-security-config>
+    <!-- 生产 / 测试环境已有的本地配置 -->
     <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="true">192.168.31.34:8080</domain>
+        <domain includeSubdomains="true">192.168.31.34</domain>
+    </domain-config>
+
+    <!-- 阿里 RTC / CDN 相关域名白名单 -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 阿里 RTC 网关 -->
+        <domain includeSubdomains="true">gw.rtn.aliyuncs.com</domain>
+        <!-- RTC signaling / subscribe -->
+        <domain includeSubdomains="true">rsdk-rtcsub.data.alivecdn.com</domain>
+        <!-- RTC publish 节点 -->
+        <domain includeSubdomains="true">r5-rtcpub.media-sh.alivecdn.com</domain>
+        <!-- RTC subscribe 节点 -->
+        <domain includeSubdomains="true">r5-rtcsub.media-sh.alivecdn.com</domain>
     </domain-config>
 </network-security-config>

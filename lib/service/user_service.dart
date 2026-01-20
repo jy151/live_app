@@ -22,7 +22,7 @@ class UserService extends GetxService {
       user.value = User.fromJson(getUserMap());
     });
     return this;
-  }
+  } 
 
   Map<String, dynamic> getUserMap() {
     return Map<String, dynamic>.from(box.get('user') ?? {});
@@ -33,7 +33,7 @@ class UserService extends GetxService {
     try {
       if (!authService.isLogin.value) {
         return;
-      }
+      }   
       var data = await UserApi.getCurrentUser();
 
       var userInfo = await UserApi.getUserInfo();

@@ -490,7 +490,7 @@ class AppPages {
         Get.lazyPut(() => LivePlayCartController());
         Get.lazyPut(() => LivePlayGoodsController());
         Get.lazyPut(() => LivePlayOrderController());
-        Get.lazyPut(() => LuckyBagController());
+   
         Get.lazyPut(() => SkuController());
         Get.lazyPut(() => LivePlayMicroController());
       }),

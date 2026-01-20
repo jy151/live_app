@@ -5,19 +5,19 @@ import 'package:camera/camera.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/config/app_config.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 class LivePreviewController extends GetxController {
   final LivePreviewState state = LivePreviewState();
   late List<CameraDescription> _cameras;
-  CameraController? controller;
   var logger = Logger();
 
   var userService = Get.find<UserService>();
+  InAppWebViewController? webViewController;
 
   @override
   void onInit() async {
@@ -28,37 +28,10 @@ class LivePreviewController extends GetxController {
     }
 
     state.liveId = Get.arguments['id'];
-    await checkPermission();
+
     await getLiveToken();
-    await _initializeCamera();
+
     super.onInit();
-  }
-
-  Future<void> _initializeCamera() async {
-    _cameras = await availableCameras();
-    if (_cameras.isNotEmpty) {
-      state.camera = _cameras.last;
-      controller = CameraController(state.camera!, ResolutionPreset.high);
-      await controller!.initialize();
-      update();
-    } else {
-      EasyLoading.showError('没有找到相机');
-      Get.back();
-    }
-  }
-
-  Future<void> checkPermission() async {
-    // //有权限退出页面
-    // var permission = await Permission.camera.request();
-    // if (!permission.isGranted) {
-    //   EasyLoading.showError('请授予相机权限');
-    //   Get.back();
-    // }
-    // permission = await Permission.microphone.request();
-    // if (!permission.isGranted) {
-    //   EasyLoading.showError('请授予麦克风权限');
-    //   Get.back();
-    // }
   }
 
   Future<void> getLiveToken() async {
@@ -77,46 +50,11 @@ class LivePreviewController extends GetxController {
     state.countdownTimer = null;
     state.isCountdown = false;
 
-    // 释放相机资源
-    if (controller != null) {
-      try {
-        await controller!.dispose();
-      } catch (e) {
-        // 忽略 dispose 时的错误
-      }
-      controller = null;
-    }
-
     // 清理状态
     state.camera = null;
     _cameras.clear();
 
     super.onClose();
-  }
-
-  Future<void> switchCamera() async {
-    if (controller == null) return;
-
-    //切换摄像头
-    state.camera =
-        _cameras[(_cameras.indexOf(state.camera!) + 1) % _cameras.length];
-
-    // 先释放旧相机
-    final oldController = controller;
-    controller = null;
-    try {
-      await oldController!.dispose();
-    } catch (e) {
-      // 忽略 dispose 时的错误
-    }
-
-    // 创建新相机
-    controller = CameraController(state.camera!, ResolutionPreset.high);
-
-    //相机 id
-    logger.d('相机 id: ${state.camera!.name}');
-    await controller!.initialize();
-    update();
   }
 
   /// 开始直播
@@ -144,8 +82,10 @@ class LivePreviewController extends GetxController {
             AppRouters.live_play,
             arguments: {
               'id': state.liveId, //测试id
-              'watchType': 1, //0观看模式 1连麦模式
-              'camera': state.camera!.name,
+              'channelProfile': 'communication',
+              'camera': state.cameraIndex.toString(),
+              'whiteningLevel': state.whiteningLevel,
+              'smoothnessLevel': state.smoothnessLevel,
             },
           );
         } catch (e) {
@@ -154,15 +94,70 @@ class LivePreviewController extends GetxController {
       }
     });
   }
+
+  void initWebViewController(InAppWebViewController webViewController) async {
+    this.webViewController = webViewController;
+
+    /// 初始化 SDK
+    await callWebViewMethod('initSdk', {
+      "appId": AppConfig.aliLiveConnectAppId,
+      "appKey": AppConfig.aliLiveConnectAppKey,
+      'userId': userService.user.value.uid!.toString(),
+      'channelId': DateTime.now().millisecondsSinceEpoch.toString(),
+      'anchor_id': userService.user.value.uid!.toString(),
+    });
+
+    /// 开启直播
+    await callWebViewMethod('startLive', {'channelProfile': 'communication'});
+  }
+
+  ///调用wevview 方法
+  Future<void> callWebViewMethod(String method, Map? params) async {
+    if (webViewController == null) {
+      logger.w('WebViewController is null, cannot call $method');
+      return;
+    }
+    try {
+      await webViewController?.evaluateJavascript(
+        source: 'window.$method(${jsonEncode(params)})',
+      );
+    } catch (e) {
+      logger.e('Error calling WebView method $method: $e');
+      // 如果 WebViewController 已被 dispose，忽略错误
+      if (e.toString().contains('disposed')) {
+        logger.w('WebViewController was disposed, ignoring error');
+        return;
+      }
+      rethrow;
+    }
+  }
+
+  Future<void> switchCamera() async {
+        state.cameraIndex = state.cameraIndex == 0 ? 1 : 0;
+    await callWebViewMethod('switchCamera', {'index': state.cameraIndex});
+
+  }
+
+  void setBeauty() async {
+    logger.i('setBeauty: ${state.whiteningLevel}, ${state.smoothnessLevel}');
+    await callWebViewMethod('setBeauty', {
+      'whitening': (state.whiteningLevel * 100).toInt(),
+      'smoothnessLevel': (state.smoothnessLevel * 100).toInt(),
+    });
+  }
 }
 
 class LivePreviewState {
   String params = '';
   CameraDescription? camera;
+  var cameraIndex = 0;
 
   //直播倒计时
   int countdown = 3;
   Timer? countdownTimer;
   bool isCountdown = false;
   var liveId = 0;
+
+  var whiteningLevel = 0.0;
+  var smoothnessLevel = 0.0;
 }

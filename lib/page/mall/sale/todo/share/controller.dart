@@ -9,17 +9,13 @@ class TodoShareController extends GetxController {
   @override
   void onInit() async {
     super.onInit();
-    await getSpreadInfo();
+    await getSpreadInfo(); 
   }
 
   Future<void> getSpreadInfo() async {
-    var data = await UserApi.getSpreadInfo();
+    var data = await UserApi.getPoster(1);
     //随机获取一张
-    var pics = data['spread'] ?? []
-      ..shuffle();
-    if (pics.isNotEmpty) {
-      state.pic = pics.first['pic'];
-    }
+    state.pic =  data['poster_url'];
 
     update();
   }

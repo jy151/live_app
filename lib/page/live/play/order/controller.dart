@@ -59,7 +59,7 @@ class LivePlayOrderController extends GetxController {
 
     //带核销
     if (type == 5) {
-      Get.toNamed(AppRouters.mall_order_verify, arguments: item['id']);
+      Get.toNamed(AppRouters.mall_order_verify, arguments: {'id': item['id']});
     }
     //待发货
     if (type == 1 ||
@@ -68,7 +68,7 @@ class LivePlayOrderController extends GetxController {
         type == -2 ||
         type == 4 ||
         type == 0) {
-      Get.toNamed(AppRouters.mall_order_detail, arguments: item['id']);
+      Get.toNamed(AppRouters.mall_order_detail, arguments: {'id': item['id']});
     }
   }
 

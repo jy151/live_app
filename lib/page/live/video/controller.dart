@@ -4,6 +4,6 @@ class LiveVideoController extends GetxController {
   final LiveVideoState state = LiveVideoState();
 }
 
-class LiveVideoState {
+class LiveVideoState { 
  
 }

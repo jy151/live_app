@@ -31,6 +31,30 @@ Future<T?> showAppBottomSheet<T extends Object?>(
   },
 );
 
+
+Future<T?> showAppDialog<T extends Object?>(
+  BuildContext context,
+  Widget widget, {
+  RouteSettings? settings,
+  Function? initController,
+  bool barrierDismissible = false,
+}){
+  return showDialog(context: context, barrierDismissible: barrierDismissible, builder: (context) {
+    if (initController != null) { 
+      initController();
+    }
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: widget,
+    );
+  });
+
+}
+
+
 void showError(e, String defaultMessage) {
   if (e is DioException) {
     EasyLoading.showError(e.response?.data['msg']);

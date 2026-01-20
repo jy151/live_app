@@ -54,4 +54,9 @@ class UserApi {
   static Future getPointsRule() async {
     return await http.get("/api/user_agreement/points_rule");
   }
+  
+  /// 获取海报
+  static Future getPoster(type) async {
+    return await http.get("/api/user/generate/$type");
+  }
 }
