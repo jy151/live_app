@@ -2,42 +2,48 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/checkbox.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:live/service/user_service.dart';
+
 
 class CancelAccountView extends GetView<CancelAccountController> {
   const CancelAccountView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    const SizedBox(height: 40),
-                    // 警告图标
-                    _buildWarningIcon(),
-                    const SizedBox(height: 24),
-                    // 账户信息
-                    _buildAccountInfo(),
-                    const SizedBox(height: 32),
-                    // 关联事项
-                    _buildAssociatedItems(),
-                  ],
+    return GetBuilder<CancelAccountController>(
+      builder: (controller) {
+        return Scaffold(
+          backgroundColor: Colors.white,
+          appBar: _buildAppBar(),
+          body: SafeArea(
+            child: Column(
+              children: [
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        const SizedBox(height: 40),
+                        // 警告图标
+                        _buildWarningIcon(),
+                        const SizedBox(height: 24),
+                        // 账户信息
+                        _buildAccountInfo(),
+                        const SizedBox(height: 32),
+                        // 关联事项
+                        _buildAssociatedItems(),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
+                // 底部操作区域
+                _buildBottomActions(),
+              ],
             ),
-            // 底部操作区域
-            _buildBottomActions(),
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 
@@ -97,81 +103,13 @@ class CancelAccountView extends GetView<CancelAccountController> {
 
   /// ===== 关联事项 =====
   Widget _buildAssociatedItems() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          '申请注销的关联事项:',
-          style: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w600,
-            color: Colors.grey[900],
-          ),
-        ),
-        const SizedBox(height: 16),
-        ...List.generate(4, (index) => _buildAssociatedItem(index)),
-      ],
-    );
-  }
-
-  /// ===== 单个关联事项 =====
-  Widget _buildAssociatedItem(int index) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          // 序号
-          Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: Colors.grey[200],
-            ),
-            child: Center(
-              child: Text(
-                '${index + 1}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.grey[700],
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 12),
-          // 内容
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '账号处于安全状态',
-                  style: TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w500,
-                    color: Colors.grey[800],
-                  ),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  '账号为是后生可畏万家灯火问问我和动画为i为i呃呃呃呃呃呃呃呃呃',
-                  style: TextStyle(
-                    fontSize: 13,
-                    color: Colors.grey[600],
-                    height: 1.5,
-                  ),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ],
-            ),
-          ),
-        ],
+    return SingleChildScrollView(
+      child: Html(
+        data: controller.privacyPolicy,
       ),
     );
   }
+
 
   /// ===== 底部操作区域 =====
   Widget _buildBottomActions() {

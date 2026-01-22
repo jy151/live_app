@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:glass_kit/glass_kit.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/errorImage.dart';
@@ -51,7 +52,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                             return SizedBox.shrink();
                           }
                           return _buildPriceDetail(context);
-                        }
+                        },
                       ),
                       SizedBox(height: 120),
                     ],
@@ -59,6 +60,23 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                 ),
               ),
               Positioned(bottom: 0, child: _buildConfirm()),
+              Positioned.fill(
+                child: Builder(
+                  builder: (context) {
+                    if (!controller.state.isPermissionIng) {
+                      return SizedBox.shrink();
+                    }
+                    return GlassContainer(
+                      height: Get.height,
+                      width: Get.width,
+                      color: Colors.black12,
+                      borderRadius: BorderRadius.circular(0),
+                      borderColor: Colors.transparent,
+                      borderWidth: 0,
+                    );
+                  }
+                ),
+              ),
             ],
           ),
         );
@@ -84,14 +102,14 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                   );
                 }
                 return Text(
-                  "￥${controller.state.totalPrice}", 
+                  "￥${controller.state.totalPrice}",
                   style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.w500,
                     color: Color(0xffFF6700),
                   ),
                 );
-              }
+              },
             ),
             Spacer(),
             SizedBox(
@@ -363,9 +381,12 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                     Builder(
                       builder: (context) {
                         if (controller.state.isPoints) {
-                          return Text( 
+                          return Text(
                             "${productInfo['attrInfo']['integral']}积分",
-                            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 20),
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 20,
+                            ),
                           );
                         }
                         return Text.rich(
@@ -390,7 +411,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                           ),
                           style: TextStyle(color: fromCssColor("#F15D39")),
                         );
-                      }
+                      },
                     ),
                     Spacer(),
                     Builder(
@@ -409,7 +430,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                             ),
                           ),
                         );
-                      }
+                      },
                     ),
 
                     Padding(
@@ -436,7 +457,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                             height: 16,
                           ),
                         );
-                      }
+                      },
                     ),
                   ],
                 ),

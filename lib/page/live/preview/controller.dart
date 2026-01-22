@@ -2,10 +2,10 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:camera/camera.dart';
-import 'package:logger/logger.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/config/app_config.dart';
+import 'package:live/utils/logger_util.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -14,7 +14,7 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 class LivePreviewController extends GetxController {
   final LivePreviewState state = LivePreviewState();
   late List<CameraDescription> _cameras;
-  var logger = Logger();
+  var logger = AppLogger.create(); 
 
   var userService = Get.find<UserService>();
   InAppWebViewController? webViewController;

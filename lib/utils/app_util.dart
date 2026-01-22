@@ -78,34 +78,7 @@ String getPriceUnit(String? price, {type = 0}) {
   }
 }
 
-Future<Position> getCurrentLocation() async {
-  bool serviceEnabled;
-  LocationPermission permission;
 
-  // 1. 检查定位服务是否开启
-  serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  if (!serviceEnabled) {
-    throw Exception('定位服务未开启');
-  }
-
-  // 2. 检查权限
-  permission = await Geolocator.checkPermission();
-  if (permission == LocationPermission.denied) {
-    permission = await Geolocator.requestPermission();
-    if (permission == LocationPermission.denied) {
-      throw Exception('定位权限被拒绝');
-    }
-  }
-
-  if (permission == LocationPermission.deniedForever) {
-    throw Exception('定位权限被永久拒绝');
-  }
-
-  // 3. 获取当前位置
-  return await Geolocator.getCurrentPosition(
-    desiredAccuracy: LocationAccuracy.high,
-  );
-}
 
 /// 复制文本
 Future<void> copyText(String text) async {

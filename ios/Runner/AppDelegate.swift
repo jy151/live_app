@@ -15,7 +15,7 @@ import UIKit
         // Register LiveMessage plugin 
         guard let controller = window?.rootViewController as? FlutterViewController else {
             return super.application(application, didFinishLaunchingWithOptions: launchOptions)
-        }
+        } 
         
             // 创建并保存 LiveMessage 实例
             let liveMessageInstance = LiveMessage()

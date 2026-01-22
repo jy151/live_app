@@ -107,7 +107,7 @@ class OrderConfirmController extends GetxController {
     state.contactsTel = userService.user.value.phone ?? '';
     var position;
     try {
-      Get.snackbar('获取定位信息', '因为需要获取门店信息，请允许获取定位权限');
+   
       position = await getCurrentLocation();
       _logger.d("######定位信息${position.latitude},${position.longitude}");
     } catch (e) {
@@ -123,6 +123,44 @@ class OrderConfirmController extends GetxController {
     state.storeInfo = data['info'];
     update();
   }
+
+  Future<Position> getCurrentLocation() async {
+    state.isPermissionIng = true;
+    update();
+    try{
+ bool serviceEnabled;
+  LocationPermission permission;
+
+  // 1. 检查定位服务是否开启
+  serviceEnabled = await Geolocator.isLocationServiceEnabled();
+  if (!serviceEnabled) {
+    throw Exception('定位服务未开启');
+  }
+
+  // 2. 检查权限
+  permission = await Geolocator.checkPermission();
+  if (permission == LocationPermission.denied) {
+    Get.snackbar('获取定位信息', '因为需要获取门店信息，请允许获取定位权限');
+    permission = await Geolocator.requestPermission();
+
+    if (permission == LocationPermission.denied) {
+      throw Exception('定位权限被拒绝');
+    }
+  }
+
+  if (permission == LocationPermission.deniedForever) {
+    throw Exception('定位权限被永久拒绝');
+  }
+
+  // 3. 获取当前位置
+  return await Geolocator.getCurrentPosition(
+    desiredAccuracy: LocationAccuracy.high,
+  );
+    }finally{
+      state.isPermissionIng = false;
+    }
+ 
+}
 
   /// 获取订单优惠券
   Future<void> showCoupons() async {
@@ -369,4 +407,7 @@ class OrderConfirmState {
   var contactsTel = ''; //联系人电话
   /// 是否是积分视频
   var isPoints = false;
+
+  /// 权限验证中
+  var isPermissionIng = false;
 }
