@@ -100,4 +100,11 @@ class LivePlayState {
   var channelProfile = 'communication';
 
   var voice_chat = 0;
-}
+
+  var checking = false;
+
+  var personNum = 0;
+
+  var hisLuckIds = Set();
+  
+  }

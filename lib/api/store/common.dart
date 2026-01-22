@@ -41,4 +41,10 @@ class CommonApi {
       data: {"rela_name": rela_name, "phone": phone, "content": content},
     );
   }
+
+  static Future versionApp() async{
+      return await http.get(
+      '/api/versionApp'
+    );
+  }
 }

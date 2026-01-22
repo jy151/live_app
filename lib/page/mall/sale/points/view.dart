@@ -96,7 +96,7 @@ class PointsView extends GetView<PointsController> {
                     width: MediaQuery.of(context).size.width,
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
-                      itemCount: controller.state.ranges.length,
+                      itemCount: controller.state.category.length,
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () => controller.selectRange(index),
@@ -174,20 +174,14 @@ class PointsView extends GetView<PointsController> {
   }
 
   Widget _buildRangeItem(BuildContext context, int index) {
-    var item = controller.state.ranges[index];
     return Padding(
       padding: EdgeInsets.only(left: 10, top: 16),
       child: Builder(
         builder: (context) {
-          if (index == 0) {
-            return CategoryItem(
-              label: "$item",
-              select: controller.state.rangeIndex == index,
-            );
-          }
-          return CategoryItem(
-            label: "$item 积分",
-            select: controller.state.rangeIndex == index,
+          var item = controller.state.category[index];
+          return CategoryItem( 
+            label: "${item['label']}",
+            select: controller.state.categoryId == item['id'].toString(),
           );
         },
       ),

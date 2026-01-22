@@ -13,28 +13,37 @@ class SaleTodoVideoView extends GetView<SaleTodoVideoController> {
           resizeToAvoidBottomInset: false,
           backgroundColor: Colors.black,
           appBar: _buildAppbar(),
-          body: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Builder(
-                builder: (context) {
-                  if (controller.videoController == null) {
-                    return Center(child: CircularProgressIndicator());
-                  }
-                  //获取视频的宽高
-                  final Size size = controller.videoController!.value.size;
-                  final double width = size.width;
-                  final double height = size.height;
-                  return Center(
-                    child: AspectRatio(
-                      aspectRatio: width / height,
-                      child: VideoPlayer(controller.videoController!),
-                    ),
-                  );
-                },
+          body: SingleChildScrollView(
+            child: Container(
+              constraints: BoxConstraints(
+                minHeight: MediaQuery.of(context).size.height - 160,
+                minWidth: MediaQuery.of(context).size.width,
               ),
-            ],
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Builder(
+                    builder: (context) {
+                      if (controller.videoController == null) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                      //获取视频的宽高
+                      final Size size = controller.videoController!.value.size;
+                      final double width = size.width;
+                      final double height = size.height;
+                      return Center(
+                        child: AspectRatio(
+                          aspectRatio: width / height,
+                          child: VideoPlayer(controller.videoController!),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
+            ),
           ),
         );
       },

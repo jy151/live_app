@@ -1,4 +1,5 @@
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 
 class AppConfig {
   static late String title;
@@ -14,6 +15,8 @@ class AppConfig {
   static late String aliLiveConnectAppId; //阿里直播连麦appId
   static late String aliLiveConnectAppKey; //阿里直播连麦appKey
 
+  static late String version;
+
   static Future<void> initialization(String env) async {
     await dotenv.load(fileName: ".env", overrideWithFiles: [env]);
     AppConfig.title = dotenv.get("TITLE");
@@ -26,5 +29,7 @@ class AppConfig {
     AppConfig.aliLiveConnectAppName = dotenv.get("ALI_LIVE_CONNECT_APP_NAME");
     AppConfig.aliLiveConnectAppId = dotenv.get("ALI_LIVE_CONNECT_APP_ID");
     AppConfig.aliLiveConnectAppKey = dotenv.get("ALI_LIVE_CONNECT_APP_KEY");
+      PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      AppConfig.version = packageInfo.version;
   }
 }

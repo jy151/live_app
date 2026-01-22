@@ -10,4 +10,8 @@ class IntegralApi {
   static Future getDetail(int id) async {
     return await http.get('/api/store_integral/detail/$id');
   }
+  static Future getCategory() async {
+    return await http.get('/api/store_integral/category');
+  }
+
 }

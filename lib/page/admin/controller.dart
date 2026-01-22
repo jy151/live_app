@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
+import 'package:logger/logger.dart';
 import 'package:live/api/admin/user.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/store.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
-import 'package:logger/logger.dart';
 
 class AdminController extends GetxController {
   var state = AdminState();

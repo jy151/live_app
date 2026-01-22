@@ -141,6 +141,9 @@ class User {
   @HiveField(47)
   @JsonKey(name: "is_anchor")
   int? is_anchor;
+  @HiveField(48)
+  @JsonKey(name: "is_store")
+  int? is_store;
   User({
     this.uid,
     this.realName,
@@ -168,6 +171,7 @@ class User {
     this.visitNum,
     this.storeName,
     this.is_anchor,
+    this.is_store,
   });
 
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);

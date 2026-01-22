@@ -8,10 +8,11 @@ class StoreIntegralApi {
     required int page,
     required int limit,
     String? rangeIndex,
+    String? classId
   }) async {
     return await http.get(
       '/api/store_integral/list',
-      queryParameters: {'page': page, 'limit': limit, 'range': rangeIndex},
+      queryParameters: {'page': page, 'limit': limit, 'range': rangeIndex, 'class_id': classId},
     );
   }
 
@@ -20,4 +21,5 @@ class StoreIntegralApi {
   static Future getGoodsDetail(int id) async {
     return await http.get('/api/store_integral/detail/$id');
   }
+  
 }

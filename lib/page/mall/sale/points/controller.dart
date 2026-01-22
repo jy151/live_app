@@ -1,4 +1,5 @@
 import 'package:get/get.dart';
+import 'package:live/api/store/integral.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/api/store/store_integral.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
@@ -9,7 +10,7 @@ class PointsController extends GetxController {
   RefreshController refreshController = RefreshController(initialRefresh: true);
 
   void selectRange(int index) {
-    state.rangeIndex = index;
+    state.categoryId = state.category[index]['id'].toString();
     onRefresh();
     update();
   }
@@ -18,10 +19,18 @@ class PointsController extends GetxController {
     state.page = 1;
     state.list = [];
     await getList();
+    await getCategory();
     refreshController.refreshCompleted();
 
     update();
   }
+
+  Future<void> getCategory() async {
+    var data = await IntegralApi.getCategory();
+    state.category = data;
+    update();
+  }
+  
 
   void onLoading() async {
     state.page++;
@@ -32,7 +41,8 @@ class PointsController extends GetxController {
     var data = await StoreIntegralApi.getIntegralList(
       page: state.page,
       limit: state.limit,
-      rangeIndex: state.ranges[state.rangeIndex],
+ 
+      classId: state.categoryId,
     );
 
     state.list.addAll(data ?? []);
@@ -62,4 +72,6 @@ class PointsState {
   var list = [];
   var page = 1;
   var limit = 10;
+  var category = [];
+  var categoryId = '';
 }

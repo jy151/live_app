@@ -1,8 +1,12 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/wigets/view.dart';
+import 'package:live/api/store/common.dart';
+import 'package:live/config/app_config.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:live/page/mall/goods/sku/controller.dart';
 import 'package:live/page/mall/tabs/user/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/controller.dart';
@@ -16,7 +20,22 @@ class TabsController extends GetxController {
 
   @override
   void onInit() async {
+    await getVersionApp();
     super.onInit();
+  }
+
+  /// 获取版本更新信息
+  Future<void> getVersionApp() async {
+    var res = await CommonApi.versionApp();
+    var version = res['version'];
+    var  url = res['download_link'];
+    if (version != AppConfig.version) {
+      showConfirmDialog(context: Get.context!, title: '版本更新', content: '请更新到最新版本', onConfirm: () {
+        launchUrl(Uri.parse(url));
+      });
+      
+    }
+
   }
 
   var pageController = PageController(initialPage: 0);

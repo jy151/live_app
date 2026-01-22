@@ -236,7 +236,7 @@ class SignInView extends GetView<SignInController> {
                                         ),
                                         SizedBox(width: 4),
                                         Text(
-                                          "${controller.state.list[index]['balance'] ?? 0} 积分",
+                                          "${controller.state.list[index]['number'] ?? 0} 积分",
                                           style: TextStyle(
                                             color: Color(0xffF15D39),
                                             fontWeight: .w500,

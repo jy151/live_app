@@ -55,6 +55,8 @@ class HomeController extends GetxController {
     }
   }
 
+
+
   Future<void> getSeckillTime() async {
     var data = await StoreSeckillApi.getIndex();
     var seckillTime = data['seckillTime'] ?? [];

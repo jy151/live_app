@@ -25,7 +25,7 @@ class LivePlayView extends GetView<LivePlayController> {
       canPop: false,
       onPopInvoked: (didPop) {
         if (didPop) return;
-        controller.exitLive();
+        controller.exitLive(); 
       },
       child: KeyboardDismissOnTap(
         child: Scaffold(
@@ -799,10 +799,10 @@ class LivePlayView extends GetView<LivePlayController> {
                       ),
                       child: Center(
                         child: GetBuilder<LivePlayController>(
-                          id: 'live_player_num',
+                          id: 'live_player_person_num',
                           builder: (controller) {
                             return Text(
-                              '${controller.state.remoteUserList.length}',
+                              '${controller.state.personNum}',
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 12,

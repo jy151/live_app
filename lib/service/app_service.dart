@@ -62,4 +62,6 @@ class AppService extends GetxService {
   void clearSearchHistory() {
     box.delete('search_history');
   }
+
+  
 }

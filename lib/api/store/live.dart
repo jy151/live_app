@@ -124,4 +124,18 @@ class LiveApi {
       data: {'userId': userId, 'live_id': liveId, 'channelid': channelid},
     );
   }
+
+  static Future getLuckyBagList({
+    int page = 1,
+    int limit = 20,
+  }) async {
+    return await http.get(
+      '/api/integral/lucky_bag',
+      queryParameters: {'page': page, 'limit': limit},
+    );
+  }
+
+  static Future getRedEnvelopesDetail(id) async {
+    return await http.get('/api/live/redEnvelopesDetail', queryParameters: {'red_id': id});
+  }
 }

@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:live/api/store/live.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class RedBagController extends GetxController {
@@ -7,25 +8,37 @@ class RedBagController extends GetxController {
 
   bool isSuccess = false;
   String money = '';
-  RedBagController({required this.id});
+  var status = -1;
+  Function(bool isSuccess) changeStatus;
+  RedBagController({required this.id, required this.changeStatus});
 
   @override
   void onInit() async {
-    await getRedBag();
+
     super.onInit();
   }
 
-  Future<void> getRedBag() async {
-    try{
-   var data = await LiveApi.grabRedEnvelopes(id);
+
+
+  applyRedBag() async {
+    try {
+      var data = await LiveApi.grabRedEnvelopes(id);
       money = data['data'].toString();
       isSuccess = true;
+      status = 1;
+      changeStatus(true);
       update();
-    }catch(e){
+    } catch (e) {
       isSuccess = false;
+      changeStatus(false);
       update();
+     
     }
+  }
+
+  @override
+  void onClose() {
    
-      
+    super.onClose();
   }
 }

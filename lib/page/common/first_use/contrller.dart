@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/view.dart';
+import 'package:live/api/store/user.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/app_service.dart';
@@ -45,7 +46,19 @@ class FirstUseController extends GetxController {
               child: Column(
                 children: [
                   Expanded(
-                    child: SingleChildScrollView(child: Html(data: htmlStr)),
+                    child: SingleChildScrollView(
+                      child: Html(
+                        onLinkTap: (url, attributes, element) {
+                          if (url == 'privacy.html') {
+                            toProtocol('privacy');
+                          } else if (url == 'user.html') {
+                            toProtocol('user');
+                          }
+                        },
+
+                        data: htmlStr,
+                      ),
+                    ),
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
@@ -119,5 +132,25 @@ class FirstUseController extends GetxController {
         listenable.removeListener(() {});
       }
     });
+  }
+
+    void toProtocol(String s) async {
+    var data = await UserApi.getProtocol(s);
+    var title = '';
+    switch (s) {
+      case 'user':
+        title = '用户协议';
+        break;
+      case 'privacy':
+        title = '隐私协议';
+        break;
+      case 'cancel':
+        title = '注销协议';
+        break;
+    }
+    Get.toNamed(
+      AppRouters.protocol,
+      arguments: {'content': data['content'], 'title': title},
+    );
   }
 }

@@ -88,7 +88,7 @@ class PointsDetailView extends GetView<PointsDetailController> {
                                     ),
                                     SizedBox(width: 4),
                                     Text(
-                                      "${order['balance'] ?? 0} 积分",
+                                      "${order['number'] ?? 0} 积分",
                                       style: TextStyle(
                                         color: Color(0xffF15D39),
                                         fontWeight: .w500,

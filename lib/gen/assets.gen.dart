@@ -704,6 +704,10 @@ class $AssetsImagesLiveGen {
   AssetGenImage get luckyBut =>
       const AssetGenImage('assets/images/live/lucky_but.png');
 
+  /// File path: assets/images/live/open_red.png
+  AssetGenImage get openRed =>
+      const AssetGenImage('assets/images/live/open_red.png');
+
   /// File path: assets/images/live/order.png
   AssetGenImage get order =>
       const AssetGenImage('assets/images/live/order.png');
@@ -750,6 +754,7 @@ class $AssetsImagesLiveGen {
     luckOk,
     luckyBg,
     luckyBut,
+    openRed,
     order,
     prohibit,
     redIcon,
@@ -1044,6 +1049,9 @@ class $AssetsImagesUserGen {
   AssetGenImage get evaluate =>
       const AssetGenImage('assets/images/user/evaluate.png');
 
+  /// File path: assets/images/user/fd.png
+  AssetGenImage get fd => const AssetGenImage('assets/images/user/fd.png');
+
   /// File path: assets/images/user/info_bg.png
   AssetGenImage get infoBg =>
       const AssetGenImage('assets/images/user/info_bg.png');
@@ -1118,6 +1126,10 @@ class $AssetsImagesUserGen {
   AssetGenImage get qrCode =>
       const AssetGenImage('assets/images/user/qrCode.png');
 
+  /// File path: assets/images/user/red_bag.png
+  AssetGenImage get redBag =>
+      const AssetGenImage('assets/images/user/red_bag.png');
+
   /// File path: assets/images/user/refund.png
   AssetGenImage get refund =>
       const AssetGenImage('assets/images/user/refund.png');
@@ -1147,6 +1159,7 @@ class $AssetsImagesUserGen {
   /// List of all assets
   List<AssetGenImage> get values => [
     evaluate,
+    fd,
     infoBg,
     item1,
     item10,
@@ -1166,6 +1179,7 @@ class $AssetsImagesUserGen {
     pointsBg,
     qq,
     qrCode,
+    redBag,
     refund,
     setting,
     toBeShipp,

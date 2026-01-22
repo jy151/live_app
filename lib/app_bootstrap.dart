@@ -19,8 +19,8 @@ WebViewEnvironment? webViewEnvironment;
 var start = false;
 Future<void> appBootstrap({required String env}) async {
   WidgetsFlutterBinding.ensureInitialized();
-    await Permission.camera.request();
-  await Permission.microphone.request();
+
+
   configLoading();
 
   ///初始化 Hive

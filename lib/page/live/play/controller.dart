@@ -37,9 +37,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   final Logger _logger = Logger();
   static const _channel = EventChannel('com.wangtuo.mall/message');
   StreamSubscription? _subscription;
-  LiveWss get live => LiveWss(
-    messageCallback: (messageType, data) => messageCallback(messageType, data),
-  );
+  LiveWss? live;
 
   FocusNode focusNode = FocusNode();
   TextEditingController messageController = TextEditingController();
@@ -59,18 +57,21 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   bool get isAnchor =>
       _userService.user.value.uid?.toString() == state.anchor_id.toString();
 
+  var checkTimer;
 
-
-   @override
+  @override
   void onInit() async {
-
     state.camera = Get.arguments['camera'] ?? 0;
     state.liveId = Get.arguments['id'] ?? 0;
     state.channelProfile = Get.arguments['channelProfile'] ?? "communication";
     state.smoothnessLevel = Get.arguments['smoothnessLevel'] ?? 0.0;
     state.whiteningLevel = Get.arguments['whiteningLevel'] ?? 0.0;
- 
-
+    try {
+      await Permission.camera.request();
+      await Permission.microphone.request();
+    } catch (e) {
+      print(e);
+    }
     if (_authService.isLogin.value) {
       await _liveService.login(
         _userService.user.value.uid?.toString() ?? '',
@@ -78,6 +79,11 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
         _userService.user.value.avatar ?? '',
       );
     }
+
+    live = LiveWss(
+      messageCallback: (messageType, data) =>
+          messageCallback(messageType, data),
+    );
 
     ///删除过期福袋
     luckyBagTimer = Timer.periodic(Duration(seconds: 1), (timer) {
@@ -131,7 +137,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     await checkPermission();
 
     ///初始化WebSocket连接
-    live.init(state.liveId!);
+    live?.init(state.liveId!);
 
     /// 获取直播间礼物列表
     state.giftList = await LiveApi.getLiveGiftList() ?? [];
@@ -144,26 +150,22 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     WidgetsBinding.instance.addObserver(this);
   }
 
-
-   ///重新播放
+  ///重新播放
   Future<void> rePlay() async {
     state.playingError = false;
     update();
     videoController?.dispose();
     videoController =
-        VideoPlayerController.networkUrl(
-          Uri.parse(
-            state.m3u8 ?? '',
-          ),
-        )..addListener(() {
-          final value = videoController!.value;
-          
-          if (value.hasError) {
-            state.playingError = true;
-            // 可以在这里做 UI 提示或重试
-            update();
-          }
-        });
+        VideoPlayerController.networkUrl(Uri.parse(state.m3u8 ?? ''))
+          ..addListener(() {
+            final value = videoController!.value;
+
+            if (value.hasError) {
+              state.playingError = true;
+              // 可以在这里做 UI 提示或重试
+              update();
+            }
+          });
     try {
       await videoController?.initialize();
       await videoController?.play();
@@ -173,7 +175,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
     update();
   }
-
 
   void messageCallback(String messageType, dynamic data) async {
     /// 置顶商品
@@ -187,12 +188,20 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     ///福袋
     if (messageType == 'new_lucky_bag') {
       state.luckyBag[data['id']] = data;
-      showLuckBagDialog(data['id']);
+      if (!state.hisLuckIds.contains(data['id'])) {
+        showLuckBagDialog(data['id']);
+      }
+      state.hisLuckIds.add(data['id']);
       update(['live_player_lucky_bag']);
     }
+    if (messageType == 'ping') {
+      state.personNum = data['num_people'];
+      update(['live_player_person_num']);
+    }
+
     if (messageType == 'new_red_envelope') {
       state.redBag[data['id']] = data;
-      showRebBag(data['id']);
+      // showRebBag(data['id']);
       update(['live_player_lucky_bag']);
     }
   }
@@ -203,30 +212,34 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       print('扫码页切后台，关闭相机');
     } else if (status == AppLifecycleState.resumed) {
       /// 切出刷新
-      
     }
   }
 
   void initWebViewController(InAppWebViewController? controller) async {
-   
     webViewController = controller;
-        /// 初始化 SDK
+
+    /// 初始化 SDK
     await callWebViewMethod('initSdk', {
-      "appId":AppConfig.aliLiveConnectAppId,
-      "appKey":AppConfig.aliLiveConnectAppKey,
+      "appId": AppConfig.aliLiveConnectAppId,
+      "appKey": AppConfig.aliLiveConnectAppKey,
       'userId': _userService.user.value.uid!.toString(),
       'channelId': state.liveId.toString(),
       'anchor_id': state.anchor_id.toString(),
-    }); 
+    });
+
     /// 开启直播
-    await callWebViewMethod('startLive', {'channelProfile':'communication'} );
+    await callWebViewMethod('startLive', {'channelProfile': 'communication'});
+
     /// 开启没有设置
-    await callWebViewMethod('setBeautyStyle', {'whiteningLevel': state.whiteningLevel, 'smoothnessLevel': state.smoothnessLevel});
+    await callWebViewMethod('setBeautyStyle', {
+      'whiteningLevel': state.whiteningLevel,
+      'smoothnessLevel': state.smoothnessLevel,
+    });
+
     /// 设置相机
     await callWebViewMethod('setCamera', {'camera': state.camera});
-
-  
   }
+
   ///调用wevview 方法
   Future<void> callWebViewMethod(String method, Map? params) async {
     if (webViewController == null) {
@@ -247,8 +260,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       rethrow;
     }
   }
-
- 
 
   Future<void> checkPermission() async {
     /// 只有安卓需要检查权限
@@ -299,7 +310,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
         EasyLoading.showError('直播不存在');
         Get.back();
         return;
-      } 
+      }
       await LiveMessageUtil.joinGroup(groupId: state.liveId.toString());
       _logger.i('加入群组成功');
     } catch (e) {
@@ -312,18 +323,41 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   Future<void> getRoomDetail() async {
     ///直播间基本消息
     var liveRoomDetail = await LiveApi.getLiveRoomDetail(state.liveId!);
-    
+
     state.avatar = liveRoomDetail['anchor_img'];
     state.name = liveRoomDetail['name'];
-    state.m3u8 =liveRoomDetail['live_status'] == 103 ? liveRoomDetail['url'] : liveRoomDetail['m3u8'];
+    state.m3u8 = liveRoomDetail['live_status'] == 103
+        ? liveRoomDetail['url']
+        : liveRoomDetail['m3u8'];
     state.gz_id = liveRoomDetail['anchor_id'];
     state.anchor_id = liveRoomDetail['uid'];
     state.isLike = liveRoomDetail['is_like'];
     state.voice_chat = liveRoomDetail['voice_chat'];
 
-    var config =  await LiveApi.getLiveConfig();
+    var config = await LiveApi.getLiveConfig();
+    _logger.i('直播间配置: $config');
 
-
+    checkTimer = Timer.periodic(Duration(minutes: config['max_live'] ?? 5), (
+      // checkTimer = Timer.periodic(Duration(seconds: 10), (
+      timer,
+    ) async {
+      if (liveRoomDetail['live_status'] != 103 && !state.checking) {
+        state.checking = true;
+        await showRandomCodeDialog(
+          Get.context!,
+          onConfirm: (bool isSuccess) {
+            if (!isSuccess) {
+              Navigator.pop(Get.context!);
+              Navigator.pop(Get.context!);
+              state.checking = true;
+            } else {
+              Navigator.pop(Get.context!);
+            }
+            state.checking = false;
+          },
+        );
+      }
+    });
     update();
     update(['live_player_status', 'live_player_back']);
   }
@@ -388,52 +422,47 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
         }
 
         ///上连麦申请
-        if (messageJson['type'] == 998) {
-         
-        }
+        if (messageJson['type'] == 998) {}
 
         ///同意上麦
         if (messageJson['type'] == 997) {
           var userId = messageJson['data'];
-          if (_userService.user.value.uid?.toString() == userId) {
-           
-          }
+          if (_userService.user.value.uid?.toString() == userId) {}
         }
 
         /// 踢出排队 或者主动退出连麦
         if (messageJson['type'] == 996) {
-        
-          try{
-          if (isAnchor) {
-            //用户主动退出连麦
-            state.linkMicWaitingList.remove(messageJson['data']);
-            refreshLinkMicList();
-          }
+          try {
+            if (isAnchor) {
+              //用户主动退出连麦
+              state.linkMicWaitingList.remove(messageJson['data']);
+              refreshLinkMicList();
+            }
             if (state.isLoading) {
               return;
             }
             state.isLoading = true;
- /// 如果当前用户不是主播并且在连麦模式的话那么则退出连麦
-          var userId = messageJson['data'];
-          if (_userService.user.value.uid?.toString() == userId) {
-            await callWebViewMethod('joinChannel', {
-              'channelId': state.liveId.toString(),
-              'userId': _userService.user.value.uid!.toString(),
-              'channelProfile': 'interactive_live',
-              'anchorId': state.anchor_id.toString(),
-              'userName': _userService.user.value.nickname ?? '',
-              'avatar': _userService.user.value.avatar ?? '',
-            });
-            state.isApplyingLinkMic = false;
-            Get.snackbar("提示", "断开连麦", backgroundColor: Colors.white);
-            state.isLoading = false;
-            update();
-          }
-          }catch(e){
+
+            /// 如果当前用户不是主播并且在连麦模式的话那么则退出连麦
+            var userId = messageJson['data'];
+            if (_userService.user.value.uid?.toString() == userId) {
+              await callWebViewMethod('joinChannel', {
+                'channelId': state.liveId.toString(),
+                'userId': _userService.user.value.uid!.toString(),
+                'channelProfile': 'interactive_live',
+                'anchorId': state.anchor_id.toString(),
+                'userName': _userService.user.value.nickname ?? '',
+                'avatar': _userService.user.value.avatar ?? '',
+              });
+              state.isApplyingLinkMic = false;
+              Get.snackbar("提示", "断开连麦", backgroundColor: Colors.white);
+              state.isLoading = false;
+              update();
+            }
+          } catch (e) {
             state.isLoading = false;
             Get.showSnackbar(GetSnackBar(message: '断开连麦失败'));
           }
-
         }
         state.recentMessages.add(messageJson);
         update();
@@ -507,17 +536,19 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     }
   }
 
-  void clearMicUser(){
+  void clearMicUser() {
     state.linkMicUserList.clear();
     state.isApplyingLinkMic = false;
     update(['live_player_link_mic']);
-    update(); 
+    update();
   }
 
   @override
   void onClose() async {
+    await videoController?.dispose();
     WidgetsBinding.instance.removeObserver(this);
-    live.close();
+    live?.close();
+    checkTimer?.cancel();
     state.giftTimer?.cancel();
     _subscription?.cancel();
     // 尝试离开频道（如果 WebViewController 还可用）
@@ -555,22 +586,22 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       initController: () async {
         await Get.find<LivePlayGoodsController>().init(
           state.topGoodsId,
-          state.liveId!, 
+          state.liveId!,
         );
       },
     );
   }
 
   // void showLuckyBag(id) async {
-    // await showAppBottomSheet(
-    //   Get.context!,
-    //   LuckyBagView(),
-    //   initController: () async {
-    //     await Get.find<LuckyBagController>().init(
-    //       id,
-    //     );
-    //   },
-    // );
+  // await showAppBottomSheet(
+  //   Get.context!,
+  //   LuckyBagView(),
+  //   initController: () async {
+  //     await Get.find<LuckyBagController>().init(
+  //       id,
+  //     );
+  //   },
+  // );
   // }
 
   /// 退出直播间（带确认对话框）
@@ -597,8 +628,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     }
   }
 
-
-
   void showLinkMic() {
     ///如果是主播则打开的是连麦申请列表，用户则发送连麦申请
     if (isAnchor) {
@@ -614,7 +643,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
         EasyLoading.showToast('主播不在线');
         return;
       }
-      if (!state.isApplyingLinkMic ) {
+      if (!state.isApplyingLinkMic) {
         showConfirmDialog(
           context: Get.context!,
           title: '申请连麦',
@@ -638,9 +667,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
                 ),
                 ListTile(
                   title: Text(state.isMicrophone ? '关闭麦克风' : '开启麦克风'),
-                  onTap: () {
-                    
-                  },
+                  onTap: () {},
                 ),
                 ListTile(
                   title: Text('取消连麦'),
@@ -651,8 +678,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
                       title: '取消连麦申请',
                       content: '确定要取消连麦申请吗？',
                       onConfirm: () {
-                      
-
                         Get.back();
                       },
                     );
@@ -661,33 +686,36 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
               ],
             ),
           ),
-        ); 
-      } 
-    } 
-  }
-
-  showLuckBagDialog(id) async {
-   var res = await showAppDialog(
-      Get.context!, 
-      LuckyBagView(id: id ?? 0), 
-    );
-    if (res == true) {
-      state.luckyBag.remove(id);
-      update(['live_player_lucky_bag']);
+        );
+      }
     }
   }
 
+  showLuckBagDialog(id) async {
+    await showAppDialog(Get.context!, LuckyBagView(id: id ?? 0, changeStatus: (isSuccess) {
+      if (isSuccess) {
+        state.luckyBag.remove(id);
+        update(['live_player_lucky_bag']);
+      }
+    
+    }));
 
-  showRebBag( id) async { 
+  }
+
+  showRebBag(id) async {
     await showAppDialog(
       barrierDismissible: true,
-      Get.context!, 
-      RedBagView(id: id ?? 0), 
+      Get.context!,
+      RedBagView(id: id ?? 0, changeStatus: (isSuccess) {
+        if (isSuccess) {
+          state.redBag.remove(id);
+          update(['live_player_lucky_bag']);
+        }
+
+      }),
     );
 
-    //删除红包
-    state.redBag.remove(id);
-    update(['live_player_lucky_bag']);
+
   }
 
   /// 刷新连麦列表

@@ -53,15 +53,6 @@ class SaleTodoVideoController extends GetxController {
             if (state.isCompleted) return;
             state.timer?.cancel();
             state.isCompleted = true;
-            // 如果一次都没有验证 , 则完成的时候验证一次
-            if (!state.isVerified) {
-              bool isSuccess = await verifyCode();
-              if (!isSuccess) {
-                EasyLoading.showToast('验证码错误');
-                Get.back(result: false);
-                return;
-              }
-            }
             await CommunityApi.rewarded(type: 'video');
             EasyLoading.showToast('奖励成功');
             Get.back();
@@ -72,16 +63,19 @@ class SaleTodoVideoController extends GetxController {
         }
       });
 
-      state.timer = Timer.periodic(Duration(seconds: state.verification_time), (
-        timer,
-      ) async {
+      state.timer = Timer.periodic(Duration(seconds: 1), (timer) async {
         if (state.verifiedIng) return;
-        bool isSuccess = await verifyCode();
-        if (!isSuccess) {
-          EasyLoading.showToast('验证码错误');
-          Get.back(result: false);
-        } else {
-          state.verifiedIng = false;
+        state.config_verification_time++;
+        if (state.verification_count_total < state.verification_count &&
+            state.config_verification_time == state.verification_time) {
+          bool isSuccess = await verifyCode();
+          if (!isSuccess) {
+            EasyLoading.showToast('验证码错误');
+          } else {
+            state.verification_count_total++;
+            state.config_verification_time = 0;
+            state.verifiedIng = false;
+          }
         }
       });
 
@@ -104,7 +98,6 @@ class SaleTodoVideoController extends GetxController {
       onConfirm: (bool isSuccess) async {
         if (!isSuccess) {
           EasyLoading.showToast('验证码错误');
-
           Get.back(result: false);
         } else {
           if (!(videoController?.value.isCompleted ?? true)) {
@@ -133,7 +126,10 @@ class SaleTodoVideoController extends GetxController {
 class SaleTodoVideoState {
   var is_short_video = 1;
   var verification_count = 1;
+  var verification_count_total = 0;
   var verification_time = 50;
+
+  var config_verification_time = 0;
 
   var videUrl = "";
 

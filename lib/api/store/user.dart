@@ -59,4 +59,16 @@ class UserApi {
   static Future getPoster(type) async {
     return await http.get("/api/user/generate/$type");
   }
+
+  /// 获取答题列表
+  static Future getUserTask() async {
+    return await http.get("/api/user/getUserTask");
+  }
+  /// 获取红包列表
+  static Future getRedBagList({
+    int page = 1,
+    int limit = 10,
+  }) async {
+    return await http.get("/api/getRedEnvelopesList", queryParameters: {"page": page, "limit": limit});
+  }
 }

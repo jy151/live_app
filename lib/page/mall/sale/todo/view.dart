@@ -14,162 +14,178 @@ class TodoView extends GetView<TodoController> {
 
   @override
   Widget build(BuildContext context) {
-    return ScrollFadeHeaderScaffold(
-      title: '任务大厅',
-      backgroundColor: Colors.white,
-      appBarInitialColor: Colors.transparent,
-      appBarCollapsedColor: Colors.white,
-      leadingInitialColor: Colors.white,
-      leadingCollapsedColor: Colors.black,
-      titleInitialColor: Colors.white,
-      titleCollapsedColor: Colors.black,
-      actions: [
-        GestureDetector(
-          onTap: () {
-            _showRule();
-          },
-          child: Container(
-            margin: EdgeInsets.only(right: 16),
-            color: Colors.transparent,
-            child: Row(
-              children: [
-                Icon(Icons.help_outline, size: 20, color: Colors.white),
-                SizedBox(width: 4),
-                Text('积分规则', style: TextStyle(color: Colors.white)),
-              ],
+    return GetBuilder<TodoController>(
+      builder: (controller) {
+        return ScrollFadeHeaderScaffold(
+          title: '任务大厅',
+          backgroundColor: Colors.white,
+          appBarInitialColor: Colors.transparent,
+          appBarCollapsedColor: Colors.white,
+          leadingInitialColor: Colors.white,
+          leadingCollapsedColor: Colors.black,
+          titleInitialColor: Colors.white,
+          titleCollapsedColor: Colors.black,
+          actions: [
+            GestureDetector(
+              onTap: () {
+                _showRule();
+              },
+              child: Container(
+                margin: EdgeInsets.only(right: 16),
+                color: Colors.transparent,
+                child: Row(
+                  children: [
+                    Icon(Icons.help_outline, size: 20, color: Colors.white),
+                    SizedBox(width: 4),
+                    Text('积分规则', style: TextStyle(color: Colors.white)),
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
-      ],
-      body: Column(
-        children: [
-          Stack(
+          ],
+          body: Column(
             children: [
-              AspectRatio(
-                aspectRatio: 375 / 266,
-                child: Container(
-                  decoration: BoxDecoration(
-                    image: DecorationImage(
-                      image: AssetImage(Assets.images.todo.header.path),
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                  child: Padding(
-                    padding: const EdgeInsets.only(left: 28),
-                    child: Column(
-                      crossAxisAlignment: .start,
-                      children: [
-                        Spacer(),
-                        Text(
-                          "积分兑好物",
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: Colors.white,
-                          ),
+              Stack(
+                children: [
+                  AspectRatio(
+                    aspectRatio: 375 / 266,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        image: DecorationImage(
+                          image: AssetImage(Assets.images.todo.header.path),
+                          fit: BoxFit.cover,
                         ),
-                        Obx(
-                          () => Text(
-                            "${userService.user.value.integral ?? 0}",
-                            textAlign: TextAlign.left,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w600,
-                              fontSize: 36,
-                              color: Colors.white,
-                              height: 50 / 36,
-                              letterSpacing: 2,
-                              shadows: [
-                                Shadow(
-                                  color: Color.fromRGBO(211, 56, 0, 0.86),
-                                  offset: Offset(0, 2),
-                                  blurRadius: 4,
-                                ),
-                              ],
-                              fontStyle: FontStyle.normal,
-                              // text-transform: none is default in Flutter Text
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.only(left: 28),
+                        child: Column(
+                          crossAxisAlignment: .start,
+                          children: [
+                            Spacer(),
+                            Text(
+                              "积分兑好物",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
                             ),
-                          ),
+                            Obx(
+                              () => Text(
+                                "${userService.user.value.integral ?? 0}",
+                                textAlign: TextAlign.left,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 36,
+                                  color: Colors.white,
+                                  height: 50 / 36,
+                                  letterSpacing: 2,
+                                  shadows: [
+                                    Shadow(
+                                      color: Color.fromRGBO(211, 56, 0, 0.86),
+                                      offset: Offset(0, 2),
+                                      blurRadius: 4,
+                                    ),
+                                  ],
+                                  fontStyle: FontStyle.normal,
+                                  // text-transform: none is default in Flutter Text
+                                ),
+                              ),
+                            ),
+                            // Container(height: 1, width: 218, color: Colors.white),
+                            SizedBox(height: 12),
+                            // DefaultTextStyle(
+                            //   style: TextStyle(
+                            //     fontSize: 12,
+                            //     fontWeight: FontWeight.w300,
+                            //     color: Colors.white,
+                            //     fontFamily: FontFamily.pingFangSC,
+                            //   ),
+                            //   child: Row(
+                            //     children: [
+                            //       Text("累计积分：102020"),
+                            //       SizedBox(width: 8),
+                            //       Text("累计积分：102020"),
+                            //     ],
+                            //   ),
+                            // ),
+                            SizedBox(height: 14),
+                          ],
                         ),
-                        // Container(height: 1, width: 218, color: Colors.white),
-                        SizedBox(height: 12),
-                        // DefaultTextStyle(
-                        //   style: TextStyle(
-                        //     fontSize: 12,
-                        //     fontWeight: FontWeight.w300,
-                        //     color: Colors.white,
-                        //     fontFamily: FontFamily.pingFangSC,
-                        //   ),
-                        //   child: Row(
-                        //     children: [
-                        //       Text("累计积分：102020"),
-                        //       SizedBox(width: 8),
-                        //       Text("累计积分：102020"),
-                        //     ],
-                        //   ),
-                        // ),
-                        SizedBox(height: 14),
-                      ],
+                      ),
                     ),
                   ),
+                ],
+              ),
+              Container(
+                width: Get.width,
+                constraints: BoxConstraints(minHeight: Get.height - 266),
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                decoration: BoxDecoration(color: Colors.white),
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    SizedBox(height: 16),
+                    Text(
+                      '做任务领积分',
+                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                    ),
+                    SizedBox(height: 16),
+                    _buildTodoItem(
+                      Assets.images.todo.qdyl.path,
+                      "签到有礼",
+                      "每日签到奖励",
+                      complete: false,
+                      () async {
+                        controller.toSignIn();
+                        await controller.init();
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    _buildTodoItem(
+                      Assets.images.todo.dtyl.path,
+                      "答题有礼",
+                      "每日答题奖励",
+                      complete: controller.state.questionComplete,
+                      () async {
+                        if (!controller.state.questionComplete) {
+                          await  Get.toNamed("${Get.currentRoute}/question");
+                           await controller.init();
+                        }
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    _buildTodoItem(
+                      Assets.images.todo.zjyl.path,
+                      "转介有礼",
+                      "",
+                      complete: false,
+                      () async {
+                          await Get.toNamed("${Get.currentRoute}/share");
+                          await controller.init();
+                      },
+                    ),
+                    SizedBox(height: 16),
+                    _buildTodoItem(
+                      Assets.images.todo.ksp.path,
+                      "看视频有礼",
+                      "每日看视频奖励",
+                      complete: controller.state.videoComplete,
+                      () async {
+                        if (!controller.state.videoComplete) {
+                          await Get.toNamed("${Get.currentRoute}/video");
+                          await controller.init();
+                        }
+                      },
+                    ),
+                    SizedBox(height: 16),
+                  ],
                 ),
               ),
             ],
           ),
-          Container(
-            width: Get.width,
-            constraints: BoxConstraints(minHeight: Get.height - 266),
-            padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            decoration: BoxDecoration(color: Colors.white),
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                SizedBox(height: 16),
-                Text(
-                  '做任务领积分',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-                ),
-                SizedBox(height: 16),
-                _buildTodoItem(
-                  Assets.images.todo.qdyl.path,
-                  "签到有礼",
-                  "每日签到奖励3积分",
-                  () {
-                    controller.toSignIn();
-                  },
-                ),
-                SizedBox(height: 16),
-                _buildTodoItem(
-                  Assets.images.todo.dtyl.path,
-                  "答题有礼",
-                  "每日签到奖励3积分",
-                  () {
-                    Get.toNamed("${Get.currentRoute}/question");
-                  },
-                ),
-                SizedBox(height: 16),
-                _buildTodoItem(
-                  Assets.images.todo.zjyl.path,
-                  "转介有礼",
-                  "每日签到奖励3积分",
-                  () {
-                    Get.toNamed("${Get.currentRoute}/share");
-                  },
-                ),
-                SizedBox(height: 16),
-                _buildTodoItem(
-                  Assets.images.todo.ksp.path,
-                  "看视频有礼",
-                  "每日签到奖励3积分",
-                  () {
-                    Get.toNamed("${Get.currentRoute}/video");
-                  },
-                ),
-                SizedBox(height: 16),
-              ],
-            ),
-          ),
-        ],
-      ),
+        );
+      }
     );
   }
 
@@ -178,6 +194,9 @@ class TodoView extends GetView<TodoController> {
     String title,
     String desc,
     VoidCallback onPressed,
+    {
+      bool complete = false,
+    }
   ) {
     return Row(
       children: [
@@ -224,8 +243,8 @@ class TodoView extends GetView<TodoController> {
             child: Container(
               alignment: Alignment.center,
               width: 74,
-              height: 34,
-              child: Text("去完成", style: TextStyle(color: Colors.white)),
+              height: 34, 
+              child: Text(complete ? "已完成" : "去完成", style: TextStyle(color: Colors.white)),
             ),
           ),
         ),

@@ -6,7 +6,8 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class LuckyBagController extends GetxController {
   final int id;
-  LuckyBagController({required this.id});
+  Function(bool isSuccess) changeStatus;
+  LuckyBagController({required this.id, required this.changeStatus});
   final LuckyBagState state = LuckyBagState();
   var timer;
 
@@ -44,10 +45,12 @@ class LuckyBagController extends GetxController {
       var id = state.info['id'];
       await LiveApi.luckyBagGrab(id);
       state.applyStatus = 1;
+      changeStatus(true);
       update();
       EasyLoading.dismiss();
     } catch (e) {
       state.applyStatus = 0;
+      changeStatus(false);
       update();
       EasyLoading.dismiss();
     }

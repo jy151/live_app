@@ -122,7 +122,7 @@ class LiveWss {
       reconnectTimer?.cancel();
       _reconnectAttempts = 0;
 
-      channel = null;
+      channel = null; 
       _logger.i('WebSocket已手动关闭');
     } catch (e) {
       _logger.e('关闭WebSocket失败: $e');

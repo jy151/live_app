@@ -6,12 +6,13 @@ import 'package:live/gen/assets.gen.dart';
 
 class LuckyBagView extends StatelessWidget {
   final int id;
-  LuckyBagView({super.key, required this.id});
+  final Function(bool isSuccess) changeStatus;
+  LuckyBagView({super.key, required this.id, required this.changeStatus});
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<LuckyBagController>(
-      init: LuckyBagController(id: id),
+      init: LuckyBagController(id: id, changeStatus: changeStatus),
       builder: (controller) {
         return Column(
           mainAxisSize: MainAxisSize.min,
@@ -89,7 +90,7 @@ class LuckyBagView extends StatelessWidget {
                             ),
                           ),
                           Text(
-                            "后开奖",
+                            "后结束",
                             style: TextStyle(
                            
                               fontSize: 12,

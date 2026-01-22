@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 /// 确认对话框配置
 class ConfirmDialogConfig {
@@ -235,7 +236,7 @@ showRandomCodeDialog(
   isback=false,
 }) async {
   var code = "".obs;
-  code.value = Random().nextInt(10000).toString().padLeft(2, '0');
+  code.value = Random().nextInt(99).toString().padLeft(2, '0');
   String inputCode = '';
 
   return await Get.dialog(
@@ -272,7 +273,7 @@ showRandomCodeDialog(
                     child: TextField(
                       onChanged: (value) {
                         inputCode = value;
-                      },
+                      }, 
                       decoration: InputDecoration(
                         isCollapsed: true,
                         border: InputBorder.none,
@@ -283,12 +284,14 @@ showRandomCodeDialog(
                   SizedBox(width: 5),
                   Container(height: 30, width: 1, color: Colors.grey),
                   SizedBox(width: 5),
-                  Text( 
-                    "$code.value",
-                    style: TextStyle(
-                      color: Color(0xffFF623C),
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                  Obx(
+                    () => Text( 
+                      "${code.value}",
+                      style: TextStyle(
+                        color: Color(0xffFF623C),
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                 ],
@@ -300,8 +303,9 @@ showRandomCodeDialog(
 
                 if(!isback && inputCode != code.value){
                   //刷新验证码
-                  code.value = Random().nextInt(10000).toString().padLeft(2, '0');
-                  return;
+                  code.value = Random().nextInt(99).toString().padLeft(2, '0');
+                  EasyLoading.showToast('验证码错误');
+              
                 }
                 onConfirm(inputCode == code.value);
            

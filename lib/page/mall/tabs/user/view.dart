@@ -120,13 +120,13 @@ class UserView extends GetView<UserController> {
                                   Get.toNamed(AppRouters.user_balance);
                                 },
                               ),
-                              _buildMenuItem(
-                                iconPath: Assets.images.user.item5.path,
-                                title: "新人专享",
-                                onTap: () {
-                                  Get.toNamed(AppRouters.user_new_user);
-                                },
-                              ),
+                              // _buildMenuItem(
+                              //   iconPath: Assets.images.user.item5.path,
+                              //   title: "新人专享",
+                              //   onTap: () {
+                              //     Get.toNamed(AppRouters.user_new_user);
+                              //   },
+                              // ),
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item6.path,
                                 title: "任务大厅",
@@ -146,6 +146,20 @@ class UserView extends GetView<UserController> {
                                 title: "售后/退款",
                                 onTap: () {
                                   Get.toNamed(AppRouters.mall_order_after_sale);
+                                },
+                              ),
+                              _buildMenuItem( 
+                                iconPath: Assets.images.user.fd.path,
+                                title: "福袋统计",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_lucky_list);
+                                },
+                              ),
+                              _buildMenuItem( 
+                                iconPath: Assets.images.user.redBag.path,
+                                title: "直播红包",
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_red_bag_list);
                                 },
                               ),
                             ],
@@ -202,19 +216,26 @@ class UserView extends GetView<UserController> {
                                 onTap: () =>
                                     Get.toNamed(AppRouters.setting_store_phone),
                               ),
-                              _buildMenuItem(
-                                iconPath: Assets.images.user.item11.path,
-                                title: "门店管理",
-                                onTap: () {
-                                  Get.toNamed(AppRouters.admin);
-                                },
-                              ),
+                            
                               _buildMenuItem(
                                 iconPath: Assets.images.user.item11.path,
                                 title: "平台电话",
                                 onTap: () => Get.toNamed(
                                   AppRouters.setting_platform_phone,
                                 ),
+                              ),
+                                Obx(
+                                (){
+                                  if(controller.userService.user.value.is_store != 1) {
+                                    return SizedBox.shrink();
+                                  }
+                                  return _buildMenuItem(
+                                  iconPath: Assets.images.user.item11.path,
+                                  title: "门店管理",
+                                  onTap: () {
+                                    Get.toNamed(AppRouters.admin);
+                                  },
+                                );}
                               ),
                             ],
                           ),

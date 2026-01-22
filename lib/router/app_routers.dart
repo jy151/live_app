@@ -121,4 +121,10 @@ class AppRouters {
 
   ///=============扫码
   static final String common_scanner = '/common/scanner';
+
+  ///=============福袋统计
+  static final String user_lucky_list = '/user/lucky/list';
+
+  ///=============直播红包
+    static final String user_red_bag_list = '/user/red_bg/list';
 }

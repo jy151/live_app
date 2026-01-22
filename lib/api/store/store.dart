@@ -34,7 +34,16 @@ class StoreApi {
   } 
 
   /// 管理商品列表
-  static Future getGoodsList() async {
-    return await http.get('/api/store/product/admin_list');
+  static Future getAdminGoodsList({
+    int page = 1,
+    int limit = 20,
+    String? storeName,
+    int? type,
+  }) async {
+    return await http.get('/api/store/product/integral_list', queryParameters: {
+      'page': page,
+      'limit': limit,
+
+    });
   }
 }

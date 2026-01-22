@@ -333,14 +333,19 @@ class AdminView extends GetView<AdminController> {
                                 ],
                               ),
                             ),
-                            Column(
-                              children: [
-                                Assets.images.admin.haibao.image(
-                                  width: 40,
-                                  height: 40,
-                                ),
-                                Text("我的推广海报", style: TextStyle(fontSize: 12)),
-                              ],
+                            GestureDetector(
+                              onTap: () {
+                                Get.toNamed("${AppRouters.admin}/share");
+                              },
+                              child: Column(
+                                children: [
+                                  Assets.images.admin.haibao.image(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  Text("我的推广海报", style: TextStyle(fontSize: 12)),
+                                ],
+                              ),
                             ),
                             GestureDetector(
                               onTap: () {

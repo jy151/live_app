@@ -3,16 +3,26 @@ import 'package:live/api/store/sign.dart';
 import 'package:live/api/store/user.dart';
 import 'package:live/router/app_pages.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 
 class TodoController extends GetxController {
   final TodoState state = TodoState();
+  UserService userService = Get.find();
 
   @override
   void onInit() async {
     await getList();
     await getPointsRule();
+    await getUserTask();
     // TODO: implement onInit
     super.onInit();
+  }
+
+  Future<void> init() async {
+     await getList();
+    await getPointsRule();
+    await getUserTask();
+   await  userService.syncUserInfo();
   }
 
   Future<void> getList() async {
@@ -21,6 +31,13 @@ class TodoController extends GetxController {
     state.continuousSignDays = data['continuousSignDays'];
     state.cumulativeSignDays = data['cumulativeSignDays'];
     state.checkSign = data['checkSign'];
+    update();
+  }
+
+  Future<void> getUserTask() async {
+    var data = await UserApi.getUserTask();
+    state.questionComplete = data['is_task'] == 1;
+    state.videoComplete = data['is_video'] == 1;
     update();
   }
 
@@ -41,4 +58,8 @@ class TodoState {
   var checkSign = false;
 
   var pointsRule = "";
+
+  var videoComplete = false;
+  var questionComplete = false;
+
 }
