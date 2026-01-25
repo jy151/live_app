@@ -36,27 +36,47 @@ class SettingInfoController extends GetxController {
   }
 
   void pickAvatarFromCamera() async {
-    var image = await ImagePicker().pickImage(source: ImageSource.camera);
-    if (image != null) {
-      var data = await CommonApi.uploadImage('pics', image.path);
-      if (data != null) {
-        state.avatar = data['url'];
+    /// 是否有相册权限
+    try{
+      state.isPermissionIng = true;
+      update();
+      Get.back();
+      Get.snackbar('获取相机权限', '因为需要上传头像，请授权相机权限');
+      var image = await ImagePicker().pickImage(source: ImageSource.camera);
+      if (image != null) {
+        var data = await CommonApi.uploadImage('pics', image.path);
+        if (data != null) {
+          state.avatar = data['url'];
+        }
       }
+      update();
+
+    }finally{
+      state.isPermissionIng = false;
     }
-    update();
-    Get.back();
+
+
   }
 
   void pickAvatarFromGallery() async {
-    var image = await ImagePicker().pickImage(source: ImageSource.gallery);
-    if (image != null) {
-      var data = await CommonApi.uploadImage('pics', image.path);
-      if (data != null) {
-        state.avatar = data['url'];
+    try{
+      state.isPermissionIng = true;
+      update();
+      Get.back();
+      Get.snackbar('获取相册权限', '因为需要上传头像，请授权相册权限');
+      var image = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (image != null) {
+        var data = await CommonApi.uploadImage('pics', image.path);
+        if (data != null) {
+          state.avatar = data['url'];
+        }
       }
+      update();
+
+    }finally{
+      state.isPermissionIng = false;
     }
-    update();
-    Get.back();
+
   }
 }
 
@@ -64,4 +84,6 @@ class SettingInfoState {
   String avatar = '';
   String phone = '';
   String nickname = '';
+
+  bool isPermissionIng = false;
 }

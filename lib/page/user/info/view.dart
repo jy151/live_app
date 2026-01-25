@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:glass_kit/glass_kit.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
@@ -13,129 +14,154 @@ class SettingInfoView extends GetView<SettingInfoController> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      appBar: _buildAppBar(),
-      body: SizedBox(
-        width: Get.width,
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              SizedBox(height: 12),
-              GetBuilder<SettingInfoController>(
-                builder: (context) {
-                  return Stack(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          _showAvatarPicker();
-                        },
-                        child: CircleAvatar(
-                          radius: 50,
-                          backgroundImage: CachedNetworkImageProvider(
-                            controller.state.avatar,
-                          ),
-                        ),
-                      ),
-                      Positioned(
-                        right: 0,
-                        bottom: 0,
-                        child: Image.asset(
-                          Assets.images.common.edit2.path,
-                          width: 32,
-                          height: 32,
-                        ),
-                      ),
-                    ],
-                  );
-                }
-              ),
-              Obx(
-                () => Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 24),
+    return GetBuilder<SettingInfoController>(
+      builder: (controller) {
+        return Stack(
+          children: [
+            Scaffold(
+              backgroundColor: Colors.white,
+              appBar: _buildAppBar(),
+              body: SizedBox(
+                width: Get.width,
+                child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      _buildInput(
-                        label: "昵称",
-                        defaultValue: userService.user.value.nickname,
-                        onChanged: (value) => controller.state.nickname = value,
+                      SizedBox(height: 12),
+                      GetBuilder<SettingInfoController>(
+                        builder: (context) {
+                          return Stack(
+                            children: [
+                              GestureDetector(
+                                onTap: () {
+                                  _showAvatarPicker();
+                                },
+                                child: CircleAvatar(
+                                  radius: 50,
+                                  backgroundImage: CachedNetworkImageProvider(
+                                    controller.state.avatar,
+                                  ),
+                                ),
+                              ),
+                              Positioned(
+                                right: 0,
+                                bottom: 0,
+                                child: Image.asset(
+                                  Assets.images.common.edit2.path,
+                                  width: 32,
+                                  height: 32,
+                                ),
+                              ),
+                            ],
+                          );
+                        }
                       ),
-                      _buildInput(
-                        label: "手机号",
-                        readOnly: true,
-                        defaultValue: controller.state.phone,
-                        onTap: () {
-                          Get.toNamed(AppRouters.user_bind_phone);
-                        },
-                        suffix: Icon(
-                          Icons.chevron_right,
-                          size: 32,
-                          color: Colors.grey,
-                        ),
-                      ),
-                      // _buildInput(
-                      //   label: "地区",
-                      //   suffix: Icon(
-                      //     Icons.chevron_right,
-                      //     size: 32,
-                      //     color: Colors.grey,
-                      //   ),
-                      // ),
-                      _buildInput(
-                        label: " ID",
-                        defaultValue:
-                            userService.user.value.uid?.toString() ?? '暂无ID',
-                        readOnly: true,
-                      ),
-                      _buildInput(
-                        label: "所属门店",
-                        readOnly: true,
-                        defaultValue:
-                            userService.user.value.storeName?.isEmpty ?? true
-                            ? '暂无门店'
-                            : userService.user.value.storeName,
-                      ),
-                      _buildInput(
-                        label: "账号注销",
-                        defaultValue: "注销后无法恢复",
-                        suffix: Icon(
-                          Icons.chevron_right,
-                          size: 32,
-                          color: Colors.grey,
-                        ),
-                        readOnly: true,
-                        onTap: () {
-                          Get.toNamed("${Get.currentRoute}/cancel_account");
-                        },
-                      ),
-                      SizedBox(height: 32),
-                      SizedBox(
-                        width: Get.width,
-                        height: 54,
-                        child: ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10), // 圆角大小
-                            ),
-                            backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                            shadowColor: WidgetStateColor.transparent,
+                      Obx(
+                        () => Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: Column(
+                            children: [
+                              _buildInput(
+                                label: "昵称",
+                                defaultValue: userService.user.value.nickname,
+                                onChanged: (value) => controller.state.nickname = value,
+                              ),
+                              _buildInput(
+                                label: "手机号",
+                                readOnly: true,
+                                defaultValue: controller.state.phone,
+                                onTap: () {
+                                  Get.toNamed(AppRouters.user_bind_phone);
+                                },
+                                suffix: Icon(
+                                  Icons.chevron_right,
+                                  size: 32,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                              // _buildInput(
+                              //   label: "地区",
+                              //   suffix: Icon(
+                              //     Icons.chevron_right,
+                              //     size: 32,
+                              //     color: Colors.grey,
+                              //   ),
+                              // ),
+                              _buildInput(
+                                label: " ID",
+                                defaultValue:
+                                    userService.user.value.uid?.toString() ?? '暂无ID',
+                                readOnly: true,
+                              ),
+                              _buildInput(
+                                label: "所属门店",
+                                readOnly: true,
+                                defaultValue:
+                                    userService.user.value.storeName?.isEmpty ?? true
+                                    ? '暂无门店'
+                                    : userService.user.value.storeName,
+                              ),
+                              _buildInput(
+                                label: "账号注销",
+                                defaultValue: "注销后无法恢复",
+                                suffix: Icon(
+                                  Icons.chevron_right,
+                                  size: 32,
+                                  color: Colors.grey,
+                                ),
+                                readOnly: true,
+                                onTap: () {
+                                  Get.toNamed("${Get.currentRoute}/cancel_account");
+                                },
+                              ),
+                              SizedBox(height: 32),
+                              SizedBox(
+                                width: Get.width,
+                                height: 54,
+                                child: ElevatedButton(
+                                  style: ElevatedButton.styleFrom(
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(10), // 圆角大小
+                                    ),
+                                    backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                                    shadowColor: WidgetStateColor.transparent,
+                                  ),
+                                  onPressed: controller.save,
+                                  child: Text(
+                                    "保存修改",
+                                    style: TextStyle(fontSize: 18, color: Colors.white),
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: 32),
+                            ],
                           ),
-                          onPressed: controller.save,
-                          child: Text(
-                            "保存修改",
-                            style: TextStyle(fontSize: 18, color: Colors.white),
-                          ),
                         ),
                       ),
-                      SizedBox(height: 32),
                     ],
                   ),
                 ),
               ),
-            ],
-          ),
-        ),
-      ),
+            ),
+            Positioned.fill(
+              child: Builder(
+                  builder: (context) {
+                    if (!controller.state.isPermissionIng) {
+                      return SizedBox.shrink();
+                    }
+                    return GlassContainer(
+                      height: Get.height,
+                      width: Get.width,
+                      color: Colors.black12,
+                      borderRadius: BorderRadius.circular(0),
+                      borderColor: Colors.transparent,
+                      borderWidth: 0,
+                    );
+                  }
+              ),
+            ),
+          ],
+        );
+      }
     );
   }
 

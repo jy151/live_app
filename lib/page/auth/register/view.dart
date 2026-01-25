@@ -1,3 +1,5 @@
+import 'package:live/service/app_service.dart';
+
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
@@ -6,7 +8,8 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 ///注册
 class RegisterView extends GetView<RegisterController> {
-  const RegisterView({super.key});
+   RegisterView({super.key});
+   AppService appService = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -120,16 +123,18 @@ class RegisterView extends GetView<RegisterController> {
                   },
                 ),
                 SizedBox(height: 32),
-                GetBuilder<RegisterController>(
-                  builder: (context) {
-                    return buildTextField(
-                      initValue: controller.state.spread,
-                      onChanged: (value) => controller.state.spread = value,
-                      hitText: "邀请码（选填）",
-                      keyboardType: TextInputType.text,
-                      label: "邀请码（选填）",
-                    );
-                  },
+                Obx(
+                    ()=> appService.apply.value ? SizedBox.shrink() : GetBuilder<RegisterController>(
+                    builder: (context) {
+                      return buildTextField(
+                        initValue: controller.state.spread,
+                        onChanged: (value) => controller.state.spread = value,
+                        hitText: "邀请码（选填）",
+                        keyboardType: TextInputType.text,
+                        label: "邀请码（选填）",
+                      );
+                    },
+                  ),
                 ),
                   SizedBox(height: 32),
                 SizedBox(

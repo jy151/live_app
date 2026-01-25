@@ -27,6 +27,7 @@ class LiveService extends GetxService {
     } catch (e) {
       // showError(e, "初始化直播消息 SDK失败");
       _logger.e('初始化直播消息 SDK失败: $e');
+
       // rethrow;
     }
   }

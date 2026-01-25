@@ -4,6 +4,7 @@ import 'package:live/api/store/address.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
 class AppService extends GetxService {
+  var apply = false.obs; //是否是审批模式
   static AppService get to => Get.find();
   late Box box;
 

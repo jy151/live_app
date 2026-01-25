@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/service/app_service.dart';
 import 'package:live/wigets/view.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/config/app_config.dart';
@@ -17,6 +18,7 @@ class TabsController extends GetxController {
   UserController userController = Get.find();
   AuthService authService = Get.find();
   LiveService liveService = Get.find();
+  AppService appService = Get.find();
 
   @override
   void onInit() async {
@@ -29,6 +31,7 @@ class TabsController extends GetxController {
     var res = await CommonApi.versionApp();
     var version = res['version'];
     var  url = res['download_link'];
+    appService.apply.value = res['apply'] ?? true;
     if (version != AppConfig.version) {
       showConfirmDialog(context: Get.context!, title: '版本更新', content: '请更新到最新版本', onConfirm: () {
         launchUrl(Uri.parse(url));
