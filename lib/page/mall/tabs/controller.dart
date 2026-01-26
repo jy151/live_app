@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:live/service/app_service.dart';
 import 'package:live/wigets/view.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/config/app_config.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/app_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -31,7 +31,7 @@ class TabsController extends GetxController {
     var res = await CommonApi.versionApp();
     var version = res['version'];
     var  url = res['download_link'];
-    appService.apply.value = res['apply'] ?? true;
+    appService.apply.value = res['apply'] == 1; 
     if (version != AppConfig.version) {
       showConfirmDialog(context: Get.context!, title: '版本更新', content: '请更新到最新版本', onConfirm: () {
         launchUrl(Uri.parse(url));

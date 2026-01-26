@@ -4,6 +4,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/goods.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:live/wigets/loading_image.dart';
@@ -48,15 +49,18 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                     ),
                     child: Row(
                       children: [
-                        Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.goodsDetail.customerService.path,
-                              width: 32,
-                              height: 32,
-                            ),
-                            Text("客服", style: TextStyle(fontSize: 10)),
-                          ],
+                        GestureDetector( 
+                          onTap: () => controller.toChat(),
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.goodsDetail.customerService.path,
+                                width: 32,
+                                height: 32,
+                              ),
+                              Text("客服", style: TextStyle(fontSize: 10)),
+                            ],
+                          ),
                         ),
                         SizedBox(width: 32),
                         GestureDetector(

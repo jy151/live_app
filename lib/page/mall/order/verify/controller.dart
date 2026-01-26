@@ -81,6 +81,12 @@ class OrderVerifyController extends GetxController {
     );
     await getOrderInfo();
   }
+
+  void toChat() {
+    Get.toNamed(AppRouters.mall_chat, arguments: {
+      'orderId':   state.orderId ,
+    });
+  }
 }
 
 class OrderVerifyState {

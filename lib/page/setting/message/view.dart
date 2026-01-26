@@ -24,115 +24,49 @@ class MessageView extends GetView<MessageController> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Row(
-                        children: [
-                          Assets.images.message.common.image(
-                            width: 56,
-                            height: 56,
-                          ),
-                          SizedBox(width: 16),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: .start,
-                              children: [
-                                Text(
-                                  controller.state.system['title'] ?? '',
-                                  style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                                Text(
-                                  overflow: TextOverflow.ellipsis,
-                                  maxLines: 1,
-                                  controller.state.system['content'] ?? '',
-                                  style: TextStyle(
-                                    fontSize: 12,
-                                    color: Colors.grey,
-                                    fontWeight: FontWeight.w300,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Spacer(),
-                          Column(
-                            children: [
-                              Text(
-                                controller.state.system['ad_time'] ?? '',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  color: Colors.grey,
-                                  fontWeight: FontWeight.w300,
-                                ),
-                              ),
-                              SizedBox(height: 4),
-                              Container(
-                                width: 24,
-                                height: 24,
-                                decoration: BoxDecoration(
-                                  color: fromCssColor("#F7B830"),
-                                  borderRadius: BorderRadius.circular(100),
-                                ),
-                                child: Center(
-                                  child: Text(
-                                    "${controller.state.system['look'] ?? 0}",
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w300,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    ListView.builder(
-                      physics: AlwaysScrollableScrollPhysics(),
-                      shrinkWrap: true,
-                      padding: EdgeInsets.zero,
-                      itemCount: controller.state.list.length,
-                      itemBuilder: (context, index) {
-                        var item = controller.state.list[index];
+                    Builder(
+                      builder: (context) {
+                        if (controller.state.system.isEmpty) {
+                          return SizedBox.shrink();
+                        }
                         return Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8),
                           child: Row(
                             children: [
-                              Assets.images.message.sys.image(
+                              Assets.images.message.common.image(
                                 width: 56,
                                 height: 56,
                               ),
                               SizedBox(width: 16),
-                              Column(
-                                crossAxisAlignment: .start,
-                                children: [
-                                  Text(
-                                    item['title'] ?? '',
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: .start,
+                                  children: [
+                                    Text(
+                                      controller.state.system['title'] ?? '',
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w500,
+                                      ),
                                     ),
-                                  ),
-                                  Text(
-                                    item['content'] ?? '',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                      fontWeight: FontWeight.w300,
+                                    Text(
+                                      overflow: TextOverflow.ellipsis,
+                                      maxLines: 1,
+                                      controller.state.system['content'] ?? '',
+                                      style: TextStyle(
+                                        fontSize: 12,
+                                        color: Colors.grey,
+                                        fontWeight: FontWeight.w300,
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
                               Spacer(),
                               Column(
                                 children: [
                                   Text(
-                                    item['ad_time'] ?? '',
+                                    controller.state.system['ad_time'] ?? '',
                                     style: TextStyle(
                                       fontSize: 12,
                                       color: Colors.grey,
@@ -149,7 +83,7 @@ class MessageView extends GetView<MessageController> {
                                     ),
                                     child: Center(
                                       child: Text(
-                                        "${item['look'] ?? 0}",
+                                        "${controller.state.system['look'] ?? 0}",
                                         style: TextStyle(
                                           fontSize: 12,
                                           color: Colors.white,
@@ -163,7 +97,87 @@ class MessageView extends GetView<MessageController> {
                             ],
                           ),
                         );
-                      },
+                      }
+                    ),
+                    Builder(
+                      builder: (context) { 
+                        if (controller.state.list.isEmpty) {
+                          return SizedBox.shrink();
+                        }
+                        return ListView.builder(
+                          physics: AlwaysScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          itemCount: controller.state.list.length,
+                          itemBuilder: (context, index) {
+                            var item = controller.state.list[index];
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 8),
+                              child: Row(
+                                children: [
+                                  Assets.images.message.sys.image(
+                                    width: 56,
+                                    height: 56,
+                                  ),
+                                  SizedBox(width: 16),
+                                  Column(
+                                    crossAxisAlignment: .start,
+                                    children: [
+                                      Text(
+                                        item['title'] ?? '',
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      Text(
+                                        item['content'] ?? '',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey,
+                                          fontWeight: FontWeight.w300,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Spacer(),
+                                  Column(
+                                    children: [
+                                      Text(
+                                        item['ad_time'] ?? '',
+                                        style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey,
+                                          fontWeight: FontWeight.w300,
+                                        ),
+                                      ),
+                                      SizedBox(height: 4),
+                                      Container(
+                                        width: 24,
+                                        height: 24,
+                                        decoration: BoxDecoration(
+                                          color: fromCssColor("#F7B830"),
+                                          borderRadius: BorderRadius.circular(100),
+                                        ),
+                                        child: Center(
+                                          child: Text(
+                                            "${item['look'] ?? 0}",
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w300,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                        );
+                      }
                     ),
                   ],
                 ),

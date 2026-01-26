@@ -149,6 +149,10 @@ class GoodsDetailController extends GetxController {
       arguments: {'id': state.id},
     );
   }
+
+  void toChat() { 
+    Get.toNamed(AppRouters.mall_chat, arguments: {'productId': state.id});
+  }
 }
 
 class GoodsDetailState {

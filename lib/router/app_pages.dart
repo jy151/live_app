@@ -5,6 +5,7 @@ import 'package:live/page/admin/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
+import 'package:live/page/mall/chat/view.dart';
 import 'package:live/service/app_service.dart';
 import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
@@ -29,6 +30,7 @@ import 'package:live/page/common/scanner/view.dart';
 import 'package:live/page/common/success/view.dart';
 import 'package:live/page/mall/order/pay/view.dart';
 import 'package:live/page/mall/sale/todo/view.dart';
+import 'package:live/page/mall/chat/controller.dart';
 import 'package:live/page/live/lucky_list/view.dart';
 import 'package:live/page/setting/message/view.dart';
 import 'package:live/page/user/member/view_bak.dart';
@@ -834,11 +836,20 @@ class AppPages {
     ),
 
 
-    GetPage(
+    GetPage( 
       name: AppRouters.user_red_bag_list,
       page: () => RedBagListView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => RedBagListController());
+      }),
+    ),
+
+    GetPage( 
+      name: AppRouters.mall_chat,
+      page: () => ChatView(), 
+      middlewares: [AuthMiddleware()],
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => ChatController());
       }),
     ),
   ];
@@ -853,6 +864,8 @@ class AuthMiddleware extends GetMiddleware {
     }
     return null; // 放行
   }
+
+
 }
 
 //初次使用中间件
@@ -875,4 +888,5 @@ class GlobalInterceptor extends GetMiddleware {
     EasyLoading.dismiss();
     return null;
   }
+  
 }

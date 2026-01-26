@@ -61,15 +61,18 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
       color: Colors.white,
       child: Row(
         children: [
-          Column(
-            children: [
-              Image.asset(
-                Assets.images.common.kefu.path,
-                width: 24,
-                height: 24,
-              ),
-              Text("客服", style: TextStyle(fontSize: 12, color: Colors.grey)),
-            ],
+          GestureDetector(
+            onTap: ()=> controller.toChat(),
+            child: Column(
+              children: [
+                Image.asset(
+                  Assets.images.common.kefu.path,
+                  width: 24,
+                  height: 24,
+                ),
+                Text("客服", style: TextStyle(fontSize: 12, color: Colors.grey)),
+              ],
+            ),
           ),
           Spacer(),
           //查看物流按钮

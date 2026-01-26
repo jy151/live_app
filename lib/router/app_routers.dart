@@ -127,4 +127,10 @@ class AppRouters {
 
   ///=============直播红包
     static final String user_red_bag_list = '/user/red_bg/list';
+
+  ///=============聊天
+  static final String mall_chat = '/mall/chat';
+
+
+  
 }

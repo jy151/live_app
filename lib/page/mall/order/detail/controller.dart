@@ -177,6 +177,12 @@ class OrderDetailController extends GetxController {
       showError(e, "确认收货失败");
     }
   }
+
+  void toChat() {
+    Get.toNamed(AppRouters.mall_chat, arguments: {
+      'orderId':state.orderId,
+    });
+  }
 }
 
 class OrderDetailState {

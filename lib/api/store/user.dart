@@ -71,4 +71,15 @@ class UserApi {
   }) async {
     return await http.get("/api/getRedEnvelopesList", queryParameters: {"page": page, "limit": limit});
   }
+
+
+  ///获取聊天记录
+  static Future getServiceRecord({
+    int page = 1,
+    int limit = 10,
+    int uidTo = 0,
+    int toUid = 0,
+  }) async {
+    return await http.get("/api/v2/user/service/record", queryParameters: {"page": page, "limit": limit, "uidTo": uidTo,'toUid':toUid});
+  }
 }

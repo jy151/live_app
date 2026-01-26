@@ -148,3 +148,35 @@ List<String> formatTimestampToHMS(int timestamp) {
     twoDigits(seconds),
   ];
 }
+
+
+/// 格式化时间，类似微信消息列表的时间显示
+/// 例如：
+/// - 今天: 09:30
+/// - 昨天: 昨天 14:30
+/// - 今年: 04-23 16:11
+/// - 非今年: 2022-10-08 12:22
+String formatWeChatTime(DateTime dateTime) {
+  final now = DateTime.now();
+
+  final today = DateTime(now.year, now.month, now.day);
+  final yesterday = today.subtract(Duration(days: 1));
+
+  final date = DateTime(dateTime.year, dateTime.month, dateTime.day);
+
+  if (date == today) {
+    // 今天
+    return "${dateTime.hour.toString().padLeft(2,'0')}:${dateTime.minute.toString().padLeft(2,'0')}";
+  } else if (date == yesterday) {
+    // 昨天
+    return "昨天 ${dateTime.hour.toString().padLeft(2,'0')}:${dateTime.minute.toString().padLeft(2,'0')}";
+  } else if (dateTime.year == now.year) {
+    // 今年
+    return "${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2, '0')} "
+        "${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}";
+  } else {
+    // 往年
+    return "${dateTime.year}-${dateTime.month.toString().padLeft(2, '0')}-${dateTime.day.toString().padLeft(2,'0')} "
+        "${dateTime.hour.toString().padLeft(2, '0')}:${dateTime.minute.toString().padLeft(2, '0')}";
+  }
+}
