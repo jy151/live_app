@@ -97,7 +97,7 @@ class HorizontalGoodsItem extends StatelessWidget {
                         onPressed: () {
                           Get.toNamed(
                             AppRouters.mall_goods_detail,
-                            arguments: goods['id'],
+                            arguments: {'id': goods['id']},
                           );
                         },
                         child: Text("立即购买"),

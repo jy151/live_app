@@ -263,7 +263,7 @@ class ShoppingCartController extends GetxController {
   }
 
   void toGoodsDetail(int id) {
-    Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id});
   }
 }
 

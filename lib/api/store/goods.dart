@@ -62,4 +62,11 @@ class GoodsApi {
       queryParameters: {'store_id': storeId, 'unique': unique},
     );
   }
+
+  static Future getSeckillDetail(int id, { timeId}) async {
+    return await http.get(
+      "/api/seckill/detail/$id",
+      queryParameters: {'time_id': timeId},
+    );
+  }
 }

@@ -9,6 +9,7 @@ import 'package:from_css_color/from_css_color.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/page/user/member/controller.dart';
+import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -190,6 +191,9 @@ class _MemberViewState extends State<MemberView> {
                         return Center(child: CupertinoActivityIndicator());
                       }
                       return Swiper(
+                        controller: controller.swiperController,
+                       
+                      
                         itemCount: controller.state.levelList.length,
                         onIndexChanged: controller.onIndexChanged,
                         itemBuilder: (BuildContext context, int index) {
@@ -263,9 +267,15 @@ class _MemberViewState extends State<MemberView> {
                                             BorderRadiusGeometry.circular(20),
                                       ),
                                     ),
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      if (controller.levelIndex >= index) {
+                                        return;
+                                      }
+                                      EasyLoading.showToast("请联系管理员升级会员");
+                                      return;
+                                    },
                                     child: Text(
-                                      "待解锁",
+                                      controller.levelIndex >= index ? "已解锁" : "待解锁",
                                       style: TextStyle(
                                         color: fromCssColor(
                                           item['color'] ?? '#000000',

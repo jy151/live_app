@@ -141,42 +141,77 @@ class TodoView extends GetView<TodoController> {
                         await controller.init();
                       },
                     ),
-                    SizedBox(height: 16),
-                    _buildTodoItem(
-                      Assets.images.todo.dtyl.path,
-                      "答题有礼",
-                      "每日答题奖励",
-                      complete: controller.state.questionComplete,
-                      () async {
-                        if (!controller.state.questionComplete) {
-                          await  Get.toNamed("${Get.currentRoute}/question");
-                           await controller.init();
+                    Builder(
+                      builder: (context) {
+                        if (!controller.state.visibleTask) {
+                          return SizedBox.shrink();
                         }
-                      },
+                        return Column(
+                          children: [
+                            SizedBox(height: 16),
+                            _buildTodoItem(
+                              Assets.images.todo.dtyl.path,
+                              "答题有礼",
+                              "每日答题奖励",
+                              complete: controller.state.questionComplete,
+                              () async {
+                                if (!controller.state.questionComplete) {
+                                  await  Get.toNamed("${Get.currentRoute}/question");
+                                   await controller.init();
+                                }
+                              },
+                            ),
+                          ],
+                        );
+                      }
                     ),
-                    SizedBox(height: 16),
-                    _buildTodoItem(
-                      Assets.images.todo.zjyl.path,
-                      "转介有礼",
-                      "",
-                      complete: false,
-                      () async {
-                          await Get.toNamed("${Get.currentRoute}/share");
-                          await controller.init();
-                      },
-                    ),
-                    SizedBox(height: 16),
-                    _buildTodoItem(
-                      Assets.images.todo.ksp.path,
-                      "看视频有礼",
-                      "每日看视频奖励",
-                      complete: controller.state.videoComplete,
-                      () async {
-                        if (!controller.state.videoComplete) {
-                          await Get.toNamed("${Get.currentRoute}/video");
-                          await controller.init();
+                    Builder(
+                      builder: (context) {
+                        if (!controller.state.visibleTask) {
+                          return SizedBox.shrink();
                         }
-                      },
+
+                        return Column(
+                          children: [
+                            SizedBox(height: 16),
+                            _buildTodoItem(
+                              Assets.images.todo.zjyl.path,
+                              "转介有礼",
+                              "",
+                              complete: false,
+                              () async {
+                                  await Get.toNamed("${Get.currentRoute}/share");
+                                  await controller.init();
+                              },
+                            ),
+                          ],
+                        );
+                      }
+                    ),
+                    Builder(
+                      builder: (context) {
+                        if (!controller.state.visibleVideo) {
+                          return SizedBox.shrink();
+                        }
+
+                        return Column(
+                          children: [
+                            SizedBox(height: 16),
+                            _buildTodoItem(
+                              Assets.images.todo.ksp.path,
+                              "看视频有礼",
+                              "每日看视频奖励",
+                              complete: controller.state.videoComplete,
+                              () async {
+                                if (!controller.state.videoComplete) {
+                                  await Get.toNamed("${Get.currentRoute}/video");
+                                  await controller.init();
+                                }
+                              },
+                            ),
+                          ],
+                        );
+                      }
                     ),
                     SizedBox(height: 16),
                   ],

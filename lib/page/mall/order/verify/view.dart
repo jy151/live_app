@@ -429,18 +429,21 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
               ],
             ),
           ),
-          Column(
-            children: [
-              Image.asset(
-                Assets.images.order.local.path,
-                width: 48,
-                height: 48,
-              ),
-              Text(
-                "导航核销点",
-                style: TextStyle(fontSize: 12, color: Color(0xff999999)),
-              ),
-            ],
+          GestureDetector(
+            onTap: () => controller.toAmap(),
+            child: Column(
+              children: [
+                Image.asset(
+                  Assets.images.order.local.path,
+                  width: 48,
+                  height: 48,
+                ),
+                Text(
+                  "导航核销点",
+                  style: TextStyle(fontSize: 12, color: Color(0xff999999)),
+                ),
+              ],
+            ),
           ),
         ],
       ),

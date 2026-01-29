@@ -121,7 +121,7 @@ class LiveApi {
   static Future startRecording(userId, liveId,channelid) async {
     return await http.post(
       '/api/live/startRecording',
-      data: {'userId': userId, 'live_id': liveId, 'channelid': channelid},
+      data: {'userId': userId, 'liveId': liveId, 'channelid': channelid},
     );
   }
 
@@ -137,5 +137,24 @@ class LiveApi {
 
   static Future getRedEnvelopesDetail(id) async {
     return await http.get('/api/live/redEnvelopesDetail', queryParameters: {'red_id': id});
+  }
+
+
+  static Future getUserLive(int liveId,String keyword) async {
+    return await http.get(
+      '/api/live/getUserLive/$liveId',
+      queryParameters: {'keyword': keyword},
+    );
+  }
+
+  /// 修改主播录制
+  static Future<void> updateRecording(int? liveId, List<dynamic> remoteUserList) async {
+    return await http.post(
+      '/api/live/updateRecording',
+      data: {
+        'liveId': liveId,
+        'userId': remoteUserList,
+      },
+    );
   }
 }

@@ -8,6 +8,7 @@ import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/common.dart';
 import 'package:live/api/store/seckill.dart';
 import 'package:live/api/store/coupons.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/user_service.dart';
@@ -56,14 +57,15 @@ class HomeController extends GetxController {
   }
 
 
-
+ 
   Future<void> getSeckillTime() async {
-    var data = await StoreSeckillApi.getIndex();
+    var data = await StoreSeckillApi.getIndex(); 
     var seckillTime = data['seckillTime'] ?? [];
     var seckillTimeIndex = data['seckillTimeIndex'] ?? 0;
     if (seckillTimeIndex == -1) {
       return;
     }
+    state.seckillTimeIndex = seckillTimeIndex;
     var stop = seckillTime[seckillTimeIndex]['stop'];
     state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
       state.seckillTime =
@@ -137,7 +139,7 @@ class HomeController extends GetxController {
     // });
   }
 
-  void onReceiveCoupon(int index) async {
+  void onReceiveCoupon(int index) async { 
     try {
       EasyLoading.show(status: "领取中...");
       var item = state.store_coupon[index];
@@ -170,6 +172,10 @@ class HomeController extends GetxController {
     state.timer?.cancel();
     // TODO: implement onClose
     super.onClose();
+  }
+
+  void toGoodsDetailSeckill(int id,int activityId,var timeId,int seckillId) { 
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id, 'isSeckill': true, 'activityId': activityId, 'timeId': timeId, 'seckillId': seckillId});
   }
 }
 

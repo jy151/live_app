@@ -67,7 +67,7 @@ class UserApi {
   /// 获取红包列表
   static Future getRedBagList({
     int page = 1,
-    int limit = 10,
+    int limit = 10, 
   }) async {
     return await http.get("/api/getRedEnvelopesList", queryParameters: {"page": page, "limit": limit});
   }
@@ -81,5 +81,20 @@ class UserApi {
     int toUid = 0,
   }) async {
     return await http.get("/api/v2/user/service/record", queryParameters: {"page": page, "limit": limit, "uidTo": uidTo,'toUid':toUid});
+  }
+
+
+  /// 新人专享规则
+  static Future getNewUserRule() async {
+    return await http.get("/api/user_agreement/newcomer_agreement");
+  }
+
+
+  /// 新人专享商品
+  static Future getNewUserProductList(page,limit) async {
+    return await http.get("/api/marketing/newcomer/product_list", queryParameters: {"page": page, "limit": limit});
+  }
+  static Future getNewUserGiftList() async {
+    return await http.get("/api/marketing/newcomer/gift");
   }
 }

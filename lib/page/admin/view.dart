@@ -39,7 +39,7 @@ class AdminView extends GetView<AdminController> {
                             CircleAvatar(
                               radius: 23,
                               backgroundImage: CachedNetworkImageProvider(
-                                controller.state.userInfo['avatar'] ?? '',
+                               userService.user.value.avatar ?? '',
                               ),
                             ),
                             SizedBox(width: 10),
@@ -60,14 +60,24 @@ class AdminView extends GetView<AdminController> {
                                         ),
                                       ),
                                       Spacer(),
-                                      Assets.images.admin.qrcode.image(
-                                        width: 20,
-                                        height: 20,
+                                      GestureDetector(
+                                        onTap: () {
+                                                Get.toNamed("${AppRouters.admin}/share");
+                                        },
+                                        child: Assets.images.admin.qrcode.image(
+                                          width: 20,
+                                          height: 20,
+                                        ),
                                       ),
                                       SizedBox(width: 8),
-                                      Assets.images.admin.scan.image(
-                                        width: 20,
-                                        height: 20,
+                                      GestureDetector(
+                                        onTap: () {
+                                          controller.toStoreVerifyPoint();
+                                        },
+                                        child: Assets.images.admin.scan.image(
+                                          width: 20,
+                                          height: 20,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -321,7 +331,8 @@ class AdminView extends GetView<AdminController> {
                             ),
                             GestureDetector(
                               onTap: () {
-                                Get.toNamed(AppRouters.common_scanner);
+                                controller.toStoreVerifyPoint();
+                                
                               },
                               child: Column(
                                 children: [

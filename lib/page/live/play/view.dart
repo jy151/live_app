@@ -32,17 +32,27 @@ class LivePlayView extends GetView<LivePlayController> {
           backgroundColor: Color(0xff111123),
           body: Stack(
             children: [
-              __buildLivePlayerback(),
-              // _buildLivePlayer(),
+              GetBuilder<LivePlayController>(
+                id: 'live_player_play_mode',
+                builder: (context) {
+                  if (controller.state.live_status == 103) {
+                    return _buildLivePlayer();
+                  }
+                  return __buildLivePlayerback();
+                }
+              ),
+              // 
 
               //顶部主播信息和观看人数信息
               Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
+              Positioned(top: 100, left: 0, right: 0, child: _buildLinkMicIng()),
 
               ///福袋展示
               Positioned(top: 80, left: 16, right: 0, child: _buildLuckyBag()),
 
               ///客户消息列表信息
               Positioned(bottom: 100, left: 0, child: _buildMessageList()),
+              Positioned(top: 100, left: 16, child: _buildBeauty()),
 
               ///连麦申请提示
               Positioned(
@@ -168,7 +178,7 @@ class LivePlayView extends GetView<LivePlayController> {
                 child: Center(
                   child: Builder(
                     builder: (context) {
-                      if (!controller.isAnchor &&
+                      if (!controller.isAnchor.value &&
                           controller.state.linkMicUserList.contains(
                             userService.user.value.uid?.toString() ?? '',
                           )) {
@@ -179,6 +189,39 @@ class LivePlayView extends GetView<LivePlayController> {
                       }
                       return Text(
                         '申请连麦中...',
+                        style: TextStyle(color: Colors.white),
+                      );
+                    },
+                  ),
+                ),
+              ), 
+            ),
+          );
+        }
+        return SizedBox.shrink();
+      },
+    );
+  }
+
+
+  Widget _buildLinkMicIng() { 
+  
+    return Obx( () {
+        if (controller.state.channelProfile.value == "communication" && !controller.isAnchor.value) {
+          return SafeArea(
+            child: Center(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                width: 130,
+                decoration: BoxDecoration(
+                  color: Colors.black.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Center(
+                  child: Builder(
+                    builder: (context) {
+                      return Text(
+                        '正在连麦中...',
                         style: TextStyle(color: Colors.white),
                       );
                     },
@@ -229,6 +272,15 @@ class LivePlayView extends GetView<LivePlayController> {
                   initialSettings: InAppWebViewSettings(
                     mediaPlaybackRequiresUserGesture: false,
                     allowsInlineMediaPlayback: true,
+                     // 允许跨域请求
+                          allowsLinkPreview: true,
+                          // Android 特定设置：允许混合内容（HTTP/HTTPS）
+                          mixedContentMode:
+                              MixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW,
+                          // 允许 JavaScript 访问其他域
+                          javaScriptCanOpenWindowsAutomatically: true,
+                          // 允许不安全的内容
+                          useHybridComposition: true,
                   ),
                   onLoadStop: (webViewController, url) {
                     controller.initWebViewController(webViewController);
@@ -239,37 +291,93 @@ class LivePlayView extends GetView<LivePlayController> {
                       controller.setRemoteUserList(args[0]);
                     });
 
+                        webViewController.addJavaScriptHandler(
+                            handlerName: 'getCameraList',
+                            callback: (arguments) {
+                              controller.setCameraList(arguments[0]);
+                            },
+                          );
+                        webViewController.addJavaScriptHandler(
+                            handlerName: 'initComplete',
+                            callback: (arguments) {
+                              controller.initComplete();
+                            },
+                          );
+
+                          webViewController.addJavaScriptHandler(
+                            handlerName: 'upMicUser',
+                            callback: (arguments) {
+                              controller.upMicUser(arguments[0]);
+                            },
+                          );
+
+                          webViewController.addJavaScriptHandler(
+                            handlerName: 'downMicUser',
+                            callback: (arguments) {
+                              controller.upMicUser(arguments[0]);
+                            },
+                          );
+
                   },
 
-                  onConsoleMessage: (controller, consoleMessage) {
-                    // 输出 console.log 日志到 flutter 控制台（原生方式）
-                    print(
-                      '[WebView Console ${consoleMessage.messageLevel}]: ${consoleMessage.message}',
-                    );
-                  },
-                  onReceivedServerTrustAuthRequest:
-                      (controller, challenge) async {
-                        final protectionSpace = challenge.protectionSpace;
-                        final host = protectionSpace.host;
-                        final sslError = protectionSpace.sslError;
-                        final sslCertificate = protectionSpace.sslCertificate;
 
-                        // 记录 SSL 证书验证请求
-                        print(
-                          '[SSL] 证书验证请求: host=$host, '
-                          'protocol=${protectionSpace.protocol}, '
-                          'port=${protectionSpace.port}, '
-                          'sslErrorCode=${sslError?.code}, '
-                          'sslErrorMessage=${sslError?.message}, '
-                          'hasCertificate=${sslCertificate != null}',
-                        );
 
-                        print('[SSL] 明确接受证书并继续连接: $host');
-                        return ServerTrustAuthResponse(
-                          action: ServerTrustAuthResponseAction.PROCEED,
-                        );
-                      },
-                )
+                        onConsoleMessage: (controller, consoleMessage) {
+                          // 输出 console.log 日志到 flutter 控制台（原生方式）
+                          print(
+                            '[WebView Console ${consoleMessage.messageLevel}]: ${consoleMessage.message}',
+                          );
+                        },
+                        onReceivedServerTrustAuthRequest:
+                            (controller, challenge) async {
+                              final protectionSpace = challenge.protectionSpace;
+                              final host = protectionSpace.host;
+                              final sslError = protectionSpace.sslError;
+                              final sslCertificate =
+                                  protectionSpace.sslCertificate;
+
+                              // 记录 SSL 证书验证请求
+                              print(
+                                '[SSL] 证书验证请求: host=$host, '
+                                'protocol=${protectionSpace.protocol}, '
+                                'port=${protectionSpace.port}, '
+                                'sslErrorCode=${sslError?.code}, '
+                                'sslErrorMessage=${sslError?.message}, '
+                                'hasCertificate=${sslCertificate != null}',
+                              );
+                              print('[SSL] 明确接受证书并继续连接: $host');
+                              return ServerTrustAuthResponse(
+                                action: ServerTrustAuthResponseAction.PROCEED,
+                              );
+                            },
+
+                
+              
+                ),
+                Positioned.fill(
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  child: GetBuilder<LivePlayController>(
+                    id: 'live_player_end',
+                    builder: (context) {
+                      if (controller.state.remoteUserList.contains(controller.state.anchor_id.toString()) || controller.isAnchor.value) {
+                        return SizedBox.shrink();
+                      }
+                      return Container(
+                        height: Get.height,
+                        width: Get.width,
+                        color: Colors.black12,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text('直播已结束', style: TextStyle(color: Colors.white),),
+                          ],
+                        ),
+                      );
+                    }
+                  ),
+                ),
               ],
             );
           },
@@ -421,7 +529,7 @@ class LivePlayView extends GetView<LivePlayController> {
                                       case 998:
                                         return [
                                           TextSpan(
-                                            text: "${sender['username']}申请连麦",
+                                            text: "邀请${sender['username']}上麦",
                                             style: TextStyle(
                                               color: Color(0xff8DE9FF),
                                               fontSize: 12,
@@ -577,7 +685,7 @@ class LivePlayView extends GetView<LivePlayController> {
             ///显示购物车
             Builder(
               builder: (context) {
-                if (controller.isAnchor) {
+                if (controller.isAnchor.value) {
                   return SizedBox.shrink();
                 }
                 return GestureDetector(
@@ -602,7 +710,7 @@ class LivePlayView extends GetView<LivePlayController> {
 
             Builder(
               builder: (context) {
-                if (controller.isAnchor) {
+                if (controller.isAnchor.value) {
                   return SizedBox.shrink();
                 }
                 return Row(
@@ -623,7 +731,7 @@ class LivePlayView extends GetView<LivePlayController> {
             ///显示礼物
             Builder(
               builder: (context) {
-                if (controller.isAnchor) {
+                if (controller.isAnchor.value) {
                   return SizedBox.shrink();
                 }
                 return Row(
@@ -648,7 +756,7 @@ class LivePlayView extends GetView<LivePlayController> {
               onTap: () => controller.showLinkMic(),
               child: GetBuilder<LivePlayController>(
                 builder: (controller) {
-                  if (controller.isAnchor) {
+                  if (controller.isAnchor.value) {
                    return Row(
                      children: [
                             SizedBox(width: 10),
@@ -662,7 +770,7 @@ class LivePlayView extends GetView<LivePlayController> {
             ),
 
             SizedBox(width: 10),
-            Image.asset(Assets.images.live.share.path, width: 38, height: 38),
+            // Image.asset(Assets.images.live.share.path, width: 38, height: 38),
           ],
         ),
       ),
@@ -735,7 +843,7 @@ class LivePlayView extends GetView<LivePlayController> {
                       ),
                       Builder(
                         builder: (context) {
-                          if (controller.isAnchor) {
+                          if (controller.isAnchor.value) {
                             return SizedBox.shrink();
                           }
                           return GestureDetector(
@@ -919,6 +1027,153 @@ class LivePlayView extends GetView<LivePlayController> {
           ],
         );
       },
+    );
+  }
+
+  /// 美颜
+   Widget _buildBeauty() {
+    return Obx(
+      ()   {
+        if (controller.state.channelProfile.value != "communication") {
+          return SizedBox.shrink();
+        }
+       return SizedBox(
+        width: 80,
+         child: SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+               
+              GestureDetector(
+                onTap: () {
+                  controller.switchCamera();
+                },
+                child:  Column(
+                  children: [
+                         SizedBox(height: 10),
+                    const Icon(Icons.switch_camera, color: Colors.white),
+                    Text('切换相机', style: TextStyle(color: Colors.white)),
+                  ],
+                ),
+              ),
+              GestureDetector(
+                onTap: () {
+                  showBeauty();
+                },
+                child: Column(
+                  children: [
+                         SizedBox(height: 10),
+                    Icon(Icons.face, color: Colors.white),
+                    Text('美颜', style: TextStyle(color: Colors.white)),
+                  ],
+                ),
+              ),
+              //退出连麦
+              Obx(
+               () {
+                  if (controller.isAnchor.value) {
+                    return SizedBox.shrink();
+                  }
+                  return GestureDetector(
+                    onTap: () {
+                      controller.exitLink();
+                    },
+                    child: Column(
+                      children: [
+                        SizedBox(height: 10),
+                        Icon(Icons.exit_to_app, color: Colors.white),
+                        Text('退出连麦', style: TextStyle(color: Colors.white)),
+                      ],
+                    ),
+                  );
+                }
+              ),
+            ],
+          ),
+               ),
+       );},
+    );
+  }
+
+
+   void showBeauty() async {
+    // 用 StatefulBuilder 做局部重建，避免拖动时整块 BottomSheet 被 GetBuilder 频繁重建导致手势被打断
+    double whiteningLevel = controller.state.whiteningLevel;
+    double smoothnessLevel = controller.state.smoothnessLevel;
+
+    await Get.bottomSheet(
+      StatefulBuilder(
+        builder: (context, setState) {
+          return Container(
+            padding: EdgeInsets.all(16),
+            width: Get.width,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(10),
+                topRight: Radius.circular(10),
+              ),
+            ),
+            child: SafeArea(
+              child: SizedBox(
+                width: Get.width,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('美颜'),
+                    // 可拖动进度条
+                    Row(
+                      children: [
+                        Text('美白'),
+                        Expanded(
+                          child: Slider(
+                            min: 0.0,
+                            max: 1.0,
+                            divisions: 100,
+                            value: whiteningLevel.clamp(0.0, 1.0),
+                            onChanged: (value) {
+                              setState(() {
+                                whiteningLevel = value;
+                                controller.state.whiteningLevel = value;
+                              });
+                            },
+                            onChangeEnd: (value) {
+                              controller.setBeauty();
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                    Row(
+                      children: [
+                        Text('磨皮'),
+                        Expanded(
+                          child: Slider(
+                            min: 0.0,
+                            max: 1.0,
+                            divisions: 100,
+                            value: smoothnessLevel.clamp(0.0, 1.0),
+                            onChanged: (value) {
+                              setState(() {
+                                smoothnessLevel = value;
+                                controller.state.smoothnessLevel = value;
+                              });
+
+                            },
+                            onChangeEnd: (value) {
+                              controller.setBeauty();
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

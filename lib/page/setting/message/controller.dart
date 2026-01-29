@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/message.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class MessageController extends GetxController {
@@ -47,6 +48,10 @@ class MessageController extends GetxController {
     } catch (e) {
       refreshController.refreshFailed();
     }
+  }
+
+  void toChat(item) {
+    Get.toNamed(AppRouters.mall_chat, arguments: {'to_uid': item['to_uid']});
   }
 }
 

@@ -17,12 +17,12 @@ class SkuController extends GetxController {
 
   /// 供非路由方式（如 BottomSheet）手动初始化使用
   /// [id] 商品ID
-  /// [type] 0正常1秒杀2砍价3拼团
+  /// [type] 0正常1秒杀2砍价3拼团 
   Future<void> initWith(int id, String type, {bool isCart = false}) async {
     try {
       state.id = id;
       state.isCart = isCart;
-      state.type = type;
+      state.type = type; 
       state.num = 1;
       state.belongStoreId = userService.user.value.belongStoreId ?? 0;
       if (state.id == null || state.id == 0) {

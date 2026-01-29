@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:live/api/store/live.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/utils/live_message.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -21,54 +23,66 @@ class LivePlayMicroController extends GetxController {
     super.onClose();
   }
 
-  Future<void> init(var args, var linkMicUserList, var liveId) async {
-    state.linkMicWaitingList = args;
-    /// 创建时间排序
-    state.list = args.values.toList();
-    state.list.sort((a, b) => a['createTime'].compareTo(b['createTime']));
-    state.linkMicUserList = linkMicUserList.toList();
-    state.liveId = liveId;
+  Future<void> init(var remoteUserList, var liveId) async {
+
+
+    state.linkMicUserList = remoteUserList;
+    state.liveId = liveId; 
+    await getList();
+
     update();
   
   }
 
-  /// 取消连麦
-  void cancelLinkMic(userId) async {
-      try{
-    EasyLoading.show(status: '取消连麦中...');
-    await  LiveMessageUtil.sendMessage(
-        groupId: state.liveId.toString(),
-        message: userId.toString(),
-        type: 996,
+  void sendMessage(id) {
+    disableClick();
+    LiveMessageUtil.sendMessage(
+      groupId: state.liveId.toString(),
+      message: id.toString(),
+      type: 998,
     );
-      }finally{
-        EasyLoading.dismiss();
-      }
-   
+    EasyLoading.showToast("邀请连麦已发出");
+    Get.back();
   }
 
-  /// 同意连麦
-  void agreeLinkMic(userId,item) async {
-    try{
-      if(state.handledMessageList.contains(item['messageId'])) {
-        EasyLoading.showError('该用户正在处理中...'); 
-        return;
-      }
-      state.handledMessageList.add(item['messageId']);
-      // 等待2秒
-      if(state.linkMicUserList.contains(userId)) {
-        EasyLoading.showError('该用户已在连麦中');
-        return;
-      }
-      EasyLoading.show(status: '同意连麦中...');
-      await   LiveMessageUtil.sendMessage( 
+  void cancelLinkMic(id) {
+    disableClick();
+    LiveMessageUtil.sendMessage(
       groupId: state.liveId.toString(),
-      message: userId.toString(),
+      message: id.toString(),
       type: 997,
     );
-  }finally{
-    EasyLoading.dismiss();
+    EasyLoading.showToast("取消连麦成功");
+    Get.back();
   }
+
+
+  /// 禁止重复点击
+  void disableClick() {
+    if (state.disableClick) {
+      EasyLoading.showToast("操作过于频繁，请稍后再试");
+      return;
+    };
+    state.disableClick = true;
+    Future.delayed(Duration(milliseconds: 10000), () async {
+      state.disableClick = false;
+      update();
+    });
+    update();
+  }
+
+  Future<void> getList() async {
+    try {
+      EasyLoading.show(status: "加载中...");
+    var data = await LiveApi.getUserLive(state.liveId,state.keyword);
+    state.list = data;
+    EasyLoading.dismiss();
+    update();
+    } catch (e) {
+      showError(e, "获取连麦列表失败");
+      
+    }
+    
   }
 }
 
@@ -80,4 +94,9 @@ class LinkPlayMicroState {
 
   /// 已经处理过的消息ID
   var handledMessageList = [];
+
+  /// 禁止重复点击
+  var disableClick = false;
+
+  var keyword = '';
 }

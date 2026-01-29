@@ -70,7 +70,7 @@ class AdminUserController extends GetxController {
 
       await refreshController.requestRefresh();
       EasyLoading.showToast("积分更新成功");
-      Get.back();
+    
     } catch (e) {
       showError(e, "积分更新失败");
     }

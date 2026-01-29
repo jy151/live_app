@@ -53,18 +53,20 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   VideoPlayerController? videoController;
 
-  URLRequest? urlRequest; 
+  URLRequest? urlRequest;
 
   /// 是否是主播
-  bool get isAnchor =>
-      _userService.user.value.uid?.toString() == state.anchor_id.toString();
+  var isAnchor = false.obs;
 
   var checkTimer;
 
   @override
   void onInit() async {
+    await _userService.syncUserInfo();
     state.liveId = Get.arguments['id'] ?? 0;
-    state.channelProfile = Get.arguments['channelProfile'] ?? "communication";
+    state.channelProfile.value =
+        Get.arguments['channelProfile'] ?? "interactive_live";
+    state.role = Get.arguments['role'] ?? "live";
     try {
       await Permission.camera.request();
       await Permission.microphone.request();
@@ -140,14 +142,40 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
     /// 获取直播间礼物列表
     state.giftList = await LiveApi.getLiveGiftList() ?? [];
+    if (state.live_status == 103) {
+     await rePlay();
+    }else{
+    await reloadLive();
+    }
+ 
+    update();
+    update(['live_player_back']);
 
+    super.onInit();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// 页面加载完成
+  void initComplete() async {
+    startLive();
+  }
+
+  Future<void> startLive() async {
+    await callWebViewMethod('startLive', {
+      'channelProfile': state.channelProfile.value,
+    });
+  }
+
+  reloadLive() async {
     var params = <String, String>{
       "appId": AppConfig.aliLiveConnectAppId, //阿里云appId.
       "appKey": AppConfig.aliLiveConnectAppKey, //阿里云appKey
       'userId': _userService.user.value.uid!.toString(),
       'channelId': state.liveId.toString(),
       'anchorId': state.anchor_id.toString(),
-      'channelProfile': state.channelProfile,
+      'channelProfile': state.channelProfile.value,
+      'role': state.role,
+      "licenseKey": AppConfig.aliLiveBeauty, //🈚美颜
     };
     // Url 参数
 
@@ -158,16 +186,10 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     );
 
     urlRequest = URLRequest(
-      url: WebUri("https://5779ec5a.r31.cpolar.top/?${uri.query}"),
+      url: WebUri("${AppConfig.baseApi}/live/?${uri.query}"),
     );
 
-    // rePlay();
-
-    update();
     update(['live_player_back']);
-
-    super.onInit();
-    WidgetsBinding.instance.addObserver(this);
   }
 
   ///重新播放
@@ -232,34 +254,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       print('扫码页切后台，关闭相机');
     } else if (status == AppLifecycleState.resumed) {
       /// 切出刷新
-       await callWebViewMethod('startLive', {
-      "appId": AppConfig.aliLiveConnectAppId,
-      "appKey": AppConfig.aliLiveConnectAppKey,
-      'userId': _userService.user.value.uid!.toString(),
-      'channelId': state.liveId.toString(),
-      'anchorId': state.anchor_id.toString(),
-      'channelProfile': state.channelProfile,
-    });
+      await reloadLive();
+      // await startLive();
     }
   }
 
   void initWebViewController(InAppWebViewController? controller) async {
     webViewController = controller;
-    await startLive();
 
     ///开启直播
-  }
-
-  /// 开始直播  或重新开始直播
-  Future<void> startLive() async {
-    await callWebViewMethod('startLive', {
-      "appId": AppConfig.aliLiveConnectAppId,
-      "appKey": AppConfig.aliLiveConnectAppKey,
-      'userId': _userService.user.value.uid!.toString(),
-      'channelId': state.liveId.toString(),
-      'anchorId': state.anchor_id.toString(),
-      'channelProfile': state.channelProfile,
-    });
   }
 
   ///调用wevview 方法
@@ -371,6 +374,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     state.m3u8 = liveRoomDetail['live_status'] == 103
         ? liveRoomDetail['url']
         : liveRoomDetail['m3u8'];
+    state.live_status = liveRoomDetail['live_status'];
     state.gz_id = liveRoomDetail['anchor_id'];
     state.anchor_id = liveRoomDetail['uid'];
     state.isLike = liveRoomDetail['is_like'];
@@ -378,14 +382,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
     var config = await LiveApi.getLiveConfig();
     _logger.i('直播间配置: $config');
-
+    isAnchor.value =
+        _userService.user.value.uid?.toString() == state.anchor_id.toString();
     checkTimer = Timer.periodic(Duration(minutes: config['max_live'] ?? 5), (
       // checkTimer = Timer.periodic(Duration(seconds: 10), (
       timer,
     ) async {
       if (liveRoomDetail['live_status'] != 103 &&
           !state.checking &&
-          !isAnchor) {
+          !isAnchor.value) {
         state.checking = true;
         await showRandomCodeDialog(
           Get.context!,
@@ -403,7 +408,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       }
     });
     update();
-    update(['live_player_status', 'live_player_back']);
+    update(['live_player_status', 'live_player_back', 'live_player_play_mode']);
   }
 
   ///发送消息
@@ -466,49 +471,48 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
         }
 
         ///上连麦申请
-        if (messageJson['type'] == 998) {}
-
-        ///同意上麦
-        if (messageJson['type'] == 997) {
-          var userId = messageJson['data'];
-          if (_userService.user.value.uid?.toString() == userId) {}
-        }
-
-        /// 踢出排队 或者主动退出连麦
-        if (messageJson['type'] == 996) {
+        if (messageJson['type'] == 998 && !state.isApplyingLinkMic) {
           try {
-            if (isAnchor) {
-              //用户主动退出连麦
-              state.linkMicWaitingList.remove(messageJson['data']);
-              refreshLinkMicList();
-            }
-            if (state.isLoading) {
+            var userId = messageJson['data'];
+            if (_userService.user.value.uid?.toString() != userId) {
               return;
             }
-            state.isLoading = true;
-
-            /// 如果当前用户不是主播并且在连麦模式的话那么则退出连麦
-            var userId = messageJson['data'];
-            if (_userService.user.value.uid?.toString() == userId) {
-              await callWebViewMethod('joinChannel', {
-                'channelId': state.liveId.toString(),
-                'userId': _userService.user.value.uid!.toString(),
-                'channelProfile': 'interactive_live',
-                'anchorId': state.anchor_id.toString(),
-                'userName': _userService.user.value.nickname ?? '',
-                'avatar': _userService.user.value.avatar ?? '',
-              });
-              state.isApplyingLinkMic = false;
-              Get.snackbar("提示", "断开连麦", backgroundColor: Colors.white);
-              state.isLoading = false;
-              update();
-            }
-          } catch (e) {
-            state.isLoading = false;
-            Get.showSnackbar(GetSnackBar(message: '断开连麦失败'));
+            state.isApplyingLinkMic = true;
+            await showConfirmDialog(
+              context: Get.context!,
+              title: "主播邀请上麦",
+              content: "主播邀请你上麦，确定要上麦吗？",
+              onConfirm: () async {
+                if (_userService.user.value.uid?.toString() == userId) {
+                  Navigator.pop(Get.context!);
+                  Future.delayed(Duration(milliseconds: 1000), () async {
+    state.channelProfile.value = "communication";
+                  await startLive();
+                  });
+              
+                }
+              },
+            );
+          } finally {
+            state.isApplyingLinkMic = false;
           }
         }
-        state.recentMessages.add(messageJson);
+
+        ///踢下麦
+        if (messageJson['type'] == 997) {
+          var userId = messageJson['data'];
+          if (_userService.user.value.uid?.toString() != userId) {
+            return;
+          }
+
+          Future.delayed(Duration(milliseconds: 1000), () async {
+            state.channelProfile.value = "interactive_live";
+            await startLive();
+
+            update(['live_player_back']);
+          });
+        }
+
         update();
       } catch (e) {
         _logger.e('解析 sender 失败: $e');
@@ -656,7 +660,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       content: '确定要退出直播间吗？',
       onConfirm: () async {
         // 先调用 leaveChannel，然后再关闭页面
-       
         try {
           await callWebViewMethod('destroySdk', null);
         } catch (e) {
@@ -675,7 +678,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   void showLinkMic() {
     ///如果是主播则打开的是连麦申请列表，用户则发送连麦申请
-    if (isAnchor) {
+    if (isAnchor.value) {
       showAppBottomSheet(
         Get.context!,
         LivePlayMicroView(),
@@ -770,11 +773,11 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   /// 刷新连麦列表
   refreshLinkMicList() async {
-    var res = await callWebViewMethod('getRemoteUserList', {});
-    print('res: $res');
+    // var res = await callWebViewMethod('getRemoteUserList', {});
+    // print('res: $res');
     await Get.find<LivePlayMicroController>().init(
-      state.linkMicWaitingList,
-      state.linkMicUserList,
+      state.remoteUserList,
+
       state.liveId!,
     );
   }
@@ -803,7 +806,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   }
 
   void toDetail(id) {
-    Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id});
   }
 
   void receiveRedBag(id) async {
@@ -817,7 +820,78 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     }
   }
 
-  void setRemoteUserList(arg) { 
+  void setRemoteUserList(arg) {
     state.remoteUserList = arg;
+    update(['live_player_end']);
+  
+    if (state.channelProfile.value == "communication" && !isAnchor.value) {
+      if (!state.remoteUserList.contains(state.anchor_id.toString())) {
+         Future.delayed(Duration(milliseconds: 1000), () async {
+            state.channelProfile.value = "interactive_live";
+            await startLive();
+          });
+        return;
+      }
+    }
   }
+
+  ///设置美颜
+  void setBeauty() async {
+    var whiteningLevel = (state.whiteningLevel * 100).toInt();
+    var smoothnessLevel = (state.smoothnessLevel * 100).toInt();
+
+    await callWebViewMethod('setBeautyEffect', {
+      'whiteningLevel': whiteningLevel,
+      'smoothnessLevel': smoothnessLevel,
+    });
+  }
+
+  Future<void> switchCamera() async {
+    if (state.cameras.isEmpty) return;
+
+    /// 获取前置摄像头
+    var frontCamera = state.cameras.firstWhere(
+      (element) =>
+          element['label'].contains('Front') ||
+          element['label'].contains('front'),
+    );
+
+    /// 获取后置摄像头
+    var backCamera = state.cameras.firstWhere(
+      (element) =>
+          !element['label'].contains('Front') &&
+          !element['label'].contains('front'),
+    );
+    if (state.deviceId == frontCamera['deviceId']) {
+      state.deviceId = backCamera['deviceId'];
+    } else {
+      state.deviceId = frontCamera['deviceId'];
+    }
+    callWebViewMethod("switchCamera", {"deviceId": state.deviceId});
+  }
+
+  ///设置相机列表
+  void setCameraList(argument) {
+    state.cameras = argument;
+  }
+
+  Future<void> exitLink() async {
+    Future.delayed(Duration(milliseconds: 1000), () async {
+   state.channelProfile.value = "interactive_live";
+    await startLive();
+    update(['live_player_back']);
+    });
+ 
+  }
+
+  void upMicUser(argument) async {
+    if (isAnchor.value) {
+       refreshLinkMicList();
+      await LiveApi.updateRecording(state.liveId, state.remoteUserList);
+    }
+  }
+
+
+
+  
 }

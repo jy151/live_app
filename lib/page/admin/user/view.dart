@@ -89,6 +89,7 @@ class AdminUserView extends GetView<AdminUserController> {
                     {
                       var item = controller.state.list[index];
                       return Container(
+                        margin: EdgeInsets.only(bottom: 16),
                       padding: EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: Colors.white,

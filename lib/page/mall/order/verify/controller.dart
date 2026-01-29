@@ -92,6 +92,11 @@ class OrderVerifyController extends GetxController {
   void callPhone() {
    launchUrl(Uri.parse('tel:${state.orderInfo['system_store']['phone']}'));
   }
+
+  void toAmap() {
+     var orderInfo = state.orderInfo;
+     openAmap(double.parse(orderInfo['system_store']['latitude']), double.parse(orderInfo['system_store']['longitude']));
+  } 
 }
 
 class OrderVerifyState {

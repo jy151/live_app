@@ -186,3 +186,19 @@ String formatWeChatTime(DateTime dateTime) {
 void callPhone(String phone) {
   launchUrl(Uri.parse('tel:$phone'));
 }
+
+
+void openAmap(double lat, double lng) async {
+  final uri = Uri.parse(
+    'amapuri://route/plan/?dlat=$lat&dlon=$lng&dname=目的地&dev=0&t=0'
+  );
+
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri);
+  } else {
+    // 没装高德，兜底用网页
+    await launchUrl(Uri.parse(
+      'https://uri.amap.com/navigation?to=$lng,$lat'
+    ));
+  }
+}

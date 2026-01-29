@@ -36,8 +36,12 @@ class TodoController extends GetxController {
 
   Future<void> getUserTask() async {
     var data = await UserApi.getUserTask();
+    ///视频和答题
     state.questionComplete = data['is_task'] == 1;
     state.videoComplete = data['is_video'] == 1;
+    state.visiblePull =data['pull'] == 1;
+    state.visibleVideo = data['video'] == 1;
+    state.visibleTask = data['task'] == 1;
     update();
   }
 
@@ -61,5 +65,10 @@ class TodoState {
 
   var videoComplete = false;
   var questionComplete = false;
+
+
+  var visibleVideo= false;
+  var visibleTask= false;
+  var visiblePull= false;
 
 }

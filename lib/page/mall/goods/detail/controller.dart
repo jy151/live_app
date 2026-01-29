@@ -23,10 +23,38 @@ class GoodsDetailController extends GetxController {
       Get.back();
       return;
     }
-    state.id = Get.arguments;
-    await getGoodsDetail();
+    state.id = Get.arguments['id'];
+    state.isSeckill = Get.arguments['isSeckill'] ?? false;
+    state.activityId = Get.arguments['activityId'] ?? 0;
+    state.timeId = Get.arguments['timeId'] ?? [];
+    state.seckillId = Get.arguments['seckillId'] ?? 0;
+
+    if (state.isSeckill) {
+      await getSeckillDetail();
+    } else {
+      await getGoodsDetail();
+    }
     await getReplyList();
     super.onInit();
+  }
+
+  Future<void> getSeckillDetail() async {
+    try {
+      EasyLoading.show(status: "加载商品信息...");
+      var data = await GoodsApi.getSeckillDetail(
+        state.seckillId,
+        timeId: state.timeId,
+      );
+      _logger.d(data);
+      state.productValue = data['productValue'] ?? {};
+      state.productAttr = data['productAttr'] ?? [];
+      state.storeInfo = data['storeInfo'] ?? {};
+      state.replyCount = data['replyCount'] ?? 0;
+      state.sliderImage = data['storeInfo']['slider_image'] ?? [];
+      EasyLoading.dismiss();
+    } catch (e) {
+      showError(e, "商品加载失败");
+    }
   }
 
   ///获取商品详情
@@ -85,7 +113,7 @@ class GoodsDetailController extends GetxController {
       Get.context!,
       SkuView(),
       initController: () async {
-        await Get.find<SkuController>().initWith(state.id, '0', isCart: false);
+        await Get.find<SkuController>().initWith(state.id, Get.arguments['isSeckill'] ? '1' : '0', isCart: false,);
       },
     );
     // 确认订单
@@ -150,7 +178,7 @@ class GoodsDetailController extends GetxController {
     );
   }
 
-  void toChat() { 
+  void toChat() {
     Get.toNamed(AppRouters.mall_chat, arguments: {'productId': state.id});
   }
 }
@@ -172,8 +200,11 @@ class GoodsDetailState {
   var replyCount = 0; //评论数
 
   var replyList = []; //评论列表
-
+  var isSeckill = false; //是否是秒杀商品
+  var activityId = 0; //秒杀活动id
+  var timeId = []; //秒杀时间id
   ///第一个 sku
+  var seckillId = 0; //秒杀商品id
   dynamic get firstSku {
     var arr = [];
     for (var item in productAttr) {

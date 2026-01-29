@@ -9,6 +9,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 class OrderDetailController extends GetxController {
   OrderDetailState state = OrderDetailState();
   final Logger _logger = Logger();
+
   @override
   void onInit() async {
     var arguments = Get.arguments;

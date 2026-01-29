@@ -231,9 +231,10 @@ class LiveMessage {
 
         //透传业务额外信息
         val data: MutableMap<String?, Any?> = HashMap<String?, Any?>()
-        data["username"] = username
         data["avatar"] = avatar
         data["userId"] = userId
+        data["username"] = username
+     
         req.user.userExtension = JSONUtil.toJsonStr(data)
         val nonce = DateTime.now().time.toString();
         val timestamp = DateTime.now().time;

@@ -108,6 +108,7 @@ class LivePreviewController extends GetxController {
               'camera': state.cameraIndex.toString(),
               'whiteningLevel': state.whiteningLevel,
               'smoothnessLevel': state.smoothnessLevel,
+              'role':'interactive', 
             },
           );
         } catch (e) {
@@ -166,9 +167,9 @@ class LivePreviewController extends GetxController {
   Future<void> switchCamera() async {
     if (cameras.isEmpty) return; 
     /// 获取前置摄像头
-    var frontCamera = cameras.firstWhere((element) => element['label'].contains('Front'));
+    var frontCamera = cameras.firstWhere((element) => element['label'].contains('Front') || element['label'].contains('front'));
     /// 获取后置摄像头
-    var backCamera = cameras.firstWhere((element) => !element['label'].contains('Front'));
+    var backCamera = cameras.firstWhere((element) => !element['label'].contains('Front') && !element['label'].contains('front'));
     if (state.deviceId == frontCamera['deviceId']) {
       state.deviceId = backCamera['deviceId'];
     } else {

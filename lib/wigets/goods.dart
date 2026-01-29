@@ -25,7 +25,7 @@ class GoodsItem extends StatelessWidget {
       children: [
         GestureDetector(
           onTap: () {
-            Get.toNamed(AppRouters.mall_goods_detail, arguments: item['id']);
+            Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': item['id']});
             onTap?.call();
           },
           child: Container(

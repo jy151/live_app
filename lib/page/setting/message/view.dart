@@ -4,6 +4,7 @@ import 'package:live/gen/assets.gen.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/page/setting/message/controller.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 
 class MessageView extends GetView<MessageController> {
   @override
@@ -74,23 +75,30 @@ class MessageView extends GetView<MessageController> {
                                     ),
                                   ),
                                   SizedBox(height: 4),
-                                  Container(
-                                    width: 24,
-                                    height: 24,
-                                    decoration: BoxDecoration(
-                                      color: fromCssColor("#F7B830"),
-                                      borderRadius: BorderRadius.circular(100),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        "${controller.state.system['look'] ?? 0}",
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.w300,
+                                  Builder(
+                                    builder: (context) {
+                                      if (controller.state.system['look'] == 0) {
+                                        return SizedBox.shrink();
+                                      }
+                                      return Container(
+                                        width: 24,
+                                        height: 24,
+                                        decoration: BoxDecoration(
+                                          color: fromCssColor("#F7B830"),
+                                          borderRadius: BorderRadius.circular(100),
                                         ),
-                                      ),
-                                    ),
+                                        child: Center(
+                                          child: Text(
+                                            "${controller.state.system['look'] ?? 0}",
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w300,
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    }
                                   ),
                                 ],
                               ),
@@ -111,68 +119,83 @@ class MessageView extends GetView<MessageController> {
                           itemCount: controller.state.list.length,
                           itemBuilder: (context, index) {
                             var item = controller.state.list[index];
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Row(
-                                children: [
-                                  Assets.images.message.sys.image(
-                                    width: 56,
-                                    height: 56,
-                                  ),
-                                  SizedBox(width: 16),
-                                  Column(
-                                    crossAxisAlignment: .start,
-                                    children: [
-                                      Text(
-                                        item['title'] ?? '',
-                                        style: TextStyle(
-                                          fontSize: 16,
-                                          fontWeight: FontWeight.w500,
-                                        ),
+                            return GestureDetector(
+                              onTap: () {
+                                controller.toChat(item);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 8),
+                                child: Row(
+                                  children: [
+                                    // Assets.images.message.sys.image(
+                                    //   width: 56,
+                                    //   height: 56,
+                                    // ),
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(100),
+                                      child: CachedNetworkImage(
+                                        imageUrl: item['avatar'] ?? '',
+                                        width: 56,
+                                        height: 56,
+                                        placeholder: (context, url) => SizedBox.shrink(),
+                                        errorWidget: (context, url, error) => SizedBox.shrink(),
                                       ),
-                                      Text(
-                                        item['content'] ?? '',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey,
-                                          fontWeight: FontWeight.w300,
+                                    ),
+                                    SizedBox(width: 16),
+                                    Column(
+                                      crossAxisAlignment: .start,
+                                      children: [
+                                        Text(
+                                          item['nickname'] ?? '',
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w500,
+                                          ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                  Spacer(),
-                                  Column(
-                                    children: [
-                                      Text(
-                                        item['ad_time'] ?? '',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.grey,
-                                          fontWeight: FontWeight.w300,
+                                        Text(
+                                          item['message'] ?? '',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.grey,
+                                            fontWeight: FontWeight.w300,
+                                          ),
                                         ),
-                                      ),
-                                      SizedBox(height: 4),
-                                      Container(
-                                        width: 24,
-                                        height: 24,
-                                        decoration: BoxDecoration(
-                                          color: fromCssColor("#F7B830"),
-                                          borderRadius: BorderRadius.circular(100),
+                                      ],
+                                    ),
+                                    Spacer(),
+                                    Column(
+                                      children: [
+                                        Text(
+                                          item['ad_time'] ?? '',
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.grey,
+                                            fontWeight: FontWeight.w300,
+                                          ),
                                         ),
-                                        child: Center(
-                                          child: Text(
-                                            "${item['look'] ?? 0}",
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w300,
+                                        SizedBox(height: 4),
+                                        Container(
+                                          width: 24,
+                                          height: 24,
+                                          decoration: BoxDecoration(
+                                            color: fromCssColor("#F7B830"),
+                                            borderRadius: BorderRadius.circular(100),
+                                          ),
+                                          child: Center(
+                                            child: Text(
+                                              "${item['look'] ?? 0}",
+                                              style: TextStyle(
+                                                fontSize: 12,
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.w300,
+                                              ),
                                             ),
                                           ),
                                         ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
+                                      ],
+                                    ),
+                                  ],
+                                ),
                               ),
                             );
                           },

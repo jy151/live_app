@@ -46,4 +46,23 @@ class StoreApi {
 
     });
   }
+
+
+
+  /// 扫码核销获取订单信息
+  static Future getStoreVerifyPoint({required  type,required  verify_code,required  code_type}) async {
+    return await http.get('/api/store/order/writeoff_info/${type}', queryParameters: {
+      'verify_code': verify_code,
+      'code_type': code_type,
+    });
+  }
+ 
+
+  /// 核销
+  static Future writeoff({required int type,required  oid}) async {
+    return await http.post('/api/store/order/writeoff', queryParameters: {
+      'oid': oid,
+
+    });
+  }
 }

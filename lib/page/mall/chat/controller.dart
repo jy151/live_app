@@ -29,6 +29,7 @@ class ChatController extends GetxController {
   var product = {};
   var order = {};
   var logger = Logger();
+  var toUid = 0;
 
   /// 客服 ID
   @override
@@ -37,6 +38,7 @@ class ChatController extends GetxController {
       orderId = Get.arguments['orderId'] ?? 0;
       productId = Get.arguments['productId'] ?? 0;
       isReturen = Get.arguments['isReturen'] ?? false;
+      toUid = Get.arguments['to_uid'] ?? 0;
     }
 
     focusNode = FocusNode();
@@ -53,9 +55,6 @@ class ChatController extends GetxController {
       }
     });
 
-    await getProductInfo();
-    await getOrderInfo();
-    await getMessageList();
     _messageWss = MessageWss();
     _messageWss.connect(
       type: "user",
@@ -71,6 +70,10 @@ class ChatController extends GetxController {
         print('WebSocket错误: $error');
       },
     );
+
+    await getProductInfo();
+    await getOrderInfo();
+    await getMessageList();
     super.onInit();
   }
   /// 获取商品详情
@@ -84,13 +87,16 @@ class ChatController extends GetxController {
   }
 
  Future<void> getOrderInfo() async {
+    if (orderId == 0) {
+      return;
+    }
     var data =await OrderApi.getOrderDetail(orderId);
     order = data;
     logger.i(order);
   }
 
   Future getMessageList() async {
-    var data = await UserApi.getServiceRecord(limit: 15);
+    var data = await UserApi.getServiceRecord(limit: 15, toUid: toUid);
     messageList = data['serviceList'];
     uid = data['uid'];
 
@@ -105,7 +111,7 @@ class ChatController extends GetxController {
   }
 
   @override
-  void onClose() {
+  void onClose() { 
     _messageWss.disconnect();
     messageController?.dispose();
     super.onClose();
@@ -148,7 +154,7 @@ class ChatController extends GetxController {
   }
 
   void toProductDetail(id) {
-    Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id});
   }
 
   void toOrderDetail(item) {

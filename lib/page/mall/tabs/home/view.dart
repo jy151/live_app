@@ -736,90 +736,93 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  ///构建秒杀商品
+  ///构建秒杀商品 
   Widget _buildFlashSaleGoodsItem(int index) {
     var item = controller.state.flashSaleGoods[index];
-    return Padding(
-      padding: const EdgeInsets.all(4.0),
-      child: Column(
-        children: [
-          Stack(
-            clipBehavior: Clip.none,
-            children: [
-              Center(
-                child: AspectRatio(
-                  aspectRatio: 65 / 72,
-                  child: CachedNetworkImage(
-                    imageUrl: item['image'],
-                    errorWidget: (context, url, error) => Errorimage(),
-                  ),
-                ),
-              ),
-              Positioned.fill(
-                bottom: -10,
-                child: Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    margin: EdgeInsets.symmetric(horizontal: 8),
-                    decoration: BoxDecoration(
-                      color: Color.fromRGBO(243, 105, 105, 1),
-                      borderRadius: BorderRadius.circular(100),
-                    ),
-
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(width: 4),
-                        Expanded(
-                          child: Text(
-                            "￥${item['price']}",
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(color: Colors.white, fontSize: 8),
-                          ),
-                        ),
-
-                        Container(
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            color: Color.fromRGBO(255, 190, 84, 1),
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                          child: Center(
-                            child: Text("抢", style: TextStyle(fontSize: 12)),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height: 10),
-          Text.rich(
-            TextSpan(
+    return GestureDetector(
+      onTap: () => controller.toGoodsDetailSeckill(item['product_id'],item['activity_id'],item['time_id'],item['id']),
+      child: Padding(
+        padding: const EdgeInsets.all(4.0),
+        child: Column(
+          children: [
+            Stack(
+              clipBehavior: Clip.none,
               children: [
-                TextSpan(
-                  text: "专享价",
-                  style: TextStyle(color: Colors.red, fontSize: 8),
-                  children: [
-                    TextSpan(
-                      text: "${item['ot_price']}",
-
-                      style: TextStyle(
-                        color: Colors.grey,
-                        decoration: TextDecoration.lineThrough,
+                Center(
+                  child: AspectRatio(
+                    aspectRatio: 65 / 72,
+                    child: CachedNetworkImage(
+                      imageUrl: item['image'],
+                      errorWidget: (context, url, error) => Errorimage(),
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  bottom: -10,
+                  child: Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Container(
+                      margin: EdgeInsets.symmetric(horizontal: 8),
+                      decoration: BoxDecoration(
+                        color: Color.fromRGBO(243, 105, 105, 1),
+                        borderRadius: BorderRadius.circular(100),
+                      ),
+      
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          SizedBox(width: 4),
+                          Expanded(
+                            child: Text(
+                              "￥${item['price']}",
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: Colors.white, fontSize: 8),
+                            ),
+                          ),
+      
+                          Container(
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              color: Color.fromRGBO(255, 190, 84, 1),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Center(
+                              child: Text("抢", style: TextStyle(fontSize: 12)),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),
-          ),
-        ],
+            SizedBox(height: 10),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: "专享价",
+                    style: TextStyle(color: Colors.red, fontSize: 8),
+                    children: [
+                      TextSpan(
+                        text: "${item['ot_price']}",
+      
+                        style: TextStyle(
+                          color: Colors.grey,
+                          decoration: TextDecoration.lineThrough,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

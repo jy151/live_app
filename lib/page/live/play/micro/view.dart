@@ -24,6 +24,20 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
             child: Column(
              crossAxisAlignment: .start,
               children: [
+                TextField(
+                  style: TextStyle(color: Colors.white),
+               
+                  onSubmitted: (value) {
+             
+                    controller.getList();
+                  },
+                  decoration: InputDecoration(
+                    border: InputBorder.none,
+                    hintText: '请输入关键词',
+                    hintStyle: TextStyle(color: Colors.white),
+                  ),
+                ),
+                
                 Row(
                   children: [
                     Text('已申请连线，${controller.state.list.length}人同时在等', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
@@ -39,96 +53,74 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
                   itemCount: controller.state.list.length,
                   itemBuilder: (context, index) {
                     var item = controller.state.list[index];
-                    return Row(
-                      children: [
-                        Text("${index + 1}"),
-                        SizedBox(width: 10),
-                        ClipRRect(borderRadius: BorderRadius.circular(100), child:CachedNetworkImage(
-                          errorWidget: (context, url, error) => Errorimage(),
-                          
-                          imageUrl: controller.state.list[index]['avatar'], width: 40, height: 40)),
-                        SizedBox(width: 10),
-                        Text(controller.state.list[index]['username']),
-                        Spacer(),
-                        //同意上麦
-                      Builder(
-                        builder: (context) {
-                          if(controller.state.linkMicUserList.contains(item['userId'])) {
-                            if(item['loading'] == 1) {
-                              Container(
-                              width: 66,
-                              height: 25,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: Colors.transparent,
-                                borderRadius: BorderRadius.circular(23),
-                                border: Border.all(
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
+                      child: Row(
+                        children: [
+                          Text("${index + 1}"),
+                          SizedBox(width: 10),
+                          ClipRRect(borderRadius: BorderRadius.circular(100), child:CachedNetworkImage(
+                            errorWidget: (context, url, error) => Errorimage(),
+                            fit: BoxFit.cover,
+                            
+                            imageUrl: controller.state.list[index]['avatar'], width: 40, height: 40)),
+                          SizedBox(width: 10),
+                          Text(controller.state.list[index]['nickname'] ?? ''),
+                          Spacer(),
+                          //同意上麦
+                        Builder(
+                          builder: (context) {
+                            if (controller.state.linkMicUserList.contains(controller.state.list[index]['uid'].toString())) {
+                                return GestureDetector(
+                              onTap: () {
+                               controller.cancelLinkMic(controller.state.list[index]['uid']);
+                              },
+                              child: Container(
+                                width: 66,
+                                height: 25,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
                                   color: Color(0xFFFE245F),
-                                  width: 1,
+                                  borderRadius: BorderRadius.circular(23),
                                 ),
-                              ),
-                              child: Text(
-                                '等待上麦',
-                                style: TextStyle(
-                                  color: Color(0xFFFE245F),
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
+                                child: Text(
+                                  '取消连麦',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             );
                             }
-                          return GestureDetector(
-                            onTap: () {
-                              controller.cancelLinkMic(item['userId']);
-                            },
-                            child: Container(
-                              width: 66,
-                              height: 25,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: Colors.transparent,
-                                borderRadius: BorderRadius.circular(23),
-                                border: Border.all(
+                                         
+                            return GestureDetector(
+                              onTap: () {
+                                controller.sendMessage(controller.state.list[index]['uid']);
+                              },
+                              child: Container(
+                                width: 66,
+                                height: 25,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
                                   color: Color(0xFFFE245F),
-                                  width: 1,
+                                  borderRadius: BorderRadius.circular(23),
+                                ),
+                                child: Text(
+                                  '邀请上麦',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
-                              child: Text(
-                                '取消连麦',
-                                style: TextStyle(
-                                  color: Color(0xFFFE245F),
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          );
+                            );
                           }
-                          return GestureDetector(
-                            onTap: () {
-                              controller.agreeLinkMic(item['userId'],item);
-                            },
-                            child: Container(
-                              width: 66,
-                              height: 25,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: Color(0xFFFE245F),
-                                borderRadius: BorderRadius.circular(23),
-                              ),
-                              child: Text(
-                                '同意上麦',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                          );
-                        }
+                        ),
+                        ],
                       ),
-                      ],
                     );
                   },
                 )),

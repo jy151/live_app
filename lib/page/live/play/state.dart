@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'package:get/get.dart';
+
 /// 直播播放页面的状态数据
 class LivePlayState {
   /// 直播间ID
@@ -97,7 +99,7 @@ class LivePlayState {
   /// 磨皮
   var smoothnessLevel = 0.0;
   /// 频道类型
-  var channelProfile = 'communication';
+  var channelProfile = 'interactive_live'.obs;
 
   var voice_chat = 0;
 
@@ -106,5 +108,13 @@ class LivePlayState {
   var personNum = 0;
 
   var hisLuckIds = Set();
+
+  var role = 'live';
+
+  var cameras = [];
+
+  var deviceId = '';
+
+  var live_status = 0;  //live 观众  interactive 主播
   
   }

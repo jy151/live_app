@@ -70,7 +70,7 @@ class LivePlayGoodsController extends GetxController {
   }
 
   void toGoodsDetail(id) {
-    Get.toNamed(AppRouters.mall_goods_detail, arguments: id);
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id});
   }
 
   void toOrder() async {

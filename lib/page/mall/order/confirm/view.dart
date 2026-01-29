@@ -536,7 +536,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
                             ),
                             Spacer(),
                             Text(
-                              '${controller.state.storeInfo['valid_range'] ?? '0'} km',
+                              '${controller.state.storeInfo['range'] ?? '0'} km',
                             ),
                           ],
                         ),

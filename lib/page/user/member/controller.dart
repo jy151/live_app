@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/api/store/member.dart';
+import 'package:card_swiper/src/swiper_controller.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 
 class MemberController extends GetxController {
@@ -10,8 +11,14 @@ class MemberController extends GetxController {
 
   RefreshController refreshController = RefreshController(initialRefresh: true);
 
+
+  int levelIndex = 0;
+
+  SwiperController? swiperController;
+
   @override
   void onInit() {
+    swiperController = SwiperController();
     super.onInit();
   }
 
@@ -26,7 +33,18 @@ class MemberController extends GetxController {
     state.levelList = data['level_list'] ?? [];
     state.allLevels = state.levelList.map((e) => e['name']).toList();
     state.userInfo = data['user'] ?? {};
+    
+
+    ///设置当前等级
+    var levelId = data['user']['level'];
+    levelIndex = state.levelList.indexWhere((e) => e['id'] == levelId);
+
+     Future.delayed(Duration(milliseconds: 100), () {
+      swiperController!.move(levelIndex);
+     });
+
     update();
+ 
   }
 
   Future<void> getList() async {
