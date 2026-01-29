@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'package:dio/dio.dart';
 import 'package:get/get.dart';
+import 'package:fluwx/fluwx.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/user.dart';
 import 'package:live/api/store/auth.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/app_service.dart';
+import 'package:live/service/user_service.dart';
 import 'package:live/service/auth_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -13,6 +16,39 @@ class LoginController extends GetxController {
   final Logger _logger = Logger();
   var state = LoginPageModel();
   AuthService authService = Get.find();
+  AppService appService = Get.find();
+  UserService userService = Get.find();
+
+
+ var _wxListen;
+
+  @override
+  void onInit() {
+    _wxListen =  (response) async {
+
+      if (response is WeChatAuthResponse) {
+        var errStr = response.errStr;
+        var errCode = response.errCode;
+        if(errCode == 0){
+
+
+        }
+
+      }
+    };
+    appService.fluwx.addSubscriber(_wxListen);
+
+    super.onInit();
+  }
+
+  void wxLogin() async {
+  await  appService.fluwx
+        .authBy(
+        which: NormalAuth(
+          scope: 'snsapi_userinfo',
+        ));
+
+  }
 
   void login() async {
     if (!state.agree) {
@@ -48,7 +84,9 @@ class LoginController extends GetxController {
 
       /// 保存token
       authService.saveToken(data['token'], data['expires_time']);
+      await userService.syncUserInfo();
       EasyLoading.dismiss();
+
       Get.offAllNamed(AppRouters.mall_tabs);
     } catch (e) {
       showError(e, "登录失败");
@@ -129,9 +167,14 @@ class LoginController extends GetxController {
 
   @override
   void onClose() {
+    appService.fluwx.removeSubscriber(_wxListen);
     cancelTimer();
     super.onClose();
   }
+
+
+
+
 }
 
 class LoginPageModel {

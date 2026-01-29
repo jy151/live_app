@@ -14,6 +14,12 @@ class AppConfig {
   static late String aliLiveConnectAppName; //阿里直播连麦appName
   static late String aliLiveConnectAppId; //阿里直播连麦appId
   static late String aliLiveConnectAppKey; //阿里直播连麦appKey
+  static late String aliLiveBeauty; //阿里直播美颜
+
+
+  //微信
+  static late String wxAppId;
+  static late String wxAppSecret;
 
   static late String version;
 
@@ -29,7 +35,11 @@ class AppConfig {
     AppConfig.aliLiveConnectAppName = dotenv.get("ALI_LIVE_CONNECT_APP_NAME");
     AppConfig.aliLiveConnectAppId = dotenv.get("ALI_LIVE_CONNECT_APP_ID");
     AppConfig.aliLiveConnectAppKey = dotenv.get("ALI_LIVE_CONNECT_APP_KEY");
-      PackageInfo packageInfo = await PackageInfo.fromPlatform();
-      AppConfig.version = packageInfo.version;
+    AppConfig.aliLiveBeauty = dotenv.get("ALI_LIVE_BEAUTY");
+    AppConfig.wxAppId = dotenv.get("WX_APPID");
+    AppConfig.wxAppSecret = dotenv.get("WX_AppSecret");
+
+    PackageInfo packageInfo = await PackageInfo.fromPlatform();
+    AppConfig.version = packageInfo.version;
   }
 }

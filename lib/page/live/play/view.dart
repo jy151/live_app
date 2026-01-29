@@ -32,8 +32,8 @@ class LivePlayView extends GetView<LivePlayController> {
           backgroundColor: Color(0xff111123),
           body: Stack(
             children: [
-              // __buildLivePlayerback(),
-              _buildLivePlayer(),
+              __buildLivePlayerback(),
+              // _buildLivePlayer(),
 
               //顶部主播信息和观看人数信息
               Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
@@ -204,18 +204,19 @@ class LivePlayView extends GetView<LivePlayController> {
     return GetBuilder<LivePlayController>(
       id: 'live_player_back',
       builder: (controller) {
+        if (controller.urlRequest == null) {
+          return SizedBox.shrink();
+        }
         return FutureBuilder(
           future: _ensureCameraAndMicPermission(),
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
               return const Center(child: Text('请求权限中...'));
             }
-            return Stack( 
+            return Stack(
               children: [
                 InAppWebView(
-                  initialUrlRequest: URLRequest(
-                    url: WebUri('${AppConfig.baseApi}/live2/'), 
-                  ),
+                  initialUrlRequest: controller.urlRequest,
                   // Android WebRTC 权限桥接：必须实现，否则页面里请求相机/麦克风会被默认拒绝或黑屏
                   // 通用权限请求（支持 Android 和 iOS）
                   onPermissionRequest: (controller, request) async {
@@ -234,7 +235,10 @@ class LivePlayView extends GetView<LivePlayController> {
                   },
 
                   onWebViewCreated: (webViewController) {
-               
+                    webViewController.addJavaScriptHandler(handlerName: "getRemoteUserList", callback: (args){
+                      controller.setRemoteUserList(args[0]);
+                    });
+
                   },
 
                   onConsoleMessage: (controller, consoleMessage) {
@@ -592,25 +596,29 @@ class LivePlayView extends GetView<LivePlayController> {
               },
             ),
 
-            // Builder(
-            //   builder: (context) {
-            //     if (controller.isAnchor) {
-            //       return SizedBox.shrink();
-            //     }
-            //     return Row(
-            //       children: [
-            //         SizedBox(width: 10),
-            //         GestureDetector(
-            //           child: Image.asset(
-            //             Assets.images.live.like.path,
-            //             width: 38,
-            //             height: 38,
-            //           ),
-            //         ),
-            //       ],
-            //     );
-            //   },
-            // ),
+
+      
+        
+
+            Builder(
+              builder: (context) {
+                if (controller.isAnchor) {
+                  return SizedBox.shrink();
+                }
+                return Row(
+                  children: [
+                    SizedBox(width: 10),
+                    GestureDetector(
+                      child: Image.asset(
+                        Assets.images.live.like.path,
+                        width: 38,
+                        height: 38,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
 
             ///显示礼物
             Builder(
@@ -635,27 +643,26 @@ class LivePlayView extends GetView<LivePlayController> {
             ),
 
             // /连麦列表按钮
-            SizedBox(width: 10),
-            GestureDetector(
+       
+            GestureDetector( 
               onTap: () => controller.showLinkMic(),
               child: GetBuilder<LivePlayController>(
                 builder: (controller) {
-                  if (controller.state.voice_chat == 0) {
-                    return SizedBox.shrink();
+                  if (controller.isAnchor) {
+                   return Row(
+                     children: [
+                            SizedBox(width: 10),
+                       Assets.images.live.call.image(width: 38, height: 38),
+                     ],
+                   );
                   }
-                  if (controller.state.isApplyingLinkMic) {
-                    return Assets.images.live.calling.image(
-                      width: 38,
-                      height: 38,
-                    );
-                  }
-                  return Assets.images.live.call.image(width: 38, height: 38);
+                  return SizedBox.shrink();
                 },
               ),
             ),
 
-            // SizedBox(width: 10),
-            // Image.asset(Assets.images.live.share.path, width: 38, height: 38),
+            SizedBox(width: 10),
+            Image.asset(Assets.images.live.share.path, width: 38, height: 38),
           ],
         ),
       ),
@@ -846,7 +853,6 @@ class LivePlayView extends GetView<LivePlayController> {
               child: Container(
                 width: 135,
                 clipBehavior: Clip.hardEdge,
-              
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(10),

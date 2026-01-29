@@ -8,6 +8,8 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 class ConfirmDialogConfig {
   final String title;
   final String content;
+  /// 自定义内容组件（如果不为空，优先使用它渲染内容）
+  final Widget? contentWidget;
   final String confirmText;
   final String cancelText;
   final Color confirmColor;
@@ -19,6 +21,7 @@ class ConfirmDialogConfig {
   const ConfirmDialogConfig({
     required this.title,
     required this.content,
+    this.contentWidget,
     this.confirmText = '确定',
     this.cancelText = '取消',
     this.confirmColor = const Color(0xffFE6F09),
@@ -109,12 +112,17 @@ class ConfirmView extends StatelessWidget {
   Widget _buildContent() {
     return Container(
       padding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-      child: Html(
-        data: config.content,
-        style: {
-          'body': Style(fontSize: FontSize(16), color: Color(0xff333333)),
-        },
-      ),
+      child: config.contentWidget != null
+          ? config.contentWidget!
+          : Html(
+              data: config.content,
+              style: {
+                'body': Style(
+                  fontSize: FontSize(16),
+                  color: Color(0xff333333),
+                ),
+              },
+            ),
     );
   }
 
@@ -173,7 +181,7 @@ class ConfirmView extends StatelessWidget {
       ),
       child: TextButton(
         onPressed: () {
-          Navigator.of(context).pop();
+       
           onConfirm();
         },
         style: TextButton.styleFrom(
@@ -216,6 +224,43 @@ Future<T?> showConfirmDialog<T>({
       config: ConfirmDialogConfig(
         title: title,
         content: content,
+        confirmText: confirmText,
+        cancelText: cancelText,
+        confirmColor: confirmColor,
+        cancelTextColor: cancelTextColor,
+        showCloseButton: showCloseButton,
+        borderRadius: borderRadius,
+        padding: padding,
+      ),
+      onConfirm: onConfirm,
+      onCancel: onCancel,
+    ),
+  );
+}
+
+/// 显示自定义内容组件的确认对话框
+Future<T?> showCustomConfirmDialog<T>({
+  required BuildContext context,
+  required String title,
+  required Widget content,
+  String confirmText = '确定',
+  String cancelText = '取消',
+  Color confirmColor = const Color(0xffFE6F09),
+  Color cancelTextColor = Colors.grey,
+  bool showCloseButton = true,
+  double borderRadius = 12.0,
+  EdgeInsets? padding,
+  required VoidCallback onConfirm,
+  VoidCallback? onCancel,
+}) {
+  return showDialog<T>(
+    context: context,
+    barrierDismissible: false,
+    builder: (context) => ConfirmView(
+      config: ConfirmDialogConfig(
+        title: title,
+        content: '', // 文本内容留空，由自定义组件替代
+        contentWidget: content,
         confirmText: confirmText,
         cancelText: cancelText,
         confirmColor: confirmColor,

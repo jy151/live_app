@@ -35,9 +35,7 @@ class UserService extends GetxService {
         return;
       }   
       var data = await UserApi.getCurrentUser();
-
       var userInfo = await UserApi.getUserInfo();
-
       data['collectCount'] = userInfo['collectCount'];
       data['coupon_num'] = userInfo['coupon_num'];
       data['visit_num'] = userInfo['couvisit_numpon_num'];

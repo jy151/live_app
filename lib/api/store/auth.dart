@@ -81,4 +81,12 @@ class StoreAuthApi {
       data: {"account": phone, "captcha": code},
     );
   }
+
+  ///微信 APP 登录
+  static Future<void> wxLogin(var userinfo,var phone) async {
+    return await http.post(
+      '/api/wechat/app_auth',
+      data: {"userinfo": userinfo, "phone": phone},
+    );
+  }
 }

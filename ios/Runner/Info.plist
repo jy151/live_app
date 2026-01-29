@@ -146,5 +146,16 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+<key>LSApplicationQueriesSchemes</key>
+<array>
+<string>weixin</string>
+<string>weixinULAPI</string>
+</array>
+
+
+<key>keychain-access-groups</key>
+<array>
+<string>222T2ZPQ59.com.wangtuo.mall</string>
+</array>
 </dict>
 </plist>

@@ -42,6 +42,8 @@ Future<void> appBootstrap({required String env}) async {
   }
   //初始化应用配置
 
+
+
   var localhostServer = InAppLocalhostServer(
     port: 9991,
     directoryIndex: 'index.html',

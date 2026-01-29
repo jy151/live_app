@@ -50,7 +50,6 @@ class HomeView extends GetView<HomeController> {
                       //----------------领卷购物
                       _buildCouponList(),
                       _buildFlashSaleGoods(),
-                          
                       _buildLiveData(),
                       SizedBox(height: 16),
                           

@@ -13,12 +13,12 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
 class LivePreviewController extends GetxController {
   final LivePreviewState state = LivePreviewState();
-  late List<CameraDescription> _cameras;
-  var logger = AppLogger.create(); 
+  var cameras = [];
+  var logger = AppLogger.create();
 
   var userService = Get.find<UserService>();
   InAppWebViewController? webViewController;
-
+  URLRequest? urlRequest;
   @override
   void onInit() async {
     if (Get.arguments == null || Get.arguments['id'] == null) {
@@ -29,7 +29,34 @@ class LivePreviewController extends GetxController {
 
     state.liveId = Get.arguments['id'];
 
-    await getLiveToken();
+    //构建参数
+    /**
+     *   appId: '', //阿里云appId
+        appKey: '', //阿里云appKey
+        anchorId: '', //主播id
+        userId: '', //用户id
+        channelId: '', //频道 ID
+        licenseKey:'' //🈚美颜
+     */
+    var params = <String, String>{
+      "appId": AppConfig.aliLiveConnectAppId, //阿里云appId.
+      "appKey": AppConfig.aliLiveConnectAppKey, //阿里云appKey
+      "anchorId": userService.user.value.uid.toString(), //主播id
+      "userId": userService.user.value.uid.toString(), //用户id
+      "channelId": state.liveId.toString(), //频道 ID
+      "licenseKey": AppConfig.aliLiveBeauty, //🈚美颜
+    };
+    // Url 参数
+
+    final uri = Uri(
+      queryParameters: params.map(
+        (key, value) => MapEntry(key, value.toString()),
+      ),
+    );
+
+    urlRequest = URLRequest(
+      url: WebUri("${AppConfig.baseApi}/live/#/preview?${uri.query}"),
+    );
 
     super.onInit();
   }
@@ -49,11 +76,6 @@ class LivePreviewController extends GetxController {
     state.countdownTimer?.cancel();
     state.countdownTimer = null;
     state.isCountdown = false;
-
-    // 清理状态
-    state.camera = null;
-    _cameras.clear();
-
     super.onClose();
   }
 
@@ -97,53 +119,82 @@ class LivePreviewController extends GetxController {
 
   void initWebViewController(InAppWebViewController webViewController) async {
     this.webViewController = webViewController;
-
-    /// 初始化 SDK
-    await callWebViewMethod('initSdk', {
-      "appId": AppConfig.aliLiveConnectAppId,
-      "appKey": AppConfig.aliLiveConnectAppKey,
-      'userId': userService.user.value.uid!.toString(),
-      'channelId': DateTime.now().millisecondsSinceEpoch.toString(),
-      'anchor_id': userService.user.value.uid!.toString(),
-    });
-
-    /// 开启直播
-    await callWebViewMethod('startLive', {'channelProfile': 'communication'});
   }
 
   ///调用wevview 方法
-  Future<void> callWebViewMethod(String method, Map? params) async {
+  /// 仅支持 async / Promise 的 WebView 方法
+  Future<dynamic> callWebViewMethod(
+    String method,
+    Map<String, dynamic>? params,
+  ) async {
     if (webViewController == null) {
       logger.w('WebViewController is null, cannot call $method');
-      return;
+      return null;
     }
+
+    final js =
+        '''
+    (async function () {
+      const fn = window['$method'];
+      if (typeof fn !== 'function') {
+        throw new Error('JS method "$method" is not defined');
+      }
+
+      const result = fn(${jsonEncode(params ?? {})});
+
+      if (!(result instanceof Promise)) {
+        throw new Error('JS method "$method" must return a Promise');
+      }
+
+      return await result;
+    })();
+  ''';
+
     try {
-      await webViewController?.evaluateJavascript(
-        source: 'window.$method(${jsonEncode(params)})',
-      );
+      return await webViewController!.evaluateJavascript(source: js);
     } catch (e) {
-      logger.e('Error calling WebView method $method: $e');
-      // 如果 WebViewController 已被 dispose，忽略错误
+      logger.e('Error calling WebView async method $method: $e');
+
       if (e.toString().contains('disposed')) {
         logger.w('WebViewController was disposed, ignoring error');
-        return;
+        return null;
       }
       rethrow;
     }
   }
 
   Future<void> switchCamera() async {
-        state.cameraIndex = state.cameraIndex == 0 ? 1 : 0;
-    await callWebViewMethod('switchCamera', {'index': state.cameraIndex});
-
+    if (cameras.isEmpty) return; 
+    /// 获取前置摄像头
+    var frontCamera = cameras.firstWhere((element) => element['label'].contains('Front'));
+    /// 获取后置摄像头
+    var backCamera = cameras.firstWhere((element) => !element['label'].contains('Front'));
+    if (state.deviceId == frontCamera['deviceId']) {
+      state.deviceId = backCamera['deviceId'];
+    } else {
+      state.deviceId = frontCamera['deviceId'];
+    }
+    callWebViewMethod("switchCamera", {"deviceId":state.deviceId});
   }
 
   void setBeauty() async {
-    logger.i('setBeauty: ${state.whiteningLevel}, ${state.smoothnessLevel}');
-    await callWebViewMethod('setBeauty', {
-      'whitening': (state.whiteningLevel * 100).toInt(),
-      'smoothnessLevel': (state.smoothnessLevel * 100).toInt(),
+    logger.i('setBeautyEffect: ${state.whiteningLevel}, ${state.smoothnessLevel}');
+    var whiteningLevel = (state.whiteningLevel * 100).toInt();
+    var smoothnessLevel = (state.smoothnessLevel * 100).toInt();
+
+    await callWebViewMethod('setBeautyEffect', {
+      'whiteningLevel': whiteningLevel ,
+      'smoothnessLevel': smoothnessLevel,
     });
+
+
+
+
+  }
+
+  ///设置相机列表
+  void setCameraList(argument) {
+    cameras = argument;
   }
 }
 
@@ -160,4 +211,6 @@ class LivePreviewState {
 
   var whiteningLevel = 0.0;
   var smoothnessLevel = 0.0;
+
+  var deviceId = '';
 }

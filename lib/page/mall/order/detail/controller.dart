@@ -171,6 +171,7 @@ class OrderDetailController extends GetxController {
         onConfirm: () async {
           await OrderApi.orderTake(state.orderInfo['order_id']);
           await getOrderInfo();
+          Get.back();
         },
       );
     } catch (e) {

@@ -121,8 +121,8 @@ class LoginView extends GetView<LoginController> {
                 ),
               ),
               SizedBox(height: 32),
-              // _buildOtherAuth(),
-              // SizedBox(height: 16),
+              _buildOtherAuth(),
+              SizedBox(height: 16),
               _buildRegister(),
               SizedBox(height: 64),
             ],
@@ -151,31 +151,31 @@ class LoginView extends GetView<LoginController> {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         GestureDetector(
-          onTap: () => EasyLoading.showToast('暂未开放'),
+          onTap: () => controller.wxLogin(),
           child: CircleAvatar(
             radius: 22,
             backgroundImage: Assets.images.user.wx.provider(),
             backgroundColor: Color.fromRGBO(245, 246, 249, 1),
           ),
         ),
-        SizedBox(width: 8),
-        GestureDetector(
-          onTap: () => EasyLoading.showToast('暂未开放'),
-          child: CircleAvatar(
-            backgroundImage: Assets.images.user.qq.provider(),
-            radius: 22,
-            backgroundColor: Color.fromRGBO(245, 246, 249, 1),
-          ),
-        ),
-        SizedBox(width: 8),
-        GestureDetector(
-          onTap: () => EasyLoading.showToast('暂未开放'),
-          child: CircleAvatar(
-            backgroundImage: Assets.images.user.zfb.provider(),
-            radius: 22,
-            backgroundColor: Color.fromRGBO(245, 246, 249, 1),
-          ),
-        ),
+        // SizedBox(width: 8),
+        // GestureDetector(
+        //   onTap: () => EasyLoading.showToast('暂未开放'),
+        //   child: CircleAvatar(
+        //     backgroundImage: Assets.images.user.qq.provider(),
+        //     radius: 22,
+        //     backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+        //   ),
+        // ),
+        // SizedBox(width: 8),
+        // GestureDetector(
+        //   onTap: () => EasyLoading.showToast('暂未开放'),
+        //   child: CircleAvatar(
+        //     backgroundImage: Assets.images.user.zfb.provider(),
+        //     radius: 22,
+        //     backgroundColor: Color.fromRGBO(245, 246, 249, 1),
+        //   ),
+        // ),
       ],
     );
   }

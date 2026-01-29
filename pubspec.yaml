@@ -21,6 +21,15 @@ version: 1.0.8
 environment:
   sdk: ^3.10.0
 
+fluwx:
+  app_id: 'wxa0334d83c98b06f1'
+  debug_logging: true # Logging in debug mode.
+  android:
+  #    interrupt_wx_request: true # Defaults to true.
+  #    flutter_activity: 'MainActivity' # Defaults to app's launcher
+  ios:
+    universal_link: https://home.wangtuomall.com/live/wechat/
+
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
 # consider running `flutter pub upgrade --major-versions`. Alternatively,
@@ -74,6 +83,7 @@ dependencies:
   mobile_scanner: ^7.1.4
   package_info_plus: ^9.0.0
   glass_kit: ^4.0.2
+  fluwx: ^5.7.5
 
 #  flutter_livepush_plugin: ^7.0.0
 
@@ -94,6 +104,9 @@ dev_dependencies:
   json_annotation: ^4.9.0
   flutter_launcher_icons: ^0.14.4
   launcher_name: ^1.0.2
+
+
+
 
 
 launcher_name:

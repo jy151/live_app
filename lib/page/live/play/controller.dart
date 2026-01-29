@@ -53,6 +53,8 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   VideoPlayerController? videoController;
 
+  URLRequest? urlRequest; 
+
   /// 是否是主播
   bool get isAnchor =>
       _userService.user.value.uid?.toString() == state.anchor_id.toString();
@@ -61,11 +63,8 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   @override
   void onInit() async {
-    state.camera = Get.arguments['camera'] ?? 0;
     state.liveId = Get.arguments['id'] ?? 0;
     state.channelProfile = Get.arguments['channelProfile'] ?? "communication";
-    state.smoothnessLevel = Get.arguments['smoothnessLevel'] ?? 0.0;
-    state.whiteningLevel = Get.arguments['whiteningLevel'] ?? 0.0;
     try {
       await Permission.camera.request();
       await Permission.microphone.request();
@@ -142,9 +141,30 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     /// 获取直播间礼物列表
     state.giftList = await LiveApi.getLiveGiftList() ?? [];
 
-    rePlay();
+    var params = <String, String>{
+      "appId": AppConfig.aliLiveConnectAppId, //阿里云appId.
+      "appKey": AppConfig.aliLiveConnectAppKey, //阿里云appKey
+      'userId': _userService.user.value.uid!.toString(),
+      'channelId': state.liveId.toString(),
+      'anchorId': state.anchor_id.toString(),
+      'channelProfile': state.channelProfile,
+    };
+    // Url 参数
+
+    final uri = Uri(
+      queryParameters: params.map(
+        (key, value) => MapEntry(key, value.toString()),
+      ),
+    );
+
+    urlRequest = URLRequest(
+      url: WebUri("https://5779ec5a.r31.cpolar.top/?${uri.query}"),
+    );
+
+    // rePlay();
 
     update();
+    update(['live_player_back']);
 
     super.onInit();
     WidgetsBinding.instance.addObserver(this);
@@ -207,55 +227,78 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   }
 
   @override
-  void didChangeAppLifecycleState(AppLifecycleState status) {
+  void didChangeAppLifecycleState(AppLifecycleState status) async {
     if (status == AppLifecycleState.paused) {
       print('扫码页切后台，关闭相机');
     } else if (status == AppLifecycleState.resumed) {
       /// 切出刷新
+       await callWebViewMethod('startLive', {
+      "appId": AppConfig.aliLiveConnectAppId,
+      "appKey": AppConfig.aliLiveConnectAppKey,
+      'userId': _userService.user.value.uid!.toString(),
+      'channelId': state.liveId.toString(),
+      'anchorId': state.anchor_id.toString(),
+      'channelProfile': state.channelProfile,
+    });
     }
   }
 
   void initWebViewController(InAppWebViewController? controller) async {
     webViewController = controller;
+    await startLive();
 
-    /// 初始化 SDK
-    await callWebViewMethod('initSdk', {
+    ///开启直播
+  }
+
+  /// 开始直播  或重新开始直播
+  Future<void> startLive() async {
+    await callWebViewMethod('startLive', {
       "appId": AppConfig.aliLiveConnectAppId,
       "appKey": AppConfig.aliLiveConnectAppKey,
       'userId': _userService.user.value.uid!.toString(),
       'channelId': state.liveId.toString(),
-      'anchor_id': state.anchor_id.toString(),
+      'anchorId': state.anchor_id.toString(),
+      'channelProfile': state.channelProfile,
     });
-
-    /// 开启直播
-    await callWebViewMethod('startLive', {'channelProfile': 'communication'});
-
-    /// 开启没有设置
-    await callWebViewMethod('setBeautyStyle', {
-      'whiteningLevel': state.whiteningLevel,
-      'smoothnessLevel': state.smoothnessLevel,
-    });
-
-    /// 设置相机
-    await callWebViewMethod('setCamera', {'camera': state.camera});
   }
 
   ///调用wevview 方法
-  Future<void> callWebViewMethod(String method, Map? params) async {
+  /// 仅支持 async / Promise 的 WebView 方法
+  Future<dynamic> callWebViewMethod(
+    String method,
+    Map<String, dynamic>? params,
+  ) async {
     if (webViewController == null) {
       _logger.w('WebViewController is null, cannot call $method');
-      return;
+      return null;
     }
+
+    final js =
+        '''
+    (async function () {
+      const fn = window['$method'];
+      if (typeof fn !== 'function') {
+        throw new Error('JS method "$method" is not defined');
+      }
+
+      const result = fn(${jsonEncode(params ?? {})});
+
+      if (!(result instanceof Promise)) {
+        throw new Error('JS method "$method" must return a Promise');
+      }
+
+      return await result;
+    })();
+  ''';
+
     try {
-      await webViewController?.evaluateJavascript(
-        source: 'window.$method(${jsonEncode(params)})',
-      );
+      return await webViewController!.evaluateJavascript(source: js);
     } catch (e) {
-      _logger.e('Error calling WebView method $method: $e');
-      // 如果 WebViewController 已被 dispose，忽略错误
+      _logger.e('Error calling WebView async method $method: $e');
+
       if (e.toString().contains('disposed')) {
         _logger.w('WebViewController was disposed, ignoring error');
-        return;
+        return null;
       }
       rethrow;
     }
@@ -315,7 +358,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       _logger.i('加入群组成功');
     } catch (e) {
       EasyLoading.showError('加入群组失败');
-      throw Exception(e);
     }
   }
 
@@ -341,7 +383,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       // checkTimer = Timer.periodic(Duration(seconds: 10), (
       timer,
     ) async {
-      if (liveRoomDetail['live_status'] != 103 && !state.checking) {
+      if (liveRoomDetail['live_status'] != 103 &&
+          !state.checking &&
+          !isAnchor) {
         state.checking = true;
         await showRandomCodeDialog(
           Get.context!,
@@ -612,8 +656,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       content: '确定要退出直播间吗？',
       onConfirm: () async {
         // 先调用 leaveChannel，然后再关闭页面
+       
         try {
-          ///TODO 退出直播间
+          await callWebViewMethod('destroySdk', null);
         } catch (e) {
           _logger.e('Error calling leaveChannel: $e');
           // 即使失败也继续关闭页面
@@ -650,6 +695,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
           content: '确定要申请连麦吗？',
           onConfirm: () {
             state.isApplyingLinkMic = true;
+            Get.back();
           },
         );
       } else {
@@ -692,34 +738,40 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   }
 
   showLuckBagDialog(id) async {
-    await showAppDialog(Get.context!, LuckyBagView(id: id ?? 0, changeStatus: (isSuccess) {
-      if (isSuccess) {
-        state.luckyBag.remove(id);
-        update(['live_player_lucky_bag']);
-      }
-    
-    }));
-
+    await showAppDialog(
+      Get.context!,
+      LuckyBagView(
+        id: id ?? 0,
+        changeStatus: (isSuccess) {
+          if (isSuccess) {
+            state.luckyBag.remove(id);
+            update(['live_player_lucky_bag']);
+          }
+        },
+      ),
+    );
   }
 
   showRebBag(id) async {
     await showAppDialog(
       barrierDismissible: true,
       Get.context!,
-      RedBagView(id: id ?? 0, changeStatus: (isSuccess) {
-        if (isSuccess) {
-          state.redBag.remove(id);
-          update(['live_player_lucky_bag']);
-        }
-
-      }),
+      RedBagView(
+        id: id ?? 0,
+        changeStatus: (isSuccess) {
+          if (isSuccess) {
+            state.redBag.remove(id);
+            update(['live_player_lucky_bag']);
+          }
+        },
+      ),
     );
-
-
   }
 
   /// 刷新连麦列表
   refreshLinkMicList() async {
+    var res = await callWebViewMethod('getRemoteUserList', {});
+    print('res: $res');
     await Get.find<LivePlayMicroController>().init(
       state.linkMicWaitingList,
       state.linkMicUserList,
@@ -763,5 +815,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     } catch (e) {
       showError(e, "领取红包失败");
     }
+  }
+
+  void setRemoteUserList(arg) { 
+    state.remoteUserList = arg;
   }
 }

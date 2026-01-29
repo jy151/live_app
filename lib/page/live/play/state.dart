@@ -49,7 +49,7 @@ class LivePlayState {
 
 
   /// 在线用户 id 列表 Set
-  var remoteUserList = Set();
+  var remoteUserList = [];
 
   /// 连麦列表等待处理
   var linkMicWaitingList = {};

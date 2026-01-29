@@ -32,6 +32,7 @@ class CancelAccountConfirmController extends GetxController {
           EasyLoading.showSuccess("注销成功");
           authService.logout();
           Get.offAllNamed(AppRouters.mall_tabs);
+          Get.back();
         } catch (e) {
           showError(e, "注销失败");
         }

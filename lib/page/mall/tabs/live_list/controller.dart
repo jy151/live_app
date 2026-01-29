@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/wigets/view.dart';
+import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/router/app_routers.dart';
@@ -85,12 +87,39 @@ class LiveListController extends GetxController {
     update();
   }
 
-  void toLivePlay(item) {
-    if (item['live_status'] != 101 && item['live_status'] != 103) {
-      EasyLoading.showToast('主播未开播或直播已结束'); 
-      return;
+  void toLivePlay(item) async {
+    // if (item['live_status'] != 101 && item['live_status'] != 103) {
+    //   EasyLoading.showToast('主播未开播或直播已结束');
+    //   return;
+    // }
+    if (item['is_encryption'] == 1) {
+      var password = "";
+      var res = await showCustomConfirmDialog<bool>(context: Get.context!, title: "请输入密码", content: TextField(
+        onChanged: (value) {
+          password = value;
+        },
+
+        decoration: InputDecoration(
+          hintText: '请输入密码',
+          border: InputBorder.none,
+          filled: true,
+          fillColor: Colors.grey[200],
+          contentPadding: EdgeInsets.all(10),
+          
+        ),
+      ), onConfirm: (){
+        Get.back(result: password == item['password']);
+      }) ?? false;
+      if (!res) {
+        EasyLoading.showToast('密码错误');
+        return;
+      }
     }
-    Get.toNamed(AppRouters.live_play, arguments: {'id': item['id'],'watchType':0});
+
+    Get.toNamed(
+      AppRouters.live_play,
+      arguments: {'id': item['id'], "channelProfile": "interactive_live"},
+    );
   }
 
   /// 预览
@@ -99,7 +128,9 @@ class LiveListController extends GetxController {
   }
 
   void toLiveStart() {
-    showAppBottomSheet(Get.context!, LiveListStartView(),
+    showAppBottomSheet(
+      Get.context!,
+      LiveListStartView(),
       initController: () async {
         await Get.find<LiveListStartController>().init();
       },

@@ -1,14 +1,28 @@
+import 'package:fluwx/fluwx.dart';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'package:live/api/store/address.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:live/config/app_config.dart';
+import 'package:logger/logger.dart';
 
 class AppService extends GetxService {
   var apply = false.obs; //是否是审批模式
   static AppService get to => Get.find();
   late Box box;
+  late Fluwx fluwx;
+  Logger logger = Logger();
 
   Future<AppService> init() async {
+    fluwx = Fluwx();
+
+    var isInitWxSdk = await fluwx.registerApi(appId: AppConfig.wxAppId,universalLink: "https://home.wangtuomall.com/live/wechat/",
+    doOnIOS: true,
+      doOnAndroid: true
+
+    );
+    var result = await fluwx.isWeChatInstalled;
+    logger.i("是否安装微信${result},是否初始化微信SDK${isInitWxSdk}");
     box = await Hive.openBox('app_box');
     box.listenable(keys: ['is_first_use']).addListener(() async {
       if (isFirstUse()) {
@@ -25,7 +39,6 @@ class AppService extends GetxService {
   //判断是否初次使用 APP
   bool isFirstUse() {
     return !box.containsKey('is_first_use'); //TODO 测试阶段每次都当做初次使用
-    // return true;
   }
 
   //设置是否初次使用 APP

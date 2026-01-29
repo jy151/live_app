@@ -111,6 +111,7 @@ class AddressView extends GetView<AddressController> {
                                       content: '确认删除该地址吗？',
                                       onConfirm: () {
                                         controller.deleteAddress(item['id']);
+                                        Get.back();
                                       },
                                       onCancel: () {},
                                     ),

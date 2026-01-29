@@ -4,8 +4,8 @@
 <dict>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:www.wangtuomall.com</string>
 		<string>applinks:home.wangtuomall.com</string>
+		<string>applinks:www.wangtuomall.com</string>
 	</array>
 </dict>
 </plist>
