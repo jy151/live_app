@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/order.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class OrderVerifyController extends GetxController {
@@ -85,7 +86,11 @@ class OrderVerifyController extends GetxController {
   void toChat() {
     Get.toNamed(AppRouters.mall_chat, arguments: {
       'orderId':   state.orderId ,
-    });
+    }); 
+  }
+
+  void callPhone() {
+   launchUrl(Uri.parse('tel:${state.orderInfo['system_store']['phone']}'));
   }
 }
 
