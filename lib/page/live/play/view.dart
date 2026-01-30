@@ -270,6 +270,7 @@ class LivePlayView extends GetView<LivePlayController> {
                     );
                   },
                   initialSettings: InAppWebViewSettings(
+                    javaScriptEnabled: true,
                     mediaPlaybackRequiresUserGesture: false,
                     allowsInlineMediaPlayback: true,
                      // 允许跨域请求

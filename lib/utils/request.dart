@@ -102,7 +102,7 @@ class HttpService {
       if (response.data is Map<String, dynamic>) {
         final base = BaseResponse.fromJson(response.data, (data) => data);
         if (base.status == 200) {
-          // 格式化输出请求信息
+          // 格式化输出请求信息 
           final requestInfo = StringBuffer();
           requestInfo.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
           requestInfo.writeln('请求地址: ${AppConfig.baseApi}${response.requestOptions.path}');

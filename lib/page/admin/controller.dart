@@ -44,10 +44,17 @@ class AdminController extends GetxController {
   }
 
   void toStoreVerifyPoint() async {
+    var data = await Get.toNamed(AppRouters.common_scanner);
+    if (data == null) {
+      return;
+    }
+    if (data.isEmpty) {
+      return;
+    }
     try {
 
-      var data = await Get.toNamed(AppRouters.common_scanner);
-   EasyLoading.show();
+      
+      EasyLoading.show();
       var list = await StoreApi.getStoreVerifyPoint(
         type: 1,
         verify_code: data,
