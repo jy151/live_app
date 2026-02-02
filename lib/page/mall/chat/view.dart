@@ -238,7 +238,6 @@ class ChatView extends GetView<ChatController> {
                                                     ),
                                                   ),
 
-                                             
                                                   ImageIcon(
                                                     Assets.images.common.right
                                                         .provider(),
@@ -254,8 +253,7 @@ class ChatView extends GetView<ChatController> {
                                           SizedBox(width: 16),
 
                                           GestureDetector(
-                                            onTap: () =>
-                                                controller.snedOrder(),
+                                            onTap: () => controller.snedOrder(),
                                             child: Container(
                                               width: 80,
                                               height: 24,
@@ -311,13 +309,28 @@ class ChatView extends GetView<ChatController> {
                                       child: Column(
                                         crossAxisAlignment: .start,
                                         children: [
-                                          Text(
-                                            controller.product['store_name'] ??
-                                                '',
-                                            style: TextStyle(
-                                              fontSize: 16,
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                                          Builder(
+                                            builder: (context) {
+                                              if (controller.type == 2) {
+                                                return Text(
+                                                  controller.product['title'] ??
+                                                      '',
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                );
+                                              }
+                                              return Text(
+                                                controller
+                                                        .product['store_name'] ??
+                                                    '',
+                                                style: TextStyle(
+                                                  fontSize: 16,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              );
+                                            },
                                           ),
                                           Text(
                                             controller.product['store_info'] ==
@@ -337,12 +350,27 @@ class ChatView extends GetView<ChatController> {
 
                                           Row(
                                             children: [
-                                              Text(
-                                                "¥ ${controller.product['price']}",
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Color(0xffeb492f),
-                                                ),
+                                              Builder(
+                                                builder: (context) {
+                                                  if (controller.type == 2) {
+                                                    return Text(
+                                                      "${controller.product['integral']}积分",
+                                                      style: TextStyle(
+                                                        fontSize: 16,
+                                                        color: Color(
+                                                          0xffeb492f,
+                                                        ),
+                                                      ),
+                                                    );
+                                                  }
+                                                  return Text(
+                                                    "¥ ${controller.product['price']}",
+                                                    style: TextStyle(
+                                                      fontSize: 16,
+                                                      color: Color(0xffeb492f),
+                                                    ),
+                                                  );
+                                                },
                                               ),
                                               Spacer(),
                                               GestureDetector(
@@ -388,10 +416,14 @@ class ChatView extends GetView<ChatController> {
                             controller: controller.scrollController,
                             itemCount: controller.messageList.length,
                             itemBuilder: (context, index) {
-                              var item = controller.messageList[index];
-                              return userService.user.value.uid == item['uid']
-                                  ? _buildMeMessageItem(index, context)
-                                  : _buildOtherMessageItem(index, context);
+                              try {
+                                var item = controller.messageList[index];
+                                return userService.user.value.uid == item['uid']
+                                    ? _buildMeMessageItem(index, context)
+                                    : _buildOtherMessageItem(index, context);
+                              } catch (e) {
+                                return SizedBox.shrink();
+                              }
                             },
                           ),
                         ),
@@ -465,8 +497,9 @@ class ChatView extends GetView<ChatController> {
                       product: item['productInfo'],
                     );
                   }
-                       if ((item['msn_type'] == 6 || item['msn_type'] == 7) && item['orderInfo'].isNotEmpty) {
-                    return _buildOrderCard(context, item: item['orderInfo']); 
+                  if ((item['msn_type'] == 6 || item['msn_type'] == 7) &&
+                      item['orderInfo'].isNotEmpty) {
+                    return _buildOrderCard(context, item: item['orderInfo']);
                   }
                   if (item['msn_type'] == 1) {
                     return _buildTextMessage(
@@ -539,7 +572,7 @@ class ChatView extends GetView<ChatController> {
                     );
                   }
                   if (item['msn_type'] == 6 || item['msn_type'] == 7) {
-                    return _buildOrderCard(context, item: item['orderInfo']); 
+                    return _buildOrderCard(context, item: item['orderInfo']);
                   }
                   return _buildTextMessage(item['msn'], context);
                 },
@@ -578,6 +611,31 @@ class ChatView extends GetView<ChatController> {
 
   ///构建商品卡片
   Widget _buildProductCard(BuildContext context, {required var product}) {
+    if (product.isEmpty) {
+      return Container(
+        width: 300,
+        padding: EdgeInsets.all(16),
+
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "咨询商品",
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.bold),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Divider(height: 1, color: Color(0xffe0e0e0)),
+            ),
+            Text("商品已下架"),
+          ],
+        ),
+      );
+    }
     return GestureDetector(
       onTap: () => controller.toProductDetail(product['id']),
       child: Container(

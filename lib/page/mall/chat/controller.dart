@@ -8,6 +8,7 @@ import 'package:live/api/store/order.dart';
 import 'package:live/api/store/goods.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:live/page/mall/chat/wss.dart';
+import 'package:live/api/store/store_integral.dart';
 import 'package:flutter/src/widgets/editable_text.dart';
 import 'package:flutter/src/widgets/scroll_controller.dart';
 
@@ -23,6 +24,7 @@ class ChatController extends GetxController {
   var orderId = 0;
   var productId = 0;
   var isReturen = false;
+  var type = 0;
 
   late FocusNode focusNode;
 
@@ -34,10 +36,11 @@ class ChatController extends GetxController {
   /// 客服 ID
   @override
   void onInit() async {
-    if (Get.arguments != null) { 
+    if (Get.arguments != null) {
       orderId = Get.arguments['orderId'] ?? 0;
       productId = Get.arguments['productId'] ?? 0;
       isReturen = Get.arguments['isReturen'] ?? false;
+      type = Get.arguments['type'] ?? 0; // 0.正常 2.积分
       toUid = Get.arguments['to_uid'] ?? 0;
     }
 
@@ -76,21 +79,29 @@ class ChatController extends GetxController {
     await getMessageList();
     super.onInit();
   }
+
   /// 获取商品详情
   Future<void> getProductInfo() async {
     if (productId == 0) {
       return;
     }
-    var data = await GoodsApi.getGoodsDetail(productId);
-    product = data['storeInfo'];
-    logger.i(product);
+    if (type == 2) {
+      var data = await StoreIntegralApi.getGoodsDetail(productId);
+      product = data['storeInfo'];
+    } else {
+      var data = await GoodsApi.getGoodsDetail(productId);
+      product = data['storeInfo'];
+      logger.i(product);
+    }
+
+    update();
   }
 
- Future<void> getOrderInfo() async {
+  Future<void> getOrderInfo() async {
     if (orderId == 0) {
       return;
     }
-    var data =await OrderApi.getOrderDetail(orderId);
+    var data = await OrderApi.getOrderDetail(orderId);
     order = data;
     logger.i(order);
   }
@@ -111,7 +122,7 @@ class ChatController extends GetxController {
   }
 
   @override
-  void onClose() { 
+  void onClose() {
     _messageWss.disconnect();
     messageController?.dispose();
     super.onClose();
@@ -129,13 +140,12 @@ class ChatController extends GetxController {
       messageList.add(messageJson['data']);
       update();
       Future.delayed(Duration(milliseconds: 100), () {
-   scrollController.animateTo(
-        scrollController.position.maxScrollExtent,
-        duration: Duration(milliseconds: 300),
-        curve: Curves.easeInOut,
-      );
+        scrollController.animateTo(
+          scrollController.position.maxScrollExtent,
+          duration: Duration(milliseconds: 300),
+          curve: Curves.easeInOut,
+        );
       });
-   
     }
   }
 
@@ -150,7 +160,8 @@ class ChatController extends GetxController {
   }
 
   void snedProduct({required int type}) {
-    sendMessage(productId.toString(), type: 5);
+    var data = product['product_id'];
+    sendMessage(data.toString(), type: 5);
   }
 
   void toProductDetail(id) {
@@ -158,7 +169,7 @@ class ChatController extends GetxController {
   }
 
   void toOrderDetail(item) {
-        var status = item['_status'];
+    var status = item['_status'];
     var type = status['_type'];
 
     //带核销
@@ -168,7 +179,7 @@ class ChatController extends GetxController {
     //待发货
     if (type == 1 ||
         type == 2 ||
-        type == 3 || 
+        type == 3 ||
         type == -2 ||
         type == 4 ||
         type == 0) {
@@ -178,11 +189,11 @@ class ChatController extends GetxController {
 
   void snedOrder() {
     var num = 0;
-    	if (isReturen) {
-					num = 7;
-				} else {
-					num = 6;
-				}
-    sendMessage(order['order_id'],type: num);
+    if (isReturen) {
+      num = 7;
+    } else {
+      num = 6;
+    }
+    sendMessage(order['order_id'], type: num);
   }
 }

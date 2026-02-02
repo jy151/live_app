@@ -77,6 +77,7 @@ class CartApi {
     String? store_id,
     int? is_set,
     int? storeIntegralId,
+    var seckillId,
     key,
   }) async {
     return http.post(
@@ -91,6 +92,7 @@ class CartApi {
         "store_id": store_id ?? '',
         "is_set": is_set,
         "storeIntegralId": storeIntegralId,
+        "secKillId": seckillId,
         "key": key,
       },
     );

@@ -9,7 +9,6 @@ import 'package:live/page/mall/tabs/user/controller.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
-
 class CommentsView extends GetView<CommentsController> {
   CommentsView({super.key});
   final UserService userService = Get.find<UserService>();
@@ -119,7 +118,14 @@ class CommentsView extends GetView<CommentsController> {
 
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
-      title: Text("意见管理", style: TextStyle(color: Colors.black)),
+      title: GetBuilder<CommentsController>(
+        builder: (controller) {
+          return Text(
+            controller.title ?? "意见管理",
+            style: TextStyle(color: Colors.black),
+          );
+        },
+      ),
       centerTitle: true,
       backgroundColor: Colors.white,
       elevation: 0,

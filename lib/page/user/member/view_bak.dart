@@ -28,12 +28,12 @@ class _MemberViewState extends State<MemberView> {
   Widget build(BuildContext context) {
     return ScrollFadeHeaderScaffold(
       title: '会员中心',
-      backgroundColor: const Color(0xff14141c),
+      backgroundColor: const Color(0xfff5f6f8),
       appBarInitialColor: Colors.transparent,
       appBarCollapsedColor: Colors.white,
-      leadingInitialColor: Colors.white,
+      leadingInitialColor: Colors.black,
       leadingCollapsedColor: Colors.black,
-      titleInitialColor: Colors.white,
+      titleInitialColor: Colors.black,
       titleCollapsedColor: Colors.black,
       body: SmartRefresher(
         key: const ValueKey('member_refresher'),
@@ -43,86 +43,108 @@ class _MemberViewState extends State<MemberView> {
         enablePullDown: true,
 
         enablePullUp: true,
-        child: CustomScrollView(
-          slivers: [
-            SliverToBoxAdapter(child: _buildLevelCard()),
-            GetBuilder<MemberController>(
-              builder: (controller) {
-                return SliverToBoxAdapter(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      // 计算可用高度：屏幕高度 - 状态栏 - AppBar - 头图卡片高度
-                      final screenHeight = MediaQuery.of(context).size.height;
-                      final statusBarHeight = MediaQuery.of(
-                        context,
-                      ).padding.top;
-                      final appBarHeight = kToolbarHeight;
-                      // 估算头图卡片高度（可以根据实际调整）
-                      final headerCardHeight = 280.0;
-                      final minContentHeight =
-                          screenHeight -
-                          statusBarHeight -
-                          appBarHeight -
-                          headerCardHeight;
-
-                      return Container(
-                        width: Get.width,
-                        constraints: BoxConstraints(
-                          minHeight: minContentHeight > 0
-                              ? minContentHeight
-                              : 0,
-                        ),
-                        decoration: const BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.only(
-                            topLeft: Radius.circular(10),
-                            topRight: Radius.circular(10),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Padding(
-                              padding: EdgeInsets.all(12),
-                              child: Text(
-                                "精选好物",
-                                style: TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+        child: GetBuilder<MemberController>(
+   
+          builder: (controller) {
+            if (controller.state.levelList.isEmpty) {
+              return Center(child: CupertinoActivityIndicator());
+            }
+            var currentItem = controller.state.levelList[controller.state.currentIndex];
+            return Container(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    fromCssColor(currentItem['color'] ?? '#000000'),
+                    fromCssColor(currentItem['color'] ?? '#000000').withOpacity(0.1),
+                  ],
+                  stops: [0.0, 0.2],
+                ),
+              ),
+              child: CustomScrollView(
+                slivers: [
+                  SliverToBoxAdapter(child: _buildLevelCard()),
+                  GetBuilder<MemberController>(
+                    builder: (controller) {
+                      return SliverToBoxAdapter(
+                        child: LayoutBuilder(
+                          builder: (context, constraints) {
+                            // 计算可用高度：屏幕高度 - 状态栏 - AppBar - 头图卡片高度
+                            final screenHeight = MediaQuery.of(context).size.height;
+                            final statusBarHeight = MediaQuery.of(
+                              context,
+                            ).padding.top;
+                            final appBarHeight = kToolbarHeight;
+                            // 估算头图卡片高度（可以根据实际调整）
+                            final headerCardHeight = 280.0;
+                            final minContentHeight =
+                                screenHeight -
+                                statusBarHeight -
+                                appBarHeight -
+                                headerCardHeight;
+              
+                            return Container(
+                              width: Get.width,
+                              constraints: BoxConstraints(
+                                minHeight: minContentHeight > 0
+                                    ? minContentHeight
+                                    : 0,
+                              ),
+                              decoration: const BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.only(
+                                  topLeft: Radius.circular(10),
+                                  topRight: Radius.circular(10),
                                 ),
                               ),
-                            ),
-                            SizedBox(
-                              height: minContentHeight > 0
-                                  ? minContentHeight - 12 - 16 - 12
-                                  : null,
-                              child: WaterfallFlow.builder(
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: controller.state.goodsList.length,
-                                gridDelegate:
-                                    const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 2,
-                                      crossAxisSpacing: 5.0,
-                                      mainAxisSpacing: 5.0,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  const Padding(
+                                    padding: EdgeInsets.all(12),
+                                    child: Text(
+                                      "精选好物",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                      ),
                                     ),
-                                itemBuilder: (BuildContext context, int index) {
-                                  return GoodsItem(
-                                    item: controller.state.goodsList[index],
-                                  );
-                                },
+                                  ),
+                                  SizedBox(
+                                    height: minContentHeight > 0
+                                        ? minContentHeight - 12 - 16 - 12
+                                        : null,
+                                    child: WaterfallFlow.builder(
+                                      padding: EdgeInsets.zero,
+                                      shrinkWrap: true,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemCount: controller.state.goodsList.length,
+                                      gridDelegate:
+                                          const SliverWaterfallFlowDelegateWithFixedCrossAxisCount(
+                                            crossAxisCount: 2,
+                                            crossAxisSpacing: 5.0,
+                                            mainAxisSpacing: 5.0,
+                                          ),
+                                      itemBuilder: (BuildContext context, int index) {
+                                        return GoodsItem(
+                                          item: controller.state.goodsList[index],
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ],
+                            );
+                          },
                         ),
                       );
                     },
                   ),
-                );
-              },
-            ),
-          ],
+                ],
+              ),
+            );
+          }
         ),
       ),
     );
@@ -136,53 +158,10 @@ class _MemberViewState extends State<MemberView> {
           width: Get.width,
           child: Container(
             padding: EdgeInsets.only(top: 120, left: 16, right: 16, bottom: 16),
-            decoration: BoxDecoration(
-              image: DecorationImage(
-                image: AssetImage(Assets.images.member.bg2.path),
-                alignment: Alignment.topCenter,
-                fit: BoxFit.fitWidth,
-              ),
-            ),
+
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // SafeArea(
-                //   bottom: false,
-                //   child: GetBuilder<MemberController>(
-                //     builder: (context) {
-                //       if (controller.state.levelList.isEmpty) {
-                //         return Center(child: CupertinoActivityIndicator());
-                //       }
-                //       var index = controller.state.currentIndex;
-                //       return AnimatedSwitcher(
-                //         duration: const Duration(milliseconds: 500), // 动画时长，可调
-                //         transitionBuilder: (child, animation) {
-                //           // 使用 FadeTransition 实现淡入淡出
-                //           return FadeTransition(
-                //             opacity: animation,
-                //             child: child,
-                //           );
-                //         },
-                //         child: AspectRatio(
-                //           key: ValueKey(index), // 每次 index 变化都会触发切换
-                //           aspectRatio: 375 / 25,
-                //           child: CustomPaint(
-                //             painter: ArcLinePainter(
-                //               nodeLabels: controller.state.getNodeLabels(),
-                //               leftNodeVisible: true,
-                //               rightNodeVisible: true,
-                //               curveHeight: 60,
-                //               color: fromCssColor(
-                //                 controller.state.levelList[index]['color'] ??
-                //                     '#000000',
-                //               ),
-                //             ),
-                //           ),
-                //         ),
-                //       );
-                //     },
-                //   ),
-                // ),
                 AspectRatio(
                   aspectRatio: 341 / 165,
                   child: GetBuilder<MemberController>(
@@ -192,8 +171,7 @@ class _MemberViewState extends State<MemberView> {
                       }
                       return Swiper(
                         controller: controller.swiperController,
-                       
-                      
+
                         itemCount: controller.state.levelList.length,
                         onIndexChanged: controller.onIndexChanged,
                         itemBuilder: (BuildContext context, int index) {
@@ -254,36 +232,36 @@ class _MemberViewState extends State<MemberView> {
                                     ),
                                   ],
                                 ),
-                                Spacer(),
-                                SizedBox(
-                                  height: 32,
-                                  width: 117,
-                                  child: ElevatedButton(
-                                    style: ElevatedButton.styleFrom(
-                                      backgroundColor: Colors.white,
-                                      elevation: 0,
-                                      shape: RoundedRectangleBorder(
-                                        borderRadius:
-                                            BorderRadiusGeometry.circular(20),
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      if (controller.levelIndex >= index) {
-                                        return;
-                                      }
-                                      EasyLoading.showToast("请联系管理员升级会员");
-                                      return;
-                                    },
-                                    child: Text(
-                                      controller.levelIndex >= index ? "已解锁" : "待解锁",
-                                      style: TextStyle(
-                                        color: fromCssColor(
-                                          item['color'] ?? '#000000',
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
+                                // Spacer(),
+                                // SizedBox(
+                                //   height: 32,
+                                //   width: 117,
+                                //   child: ElevatedButton(
+                                //     style: ElevatedButton.styleFrom(
+                                //       backgroundColor: Colors.white,
+                                //       elevation: 0,
+                                //       shape: RoundedRectangleBorder(
+                                //         borderRadius:
+                                //             BorderRadiusGeometry.circular(20),
+                                //       ),
+                                //     ),
+                                //     onPressed: () {
+                                //       if (controller.levelIndex >= index) {
+                                //         return;
+                                //       }
+                                //       EasyLoading.showToast("请联系管理员升级会员");
+                                //       return;
+                                //     },
+                                //     child: Text(
+                                //       controller.levelIndex >= index ? "已解锁" : "待解锁",
+                                //       style: TextStyle(
+                                //         color: fromCssColor(
+                                //           item['color'] ?? '#000000',
+                                //         ),
+                                //       ),
+                                //     ),
+                                //   ),
+                                // ),
                               ],
                             ),
                           );
@@ -313,35 +291,37 @@ class _MemberViewState extends State<MemberView> {
                     Expanded(
                       child: Stack(
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.only(
-                              left: 16,
-                              right: 16,
-                              top: 20,
-                              bottom: 0,
+                          Container(
+                            height: 86,
+                            padding: EdgeInsets.only(left: 16, right: 16),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              color: Colors.white,
                             ),
                             child: Row(
                               children: [
-                                Assets.images.member.icon1.image(
+                                Assets.images.member.icon3.image(
                                   width: 34,
                                   height: 34,
                                 ),
                                 SizedBox(width: 8),
                                 Column(
+                                  mainAxisAlignment: .center,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
                                       "专属标志",
                                       style: TextStyle(
-                                        color: Colors.white,
                                         fontWeight: FontWeight.w500,
                                         fontSize: 13,
                                       ),
                                     ),
+
                                     Text(
                                       "基础特权大礼包",
                                       style: TextStyle(
-                                        color: Colors.white,
+                                        color: Color(0xff999999),
+
                                         fontSize: 12,
                                       ),
                                     ),
@@ -382,26 +362,46 @@ class _MemberViewState extends State<MemberView> {
                         ],
                       ),
                     ),
+                    SizedBox(width: 10),
                     Expanded(
-                      child: Column(
-                        children: [
-                          Assets.images.member.icon2.image(
-                            width: 34,
-                            height: 34,
-                          ),
-                          Text(
-                            "敬请期待",
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w500,
-                              fontSize: 13,
+                      child: Container(
+                        height: 86,
+                        padding: EdgeInsets.only(left: 16, right: 16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: Colors.white,
+                        ),
+                        child: Row(
+                          children: [
+                            Assets.images.member.icon3.image(
+                              width: 34,
+                              height: 34,
                             ),
-                          ),
-                          Text(
-                            "会员权益更新中",
-                            style: TextStyle(color: Colors.white, fontSize: 12),
-                          ),
-                        ],
+                            SizedBox(width: 8),
+                            Column(
+                              mainAxisAlignment: .center,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "敬请期待",
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: 13,
+                                  ),
+                                ),
+
+                                Text(
+                                  "会员权益更新中",
+                                  style: TextStyle(
+                                    color: Color(0xff999999),
+
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ],

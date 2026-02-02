@@ -57,16 +57,20 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   /// 是否是主播
   var isAnchor = false.obs;
+  var isPermissionIng = false.obs;
+  var isMic = false.obs;
 
   var checkTimer;
 
   @override
   void onInit() async {
+    await checkPermission();
     await _userService.syncUserInfo();
     state.liveId = Get.arguments['id'] ?? 0;
     state.channelProfile.value =
         Get.arguments['channelProfile'] ?? "interactive_live";
     state.role = Get.arguments['role'] ?? "live";
+    isMic.value = Get.arguments['isMic'] ?? false;
     try {
       await Permission.camera.request();
       await Permission.microphone.request();
@@ -142,12 +146,12 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
     /// 获取直播间礼物列表
     state.giftList = await LiveApi.getLiveGiftList() ?? [];
-    if (state.live_status == 103) {
-     await rePlay();
-    }else{
-    await reloadLive();
+    if (state.live_status == 103 || !isMic.value) {
+      await rePlay();
+    } else {
+      await reloadLive();
     }
- 
+
     update();
     update(['live_player_back']);
 
@@ -312,38 +316,50 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     if (!GetPlatform.isAndroid) {
       return;
     }
-    // 检查相机权限
-    var cameraStatus = await Permission.camera.status;
-    if (!cameraStatus.isGranted) {
-      if (cameraStatus.isPermanentlyDenied) {
-        EasyLoading.showError('请在设置中授予相机权限');
-        await openAppSettings();
-        Get.back();
-        return;
+    try {
+      isPermissionIng.value = true;
+      // 检查相机权限
+      var cameraStatus = await Permission.camera.status;
+      if (!cameraStatus.isGranted) {
+        if (cameraStatus.isPermanentlyDenied) {
+          EasyLoading.showError('请在设置中授予相机权限');
+          await openAppSettings();
+          Get.back();
+          return;
+        }
+        Get.snackbar('请授予相机权限', '因为和主播连麦需要使用相机', backgroundColor: Colors.white);
+        var cameraPermission = await Permission.camera.request();
+        if (!cameraPermission.isGranted) {
+          EasyLoading.showError('请授予相机权限');
+          Get.back();
+          return;
+        }
       }
-      var cameraPermission = await Permission.camera.request();
-      if (!cameraPermission.isGranted) {
-        EasyLoading.showError('请授予相机权限');
-        Get.back();
-        return;
-      }
-    }
 
-    // 检查麦克风权限
-    var microphoneStatus = await Permission.microphone.status;
-    if (!microphoneStatus.isGranted) {
-      if (microphoneStatus.isPermanentlyDenied) {
-        EasyLoading.showError('请在设置中授予麦克风权限');
-        await openAppSettings();
-        Get.back();
-        return;
+      // 检查麦克风权限
+      var microphoneStatus = await Permission.microphone.status;
+      if (!microphoneStatus.isGranted) {
+        if (microphoneStatus.isPermanentlyDenied) {
+          EasyLoading.showError('请在设置中授予麦克风权限');
+          await openAppSettings();
+          Get.back();
+          return;
+        }
+        Get.snackbar(
+          '请授予麦克风权限',
+          '因为和主播连麦需要使用麦克风',
+          backgroundColor: Colors.white,
+        );
+        var microphonePermission = await Permission.microphone.request();
+
+        if (!microphonePermission.isGranted) {
+          EasyLoading.showError('请授予麦克风权限');
+          Get.back();
+          return;
+        }
       }
-      var microphonePermission = await Permission.microphone.request();
-      if (!microphonePermission.isGranted) {
-        EasyLoading.showError('请授予麦克风权限');
-        Get.back();
-        return;
-      }
+    } finally {
+      isPermissionIng.value = false;
     }
   }
 
@@ -486,10 +502,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
                 if (_userService.user.value.uid?.toString() == userId) {
                   Navigator.pop(Get.context!);
                   Future.delayed(Duration(milliseconds: 1000), () async {
-    state.channelProfile.value = "communication";
-                  await startLive();
+                    state.channelProfile.value = "communication";
+                    await startLive();
                   });
-              
                 }
               },
             );
@@ -512,6 +527,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
             update(['live_player_back']);
           });
         }
+        state.recentMessages.add(messageJson);
 
         update();
       } catch (e) {
@@ -823,13 +839,13 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   void setRemoteUserList(arg) {
     state.remoteUserList = arg;
     update(['live_player_end']);
-  
+
     if (state.channelProfile.value == "communication" && !isAnchor.value) {
       if (!state.remoteUserList.contains(state.anchor_id.toString())) {
-         Future.delayed(Duration(milliseconds: 1000), () async {
-            state.channelProfile.value = "interactive_live";
-            await startLive();
-          });
+        Future.delayed(Duration(milliseconds: 1000), () async {
+          state.channelProfile.value = "interactive_live";
+          await startLive();
+        });
         return;
       }
     }
@@ -877,21 +893,20 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   Future<void> exitLink() async {
     Future.delayed(Duration(milliseconds: 1000), () async {
-   state.channelProfile.value = "interactive_live";
-    await startLive();
-    update(['live_player_back']);
+      state.channelProfile.value = "interactive_live";
+      await startLive();
+      update(['live_player_back']);
     });
- 
   }
 
   void upMicUser(argument) async {
     if (isAnchor.value) {
-       refreshLinkMicList();
+      refreshLinkMicList();
       await LiveApi.updateRecording(state.liveId, state.remoteUserList);
     }
   }
 
-
-
-  
+  void toReport() {
+    Get.toNamed(AppRouters.setting_comments, arguments: "直播间举报");
+  }
 }

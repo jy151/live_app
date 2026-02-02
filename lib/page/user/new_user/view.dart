@@ -1,6 +1,7 @@
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:live/wigets/coupon.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -8,6 +9,7 @@ import 'package:from_css_color/from_css_color.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 
 
 
@@ -101,7 +103,14 @@ class NewUserView extends GetView<NewUserController> {
                     padding: const EdgeInsets.all(16),
                     child: Column(
                       children: [
-                        _buildCouponItem(),
+                        ListView.builder(
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: controller.state.store_register_give_coupon.length,
+                          itemBuilder: (context, index) {
+                          return _buildCouponItem(controller.state.store_register_give_coupon[index]);
+                        }),
+                        
                         ListView.builder(
                           shrinkWrap: true,
                           physics: NeverScrollableScrollPhysics(),
@@ -154,51 +163,32 @@ class NewUserView extends GetView<NewUserController> {
   // }
 
   /// 构建优惠券
-  Widget _buildCouponItem() {
-    return DefaultTextStyle(
-      style: TextStyle(color: Colors.white),
-      child: Container(
-        margin: EdgeInsets.only(bottom: 12),
-        padding: EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-
-        decoration: BoxDecoration(
-          color: Color(0xffFF9A6E),
-          borderRadius: BorderRadiusGeometry.circular(10),
-        ),
-        width: Get.width,
-
-        child: Row(
-          children: [
-            Column(
-              children: [
-                Text("新人劵", style: TextStyle(fontSize: 16)),
-                Text("70元", style: TextStyle(fontSize: 40)),
-                Text("无门槛", style: TextStyle(fontSize: 16)),
-              ],
-            ),
-            Row(
-              children: [
-                SizedBox(width: 12),
-                Container(height: 56, width: 1, color: Colors.white),
-                SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "商品无门槛70元劵",
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    Text("2025.02.31至2025.04.31"),
-                  ],
-                ),
-              ],
-            ),
-          ],
-        ),
-      ),
+  Widget _buildCouponItem(item) {
+    return Stack(
+      children: [
+        CouponItem(coupon: item,),
+             Positioned(
+                            right: 16,
+                            top: 16,
+                            child: SizedBox(
+                              width: 90,
+                              height: 24,
+                              child: ElevatedButton(
+                                onPressed: () {
+                                  controller.onReceiveCoupon(item['id']);
+                                },
+                                style: ElevatedButton.styleFrom(
+                                  elevation: 0,
+                                  backgroundColor: Color(0xFFFF0000),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(23),
+                                  ),
+                                ),
+                                child: Text("立即领取"),
+                              ),
+                            ),
+                          ),
+      ],
     );
   }
 

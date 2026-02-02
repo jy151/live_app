@@ -85,6 +85,13 @@ class PointsGoodsController extends GetxController {
     state.selectType = 2;
     update();
   }
+
+  void toChat() {
+    Get.toNamed(
+      AppRouters.mall_chat,
+      arguments: {'productId': state.id, 'type': 2},
+    );
+  }
 }
 
 class PointsGoodsState {

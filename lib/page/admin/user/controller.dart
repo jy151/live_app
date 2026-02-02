@@ -20,7 +20,11 @@ class AdminUserController extends GetxController {
   }
 
   Future<void> getUserInfo() async {
-    var res = await AdminApi.getUserList(page: state.page, limit: state.limit, nickname: state.nickname);
+    var res = await AdminApi.getUserList(
+      page: state.page,
+      limit: state.limit,
+      nickname: state.nickname,
+    );
     state.list.addAll(res['list']);
     state.count = res['count'];
     if (res['list'].length < state.limit) {
@@ -38,7 +42,6 @@ class AdminUserController extends GetxController {
   }
 
   void onRefresh() async {
-  
     state.page = 1;
     state.list = [];
     await getUserInfo();
@@ -56,7 +59,7 @@ class AdminUserController extends GetxController {
     try {
       await MemberApi.updateUserLevel(uid, levelId);
 
-      await refreshController.requestRefresh();
+      onRefresh();
       Get.back();
       EasyLoading.showToast("等级更新成功");
     } catch (e) {
@@ -68,9 +71,8 @@ class AdminUserController extends GetxController {
     try {
       await MemberApi.updateUserIntegral(uid, i);
 
-      await refreshController.requestRefresh();
+      onRefresh();
       EasyLoading.showToast("积分更新成功");
-    
     } catch (e) {
       showError(e, "积分更新失败");
     }

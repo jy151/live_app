@@ -576,12 +576,12 @@ class UserView extends GetView<UserController> {
             child: SafeArea(
               child: Row(
                 children: [
-                  Image.asset(
-                    Assets.images.user.qrCode.path,
-                    width: 24,
-                    height: 24,
-                  ),
-                  SizedBox(width: 16),
+                  // Image.asset(
+                  //   Assets.images.user.qrCode.path,
+                  //   width: 24,
+                  //   height: 24,
+                  // ),
+                  // SizedBox(width: 16),
                   GestureDetector(
                     onTap: () {
                       Get.toNamed(AppRouters.setting);

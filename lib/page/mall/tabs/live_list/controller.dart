@@ -88,42 +88,51 @@ class LiveListController extends GetxController {
   }
 
   void toLivePlay(item) async {
-    // if (item['live_status'] != 101 && item['live_status'] != 103) {
-    //   EasyLoading.showToast('主播未开播或直播已结束');
-    //   return;
-    // }
-    // if (item['is_encryption'] == 1) {
-    //   var password = "";
-    //   var res = await showCustomConfirmDialog<bool>(context: Get.context!, title: "请输入密码", content: TextField(
-    //     onChanged: (value) {
-    //       password = value;
-    //     },
+    if (item['live_status'] != 101 && item['live_status'] != 103) {
+      EasyLoading.showToast('主播未开播或直播已结束');
+      return;
+    }
+    if (item['is_encryption'] == 1) {
+      var password = "";
+      var res = await showCustomConfirmDialog<bool>(
+        context: Get.context!,
+        title: "请输入密码",
+        content: TextField(
+          onChanged: (value) {
+            password = value;
+          },
 
-    //     decoration: InputDecoration(
-    //       hintText: '请输入密码',
-    //       border: InputBorder.none,
-    //       filled: true,
-    //       fillColor: Colors.grey[200],
-    //       contentPadding: EdgeInsets.all(10),
-          
-    //     ),
-    //   ), onConfirm: (){
-    //     Get.back(result: password == item['password']);
-    //   });
-    //   if (res == null) {
-    //     return;
-    //   }
+          decoration: InputDecoration(
+            hintText: '请输入密码',
+            border: InputBorder.none,
+            filled: true,
+            fillColor: Colors.grey[200],
+            contentPadding: EdgeInsets.all(10),
+          ),
+        ),
+        onConfirm: () {
+          Get.back(result: password == item['password']);
+        },
+      );
+      if (res == null) {
+        return;
+      }
 
+      if (res == false) {
+        EasyLoading.showToast('密码错误');
+        return;
+      }
+    }
 
-    //   if (res == false) {
-    //     EasyLoading.showToast('密码错误');
-    //     return;
-    //   }
-    // }
+    var isMic = item['voice_chat'];
 
     Get.toNamed(
       AppRouters.live_play,
-      arguments: {'id': item['id'], "channelProfile": "interactive_live"},
+      arguments: {
+        'id': item['id'],
+        "channelProfile": "interactive_live",
+        'isMic': isMic,
+      },
     );
   }
 

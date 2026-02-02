@@ -1,10 +1,44 @@
+import 'dart:io';
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
-import 'package:mobile_scanner/mobile_scanner.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:qr_code_scanner_plus/qr_code_scanner_plus.dart';
 
-class ScannerView extends GetView<ScannerController> {
-  ScannerView({Key? key}) : super(key: key);
+class ScannerView extends StatefulWidget {
+  const ScannerView({Key? key}) : super(key: key);
+
+  @override
+  State<ScannerView> createState() => _ScannerViewState();
+}
+
+class _ScannerViewState extends State<ScannerView> {
+  late final ScannerController controller;
+  final GlobalKey _qrKey = GlobalKey(debugLabel: 'qr');
+
+  @override
+  void initState() {
+    super.initState(); 
+    // 避免没有绑定导致页面直接异常（表现为黑屏/空白）
+    controller = Get.isRegistered<ScannerController>()
+        ? Get.find<ScannerController>()
+        : Get.put(ScannerController());
+  }
+
+  Future<bool> _ensureCameraPermission() async {
+    final status = await Permission.camera.request();
+    return status.isGranted;
+  }
+
+  @override
+  void reassemble() {
+    super.reassemble();
+    // 热重载时 Android 需要 pause/resume，否则可能黑屏或不识别
+    if (Platform.isAndroid) {
+      controller.pauseCamera();
+    }
+    controller.resumeCamera();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -13,14 +47,76 @@ class ScannerView extends GetView<ScannerController> {
       appBar: _buildAppBar(),
       body: Stack(
         children: [
-          // 相机预览
-          MobileScanner(
-            controller: controller.scannerController,
-            onDetect: controller.onDetect,
+          FutureBuilder<bool>(
+            future: _ensureCameraPermission(),
+            builder: (context, snapshot) {
+              final granted = snapshot.data == true;
+              if (snapshot.connectionState != ConnectionState.done) {
+                return Center(
+                  child: CircularProgressIndicator(color: Colors.white),
+                );
+              }
+              if (!granted) {
+                return Center(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '需要相机权限才能扫码',
+                          style: TextStyle(color: Colors.white, fontSize: 16),
+                        ),
+                        SizedBox(height: 12),
+                        OutlinedButton(
+                          onPressed: () async {
+                            await openAppSettings();
+                          },
+                          style: OutlinedButton.styleFrom(
+                            side: BorderSide(color: Colors.white70),
+                            foregroundColor: Colors.white,
+                          ),
+                          child: Text('去设置开启权限'),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+
+              return _buildQRView(context);
+            },
           ),
           // 遮罩层和扫描框
           _buildOverlay(context),
         ],
+      ),
+    );
+  }
+
+  Widget _buildQRView(BuildContext context) {
+    final size = MediaQuery.of(context).size;
+    final scanAreaSize = size.width * 0.7;
+    final cutOutSize = scanAreaSize;
+
+    return SizedBox.expand(
+      child: QRView(
+        key: _qrKey,
+      onQRViewCreated: controller.onQRViewCreated,
+      onPermissionSet: (ctrl, granted) {
+        if (!granted) {
+          Get.snackbar('相机权限', '相机权限被拒绝，请到系统设置中开启');
+        }
+      },
+      overlay: QrScannerOverlayShape(
+        borderColor: Colors.transparent,
+        borderRadius: 0,
+        borderLength: 0,
+        borderWidth: 0,
+        cutOutSize: cutOutSize,
+      ),
+      // 降低无关格式识别开销
+      formatsAllowed: const [BarcodeFormat.qrcode],
       ),
     );
   }
@@ -33,10 +129,7 @@ class ScannerView extends GetView<ScannerController> {
         icon: Icon(Icons.arrow_back, color: Colors.white),
         onPressed: () => Get.back(),
       ),
-      title: Text(
-        '扫一扫',
-        style: TextStyle(color: Colors.white, fontSize: 18),
-      ),
+      title: Text('扫一扫', style: TextStyle(color: Colors.white, fontSize: 18)),
       centerTitle: true,
     );
   }
@@ -83,10 +176,7 @@ class ScannerView extends GetView<ScannerController> {
           child: Center(
             child: Text(
               '请将二维码放在去景框内即可',
-              style: TextStyle(
-                color: Colors.white,
-                fontSize: 14,
-              ),
+              style: TextStyle(color: Colors.white, fontSize: 14),
             ),
           ),
         ),
@@ -271,10 +361,7 @@ class _ScanLineAnimationState extends State<ScanLineAnimation>
     _animation = Tween<double>(
       begin: 0,
       end: widget.size,
-    ).animate(CurvedAnimation(
-      parent: _controller,
-      curve: Curves.linear,
-    ));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.linear));
   }
 
   @override
@@ -288,7 +375,7 @@ class _ScanLineAnimationState extends State<ScanLineAnimation>
     return AnimatedBuilder(
       animation: _animation,
       builder: (context, child) {
-        return Positioned( 
+        return Positioned(
           left: 0,
           top: _animation.value,
           child: Container(
@@ -296,11 +383,7 @@ class _ScanLineAnimationState extends State<ScanLineAnimation>
             height: 2,
             decoration: BoxDecoration(
               gradient: LinearGradient(
-                colors: [
-                  Colors.transparent,
-                  Colors.white,
-                  Colors.transparent,
-                ],
+                colors: [Colors.transparent, Colors.white, Colors.transparent],
                 stops: [0.0, 0.5, 1.0],
               ),
             ),
@@ -332,12 +415,14 @@ class OverlayPainter extends CustomPainter {
       Path.combine(
         PathOperation.difference,
         Path()..addRect(Rect.fromLTWH(0, 0, size.width, size.height)),
-        Path()..addRect(Rect.fromLTWH(
-          scanAreaOffset,
-          scanAreaTop,
-          scanAreaSize,
-          scanAreaSize,
-        )),
+        Path()..addRect(
+          Rect.fromLTWH(
+            scanAreaOffset,
+            scanAreaTop,
+            scanAreaSize,
+            scanAreaSize,
+          ),
+        ),
       ),
       paint,
     );

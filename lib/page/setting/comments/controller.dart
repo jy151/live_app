@@ -7,9 +7,10 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class CommentsController extends GetxController {
   final CommentsState state = CommentsState();
-
+  String? title;
   @override
   void onInit() {
+    title = Get.arguments;
     super.onInit();
   }
 

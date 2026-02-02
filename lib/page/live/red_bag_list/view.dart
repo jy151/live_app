@@ -103,7 +103,7 @@ class RedBagListView extends StatelessWidget {
           height: 16,
          ),
              SizedBox(width: 8),
-         Text("+${item['number']}", style: TextStyle(fontSize: 12, color: Color(0xffF15D39))),
+         Text("+${item['balance']}元", style: TextStyle(fontSize: 12, color: Color(0xffF15D39))),
      
        
       ],),

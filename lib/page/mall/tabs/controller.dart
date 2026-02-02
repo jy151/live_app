@@ -22,6 +22,7 @@ class TabsController extends GetxController {
 
   @override
   void onInit() async {
+    await liveService.initSdk();
     await getVersionApp();
     super.onInit();
   }

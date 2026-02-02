@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/goods.dart';
+import 'package:live/utils/app_util.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
@@ -49,7 +50,7 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                     ),
                     child: Row(
                       children: [
-                        GestureDetector( 
+                        GestureDetector(
                           onTap: () => controller.toChat(),
                           child: Column(
                             children: [
@@ -340,27 +341,155 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
               ),
             ],
           ),
-          Container(
-            height: 64,
-            color: Color(0xffFF191D),
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 22),
-            child: DefaultTextStyle(
-              style: TextStyle(color: Colors.white),
-              child: Builder(
-                builder: (context) {
-                  var price = '0.00';
-                  // var otPrice = '0.00';
-                  if (controller.state.selectType == 1) {
-                    price = controller.state.storeInfo['price'] ?? '0.00';
-                    // otPrice = controller.state.storeInfo['ot_price'] ?? '0.00';
-                  } else {
-                    price = controller.state.skuPrice;
-                    // otPrice = controller.state.skuOtPrice;
-                  }
-                  return Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Row(
+          Builder(
+            builder: (context) {
+              var price = '0.00';
+              // var otPrice = '0.00';
+              if (controller.state.selectType == 1) {
+                price = controller.state.storeInfo['price'] ?? '0.00';
+                // otPrice = controller.state.storeInfo['ot_price'] ?? '0.00';
+              } else {
+                price = controller.state.skuPrice;
+                // otPrice = controller.state.skuOtPrice;
+              }
+
+              /// 秒杀
+              if (controller.state.isSeckill) {
+                return DefaultTextStyle(
+                  style: TextStyle(color: Colors.white),
+                  child: Container(
+                    height: 64,
+                    color: Color(0xffFF191D),
+                    child: Row(
+                      children: [
+                        SizedBox(width: 8),
+                        Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(text: "￥"),
+                              TextSpan(
+                                text: "$price",
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        Spacer(),
+                        Builder(
+                          builder: (context) {
+                            final sales = controller.state.selectType == 2
+                                ? controller.state.skuSales
+                                : (controller.state.storeInfo['sales'] ?? 0);
+                            return Text(
+                              "已售：$sales",
+                              style: TextStyle(fontSize: 12),
+                            );
+                          },
+                        ),
+                        SizedBox(width: 16),
+
+                        /// 秒杀倒计时
+                        Builder(
+                          builder: (context) {
+                            /// 即将开始
+                            if (controller.state.status == 2) {
+                              return Stack(
+                                children: [
+                                  Assets.images.goodsDetail.start.image(
+                                    height: 64,
+                                    width: 134,
+                                  ),
+                                  Positioned(
+                                    right: 16,
+                                    top: 0,
+                                    bottom: 0,
+                                    child: Center(
+                                      child: Text(
+                                        "即将开始",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: .bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }
+                            if (controller.state.status == 1) {
+                              return Stack(
+                                children: [
+                                  Assets.images.goodsDetail.skillBg.image(
+                                    height: 64,
+                                    width: 134,
+                                  ),
+                                  Positioned(
+                                    top: 8,
+                                    right: 16,
+                                    child: Text(
+                                      "限时秒杀",
+                                      style: TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: .bold,
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 8,
+                                    right: 16,
+                                    child: Obx(
+                                      () => Text(
+                                        "${controller.state.countdown}",
+                                        // "距离结束:${arr[0]}:${arr[1]}:${arr[2]}",
+                                        // style: TextStyle(fontSize: 10),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            } else {
+                              return Stack(
+                                children: [
+                                  Assets.images.goodsDetail.stop.image(
+                                    height: 64,
+                                    width: 134,
+                                  ),
+                                  Positioned(
+                                    right: 16,
+                                    top: 0,
+                                    bottom: 0,
+                                    child: Center(
+                                      child: Text(
+                                        "活动已结束",
+                                        style: TextStyle(
+                                          fontSize: 16,
+                                          fontWeight: .bold,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              );
+                            }
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+              return Container(
+                height: 64,
+                color: Color(0xffFF191D),
+                padding: EdgeInsets.symmetric(vertical: 8, horizontal: 22),
+                child: DefaultTextStyle(
+                  style: TextStyle(color: Colors.white),
+                  child: Builder(
+                    builder: (context) {
+                      return Row(
                         children: [
                           Text.rich(
                             TextSpan(
@@ -389,30 +518,12 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
                             },
                           ),
                         ],
-                      ),
-                      // Spacer(),
-                      // Row(
-                      //   children: [
-                      //     Text(
-                      //       "¥$otPrice",
-                      //       style: TextStyle(
-                      //         decoration: TextDecoration.lineThrough,
-                      //       ),
-                      //     ),
-                      //     Text("原价", style: TextStyle(fontSize: 12)),
-                      //     Spacer(),
-                      //     Image.asset(
-                      //       Assets.images.common.right.path,
-                      //       width: 14,
-                      //       height: 14,
-                      //     ),
-                      //   ],
-                      // ),
-                    ],
-                  );
-                },
-              ),
-            ),
+                      );
+                    },
+                  ),
+                ),
+              );
+            },
           ),
 
           ///名称和SKU
@@ -499,9 +610,19 @@ class GoodsDetailView extends GetView<GoodsDetailController> {
           ),
           Padding(
             padding: const EdgeInsets.all(12),
-            child: Text(
-              controller.state.storeInfo['store_name'] ?? '',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+            child: Builder(
+              builder: (context) {
+                if (controller.state.isSeckill) {
+                  return Text(
+                    controller.state.storeInfo['title'] ?? '',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                  );
+                }
+                return Text(
+                  controller.state.storeInfo['store_name'] ?? '',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+                );
+              },
             ),
           ),
           SizedBox(height: 10),

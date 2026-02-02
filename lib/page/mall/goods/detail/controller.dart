@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/api/store/cart.dart';
@@ -16,6 +17,8 @@ class GoodsDetailController extends GetxController {
   var state = GoodsDetailState();
   final UserService userService = Get.find<UserService>();
   final _logger = Logger();
+
+  Timer? skillTimer;
   @override
   void onInit() async {
     if (Get.arguments == null) {
@@ -50,7 +53,18 @@ class GoodsDetailController extends GetxController {
       state.productAttr = data['productAttr'] ?? [];
       state.storeInfo = data['storeInfo'] ?? {};
       state.replyCount = data['replyCount'] ?? 0;
-      state.sliderImage = data['storeInfo']['slider_image'] ?? [];
+      state.sliderImage = data['storeInfo']['images'] ?? [];
+      state.last_time = data['storeInfo']['last_time'];
+      state.status = data['storeInfo']['status'];
+      skillTimer = Timer.periodic(Duration(seconds: 1), (timer) {
+        int timestampSeconds = DateTime.now().millisecondsSinceEpoch ~/ 1000;
+
+        var seconds = state.last_time - timestampSeconds;
+
+        var countdown = formatTimestampToHMS(seconds);
+        state.countdown.value =
+            "${countdown[0]}:${countdown[1]}:${countdown[2]}";
+      });
       EasyLoading.dismiss();
     } catch (e) {
       showError(e, "商品加载失败");
@@ -113,7 +127,12 @@ class GoodsDetailController extends GetxController {
       Get.context!,
       SkuView(),
       initController: () async {
-        await Get.find<SkuController>().initWith(state.id, Get.arguments['isSeckill'] ? '1' : '0', isCart: false,);
+        await Get.find<SkuController>().initWith(
+          state.isSeckill ? state.seckillId : state.id,
+          state.isSeckill ? '1' : '0',
+          isCart: false,
+          time_id: state.timeId,
+        );
       },
     );
     // 确认订单
@@ -122,7 +141,9 @@ class GoodsDetailController extends GetxController {
         productId: state.id.toString(),
         cartNum: data['num'],
         deliveryType: "1",
+        seckillId: state.seckillId,
         newAdd: 1,
+
         uniqueId: data['sku']['unique'],
       );
       //进入确认页面
@@ -139,7 +160,11 @@ class GoodsDetailController extends GetxController {
         Get.context!,
         SkuView(),
         initController: () {
-          Get.find<SkuController>().initWith(state.id, '0', isCart: true);
+          Get.find<SkuController>().initWith(
+            state.isSeckill ? state.seckillId : state.id,
+            state.isSeckill ? '1' : '0',
+            isCart: true,
+          );
         },
       );
       EasyLoading.show(status: "添加购物车中...");
@@ -181,6 +206,14 @@ class GoodsDetailController extends GetxController {
   void toChat() {
     Get.toNamed(AppRouters.mall_chat, arguments: {'productId': state.id});
   }
+
+  @override
+  void onClose() {
+    // TODO: implement onClose
+
+    skillTimer?.cancel();
+    super.onClose();
+  }
 }
 
 class GoodsDetailState {
@@ -204,7 +237,13 @@ class GoodsDetailState {
   var activityId = 0; //秒杀活动id
   var timeId = []; //秒杀时间id
   ///第一个 sku
-  var seckillId = 0; //秒杀商品id
+  var seckillId = 0;
+
+  var last_time = 0;
+
+  var status = 0;
+
+  var countdown = "00:00:00".obs; //秒杀时间
   dynamic get firstSku {
     var arr = [];
     for (var item in productAttr) {

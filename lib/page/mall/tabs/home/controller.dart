@@ -56,15 +56,17 @@ class HomeController extends GetxController {
     }
   }
 
-
- 
   Future<void> getSeckillTime() async {
-    var data = await StoreSeckillApi.getIndex(); 
+    var data = await StoreSeckillApi.getIndex();
     var seckillTime = data['seckillTime'] ?? [];
     var seckillTimeIndex = data['seckillTimeIndex'] ?? 0;
     if (seckillTimeIndex == -1) {
       return;
     }
+
+    var timeItem = seckillTime[seckillTimeIndex];
+    state.flashSaleGoods = await StoreSeckillApi.getList(timeItem['id'], 1, 10);
+
     state.seckillTimeIndex = seckillTimeIndex;
     var stop = seckillTime[seckillTimeIndex]['stop'];
     state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
@@ -99,18 +101,17 @@ class HomeController extends GetxController {
     state.banner = indexData["index_carousel"];
     state.liveBanner = indexData['live_carousel'];
     state.store_coupon = indexData['store_coupon'];
-    if (authService.isLogin.value) {
-        state.live_data = await LiveApi.getLiveList(
-      1,
-      10,
-      live_status: 100,
-      class_id: 100,
-    );
-    }
-  
-
     //秒杀
-    state.flashSaleGoods = indexData['miaosha'];
+    // state.flashSaleGoods = indexData['miaosha'];
+    if (authService.isLogin.value) {
+      state.live_data = await LiveApi.getLiveList(
+        1,
+        10,
+        live_status: 100,
+        class_id: 100,
+      );
+    }
+
     update();
   }
 
@@ -139,7 +140,7 @@ class HomeController extends GetxController {
     // });
   }
 
-  void onReceiveCoupon(int index) async { 
+  void onReceiveCoupon(int index) async {
     try {
       EasyLoading.show(status: "领取中...");
       var item = state.store_coupon[index];
@@ -174,8 +175,17 @@ class HomeController extends GetxController {
     super.onClose();
   }
 
-  void toGoodsDetailSeckill(int id,int activityId,var timeId,int seckillId) { 
-    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id, 'isSeckill': true, 'activityId': activityId, 'timeId': timeId, 'seckillId': seckillId});
+  void toGoodsDetailSeckill(int id, int activityId, var timeId, int seckillId) {
+    Get.toNamed(
+      AppRouters.mall_goods_detail,
+      arguments: {
+        'id': id,
+        'isSeckill': true,
+        'activityId': activityId,
+        'timeId': timeId,
+        'seckillId': seckillId,
+      },
+    );
   }
 }
 

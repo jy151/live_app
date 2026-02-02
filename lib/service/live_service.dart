@@ -9,7 +9,6 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 class LiveService extends GetxService {
   Logger _logger = Logger();
   Future<LiveService> init() async {
-    await initSdk();
     return this;
   }
 

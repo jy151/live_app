@@ -34,6 +34,7 @@ class GoodsApi {
         'tid': tid == 0 ? null : tid,
         'store_id': storeId,
         'store_label_id': store_label_id,
+        'keyword': keyword,
       },
     );
   }
@@ -63,7 +64,7 @@ class GoodsApi {
     );
   }
 
-  static Future getSeckillDetail(int id, { timeId}) async {
+  static Future getSeckillDetail(int id, {timeId}) async {
     return await http.get(
       "/api/seckill/detail/$id",
       queryParameters: {'time_id': timeId},

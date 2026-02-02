@@ -47,25 +47,29 @@ class PointsGoodsView extends GetView<PointsGoodsController> {
                     ),
                     child: Row(
                       children: [
-                        Column(
-                          children: [
-                            Image.asset(
-                              Assets.images.goodsDetail.customerService.path,
-                              width: 32,
-                              height: 32,
-                            ),
-                            Text("客服", style: TextStyle(fontSize: 10)),
-                          ],
+                        GestureDetector(
+                          onTap: () => controller.toChat(),
+                          child: Column(
+                            children: [
+                              Image.asset(
+                                Assets.images.goodsDetail.customerService.path,
+                                width: 32,
+                                height: 32,
+                              ),
+                              Text("客服", style: TextStyle(fontSize: 10)),
+                            ],
+                          ),
                         ),
                         SizedBox(width: 10),
-                        Expanded(   
+                        Expanded(
                           child: Builder(
                             builder: (context) {
                               if (controller.state.storeInfo.isEmpty) {
                                 return SizedBox.shrink();
                               }
-                              if (controller.state.storeInfo['quota'] <= 0 || controller.state.storeInfo['stock'] <= 0) {
-                               return Container(
+                              if (controller.state.storeInfo['quota'] <= 0 ||
+                                  controller.state.storeInfo['stock'] <= 0) {
+                                return Container(
                                   padding: EdgeInsets.symmetric(
                                     horizontal: 32,
                                     vertical: 8,
@@ -75,7 +79,7 @@ class PointsGoodsView extends GetView<PointsGoodsController> {
                                     color: Colors.grey,
                                   ),
                                   child: Center(
-                                    child: Text(  
+                                    child: Text(
                                       "已售罄",
                                       style: TextStyle(color: Colors.white),
                                     ),
@@ -101,7 +105,7 @@ class PointsGoodsView extends GetView<PointsGoodsController> {
                                   ),
                                 ),
                               );
-                            }
+                            },
                           ),
                         ),
                       ],

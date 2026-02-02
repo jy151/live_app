@@ -43,8 +43,11 @@ class $AssetsHtmlGen {
   /// File path: assets/html/agreement.html
   String get agreement => 'assets/html/agreement.html';
 
+  /// File path: assets/html/privacy.html
+  String get privacy => 'assets/html/privacy.html';
+
   /// List of all assets
-  List<String> get values => [agreement];
+  List<String> get values => [agreement, privacy];
 }
 
 class $AssetsImagesGen {
@@ -152,18 +155,6 @@ class $AssetsLottieGen {
 
 class $AssetsWebGen {
   const $AssetsWebGen();
-
-  /// File path: assets/web/index.html
-  String get index => 'assets/web/index.html';
-
-  /// File path: assets/web/quick.js
-  String get quick => 'assets/web/quick.js';
-
-  /// File path: assets/web/归档.zip
-  String get a => 'assets/web/归档.zip';
-
-  /// List of all assets
-  List<String> get values => [index, quick, a];
 }
 
 class $AssetsWeb2Gen {
@@ -503,8 +494,28 @@ class $AssetsImagesGoodsDetailGen {
   AssetGenImage get share =>
       const AssetGenImage('assets/images/goods_detail/share.png');
 
+  /// File path: assets/images/goods_detail/skill_bg.png
+  AssetGenImage get skillBg =>
+      const AssetGenImage('assets/images/goods_detail/skill_bg.png');
+
+  /// File path: assets/images/goods_detail/start.png
+  AssetGenImage get start =>
+      const AssetGenImage('assets/images/goods_detail/start.png');
+
+  /// File path: assets/images/goods_detail/stop.png
+  AssetGenImage get stop =>
+      const AssetGenImage('assets/images/goods_detail/stop.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [back, cart, customerService, share];
+  List<AssetGenImage> get values => [
+    back,
+    cart,
+    customerService,
+    share,
+    skillBg,
+    start,
+    stop,
+  ];
 }
 
 class $AssetsImagesHomeGen {
@@ -724,6 +735,10 @@ class $AssetsImagesLiveGen {
   AssetGenImage get regBg =>
       const AssetGenImage('assets/images/live/reg_bg.png');
 
+  /// File path: assets/images/live/report.png
+  AssetGenImage get report =>
+      const AssetGenImage('assets/images/live/report.png');
+
   /// File path: assets/images/live/share.png
   AssetGenImage get share =>
       const AssetGenImage('assets/images/live/share.png');
@@ -759,6 +774,7 @@ class $AssetsImagesLiveGen {
     prohibit,
     redIcon,
     regBg,
+    report,
     share,
   ];
 }
@@ -792,6 +808,14 @@ class $AssetsImagesMemberGen {
   AssetGenImage get icon2 =>
       const AssetGenImage('assets/images/member/icon2.png');
 
+  /// File path: assets/images/member/icon3.png
+  AssetGenImage get icon3 =>
+      const AssetGenImage('assets/images/member/icon3.png');
+
+  /// File path: assets/images/member/icon4.png
+  AssetGenImage get icon4 =>
+      const AssetGenImage('assets/images/member/icon4.png');
+
   /// File path: assets/images/member/v1.png
   AssetGenImage get v1 => const AssetGenImage('assets/images/member/v1.png');
 
@@ -807,6 +831,8 @@ class $AssetsImagesMemberGen {
     cardV2,
     icon1,
     icon2,
+    icon3,
+    icon4,
     v1,
     v2,
   ];
