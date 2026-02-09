@@ -48,4 +48,31 @@ class AdminApi {
       
       'attr_value': list});
   }
+
+
+
+
+  /// 订单列表
+  static Future orderList(
+    int page,
+    int limit, {
+    int? status,
+    int? type,
+    String? search,
+  }) {
+    return http.get(
+      '/api/store/order/list',
+      queryParameters: {
+        'page': page,
+        'limit': limit,
+        'status': status,
+        'type': type,
+        'search': search,
+      },
+    );
+  }
+
+  static Future getOrderDetail(String id) async {
+    return await http.get('/api/store/order/detail/${id}');
+  }
 }

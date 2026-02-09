@@ -329,6 +329,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.1.1"
+  easy_date_formatter:
+    dependency: "direct main"
+    description:
+      name: easy_date_formatter
+      sha256: "51b205dcba1a6cbb5d327da514c356d182254b50ea4bac638f81c9db8f86a91d"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.0.1"
   extended_list_library:
     dependency: transitive
     description:
@@ -590,6 +598,11 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "6.0.0"
+  flutter_localizations:
+    dependency: "direct main"
+    description: flutter
+    source: sdk
+    version: "0.0.0"
   flutter_plugin_android_lifecycle:
     dependency: transitive
     description:
@@ -1032,6 +1045,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.0"
+  mockito:
+    dependency: transitive
+    description:
+      name: mockito
+      sha256: a45d1aa065b796922db7b9e7e7e45f921aed17adf3a8318a1f47097e7e695566
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "5.6.3"
   modal_bottom_sheet:
     dependency: "direct main"
     description:
@@ -1312,6 +1333,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "0.28.0"
+  scroll_datetime_picker:
+    dependency: "direct main"
+    description:
+      name: scroll_datetime_picker
+      sha256: "8987c60eac782a08d9ee2005be93575f5427fcab471385b1aa3c0bb186581b14"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.2.2"
   shelf:
     dependency: transitive
     description:

@@ -26,7 +26,7 @@ class TodoView extends GetView<TodoController> {
           titleInitialColor: Colors.white,
           titleCollapsedColor: Colors.black,
           actions: [
-            GestureDetector(
+            GestureDetector( 
               onTap: () {
                 _showRule();
               },
@@ -135,10 +135,10 @@ class TodoView extends GetView<TodoController> {
                       Assets.images.todo.qdyl.path,
                       "签到有礼",
                       "每日签到奖励",
-                      complete: false,
+                      complete: controller.state.signComplete,
                       () async {
                         controller.toSignIn();
-                        await controller.init();
+                 
                       },
                     ),
                     Builder(
@@ -180,6 +180,7 @@ class TodoView extends GetView<TodoController> {
                               "",
                               complete: false,
                               () async {
+                            
                                   await Get.toNamed("${Get.currentRoute}/share");
                                   await controller.init();
                               },

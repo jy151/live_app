@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:logger/logger.dart';
 import 'package:live/wigets/view.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/admin.dart';
 import 'package:live/api/store/order.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
@@ -9,7 +10,7 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 class OrderDetailController extends GetxController {
   OrderDetailState state = OrderDetailState();
   final Logger _logger = Logger();
-
+  var isAdmin = false;
   @override
   void onInit() async {
     var arguments = Get.arguments;
@@ -18,7 +19,8 @@ class OrderDetailController extends GetxController {
       Get.back();
       return;
     }
-    state.orderId = arguments['id'];
+    state.orderId = arguments['id'].toString();
+    isAdmin = arguments['isAdmin'] ?? false;
     await getOrderInfo();
     super.onInit();
   }
@@ -26,9 +28,15 @@ class OrderDetailController extends GetxController {
   Future<void> getOrderInfo() async {
     try {
       EasyLoading.show(status: "加载中...");
-      var data = await OrderApi.getOrderDetail(state.orderId);
-      state.orderInfo = data;
-      buttonVisible();
+      if (isAdmin) {
+        var data = await AdminApi.getOrderDetail(state.orderId);
+        state.orderInfo = data;
+      } else {
+        var data = await OrderApi.getOrderDetail(state.orderId);
+        state.orderInfo = data;
+        buttonVisible();
+
+      }
       update();
       EasyLoading.dismiss();
     } catch (e) {
@@ -188,7 +196,7 @@ class OrderDetailController extends GetxController {
 }
 
 class OrderDetailState {
-  var orderId = 0;
+  var orderId = '';
   var orderInfo = {};
   var status = {};
   var split = [];

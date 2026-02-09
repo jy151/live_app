@@ -206,9 +206,15 @@ class $AssetsImagesAdminGen {
   AssetGenImage get hexiao =>
       const AssetGenImage('assets/images/admin/hexiao.png');
 
+  /// File path: assets/images/admin/hxdd.png
+  AssetGenImage get hxdd => const AssetGenImage('assets/images/admin/hxdd.png');
+
   /// File path: assets/images/admin/integral.png
   AssetGenImage get integral =>
       const AssetGenImage('assets/images/admin/integral.png');
+
+  /// File path: assets/images/admin/jfdd.png
+  AssetGenImage get jfdd => const AssetGenImage('assets/images/admin/jfdd.png');
 
   /// File path: assets/images/admin/qrcode.png
   AssetGenImage get qrcode =>
@@ -227,7 +233,9 @@ class $AssetsImagesAdminGen {
     goods,
     haibao,
     hexiao,
+    hxdd,
     integral,
+    jfdd,
     qrcode,
     scan,
     user,
@@ -1130,6 +1138,9 @@ class $AssetsImagesUserGen {
   AssetGenImage get item9 =>
       const AssetGenImage('assets/images/user/item9.png');
 
+  /// File path: assets/images/user/jfmx.png
+  AssetGenImage get jfmx => const AssetGenImage('assets/images/user/jfmx.png');
+
   /// File path: assets/images/user/jfsc.png
   AssetGenImage get jfsc => const AssetGenImage('assets/images/user/jfsc.png');
 
@@ -1199,6 +1210,7 @@ class $AssetsImagesUserGen {
     item7,
     item8,
     item9,
+    jfmx,
     jfsc,
     messageNotif,
     pendingPayment,

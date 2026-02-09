@@ -15,7 +15,7 @@ class TodoShareController extends GetxController {
   Future<void> getSpreadInfo() async {
     var data = await UserApi.getPoster(1);
     //随机获取一张
-    state.pic =  data['poster_url'];
+    state.pic =  data;
 
     update();
   }
@@ -24,7 +24,7 @@ class TodoShareController extends GetxController {
     //保存图片到相册
     try {
       EasyLoading.show(status: '保存中...');
-      await saveNetworkImage(state.pic);
+      await saveNetworkImage(state.pic[state.index]);
       EasyLoading.showSuccess('保存成功');
     } catch (e) {
       EasyLoading.showError('保存失败');
@@ -33,5 +33,6 @@ class TodoShareController extends GetxController {
 }
 
 class TodoShareState {
-  var pic = "";
+  var pic = [];
+  var index = 0;
 }

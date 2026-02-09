@@ -131,7 +131,7 @@ class LiveListController extends GetxController {
       arguments: {
         'id': item['id'],
         "channelProfile": "interactive_live",
-        'isMic': isMic,
+        'isMic': isMic==1?true:false,
       },
     );
   }

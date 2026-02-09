@@ -40,7 +40,14 @@ class LuckyListView extends GetView<LuckyListController> {
                           ],
                         ),
                         SizedBox(height: 8),
-                        Text("${controller.state.count}个", style: TextStyle(fontSize: 33, fontWeight: FontWeight.bold, color: Color(0xffC66518))),
+                        Row(
+                          children: [
+                            Text("${controller.state.count}个", style: TextStyle(fontSize: 33, fontWeight: FontWeight.bold, color: Color(0xffC66518))),
+                            Spacer(),
+                                     Text("${controller.state.sum_integral}积分", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xffC66518))),
+                          ],
+                        ),
+               
                       ],
                     ),
                   ),

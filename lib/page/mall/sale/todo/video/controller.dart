@@ -71,6 +71,7 @@ class SaleTodoVideoController extends GetxController {
           bool isSuccess = await verifyCode();
           if (!isSuccess) {
             EasyLoading.showToast('验证码错误');
+
           } else {
             state.verification_count_total++;
             state.config_verification_time = 0;
@@ -98,7 +99,7 @@ class SaleTodoVideoController extends GetxController {
       onConfirm: (bool isSuccess) async {
         if (!isSuccess) {
           EasyLoading.showToast('验证码错误');
-          Get.back(result: false);
+         
         } else {
           if (!(videoController?.value.isCompleted ?? true)) {
             videoController?.play();

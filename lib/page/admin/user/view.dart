@@ -1,9 +1,11 @@
 import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 
 
 
@@ -231,7 +233,7 @@ class AdminUserView extends GetView<AdminUserController> {
                             children: [
                               Text("会员结束日期：", style: TextStyle(fontSize: 16)),
                               Text(
-                                "2023-10-23",
+                                "${item['expiration_time'] ?? '暂无数据'}",
                                 style: TextStyle(fontSize: 16, color: Colors.black87),
                               ),
                               Spacer(),
@@ -245,8 +247,10 @@ class AdminUserView extends GetView<AdminUserController> {
                                     horizontal: 12,
                                     vertical: 0,
                                   ),
-                                ),
-                                onPressed: () {},
+                                ), 
+                                onPressed: () {
+                                  showDateBottomSheet(context, item['uid'],item['expiration_time']); 
+                                },
                                 child: Text(
                                   "调整日期",
                                   style: TextStyle(color: Color(0xffc66518)),
@@ -334,8 +338,7 @@ class AdminUserView extends GetView<AdminUserController> {
 
   }
 
-
-  showIntegralDialog(BuildContext context, var uid) {
+    showIntegralDialog(BuildContext context, var uid) {
     final TextEditingController _controller = TextEditingController(text: "");
 
     showDialog( 
@@ -442,6 +445,83 @@ class AdminUserView extends GetView<AdminUserController> {
         );
       },
     );
+  }
+
+
+  showDateBottomSheet(BuildContext context, var uid,var expiration_time) async {
+    DateTime selectedDate = expiration_time != null ? DateTime.parse(expiration_time) : DateTime.now();
+    var now = DateTime.now();
+    final result = await showCupertinoModalPopup<DateTime>(
+      context: context,
+      builder: (_) => StatefulBuilder(
+        builder: (context, setState) => Container(
+          height: 300,
+          color: Colors.white,
+          child: Column(
+            children: [
+              // 按钮栏
+              Container(
+                padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                decoration: BoxDecoration(
+                  border: Border(
+                    bottom: BorderSide(color: Color(0xffE5E5E5), width: 0.5),
+                  ),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop();
+                      },
+                      child: Text(
+                        '取消',
+                        style: TextStyle(
+                          color: Colors.grey[600],
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.of(context).pop(selectedDate);
+                      },
+                      child: Text(
+                        '确定',
+                        style: TextStyle(
+                          color: Color(0xffFE6F09),
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              // 日期选择器
+              Expanded(
+                child: CupertinoDatePicker(
+                  mode: CupertinoDatePickerMode.date,
+                  initialDateTime: now,
+                  minimumDate: now,
+                  maximumDate: DateTime(2100),
+                  onDateTimeChanged: (DateTime value) {
+                    setState(() {
+                      selectedDate = value;
+                    }); 
+                  },
+                ),
+              ),
+            ], 
+          ),
+        ),
+      ),
+    );
+    
+    // 如果用户点击了确定，result 会是选中的日期
+    if (result != null) {
+      controller.updateDate(uid, result);
+    }
   }
 
   

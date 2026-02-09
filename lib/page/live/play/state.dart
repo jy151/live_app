@@ -109,6 +109,8 @@ class LivePlayState {
 
   var hisLuckIds = Set();
 
+  var hisRedIds = Set();
+
   var role = 'live';
 
   var cameras = [];
@@ -116,5 +118,5 @@ class LivePlayState {
   var deviceId = '';
 
   var live_status = 0;  //live 观众  interactive 主播
-  
+  var virtual_human = 0;
   }

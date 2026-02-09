@@ -60,21 +60,21 @@ class HomeController extends GetxController {
     var data = await StoreSeckillApi.getIndex();
     var seckillTime = data['seckillTime'] ?? [];
     var seckillTimeIndex = data['seckillTimeIndex'] ?? 0;
-    if (seckillTimeIndex == -1) {
-      return;
-    }
+    // if (seckillTimeIndex == -1) {
+    //   return;
+    // }
 
-    var timeItem = seckillTime[seckillTimeIndex];
-    state.flashSaleGoods = await StoreSeckillApi.getList(timeItem['id'], 1, 10);
+    // var timeItem = seckillTime[seckillTimeIndex];
+    state.flashSaleGoods = await StoreSeckillApi.getList(1, 1, 10);
 
     state.seckillTimeIndex = seckillTimeIndex;
-    var stop = seckillTime[seckillTimeIndex]['stop'];
-    state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
-      state.seckillTime =
-          countdown(DateTime.fromMillisecondsSinceEpoch(stop * 1000)) ??
-          ['00', '00', '00'];
-      update();
-    });
+    // var stop = seckillTime[seckillTimeIndex]['stop'];
+    // state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
+    //   state.seckillTime =
+    //       countdown(DateTime.fromMillisecondsSinceEpoch(stop * 1000)) ??
+    //       ['00', '00', '00'];
+    //   update();
+    // });
   }
 
   ///倒计时

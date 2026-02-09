@@ -34,6 +34,7 @@ class RedBagListController extends GetxController {
        state.list.addAll(res['list']);
     state.time.addAll(res['times']);
     state.count = res['count']; 
+    state.sum_money = res['sum_money']; 
     if (res['times'].length < state.limit) {
       refreshController.loadNoData();
     } else {
@@ -49,4 +50,5 @@ class RedBagListState {
   int count = 0;
   var list = [];
   var time = [];
+  var sum_money = 0.0;
 }

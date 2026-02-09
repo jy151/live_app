@@ -423,7 +423,6 @@ class LivePlayView extends GetView<LivePlayController> {
                       var item = controller.state.luckyBag.values
                           .toList()[index];
                       return GestureDetector(
-                        //TODO: 福袋id
                         onTap: () => controller.showLuckBagDialog(item['id']),
                         child: Padding(
                           padding: const EdgeInsets.only(right: 10),
@@ -443,7 +442,7 @@ class LivePlayView extends GetView<LivePlayController> {
                     itemBuilder: (context, index) {
                       var item = controller.state.redBag.values.toList()[index];
                       return GestureDetector(
-                        onTap: () => controller.showRebBag(item['id']),
+                        onTap: () => controller.showRebBag(item['id'], item['title']),
                         child: Padding(
                           padding: const EdgeInsets.only(right: 10),
                           child: Assets.images.live.hongbao.image(

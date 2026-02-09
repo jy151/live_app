@@ -9,7 +9,6 @@ import 'package:from_css_color/from_css_color.dart';
 import 'package:waterfall_flow/waterfall_flow.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:live/page/user/member/controller.dart';
-import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/wigets/scroll_fade_header_scaffold.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 
@@ -170,6 +169,10 @@ class _MemberViewState extends State<MemberView> {
                         return Center(child: CupertinoActivityIndicator());
                       }
                       return Swiper(
+                        /// 不能滑动
+                        loop: false,
+                        allowImplicitScrolling: false,
+                        physics: const NeverScrollableScrollPhysics(),
                         controller: controller.swiperController,
 
                         itemCount: controller.state.levelList.length,
@@ -232,36 +235,7 @@ class _MemberViewState extends State<MemberView> {
                                     ),
                                   ],
                                 ),
-                                // Spacer(),
-                                // SizedBox(
-                                //   height: 32,
-                                //   width: 117,
-                                //   child: ElevatedButton(
-                                //     style: ElevatedButton.styleFrom(
-                                //       backgroundColor: Colors.white,
-                                //       elevation: 0,
-                                //       shape: RoundedRectangleBorder(
-                                //         borderRadius:
-                                //             BorderRadiusGeometry.circular(20),
-                                //       ),
-                                //     ),
-                                //     onPressed: () {
-                                //       if (controller.levelIndex >= index) {
-                                //         return;
-                                //       }
-                                //       EasyLoading.showToast("请联系管理员升级会员");
-                                //       return;
-                                //     },
-                                //     child: Text(
-                                //       controller.levelIndex >= index ? "已解锁" : "待解锁",
-                                //       style: TextStyle(
-                                //         color: fromCssColor(
-                                //           item['color'] ?? '#000000',
-                                //         ),
-                                //       ),
-                                //     ),
-                                //   ),
-                                // ),
+                           
                               ],
                             ),
                           );
@@ -271,21 +245,7 @@ class _MemberViewState extends State<MemberView> {
                   ),
                 ),
                 SizedBox(height: 16),
-                // Builder(
-                //   builder: (context) {
-                //     if (controller.state.levelList.isEmpty) {
-                //       return Center(child: CupertinoActivityIndicator());
-                //     }
-                //     return Text(
-                //       "${controller.state.levelList[controller.state.currentIndex]['name']}专享会员特权",
-                //       style: TextStyle(
-                //         color: Colors.white,
-                //         fontWeight: .w500,
-                //         fontSize: 16,
-                //       ),
-                //     );
-                //   },
-                // ),
+           
                 Row(
                   children: [
                     Expanded(

@@ -25,88 +25,88 @@ class MessageView extends GetView<MessageController> {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 child: Column(
                   children: [
-                    Builder(
-                      builder: (context) {
-                        if (controller.state.system.isEmpty) {
-                          return SizedBox.shrink();
-                        }
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Row(
-                            children: [
-                              Assets.images.message.common.image(
-                                width: 56,
-                                height: 56,
-                              ),
-                              SizedBox(width: 16),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: .start,
-                                  children: [
-                                    Text(
-                                      controller.state.system['title'] ?? '',
-                                      style: TextStyle(
-                                        fontSize: 16,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                    Text(
-                                      overflow: TextOverflow.ellipsis,
-                                      maxLines: 1,
-                                      controller.state.system['content'] ?? '',
-                                      style: TextStyle(
-                                        fontSize: 12,
-                                        color: Colors.grey,
-                                        fontWeight: FontWeight.w300,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Spacer(),
-                              Column(
-                                children: [
-                                  Text(
-                                    controller.state.system['ad_time'] ?? '',
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      color: Colors.grey,
-                                      fontWeight: FontWeight.w300,
-                                    ),
-                                  ),
-                                  SizedBox(height: 4),
-                                  Builder(
-                                    builder: (context) {
-                                      if (controller.state.system['look'] == 0) {
-                                        return SizedBox.shrink();
-                                      }
-                                      return Container(
-                                        width: 24,
-                                        height: 24,
-                                        decoration: BoxDecoration(
-                                          color: fromCssColor("#F7B830"),
-                                          borderRadius: BorderRadius.circular(100),
-                                        ),
-                                        child: Center(
-                                          child: Text(
-                                            "${controller.state.system['look'] ?? 0}",
-                                            style: TextStyle(
-                                              fontSize: 12,
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w300,
-                                            ),
-                                          ),
-                                        ),
-                                      );
-                                    }
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        );
-                      }
-                    ),
+                    // Builder(
+                    //   builder: (context) {
+                    //     if (controller.state.system.isEmpty) {
+                    //       return SizedBox.shrink();
+                    //     }
+                    //     return Padding(
+                    //       padding: const EdgeInsets.symmetric(vertical: 8),
+                    //       child: Row(
+                    //         children: [
+                    //           Assets.images.message.common.image(
+                    //             width: 56,
+                    //             height: 56,
+                    //           ),
+                    //           SizedBox(width: 16),
+                    //           Expanded(
+                    //             child: Column(
+                    //               crossAxisAlignment: .start,
+                    //               children: [
+                    //                 Text(
+                    //                   controller.state.system['title'] ?? '',
+                    //                   style: TextStyle(
+                    //                     fontSize: 16,
+                    //                     fontWeight: FontWeight.w500,
+                    //                   ),
+                    //                 ),
+                    //                 Text(
+                    //                   overflow: TextOverflow.ellipsis,
+                    //                   maxLines: 1,
+                    //                   controller.state.system['content'] ?? '',
+                    //                   style: TextStyle(
+                    //                     fontSize: 12,
+                    //                     color: Colors.grey,
+                    //                     fontWeight: FontWeight.w300,
+                    //                   ),
+                    //                 ),
+                    //               ],
+                    //             ),
+                    //           ),
+                    //           Spacer(),
+                    //           Column(
+                    //             children: [
+                    //               Text(
+                    //                 controller.state.system['ad_time'] ?? '',
+                    //                 style: TextStyle(
+                    //                   fontSize: 12,
+                    //                   color: Colors.grey,
+                    //                   fontWeight: FontWeight.w300,
+                    //                 ),
+                    //               ),
+                    //               SizedBox(height: 4),
+                    //               Builder(
+                    //                 builder: (context) {
+                    //                   if (controller.state.system['look'] == 0) {
+                    //                     return SizedBox.shrink();
+                    //                   }
+                    //                   return Container(
+                    //                     width: 24,
+                    //                     height: 24,
+                    //                     decoration: BoxDecoration(
+                    //                       color: fromCssColor("#F7B830"),
+                    //                       borderRadius: BorderRadius.circular(100),
+                    //                     ),
+                    //                     child: Center(
+                    //                       child: Text(
+                    //                         "${controller.state.system['look'] ?? 0}",
+                    //                         style: TextStyle(
+                    //                           fontSize: 12,
+                    //                           color: Colors.white,
+                    //                           fontWeight: FontWeight.w300,
+                    //                         ),
+                    //                       ),
+                    //                     ),
+                    //                   );
+                    //                 }
+                    //               ),
+                    //             ],
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ); 
+                    //   }
+                    // ),
                     Builder(
                       builder: (context) { 
                         if (controller.state.list.isEmpty) {
@@ -137,6 +137,7 @@ class MessageView extends GetView<MessageController> {
                                         imageUrl: item['avatar'] ?? '',
                                         width: 56,
                                         height: 56,
+                                        fit: BoxFit.cover,
                                         placeholder: (context, url) => SizedBox.shrink(),
                                         errorWidget: (context, url, error) => SizedBox.shrink(),
                                       ),
@@ -174,24 +175,24 @@ class MessageView extends GetView<MessageController> {
                                           ),
                                         ),
                                         SizedBox(height: 4),
-                                        Container(
-                                          width: 24,
-                                          height: 24,
-                                          decoration: BoxDecoration(
-                                            color: fromCssColor("#F7B830"),
-                                            borderRadius: BorderRadius.circular(100),
-                                          ),
-                                          child: Center(
-                                            child: Text(
-                                              "${item['look'] ?? 0}",
-                                              style: TextStyle(
-                                                fontSize: 12,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.w300,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
+                                        // Container(
+                                        //   width: 24,
+                                        //   height: 24,
+                                        //   decoration: BoxDecoration(
+                                        //     color: fromCssColor("#F7B830"),
+                                        //     borderRadius: BorderRadius.circular(100),
+                                        //   ),
+                                        //   child: Center(
+                                        //     child: Text(
+                                        //       "${item['look'] ?? 0}",
+                                        //       style: TextStyle(
+                                        //         fontSize: 12,
+                                        //         color: Colors.white,
+                                        //         fontWeight: FontWeight.w300,
+                                        //       ),
+                                        //     ),
+                                        //   ),
+                                        // ),
                                       ],
                                     ),
                                   ],

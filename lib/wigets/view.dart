@@ -306,7 +306,7 @@ showRandomCodeDialog(
             Text("请输入正确的验证码后，继续观看"),
             SizedBox(height: 16),
             Container(
-              height: 42,
+              height: 52,
               padding: EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
                 color: Color(0xFFF0F0F0),
@@ -334,7 +334,7 @@ showRandomCodeDialog(
                       "${code.value}",
                       style: TextStyle(
                         color: Color(0xffFF623C),
-                        fontSize: 16,
+                        fontSize: 20,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

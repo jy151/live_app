@@ -121,7 +121,7 @@ class LoginView extends GetView<LoginController> {
                 ),
               ),
               SizedBox(height: 32),
-              _buildOtherAuth(),
+              // _buildOtherAuth(),
               SizedBox(height: 16),
               _buildRegister(),
               SizedBox(height: 64),

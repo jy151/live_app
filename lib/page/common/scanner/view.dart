@@ -31,13 +31,13 @@ class _ScannerViewState extends State<ScannerView> {
   }
 
   @override
-  void reassemble() {
+  void reassemble() async {
     super.reassemble();
     // 热重载时 Android 需要 pause/resume，否则可能黑屏或不识别
     if (Platform.isAndroid) {
-      controller.pauseCamera();
+      await controller.pauseCamera();
     }
-    controller.resumeCamera();
+    await controller.resumeCamera();
   }
 
   @override
@@ -56,7 +56,7 @@ class _ScannerViewState extends State<ScannerView> {
                   child: CircularProgressIndicator(color: Colors.white),
                 );
               }
-              if (!granted) {
+              if (!granted && !Platform.isIOS) {
                 return Center(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 24),

@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/wigets/loading_image.dart';
 import 'package:from_css_color/from_css_color.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+
 
 class ChatView extends GetView<ChatController> {
   UserService userService = Get.find();
@@ -884,6 +886,14 @@ class ChatView extends GetView<ChatController> {
       elevation: 0,
       shadowColor: Colors.transparent,
       iconTheme: IconThemeData(color: Colors.black),
+      actions: [
+        TextButton(
+          onPressed: () {
+              Get.toNamed(AppRouters.setting_comments, arguments: "举报客服");
+          },
+          child: Text("举报", style: TextStyle(color: Colors.red)),
+        ),
+      ],
     );
   }
 }

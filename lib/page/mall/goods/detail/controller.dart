@@ -54,7 +54,7 @@ class GoodsDetailController extends GetxController {
       state.storeInfo = data['storeInfo'] ?? {};
       state.replyCount = data['replyCount'] ?? 0;
       state.sliderImage = data['storeInfo']['images'] ?? [];
-      state.last_time = data['storeInfo']['last_time'];
+      state.last_time = int.parse(data['storeInfo']['stop_time']);
       state.status = data['storeInfo']['status'];
       skillTimer = Timer.periodic(Duration(seconds: 1), (timer) {
         int timestampSeconds = DateTime.now().millisecondsSinceEpoch ~/ 1000;

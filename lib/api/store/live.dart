@@ -140,6 +140,11 @@ class LiveApi {
   }
 
 
+  static Future stopRecording(int liveId) async {
+    return await http.post('/api/live/stopRecording', data: {'liveId': liveId});
+  }
+
+
   static Future getUserLive(int liveId,String keyword) async {
     return await http.get(
       '/api/live/getUserLive/$liveId',

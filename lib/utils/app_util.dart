@@ -45,11 +45,12 @@ Future<T?> showAppDialog<T extends Object?>(
       initController();
     }
     return Dialog(
+      insetPadding: EdgeInsets.zero,
       backgroundColor: Colors.transparent,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(12),
       ),
-      child: widget,
+      child: Center(child: widget),
     );
   });
 

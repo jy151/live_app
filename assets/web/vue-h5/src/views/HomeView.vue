@@ -433,11 +433,9 @@ window.setBeautyEffect = async (data)=>{
 .video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+
     display: block;
     background-color: #000;
-    transform: scaleX(-1);
-
 }
 
 /* 仅本地摄像头镜头做水平翻转（id 以 local_ 开头） */

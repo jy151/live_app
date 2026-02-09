@@ -161,6 +161,13 @@ class UserView extends GetView<UserController> {
                                 onTap: () {
                                   Get.toNamed(AppRouters.user_red_bag_list);
                                 },
+                              ), 
+                              _buildMenuItem(  
+                                iconPath: Assets.images.user. jfmx.path,
+                                title: "积分明细",
+                                onTap: () {
+                                  Get.toNamed("${AppRouters.mall_sale_points}/detail");
+                                },
                               ),
                             ],
                           ),
@@ -396,89 +403,102 @@ class UserView extends GetView<UserController> {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        Column(
-                          children: [
-                            Text(
-                              "${user.nowMoney ?? 0}",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                        GestureDetector(
+                          onTap: () => Get.toNamed(AppRouters.user_balance),
+                          child: Column(
+                            children: [
+                              Text(
+                                "${user.nowMoney ?? 0}",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              "余额",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                              SizedBox(height: 2),
+                              Text(
+                                "余额",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                        Column(
-                          children: [
-                            Text(
-                              "${user.couponNum ?? 0}",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                        GestureDetector(
+                          onTap: ()=>Get.toNamed(AppRouters.user_coupon_center),
+                          child: Column(
+                            children: [
+                              Text(
+                                "${user.couponNum ?? 0}",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              "优惠券",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                              SizedBox(height: 2),
+                              Text(
+                                "优惠券",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                        Column(
-                          children: [
-                            Text(
-                              "${user.visitNum ?? 0}",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                        GestureDetector(
+                          onTap: () => Get.toNamed(AppRouters.mall_goods_visit),
+                          child: Column(
+                            children: [
+                              Text(  
+                                  "${controller.state.visitNum}",
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                                 
+                              SizedBox(height: 2),
+                              Text(
+                                "浏览记录",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              "浏览记录",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
-                        Column(
-                          children: [
-                            Text(
-                              "${user.integral ?? 0}",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w600,
+                        GestureDetector(
+                          onTap: () => Get.toNamed(AppRouters.mall_sale_todo),
+                          child: Column(
+                            children: [
+                              Text(
+                                "${user.integral ?? 0}",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w600,
+                                ),
                               ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              "积分",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
+                              SizedBox(height: 2),
+                              Text(
+                                "积分",
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w500,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ],
                     );
@@ -628,6 +648,7 @@ class UserView extends GetView<UserController> {
             _buildOrderMenuItem(
               iconPath: Assets.images.user.pendingPayment.path,
               title: "待付款",
+              count: controller.state.unpaidCount,
               onTap: () {
                 Get.toNamed(
                   AppRouters.mall_order_history,
@@ -638,16 +659,18 @@ class UserView extends GetView<UserController> {
             _buildOrderMenuItem(
               iconPath: Assets.images.user.toBeShipp.path,
               title: "待发货",
+              count: controller.state.unshippedCount,
               onTap: () {
                 Get.toNamed(
                   AppRouters.mall_order_history,
-                  arguments: {'status': 1},
+                  arguments: {'status': 1}, 
                 );
               },
             ),
             _buildOrderMenuItem(
               iconPath: Assets.images.user.writeOff.path,
               title: "待收货/核销",
+              count: controller.state.receivedCount,
               onTap: () {
                 Get.toNamed(
                   AppRouters.mall_order_history,
@@ -658,6 +681,7 @@ class UserView extends GetView<UserController> {
             _buildOrderMenuItem(
               iconPath: Assets.images.user.evaluate.path,
               title: "待评价",
+              count: controller.state.evaluatedCount,
               onTap: () {
                 Get.toNamed(
                   AppRouters.mall_order_history,
@@ -668,6 +692,7 @@ class UserView extends GetView<UserController> {
             _buildOrderMenuItem(
               iconPath: Assets.images.user.refund.path,
               title: "售后/退款",
+              count: controller.state.refundingCount,
               onTap: () {
                 Get.toNamed(AppRouters.mall_order_after_sale);
               },
@@ -682,16 +707,41 @@ class UserView extends GetView<UserController> {
     required String iconPath,
     required String title,
     Function()? onTap,
+    required String count,
   }) {
-    return GestureDetector(
-      onTap: () => onTap?.call(),
-      child: Column(
-        children: [
-          Image.asset(iconPath, width: 24, height: 24),
-          SizedBox(height: 2),
-          Text(title),
-        ],
-      ),
+    return Stack(
+      children: [
+        GestureDetector(
+          onTap: () => onTap?.call(),
+          child: Column(
+            children: [
+              Image.asset(iconPath, width: 24, height: 24),
+              SizedBox(height: 2),
+              Text(title),
+            ],
+          ),
+        ),
+        Builder(
+          builder: (context) {
+            if(count == '0') {
+              return SizedBox.shrink();
+            }
+            return Positioned(
+              top: 1,
+              right: 1,
+              child: Container(
+                height: 12,
+                width: 12,
+                decoration: BoxDecoration(
+                  color: Colors.red,
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Center(child: Text(count, style: TextStyle(fontSize: 10, color: Colors.white))),
+              ),
+            );
+          }
+        ),
+      ],
     );
   }
 

@@ -9,7 +9,7 @@ class StoreSeckillApi {
   }
 
   /// 获取秒杀商品列表
-  static Future getList(int status, int page, int limit) async {
+  static Future getList(var status, int page, int limit) async {
     return await http.get(
       '/api/seckill/list/$status',
       queryParameters: {'page': page, 'limit': limit},

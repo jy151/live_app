@@ -230,12 +230,12 @@ class LiveMessage {
         req.user.userId = userId
 
         //透传业务额外信息
-        val data: MutableMap<String?, Any?> = HashMap<String?, Any?>()
-        data["avatar"] = avatar
-        data["userId"] = userId
-        data["username"] = username
-     
-        req.user.userExtension = JSONUtil.toJsonStr(data)
+        val data = HashMap<String?, Any?>()
+
+        data.put("username", username)
+        val json = JSONUtil.parseObj(data);
+
+        req.user.userExtension = """{"username":"$username","avatar":"$avatar"}""";
         val nonce = DateTime.now().time.toString();
         val timestamp = DateTime.now().time;
         val appToken = sha256(appId + appKey  + userId + nonce + timestamp + role)

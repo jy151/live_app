@@ -131,6 +131,12 @@ class AppRouters {
   ///=============聊天
   static final String mall_chat = '/mall/chat';
 
+  ///=============浏览记录
+  static final String mall_goods_visit = '/mall/goods/visit';
 
-  
+  ///=============核销订单
+  static final String admin_order_write_off = '/admin/order/write_off';
+
+  ///=============积分订单
+  static final String admin_order_integral = '/admin/order/integral';
 }

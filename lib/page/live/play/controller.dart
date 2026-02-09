@@ -232,7 +232,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     }
 
     ///福袋
-    if (messageType == 'new_lucky_bag') {
+    if (messageType == 'new_lucky_bag' && !isAnchor.value) {
       state.luckyBag[data['id']] = data;
       if (!state.hisLuckIds.contains(data['id'])) {
         showLuckBagDialog(data['id']);
@@ -241,13 +241,16 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       update(['live_player_lucky_bag']);
     }
     if (messageType == 'ping') {
-      state.personNum = data['num_people'];
+      state.personNum = data['num_people'] + state.virtual_human; 
       update(['live_player_person_num']);
     }
 
-    if (messageType == 'new_red_envelope') {
+    if (messageType == 'new_red_envelope' && !isAnchor.value) {  
       state.redBag[data['id']] = data;
-      // showRebBag(data['id']);
+      if (!state.hisRedIds.contains(data['id'])) {
+        showRebBag(data['id'], data['title']);
+      }
+      state.hisRedIds.add(data['id']);
       update(['live_player_lucky_bag']);
     }
   }
@@ -395,6 +398,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     state.anchor_id = liveRoomDetail['uid'];
     state.isLike = liveRoomDetail['is_like'];
     state.voice_chat = liveRoomDetail['voice_chat'];
+    state.virtual_human = liveRoomDetail['virtual_human'] ?? 0;
 
     var config = await LiveApi.getLiveConfig();
     _logger.i('直播间配置: $config');
@@ -609,6 +613,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   @override
   void onClose() async {
+    if(state.liveId != null && isAnchor.value) {
+      await LiveApi.stopRecording(state.liveId!);
+    }
     await videoController?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     live?.close();
@@ -673,7 +680,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     var result = await showConfirmDialog(
       context: Get.context!,
       title: '确认退出',
-      content: '确定要退出直播间吗？',
+      content: isAnchor.value ? '是否停止直播？' : '确定要离开直播间吗？',
       onConfirm: () async {
         // 先调用 leaveChannel，然后再关闭页面
         try {
@@ -771,12 +778,13 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     );
   }
 
-  showRebBag(id) async {
+  showRebBag(id, title) async {
     await showAppDialog(
       barrierDismissible: true,
       Get.context!,
       RedBagView(
         id: id ?? 0,
+        title: title ?? '',
         changeStatus: (isSuccess) {
           if (isSuccess) {
             state.redBag.remove(id);
@@ -789,8 +797,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   /// 刷新连麦列表
   refreshLinkMicList() async {
-    // var res = await callWebViewMethod('getRemoteUserList', {});
-    // print('res: $res');
     await Get.find<LivePlayMicroController>().init(
       state.remoteUserList,
 
@@ -864,25 +870,16 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   Future<void> switchCamera() async {
     if (state.cameras.isEmpty) return;
-
-    /// 获取前置摄像头
-    var frontCamera = state.cameras.firstWhere(
-      (element) =>
-          element['label'].contains('Front') ||
-          element['label'].contains('front'),
-    );
-
-    /// 获取后置摄像头
-    var backCamera = state.cameras.firstWhere(
-      (element) =>
-          !element['label'].contains('Front') &&
-          !element['label'].contains('front'),
-    );
+    /// 相机只取第一个和最后一个
+    var frontCamera = state.cameras.first;
+    var backCamera = state.cameras.last;
     if (state.deviceId == frontCamera['deviceId']) {
       state.deviceId = backCamera['deviceId'];
     } else {
       state.deviceId = frontCamera['deviceId'];
     }
+
+   
     callWebViewMethod("switchCamera", {"deviceId": state.deviceId});
   }
 

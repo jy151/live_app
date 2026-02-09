@@ -7,6 +7,7 @@ class ExtractApi {
     required String money,
     String extractType = 'balance',
     String channelType = '',
+    String qr_url = '',
   }) async {
     return await http.post(
       '/api/extract/cash',
@@ -14,6 +15,7 @@ class ExtractApi {
         "money": money,
         "extract_type": extractType,
         "channel_type": channelType,
+        "qrcode_url": qr_url,
       },
     );
   }

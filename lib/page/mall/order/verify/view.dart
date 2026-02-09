@@ -22,12 +22,31 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
                   child: Column(
                     children: [
                       _buildOrderStatus(),
-                      SizedBox(height: 12),
-                      _buildStoreInfo(),
+                
+                      Builder(
+                        builder: (context) {
+                          if (controller.isAdmin) {
+                            return SizedBox.shrink();
+                          }
+                          return Column(
+                            children: [
+                                    SizedBox(height: 12),
+                              _buildStoreInfo(),
+                            ],
+                          );
+                        }
+                      ),
                       SizedBox(height: 12),
 
                       ///订单操作
-                      _buildOrderAction(),
+                      Builder(
+                        builder: (context) {
+                          if (controller.isAdmin) {
+                            return SizedBox.shrink();
+                          }
+                          return _buildOrderAction();
+                        }
+                      ),
                       SizedBox(height: 12),
                       _buildGoodsList(),
                       SizedBox(height: 12),
@@ -42,10 +61,17 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
               bottom: 0,
               left: 0,
               right: 0,
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-                color: Colors.white,
-                child: _buildBottom(),
+              child: Builder(
+                builder: (context) {
+                  if (controller.isAdmin) {
+                    return SizedBox.shrink();
+                  }
+                  return Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+                    color: Colors.white,
+                    child: _buildBottom(),
+                  );
+                }
               ),
             ),
           ],
@@ -565,11 +591,13 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
     );
   }
 
-  _showQrCode() {
+  _showQrCode() async {
+    controller.startScan();
+
     var orderInfo = controller.state.orderInfo;
     final qrCode = QrCode(8, QrErrorCorrectLevel.H)
       ..addData(orderInfo['verify_code']);
-    Get.dialog(
+     await Get.dialog(
       Dialog(
         backgroundColor: Colors.transparent,
         child: Container(
@@ -598,5 +626,6 @@ class OrderVerifyView extends GetView<OrderVerifyController> {
         ),
       ),
     );
+    controller.stopScan();
   }
 }

@@ -82,7 +82,7 @@ class OrderApi {
   }
 
   /// 获取订单信息
-  static Future getOrderDetail(int orderId) async {
+  static Future getOrderDetail(var orderId) async {
     return http.get('/api/order/detail/$orderId');
   }
 

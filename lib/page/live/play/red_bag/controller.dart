@@ -9,12 +9,12 @@ class RedBagController extends GetxController {
   bool isSuccess = false;
   String money = '';
   var status = -1;
+  var title = '';
   Function(bool isSuccess) changeStatus;
   RedBagController({required this.id, required this.changeStatus});
-
+ 
   @override
   void onInit() async {
-
     super.onInit();
   }
 
@@ -23,7 +23,8 @@ class RedBagController extends GetxController {
   applyRedBag() async {
     try {
       var data = await LiveApi.grabRedEnvelopes(id);
-      money = data['data'].toString();
+      title = data['title'];
+      money = data['money'].toString();
       isSuccess = true;
       status = 1;
       changeStatus(true);

@@ -56,7 +56,7 @@ class SignInController extends GetxController {
     try {
       EasyLoading.show();
       await SignApi.signIn();
-      userService.syncUserInfo();
+      await userService.syncUserInfo();
       EasyLoading.dismiss();
       await refreshController.requestRefresh();
     } catch (e) {

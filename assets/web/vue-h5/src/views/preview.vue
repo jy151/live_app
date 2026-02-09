@@ -91,8 +91,8 @@ window.switchCamera = async (data) => {
 
 
 
-/// 继续设置美颜 
-window.setBeautyEffect = async (data)=>{ 
+/// 继续设置美颜
+window.setBeautyEffect = async (data)=>{
   let {whiteningLevel,smoothnessLevel} = data;
   await window.aliRtcEngine.setBeautyEffect(false,{
     whiteningLevel: 0,
@@ -144,10 +144,9 @@ function hex(buffer: any) {
 .video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+
   display: block;
   background-color: #000;
 
-  transform: scaleX(-1);
 }
 </style>

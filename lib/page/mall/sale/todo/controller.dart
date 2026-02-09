@@ -39,6 +39,7 @@ class TodoController extends GetxController {
     ///视频和答题
     state.questionComplete = data['is_task'] == 1;
     state.videoComplete = data['is_video'] == 1;
+    state.signComplete = data['is_sign'] == 1;
     state.visiblePull =data['pull'] == 1;
     state.visibleVideo = data['video'] == 1;
     state.visibleTask = data['task'] == 1;
@@ -51,8 +52,12 @@ class TodoController extends GetxController {
     update();
   }
 
-  void toSignIn() {
-    Get.toNamed("${Get.currentRoute}/signIn");
+  void toSignIn() async {
+    if(state.signComplete) {
+      return;
+    }
+    await  Get.toNamed("${Get.currentRoute}/signIn");
+     await init();
   }
 }
 
@@ -65,6 +70,7 @@ class TodoState {
 
   var videoComplete = false;
   var questionComplete = false;
+  var signComplete = false;
 
 
   var visibleVideo= false;

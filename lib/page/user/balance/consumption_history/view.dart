@@ -142,8 +142,8 @@ class ConsumptionHistoryView extends GetView<ConsumptionHistoryController> {
                                             builder: (context) {
                                               var number =
                                                   orderList[index]['number'];
-                                              if (orderList[index]['status'] ==
-                                                  1) {
+                                              if (orderList[index]['pm'] ==
+                                                  0) {
                                                 number = "-" + number;
                                               }
                                               return Text(

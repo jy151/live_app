@@ -2,7 +2,9 @@ import 'controller.dart';
 import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+
 
 class AdminShareView extends GetView<AdminShareController> {
   @override
@@ -20,10 +22,26 @@ class AdminShareView extends GetView<AdminShareController> {
             child: Column(
               children: [
                 Expanded(
-                  child: CachedNetworkImage(
-                    errorWidget: (context, url, error) => Errorimage(),
-                    imageUrl: controller.state.pic,
-                    fit: BoxFit.fitWidth,
+                  child: Builder(
+                    builder: (context) {
+                      if (controller.state.pic.isEmpty) {
+                        return SizedBox.shrink();
+                      }
+                      return Swiper(
+                        onIndexChanged: (index) {
+                          controller.state.index = index;
+                        },
+                        itemCount: controller.state.pic.length,
+                        itemBuilder: (context, index) {
+                          return CachedNetworkImage(
+                            errorWidget: (context, url, error) => Errorimage(),
+                            imageUrl: controller.state.pic[index],
+                            fit: BoxFit.fitWidth,
+                          );
+                        }
+                      );
+                    }
+
                   ),
                 ),
                 SizedBox(height: 16),

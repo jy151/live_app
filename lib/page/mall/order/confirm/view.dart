@@ -332,7 +332,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
         ],
       ),
     );
-  }
+  } 
 
   Widget _buildGoodsItem(int index) {
     var item = controller.state.cartList[index];
@@ -352,7 +352,7 @@ class OrderConfirmView extends GetView<OrderConfirmController> {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(10)),
             child: CachedNetworkImage(
               errorWidget: (context, url, error) => Errorimage(),
-              imageUrl: item['image'] ?? '',
+              imageUrl: productInfo['image'] ?? '',
               fit: BoxFit.cover,
               width: 120,
               height: 120,

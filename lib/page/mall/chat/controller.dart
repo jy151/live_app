@@ -101,7 +101,7 @@ class ChatController extends GetxController {
     if (orderId == 0) {
       return;
     }
-    var data = await OrderApi.getOrderDetail(orderId);
+    var data = await OrderApi.getOrderDetail(orderId.toString());
     order = data;
     logger.i(order);
   }

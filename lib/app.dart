@@ -4,6 +4,7 @@ import 'router/app_routers.dart';
 import 'package:flutter/material.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 class LiveApp extends StatelessWidget {
   const LiveApp({super.key});
@@ -26,6 +27,17 @@ class LiveApp extends StatelessWidget {
           useMaterial3: false,
           fontFamily: 'PingFang SC-Regular',
         ),
+        // 配置本地化支持，使日期选择器显示中文
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('zh', 'CN'), // 中文简体
+          Locale('en', 'US'), // 英文（备用）
+        ],
+        locale: const Locale('zh', 'CN'), // 默认使用中文
         builder: EasyLoading.init(),
         initialRoute: AppRouters.init,
         getPages: AppPages.getPages(),

@@ -21,5 +21,14 @@ class StoreIntegralApi {
   static Future getGoodsDetail(int id) async {
     return await http.get('/api/store_integral/detail/$id');
   }
+
+
+  static Future memberExpirationTimeAdjust({required String time, required int uid}) async {
+    return await http.post('/api/store/user/memberExpirationTimeAdjust',data: {
+      'time': time,
+      'uid': uid,
+    
+    });
+  }
   
 }

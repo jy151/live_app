@@ -4,6 +4,8 @@ import 'package:live/api/store/user.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/api/store/admin.dart';
 import 'package:live/api/store/member.dart';
+import 'package:live/api/store/store_integral.dart';
+import 'package:easy_date_formatter/date_formatter.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
@@ -93,6 +95,20 @@ class AdminUserController extends GetxController {
       );
     } catch (e) {
       showError(e, "删除失败");
+    }
+  }
+
+  void updateDate(uid, DateTime datetime) async {
+    try {
+      String formattedDate = DateFormatter.formatDateTime(
+    dateTime: datetime,
+    outputFormat: 'yyyy-MM-dd',
+); 
+      await StoreIntegralApi.memberExpirationTimeAdjust(time: formattedDate, uid: uid);
+      onRefresh();
+      EasyLoading.showToast("更新成功");
+    } catch (e) { 
+      showError(e, "更新失败");
     }
   }
 }

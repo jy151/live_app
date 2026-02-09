@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:card_swiper/card_swiper.dart';
 import 'package:live/wigets/category_tag_list.dart';
 import 'package:flutter/src/widgets/framework.dart';
@@ -65,44 +66,44 @@ class FlashSaleView extends GetView<FlashSaleController> {
                     ),
                   ),
                   constraints: BoxConstraints(minHeight: Get.height - 232),
-                  child: Column(
+                  child: Column( 
                     children: [
-                      Container(
-                        clipBehavior: Clip.hardEdge,
-                        width: Get.width,
-                        height: 50,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.vertical(
-                            top: Radius.circular(20),
-                          ),
-                          gradient: LinearGradient(
-                            begin: Alignment.centerLeft,
-                            end: Alignment.centerRight,
-                            colors: [Color(0xFFEB5F62), Color(0xFFEC6A84)],
-                            stops: [0.244, 1.0],
-                          ),
-                        ),
-                        child: GetBuilder<FlashSaleController>(
-                          builder: (controller) {
-                            return ListView.builder(
-                              itemCount: controller.state.seckillTime.length,
-                              scrollDirection: Axis.horizontal,
-                              itemBuilder: (context, index) {
-                                return GestureDetector(
-                                  onTap: () => controller.changeTabIndex(index),
+                      // Container(
+                      //   clipBehavior: Clip.hardEdge,
+                      //   width: Get.width,
+                      //   height: 50,
+                      //   decoration: BoxDecoration(
+                      //     borderRadius: BorderRadius.vertical(
+                      //       top: Radius.circular(20),
+                      //     ),
+                      //     gradient: LinearGradient(
+                      //       begin: Alignment.centerLeft,
+                      //       end: Alignment.centerRight,
+                      //       colors: [Color(0xFFEB5F62), Color(0xFFEC6A84)],
+                      //       stops: [0.244, 1.0],
+                      //     ),
+                      //   ),
+                      //   child: GetBuilder<FlashSaleController>(
+                      //     builder: (controller) {
+                      //       return ListView.builder(
+                      //         itemCount: controller.state.seckillTime.length,
+                      //         scrollDirection: Axis.horizontal,
+                      //         itemBuilder: (context, index) {
+                      //           return GestureDetector(
+                      //             onTap: () => controller.changeTabIndex(index),
 
-                                  child: _buildTabItem(
-                                    index,
-                                    isSelected:
-                                        controller.state.currentTabIndex ==
-                                        index,
-                                  ),
-                                );
-                              },
-                            );
-                          },
-                        ),
-                      ),
+                      //             child: _buildTabItem(
+                      //               index,
+                      //               isSelected:
+                      //                   controller.state.currentTabIndex ==
+                      //                   index,
+                      //             ),
+                      //           );
+                      //         },
+                      //       );
+                      //     },
+                      //   ),
+                      // ),
                       SizedBox(height: 16),
                       GetBuilder<FlashSaleController>(
                         builder: (controller) {
@@ -112,7 +113,25 @@ class FlashSaleView extends GetView<FlashSaleController> {
                             itemCount: controller.state.list.length,
                             padding: EdgeInsets.zero,
                             itemBuilder: (context, index) {
-                              return _buildGoodsItem(index);
+                              return GestureDetector(
+                                onTap: () => Get.toNamed(
+                                  AppRouters.mall_goods_detail,
+                                  arguments: {
+                                    'id': controller
+                                        .state
+                                        .list[index]['product_id'],
+                                    'isSeckill': true,
+                                    'activityId': controller
+                                        .state
+                                        .list[index]['activity_id'],
+                                    'timeId':
+                                        controller.state.list[index]['time_id'],
+                                    'seckillId':
+                                        controller.state.list[index]['id'],
+                                  },
+                                ),
+                                child: _buildGoodsItem(index),
+                              );
                             },
                           );
                         },
@@ -189,13 +208,12 @@ class FlashSaleView extends GetView<FlashSaleController> {
                         children: [
                           TextSpan(text: "¥"),
                           TextSpan(
-                            text: "12",
+                            text: "${item['price']}",
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 17,
                             ),
                           ),
-                          TextSpan(text: ".12"),
                         ],
                       ),
                       style: TextStyle(color: Colors.red),
@@ -281,35 +299,35 @@ class FlashSaleView extends GetView<FlashSaleController> {
                   );
                   return Row(
                     children: [
-                      Container(
-                        width: 25,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                        child: Center(child: Text(countdowns?[0] ?? "00")),
-                      ),
-                      Text(":", style: TextStyle(color: Colors.black)),
-                      Container(
-                        width: 25,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                        child: Center(child: Text(countdowns?[1] ?? "00")),
-                      ),
-                      Text(":", style: TextStyle(color: Colors.black)),
-                      Container(
-                        width: 25,
-                        height: 20,
-                        decoration: BoxDecoration(
-                          color: Colors.black,
-                          borderRadius: BorderRadius.circular(2),
-                        ),
-                        child: Center(child: Text(countdowns?[2] ?? "00")),
-                      ),
+                      // Container(
+                      //   width: 25,
+                      //   height: 20,
+                      //   decoration: BoxDecoration(
+                      //     color: Colors.black,
+                      //     borderRadius: BorderRadius.circular(2),
+                      //   ),
+                      //   child: Center(child: Text(countdowns?[0] ?? "00")),
+                      // ),
+                      // Text(":", style: TextStyle(color: Colors.black)),
+                      // Container(
+                      //   width: 25,
+                      //   height: 20,
+                      //   decoration: BoxDecoration(
+                      //     color: Colors.black,
+                      //     borderRadius: BorderRadius.circular(2),
+                      //   ),
+                      //   child: Center(child: Text(countdowns?[1] ?? "00")),
+                      // ),
+                      // Text(":", style: TextStyle(color: Colors.black)),
+                      // Container(
+                      //   width: 25,
+                      //   height: 20,
+                      //   decoration: BoxDecoration(
+                      //     color: Colors.black,
+                      //     borderRadius: BorderRadius.circular(2),
+                      //   ),
+                      //   child: Center(child: Text(countdowns?[2] ?? "00")),
+                      // ),
                     ],
                   );
                 },

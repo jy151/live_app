@@ -6,8 +6,9 @@ import 'package:get/get_state_manager/src/simple/get_state.dart';
 
 class RedBagView extends StatelessWidget {
   final int id;
+  final String title;
   final Function(bool isSuccess) changeStatus;
-  RedBagView({super.key, required this.id, required this.changeStatus});
+  RedBagView({super.key, required this.id, required this.title, required this.changeStatus});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,17 @@ class RedBagView extends StatelessWidget {
           child: Builder(
             builder: (context) { 
               if (controller.status == -1) {
-                return Assets.images.live.openRed.image(width: 210,height: 273);
+                return Stack(
+                  children: [
+                    Assets.images.live.openRed.image(width: 210,height: 273),
+                    Positioned(
+                      top: 130,
+                      left: 0,
+                      right: 0,
+                      child: Center(child: Text(title, style: TextStyle(color:  Colors.white, fontSize: 18, fontWeight: FontWeight.w600),)),
+                    ),
+                  ],
+                );
               }
               return Container(
                 height: 339,
@@ -42,7 +53,7 @@ class RedBagView extends StatelessWidget {
                             Assets.images.live.redIcon.image(width: 124,height: 126),
                             SizedBox(height: 21),
                             Text("很抱歉差点就中了，再接再厉！",style: TextStyle(color: Color(0xffF74B45), fontSize: 15, fontWeight: FontWeight.w600),),
-                          
+
                           ],);
                           
                         }
@@ -58,13 +69,26 @@ class RedBagView extends StatelessWidget {
                               ),
                             ),
                             SizedBox(height: 51),
-                            Text(
-                              "恭喜获得红包",
-                              style: TextStyle(
-                                color: Color(0xffF74B45),
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                              ),
+                            Column(
+                              children: [
+                                  Text(
+                                  controller.title,
+                                  style: TextStyle(
+                                    color: Color(0xffF74B45),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                                Text(
+                                  "恭喜获得红包",
+                                  style: TextStyle(
+                                    color: Color(0xffF74B45),
+                                    fontSize: 15,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              
+                              ],
                             ),
                           ],
                         );

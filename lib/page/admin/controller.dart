@@ -78,6 +78,14 @@ class AdminController extends GetxController {
       showError(e, "核销失败");
     }
   }
+
+  void toOrderList() {
+    Get.toNamed(AppRouters.admin_order_write_off, arguments: {'status': -1});
+  }
+
+  void toJfOrderList() {
+    Get.toNamed(AppRouters.admin_order_write_off, arguments: {'status': -1, 'type': 4});
+  }
 }
 
 class AdminState {

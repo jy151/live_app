@@ -70,4 +70,11 @@ class GoodsApi {
       queryParameters: {'time_id': timeId},
     );
   }
+
+  static Future getVisitList({required int page, required int limit}) async {
+    return await http.get(
+      '/api/user/visit_list',
+      queryParameters: {'page': page, 'limit': limit},
+    );
+  }
 }

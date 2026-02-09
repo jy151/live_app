@@ -105,10 +105,7 @@ class AdminView extends GetView<AdminController> {
                                         ),
 
                                         child: Text(
-                                          controller.state.roles[controller
-                                                  .state
-                                                  .role] ??
-                                              '',
+                                          controller.state.userInfo['role_name'] ?? '',
                                           style: TextStyle(
                                             fontSize: 12,
                                             color: fromCssColor("#C66518"),
@@ -369,6 +366,30 @@ class AdminView extends GetView<AdminController> {
                                     height: 40,
                                   ),
                                   Text("用户管理", style: TextStyle(fontSize: 12)),
+                                ],
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => controller.toOrderList(),
+                              child: Column(
+                                children: [
+                                  Assets.images.admin.hxdd.image(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  Text("核销订单", style: TextStyle(fontSize: 12)),
+                                ],
+                              ),
+                            ),
+                            GestureDetector(
+                              onTap: () => controller.toJfOrderList(),
+                              child: Column(
+                                children: [
+                                  Assets.images.admin.jfdd.image(
+                                    width: 40,
+                                    height: 40,
+                                  ),
+                                  Text("积分订单", style: TextStyle(fontSize: 12)),
                                 ],
                               ),
                             ),

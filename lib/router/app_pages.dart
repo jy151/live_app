@@ -38,6 +38,7 @@ import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/mall/goods/visit/view.dart';
 import 'package:live/page/admin/user/controller.dart';
 import 'package:live/page/admin/goods_list/view.dart';
 import 'package:live/page/setting/protocol/view.dart';
@@ -96,6 +97,7 @@ import 'package:live/page/mall/order/pay/status/view.dart';
 import 'package:live/page/user/bind_phone/controller.dart';
 import 'package:live/page/auth/setting_password/view.dart';
 import 'package:live/page/user/balance/recharge/view.dart';
+import 'package:live/page/mall/goods/visit/controller.dart';
 import 'package:live/page/admin/goods_list/stock/view.dart';
 import 'package:live/page/mall/sale/points/goods/view.dart';
 import 'package:live/page/admin/goods_list/controller.dart';
@@ -128,11 +130,13 @@ import 'package:live/page/user/address/select/controller.dart';
 import 'package:live/page/setting/store_phone/controller.dart';
 import 'package:live/page/auth/reset_password/controller.dart';
 import 'package:live/page/user/address/detail/controller.dart';
+import 'package:live/page/admin/order/integral_order/view.dart';
 import 'package:live/page/mall/sale/todo/share/controller.dart';
 import 'package:live/page/mall/sale/todo/video/controller.dart';
 import 'package:live/page/mall/goods/explosive_goods/view.dart';
 import 'package:live/page/mall/goods/hot_goods/controller.dart';
 import 'package:live/page/user/update_password/controller.dart';
+import 'package:live/page/admin/order/write_off_order/view.dart';
 import 'package:live/page/mall/sale/todo/signIn/controller.dart';
 import 'package:live/page/mall/goods/flash_sale/controller.dart';
 import 'package:live/page/user/member/view.dart' hide MemberView;
@@ -157,10 +161,12 @@ import 'package:live/page/user/coupon/order_coupon/controller.dart';
 import 'package:live/page/mall/tabs/all_goods/cart/controller.dart';
 import 'package:live/page/admin/goods_list/integral/controller.dart';
 import 'package:live/page/mall/tabs/live_list/start/controller.dart';
+import 'package:live/page/admin/order/integral_order/controller.dart';
 import 'package:live/page/mall/sale/points/goods/sku/controller.dart';
 import 'package:live/page/user/info/cancel_account/confirm/view.dart';
 import 'package:live/page/mall/goods/explosive_goods/controller.dart';
 import 'package:live/page/user/balance/consumption_history/view.dart';
+import 'package:live/page/admin/order/write_off_order/controller.dart';
 import 'package:live/page/mall/order/after_sale/detail/controller.dart';
 import 'package:live/page/user/balance/recharge/method/controller.dart';
 import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
@@ -779,6 +785,20 @@ class AppPages {
       }),
       children: [
         GetPage(
+          name: "/order/write_off",
+          page: () => WriteOffOrderView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => WriteOffOrderController());
+          }),
+        ),
+        GetPage(
+          name: "/order/integral",
+          page: () => IntegralOrderView(),
+          binding: BindingsBuilder(() {
+            Get.lazyPut(() => IntegralOrderController());
+          }),
+        ),
+        GetPage(
           name: "/user",
           page: () => AdminUserView(),
           binding: BindingsBuilder(() {
@@ -832,6 +852,13 @@ class AppPages {
       page: () => LivePreviewView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => LivePreviewController());
+      }),
+    ),
+    GetPage(
+      name: AppRouters.mall_goods_visit,
+      page: () => VisitView(),
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => VisitController());
       }),
     ),
 

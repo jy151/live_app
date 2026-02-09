@@ -65,25 +65,27 @@ class PointsView extends GetView<PointsController> {
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
-                            Text(
-                              "${userService.user.value.integral ?? '0'}",
-                              textAlign: TextAlign.left,
-                              style: TextStyle(
-                                color: Color(0xFFFFFFFF),
-                                fontSize: 36,
-                                fontWeight: FontWeight.w600,
-                                height:
-                                    50 / 36, // line-height divided by font-size
-                                letterSpacing: 2,
-                                shadows: [
-                                  Shadow(
-                                    offset: Offset(0, 2),
-                                    blurRadius: 4,
-                                    color: Color.fromRGBO(211, 56, 0, 0.86),
-                                  ),
-                                ],
-                                fontStyle: FontStyle.normal,
-                                // Not transforming the text for text-transform: none
+                            Obx(
+                              () => Text(
+                                "${userService.user.value.integral ?? '0'}",
+                                textAlign: TextAlign.left,
+                                style: TextStyle(
+                                  color: Color(0xFFFFFFFF),
+                                  fontSize: 36,
+                                  fontWeight: FontWeight.w600,
+                                  height:
+                                      50 / 36, // line-height divided by font-size
+                                  letterSpacing: 2,
+                                  shadows: [
+                                    Shadow(
+                                      offset: Offset(0, 2),
+                                      blurRadius: 4,
+                                      color: Color.fromRGBO(211, 56, 0, 0.86),
+                                    ),
+                                  ],
+                                  fontStyle: FontStyle.normal,
+                                  // Not transforming the text for text-transform: none
+                                ),
                               ),
                             ),
                           ],

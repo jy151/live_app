@@ -18,6 +18,7 @@ class LuckyListController extends GetxController {
     state.list.addAll(res['list']);
     state.time.addAll(res['times']);
     state.count = res['count']; 
+    state.sum_integral = res['sum_integral']; 
     if (res['times'].length < state.limit) {
       refreshController.loadNoData();
     } else {
@@ -47,4 +48,5 @@ class LuckyListState {
   var count = 0;
   int page = 1;
   int limit = 20;
+  int sum_integral = 0;
 }

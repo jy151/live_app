@@ -1,5 +1,7 @@
+import 'dart:async';
 import 'package:get/get.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/api/store/admin.dart';
 import 'package:live/api/store/order.dart';
 import 'package:live/router/app_routers.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -7,6 +9,9 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class OrderVerifyController extends GetxController {
   final state = OrderVerifyState();
+  var isAdmin = false;
+
+  Timer? timer;
   @override
   void onInit() async {
     var arguments = Get.arguments;
@@ -16,18 +21,25 @@ class OrderVerifyController extends GetxController {
       return;
     }
     state.isPoints = arguments['isPoints'] ?? false;
-    state.orderId = arguments['id'];
+    state.orderId = arguments['id'].toString();
+    isAdmin = arguments['isAdmin'] ?? false;
     await getOrderInfo();
     super.onInit();
   }
 
   Future<void> getOrderInfo() async {
     try {
-      EasyLoading.show(status: "加载中...");
-      var data = await OrderApi.getOrderDetail(state.orderId);
-      state.orderInfo = data;
+      // EasyLoading.show(status: "加载中...");
+      if (isAdmin) {
+        var data = await AdminApi.getOrderDetail(state.orderId);
+        state.orderInfo = data;
+      } else {
+        var data = await OrderApi.getOrderDetail(state.orderId);
+        state.orderInfo = data;
+      }
+
       update();
-      EasyLoading.dismiss();
+      // EasyLoading.dismiss();
     } catch (e) {
       showError(e, "获取订单信息失败");
     }
@@ -84,23 +96,53 @@ class OrderVerifyController extends GetxController {
   }
 
   void toChat() {
-    Get.toNamed(AppRouters.mall_chat, arguments: {
-      'orderId':   state.orderId ,
-    }); 
+    Get.toNamed(AppRouters.mall_chat, arguments: {'orderId': state.orderId});
   }
 
   void callPhone() {
-   launchUrl(Uri.parse('tel:${state.orderInfo['system_store']['phone']}'));
+    launchUrl(Uri.parse('tel:${state.orderInfo['system_store']['phone']}'));
   }
 
   void toAmap() {
-     var orderInfo = state.orderInfo;
-     openAmap(double.parse(orderInfo['system_store']['latitude']), double.parse(orderInfo['system_store']['longitude']));
-  } 
+    var orderInfo = state.orderInfo;
+    openAmap(
+      double.parse(orderInfo['system_store']['latitude']),
+      double.parse(orderInfo['system_store']['longitude']),
+    );
+  }
+
+  void startScan() {
+    var title = state.orderInfo['_status']['_title'];
+    if (title != '待核销') {
+      return;
+    }
+    timer = Timer.periodic(Duration(seconds: 1), (timer) async {
+      await getOrderInfo();
+      var title = state.orderInfo['_status']['_title'];
+      if (title == '待评价') {
+        EasyLoading.showSuccess('待评价');
+        Get.back();
+        state.orderInfo['_status']['_title'] = '核销完成';
+        update();
+  
+   
+      }
+    });
+  }
+
+  void stopScan() {
+    timer?.cancel();
+  }
+
+  @override
+  onClose() {
+    stopScan();
+    super.onClose();
+  }
 }
 
 class OrderVerifyState {
-  var orderId = 0;
+  var orderId = '';
   var orderInfo = {};
   var isPoints = false;
 }
