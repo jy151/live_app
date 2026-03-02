@@ -25,11 +25,11 @@ class UpdatePasswordController extends GetxController {
       state.timer = Timer.periodic(Duration(seconds: 1), (timer) {
         if (state.sendSeconds > 0) {
           state.sendSeconds--;
-          update();
+          update(["sendCode"]); 
         } else {
           state.isSend = false;
           timer.cancel();
-          update();
+          update(["sendCode"]);
         }
       });
       EasyLoading.showSuccess("发送成功");

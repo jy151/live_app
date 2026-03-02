@@ -8,6 +8,7 @@ import 'package:glass_kit/glass_kit.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/config/app_config.dart';
 import 'package:live/wigets/errorImage.dart';
+import 'package:live/service/app_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:video_player/video_player.dart';
 import 'package:live/page/live/play/controller.dart';
@@ -19,6 +20,7 @@ import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 
 class LivePlayView extends GetView<LivePlayController> {
   LivePlayView({super.key});
+  AppService appService = Get.find();
 
   @override
   Widget build(BuildContext context) {
@@ -291,9 +293,12 @@ class LivePlayView extends GetView<LivePlayController> {
                     mixedContentMode:
                         MixedContentMode.MIXED_CONTENT_ALWAYS_ALLOW,
                     // 允许 JavaScript 访问其他域
-                    javaScriptCanOpenWindowsAutomatically: true,
+                    javaScriptCanOpenWindowsAutomatically: true, 
                     // 允许不安全的内容
                     useHybridComposition: true,
+                    // 允许全屏
+                    allowBackgroundAudioPlaying: true, 
+                    //声音
                   ),
                   onLoadStop: (webViewController, url) {
                     controller.initWebViewController(webViewController);
@@ -384,7 +389,7 @@ class LivePlayView extends GetView<LivePlayController> {
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
                             Text(
-                              '直播已结束',
+                              '主播正在赶来的路上..',
                               style: TextStyle(color: Colors.white),
                             ),
                           ],
@@ -583,48 +588,51 @@ class LivePlayView extends GetView<LivePlayController> {
                   );
                 } else if (type == 888) {
                   /// 普通消息
-                  return Container(
-                    margin: EdgeInsets.symmetric(vertical: 2),
-                    padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Flexible(
-                          fit: FlexFit.loose,
-                          child: Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: Color.fromRGBO(0, 0, 0, 0.36),
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(
-                                    text: "${sender['username']}：",
-                                    style: TextStyle(
-                                      color: Color(0xff8DE9FF),
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: "$data",
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 12,
-                                    ),
-                                  ),
-                                ],
+                  return GestureDetector(
+                    onTap: ()=>controller.muteUser(item,sender['username']),
+                    child: Container(
+                      margin: EdgeInsets.symmetric(vertical: 2),
+                      padding: EdgeInsets.symmetric(horizontal: 0, vertical: 2),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Flexible(
+                            fit: FlexFit.loose,
+                            child: Container(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 2,
                               ),
-                              maxLines: null,
-                              overflow: TextOverflow.visible,
+                              decoration: BoxDecoration(
+                                color: Color.fromRGBO(0, 0, 0, 0.36),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text: "${sender['username']}：",
+                                      style: TextStyle(
+                                        color: Color(0xff8DE9FF),
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                    TextSpan(
+                                      text: "$data",
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                maxLines: null,
+                                overflow: TextOverflow.visible,
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   );
                 } else {
@@ -785,14 +793,21 @@ class LivePlayView extends GetView<LivePlayController> {
                 },
               ),
             ),
-            GestureDetector(
-              onTap: () => controller.toReport(),
-              child: Row(
-                children: [
-                  SizedBox(width: 10),
-                  Assets.images.live.report.image(width: 30, height: 30),
-                ],
-              ),
+            Obx(
+              () {
+                if(!appService.apply.value){
+                  return SizedBox.shrink();
+                }
+                return GestureDetector(
+                  onTap: () => controller.toReport(),
+                  child: Row(
+                    children: [
+                      SizedBox(width: 10),
+                      Assets.images.live.report.image(width: 30, height: 30),
+                    ],
+                  ),
+                );
+              }
             ),
 
             SizedBox(width: 10),

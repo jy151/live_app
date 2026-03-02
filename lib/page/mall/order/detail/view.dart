@@ -342,29 +342,34 @@ class OrderDetailView extends GetView<OrderDetailController> {
                         Builder(
                           builder: (context) {
                             if (controller.canEvaluate(item)) {
-                              return OutlinedButton(
-                                onPressed: () {
-                                  controller.toEvaluate(item);
-                                },
-                                style: OutlinedButton.styleFrom(
-                                  minimumSize: Size(60, 22),
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(28),
+                              return Row(
+                                children: [
+                                  SizedBox(width: 12),
+                                  OutlinedButton(
+                                    onPressed: () {
+                                      controller.toEvaluate(item);
+                                    },
+                                    style: OutlinedButton.styleFrom(
+                                    minimumSize: Size(80, 31),
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius: BorderRadius.circular(28),
+                                      ),
+                                      side: BorderSide(
+                                        color: Color(0xFFC66518),
+                                        width: 1,
+                                      ),
+                                      backgroundColor: Colors.white,
+                                      elevation: 0,
+                                    ),
+                                    child: Text(
+                                      "立即评价",
+                                      style: TextStyle(
+                                        color: Color(0xFFC66518),
+                                                fontSize: 14,
+                                      ),
+                                    ),
                                   ),
-                                  side: BorderSide(
-                                    color: Color(0xFFC66518),
-                                    width: 1,
-                                  ),
-                                  backgroundColor: Colors.white,
-                                  elevation: 0,
-                                ),
-                                child: Text(
-                                  "立即评价",
-                                  style: TextStyle(
-                                    color: Color(0xFFC66518),
-                                    fontSize: 12,
-                                  ),
-                                ),
+                                ],
                               );
                             }
                             return SizedBox.shrink();

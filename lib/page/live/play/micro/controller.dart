@@ -73,7 +73,7 @@ class LivePlayMicroController extends GetxController {
 
   Future<void> getList() async {
     try {
-      EasyLoading.show(status: "加载中...");
+    EasyLoading.show(status: "加载中...");
     var data = await LiveApi.getUserLive(state.liveId,state.keyword);
     state.list = data;
     EasyLoading.dismiss();
@@ -83,6 +83,18 @@ class LivePlayMicroController extends GetxController {
       
     }
     
+  }
+
+  /// 禁言用户
+   muteUser(item) async {
+    item['is_mute'] = 1;
+    update();
+  }
+
+  /// 解除禁言
+   unmuteUser(item) async {
+    item['is_mute'] = 0;
+    update();
   }
 }
 

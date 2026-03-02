@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:logger/logger.dart';
+import 'package:live/wigets/view.dart';
 import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
@@ -101,8 +102,8 @@ class HomeController extends GetxController {
     state.banner = indexData["index_carousel"];
     state.liveBanner = indexData['live_carousel'];
     state.store_coupon = indexData['store_coupon'];
-    //秒杀
-    // state.flashSaleGoods = indexData['miaosha'];
+    //秒杀 
+    state.flashSaleGoods = indexData['miaosha'];
     if (authService.isLogin.value) {
       state.live_data = await LiveApi.getLiveList(
         1,
@@ -184,6 +185,57 @@ class HomeController extends GetxController {
         'activityId': activityId,
         'timeId': timeId,
         'seckillId': seckillId,
+      },
+    );
+  }
+
+
+
+    void toLivePlay(item) async {
+    if (item['live_status'] != 101 && item['live_status'] != 103) {
+      EasyLoading.showToast('主播未开播或直播已结束');
+      return;
+    }
+    if (item['is_encryption'] == 1) {
+      var password = "";
+      var res = await showCustomConfirmDialog<bool>(
+        context: Get.context!,
+        title: "请输入密码",
+        content: TextField(
+          onChanged: (value) {
+            password = value;
+          },
+
+          decoration: InputDecoration(
+            hintText: '请输入密码',
+            border: InputBorder.none,
+            filled: true,
+            fillColor: Colors.grey[200],
+            contentPadding: EdgeInsets.all(10),
+          ),
+        ),
+        onConfirm: () {
+          Get.back(result: password == item['password']);
+        },
+      );
+      if (res == null) {
+        return;
+      }
+
+      if (res == false) {
+        EasyLoading.showToast('密码错误');
+        return;
+      }
+    }
+
+    var isMic = item['voice_chat'];
+
+    Get.toNamed(
+      AppRouters.live_play,
+      arguments: {
+        'id': item['id'],
+        "channelProfile": "interactive_live",
+        'isMic': isMic==1?true:false,
       },
     );
   }

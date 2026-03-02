@@ -167,7 +167,7 @@ class TodoView extends GetView<TodoController> {
                     ),
                     Builder(
                       builder: (context) {
-                        if (!controller.state.visibleTask) {
+                        if (!controller.state.visiblePull) {
                           return SizedBox.shrink();
                         }
 

@@ -94,6 +94,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     luckyBagTimer = Timer.periodic(Duration(seconds: 1), (timer) {
       if (state.luckyBag.keys.isNotEmpty) {
         for (var item in state.luckyBag.values) {
+          if (state.is_mute == 1) {
+            return;
+          }
           var now = DateTime.now().millisecondsSinceEpoch;
           if ((item['end_lucky_bag_time'] ?? 0) * 1000 < now) {
             state.luckyBag.remove(item['id']);
@@ -101,6 +104,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
           }
         }
         if (state.redBag.keys.isNotEmpty) {
+          if (state.is_mute == 1) {
+            return;
+          }
           for (var item in state.redBag.values) {
             var now = DateTime.now().millisecondsSinceEpoch;
             if ((item['end_time'] ?? 0) * 1000 < now) {
@@ -125,8 +131,9 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     });
 
     await joinMessageGroup();
-    await getRecentMessages();
+
     await getRoomDetail();
+    await getRecentMessages();
     messageController.addListener(() {
       state.oldMessage = messageController.text;
     });
@@ -241,11 +248,12 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       update(['live_player_lucky_bag']);
     }
     if (messageType == 'ping') {
-      state.personNum = data['num_people'] + state.virtual_human; 
+      state.personNum = data['num_people'] + state.virtual_human;
+      state.is_mute = data['is_mute'] ?? 0;
       update(['live_player_person_num']);
     }
 
-    if (messageType == 'new_red_envelope' && !isAnchor.value) {  
+    if (messageType == 'new_red_envelope' && !isAnchor.value) {
       state.redBag[data['id']] = data;
       if (!state.hisRedIds.contains(data['id'])) {
         showRebBag(data['id'], data['title']);
@@ -387,12 +395,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   Future<void> getRoomDetail() async {
     ///直播间基本消息
     var liveRoomDetail = await LiveApi.getLiveRoomDetail(state.liveId!);
-
+    state.sensitiveWords = (liveRoomDetail['banned_words'] ?? '').split(',');
     state.avatar = liveRoomDetail['anchor_img'];
     state.name = liveRoomDetail['name'];
     state.m3u8 = liveRoomDetail['live_status'] == 103
         ? liveRoomDetail['url']
         : liveRoomDetail['m3u8'];
+    // state.m3u8 = true
+    //     ?"https://wangtuooss.oss-cn-shanghai.aliyuncs.com/mp4/c154e250-1814-43fc-8957-b67063cacab2_2_2026-03-01-20:56:25.mp4"
+    //     : liveRoomDetail['m3u8'];
     state.live_status = liveRoomDetail['live_status'];
     state.gz_id = liveRoomDetail['anchor_id'];
     state.anchor_id = liveRoomDetail['uid'];
@@ -404,10 +415,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     _logger.i('直播间配置: $config');
     isAnchor.value =
         _userService.user.value.uid?.toString() == state.anchor_id.toString();
-    checkTimer = Timer.periodic(Duration(minutes: config['max_live'] ?? 5), (
+        if(config['live_verification_count'] > 0){
+          var timeMinutes = config['live_verification_time'] / config['live_verification_count'];
+    checkTimer = Timer.periodic(Duration(minutes: timeMinutes), (
       // checkTimer = Timer.periodic(Duration(seconds: 10), (
       timer,
     ) async {
+      if (timeMinutes == 0) {
+        return;
+      }
       if (liveRoomDetail['live_status'] != 103 &&
           !state.checking &&
           !isAnchor.value) {
@@ -427,6 +443,8 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
         );
       }
     });
+        }
+
     update();
     update(['live_player_status', 'live_player_back', 'live_player_play_mode']);
   }
@@ -434,6 +452,11 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   ///发送消息
   Future<void> sendMessage(String message) async {
     try {
+      if (state.is_mute == 1) {
+        EasyLoading.showError('您已被禁言');
+        return;
+      }
+
       /// 如果消息是福袋则添加到已完成消息任务的福袋中
 
       state.messageTaskLuckyBagIds.addAll(state.luckyBag.keys);
@@ -461,10 +484,29 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       );
 
       state.recentMessages = jsonDecode(res);
+      // for (var i = 0; i < state.recentMessages.length; i++) {
+      //   var message = state.recentMessages[i];
+      //     for (var word in state.sensitiveWords) {
+      //     //删除敏感词
+      //     String data =message['data'] as String;
+      //     if(word != '' && data.contains(word)  ){
+      //       state.recentMessages.removeAt(i);
+      //       break;
+      //     }
+      //   }
+      // }
+      state.recentMessages.removeWhere((element) {
+        for (var word in state.sensitiveWords) {
+          if (word != '' && element['data'].contains(word)) {
+            return true;
+          }
+        }
+        return false;
+      });
       update();
 
       ///滚动到最底部
-      Future.delayed(Duration(milliseconds: 10), () {
+      Future.delayed(Duration(milliseconds: 30), () {
         scrollController.animateTo(
           scrollController.position.maxScrollExtent,
           duration: Duration(milliseconds: 300),
@@ -484,6 +526,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
         ///礼物消息
         if (messageJson['type'] == 999) {
+      
           //获取礼物
           var giftData = jsonDecode(messageJson['data']);
           _logger.i("收到礼物消息: $giftData");
@@ -530,6 +573,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
             update(['live_player_back']);
           });
+        }
+
+        for (var word in state.sensitiveWords) {
+          if (word != '' &&
+              messageJson['data'].contains(word) &&
+              messageJson['sender']['userId'] !=
+                  _userService.user.value.uid.toString()) {
+            return;
+          }
         }
         state.recentMessages.add(messageJson);
 
@@ -593,6 +645,10 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     );
     if (data != null) {
       try {
+        if (state.is_mute == 1) {
+          EasyLoading.showError('您已被禁言');
+          return;
+        }
         await LiveMessageUtil.sendMessage(
           groupId: state.liveId.toString(),
           message: jsonEncode(data),
@@ -613,13 +669,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   @override
   void onClose() async {
-    if(state.liveId != null && isAnchor.value) {
+       checkTimer?.cancel();
+       
+    if (state.liveId != null && isAnchor.value) {
       await LiveApi.stopRecording(state.liveId!);
     }
     await videoController?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     live?.close();
-    checkTimer?.cancel();
+ 
     state.giftTimer?.cancel();
     _subscription?.cancel();
     // 尝试离开频道（如果 WebViewController 还可用）
@@ -635,7 +693,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     focusNode.dispose();
     scrollController.dispose();
 
-    luckyBagTimer?.cancel();
+
 
     try {
       await LiveMessageUtil.leaveGroup(groupId: state.liveId.toString());
@@ -704,7 +762,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     if (isAnchor.value) {
       showAppBottomSheet(
         Get.context!,
-        LivePlayMicroView(),
+        LivePlayMicroView(
+          mute: (type, uid) {
+            var data = {
+              "type": type == 1 ? "mute" : "unmute",
+              "data": {"liveId": state.liveId, "uid": uid},
+            };
+            live!.sendMessage(data);
+          },
+        ),
         initController: () async {
           await refreshLinkMicList();
         },
@@ -764,6 +830,10 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   }
 
   showLuckBagDialog(id) async {
+    /// 如果在直播验证中不自动弹出福袋 和 红包
+    if (state.checking) {
+      return;
+    }
     await showAppDialog(
       Get.context!,
       LuckyBagView(
@@ -779,6 +849,10 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
   }
 
   showRebBag(id, title) async {
+    /// 如果在直播验证中不自动弹出福袋 和 红包
+    if (state.checking) {
+      return;
+    }
     await showAppDialog(
       barrierDismissible: true,
       Get.context!,
@@ -870,6 +944,7 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   Future<void> switchCamera() async {
     if (state.cameras.isEmpty) return;
+
     /// 相机只取第一个和最后一个
     var frontCamera = state.cameras.first;
     var backCamera = state.cameras.last;
@@ -879,7 +954,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       state.deviceId = frontCamera['deviceId'];
     }
 
-   
     callWebViewMethod("switchCamera", {"deviceId": state.deviceId});
   }
 
@@ -905,5 +979,25 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   void toReport() {
     Get.toNamed(AppRouters.setting_comments, arguments: "直播间举报");
+  }
+
+  void muteUser(sender, username) {
+    if (isAnchor.value) {
+      var userId = sender['sender']['userId'];
+
+      showConfirmDialog(
+        context: Get.context!,
+        title: '禁言用户',
+        content: '确定要禁言用户${username}吗？',
+        onConfirm: () {
+          var data = {
+            "type": "mute",
+            "data": {"liveId": state.liveId, "uid": userId},
+          };
+          live!.sendMessage(data);
+          Get.back();
+        },
+      );
+    }
   }
 }

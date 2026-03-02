@@ -104,6 +104,7 @@ class LivePlayState {
   var voice_chat = 0;
 
   var checking = false;
+  var checkcount = 0;
 
   var personNum = 0;
 
@@ -119,4 +120,11 @@ class LivePlayState {
 
   var live_status = 0;  //live 观众  interactive 主播
   var virtual_human = 0;
+
+  /// 敏感词列表
+  var sensitiveWords = [];
+
+  var is_mute = 0;
+
+
   }

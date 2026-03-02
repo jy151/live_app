@@ -10,6 +10,12 @@ import 'package:cached_network_image/cached_network_image.dart';
 
 class LivePlayMicroView extends GetView<LivePlayMicroController> {
 
+  /// 禁言回调
+  Function(dynamic,dynamic) mute;
+
+  
+
+  LivePlayMicroView({super.key,required this.mute});
   @override
   Widget build(BuildContext context) {
     return GetBuilder<LivePlayMicroController>(
@@ -67,6 +73,64 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
                           SizedBox(width: 10),
                           Text(controller.state.list[index]['nickname'] ?? ''),
                           Spacer(),
+                            Builder(
+                          builder: (context) {
+                            if (item['is_mute'] == 1) {
+                                return GestureDetector(
+                              onTap: () async {
+                              
+                              await mute(0,item['uid']);
+                              await controller.unmuteUser(item);
+                              },
+                              child: Container(
+                                width: 66,
+                                height: 25,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFFE245F),
+                                  borderRadius: BorderRadius.circular(23),
+                                ),
+                                child: Text(
+                                  '解除禁言',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            );
+                            }
+                                         
+                            return GestureDetector(
+                              onTap: () async {
+
+                               await mute(1,item['uid']);
+                               
+                               await controller.muteUser(item);
+                                
+                              },
+                              child: Container(
+                                width: 66,
+                                height: 25,
+                                alignment: Alignment.center,
+                                decoration: BoxDecoration(
+                                  color: Color(0xFFFE245F),
+                                  borderRadius: BorderRadius.circular(23),
+                                ),
+                                child: Text(
+                                  '禁言',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                            );
+                          }
+                        ),
+                        SizedBox(width: 10,),
                           //同意上麦
                         Builder(
                           builder: (context) {
@@ -94,7 +158,6 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
                               ),
                             );
                             }
-                                         
                             return GestureDetector(
                               onTap: () {
                                 controller.sendMessage(controller.state.list[index]['uid']);

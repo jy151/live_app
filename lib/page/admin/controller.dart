@@ -22,7 +22,7 @@ class AdminController extends GetxController {
       EasyLoading.show();
       var data = await StoreApi.getStaging(is_manager: state.is_manager);
       state.data = data['statistics'];
-      state.todayPrice = data['today_price'] ?? 0;
+      state.todayPrice = data['todayPrice'] ?? 0;
       logger.i(data);
       update();
       EasyLoading.dismiss();
@@ -73,7 +73,7 @@ class AdminController extends GetxController {
 
       );
       EasyLoading.showToast("核销成功");
-    
+      await getStaging();
     } catch (e) {
       showError(e, "核销失败");
     }
@@ -88,14 +88,14 @@ class AdminController extends GetxController {
   }
 }
 
-class AdminState {
+class AdminState { 
   var data = [];
   var userInfo = {};
 
   var roles = {"9": "店长", "8": "店员"};
 
   get is_manager {
-    return userInfo['role'] == 9 ? 1 : 0;
+    return userInfo['role_name'] == "店长" ? 1 : 0;
   }
 
   var role = "9";

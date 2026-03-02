@@ -597,7 +597,7 @@ class HomeView extends GetView<HomeController> {
     var item = controller.state.live_data[index];
     return GestureDetector(
       onTap: () {
-        Get.toNamed(AppRouters.live_play, arguments: {'id': item['id']});
+        controller.toLivePlay(item);
       },
       child: SizedBox(
         width: 111,

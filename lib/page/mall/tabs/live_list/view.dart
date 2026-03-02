@@ -192,7 +192,7 @@ class LiveListView extends GetView<LiveListController> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(item['desc'] ?? '暂无简介'),
+                            Text(item['desc'] ?? '暂无简介',maxLines: 1,overflow: TextOverflow.ellipsis,),
                             // Spacer(),
                             // Text("满200减80"),
                           ],
@@ -235,21 +235,21 @@ class LiveListView extends GetView<LiveListController> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CircleAvatar(
+                    CircleAvatar( 
                       backgroundImage: CachedNetworkImageProvider(
                         item['anchor_img'] ?? "",
                       ),
                       radius: 12,
                     ),
                     SizedBox(width: 4),
-                    Text(item['name'] ?? "暂无名称"),
+                    Text(item['name'] ?? "暂无名称",maxLines: 1,overflow: TextOverflow.ellipsis,),
                     Spacer(),
                     Image.asset(
                       Assets.images.common.hot.path,
                       width: 16,
                       height: 16,
                     ),
-                    Text(
+                    Text( 
                       item['heat']?.toString() ?? '0',
                       style: TextStyle(fontSize: 12),
                     ),

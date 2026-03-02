@@ -338,10 +338,10 @@ class OrderRefundReasonView extends GetView<OrderRefundReasonController> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           ClipRRect(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(10), 
             child: CachedNetworkImage(
               errorWidget: (context, url, error) => Errorimage(),
-              imageUrl: "",
+              imageUrl: "${productInfo['image']}",
               width: 80,
               height: 80,
             ),

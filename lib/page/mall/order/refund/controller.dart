@@ -8,7 +8,7 @@ class OrderRefundController extends GetxController {
   @override
   void onInit() async {
     var arguments = Get.arguments;
-    state.id = arguments['id'];
+    state.id = int.parse(arguments['id']);
     state.order_id = arguments['order_id'];
     await getRefundInfo();
     super.onInit();

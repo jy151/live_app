@@ -34,7 +34,8 @@ class UpdatePasswordView extends GetView<UpdatePasswordController> {
               onChanged: (value) => controller.state.captcha = value,
               suffix: GestureDetector(
                 onTap: () => controller.sendCode(),
-                child: Builder(
+                child: GetBuilder<UpdatePasswordController>(
+                  id: "sendCode",
                   builder: (context) {
                     if (controller.state.isSend) {
                       return Text(

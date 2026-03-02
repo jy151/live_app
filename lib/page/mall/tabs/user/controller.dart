@@ -33,7 +33,7 @@ class UserController extends GetxController {
   void onInit() async {
         if(authService.isLogin.value){
     var res = await UserApi.getUser();
-    state.visitNum = res['visitNum'];
+    state.visitNum = res['visitNum'] ?? 0;
     state.unpaidCount = res['orderStatusNum']['unpaid_count'];
     state.unshippedCount = res['orderStatusNum']['unshipped_count'];
     state.receivedCount = res['orderStatusNum']['received_count'];

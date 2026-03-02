@@ -17,6 +17,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "9.0.0"
+  app_installer:
+    dependency: "direct main"
+    description:
+      name: app_installer
+      sha256: "4c3a9268b53ead9a915ef79cd3988e28c72719fb78143867f9fed4bd4d8c1cfd"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.3.1"
   archive:
     dependency: transitive
     description:
