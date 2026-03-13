@@ -18,10 +18,11 @@ class LiveApp extends StatelessWidget {
         noDataText: "没有更多数据了",
         failedText: "加载失败，点击重试",
         loadingText: "加载中...",
-        idleText: "上拉加载",
+        idleText: "上拉加载", 
         canLoadingText: "松开加载",
       ),
       child: GetMaterialApp(
+        title: '望驼',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: false,

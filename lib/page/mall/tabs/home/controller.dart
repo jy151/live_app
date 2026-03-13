@@ -103,7 +103,7 @@ class HomeController extends GetxController {
     state.liveBanner = indexData['live_carousel'];
     state.store_coupon = indexData['store_coupon'];
     //秒杀 
-    state.flashSaleGoods = indexData['miaosha'];
+    // state.flashSaleGoods = indexData['miaosha'];
     if (authService.isLogin.value) {
       state.live_data = await LiveApi.getLiveList(
         1,
@@ -172,7 +172,6 @@ class HomeController extends GetxController {
   @override
   void onClose() {
     state.timer?.cancel();
-    // TODO: implement onClose
     super.onClose();
   }
 

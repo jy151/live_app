@@ -155,24 +155,24 @@ class BalanceView extends GetView<BalanceController> {
               children: [
                 Text("总资产（元）"),
                 Spacer(),
-                SizedBox(
-                  height: 24,
-                  width: 48,
-                  child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadiusGeometry.circular(22),
-                      ),
-                      backgroundColor: Colors.white.withOpacity(0.5),
-                      padding: EdgeInsets.zero,
-                      elevation: 0,
-                    ),
-                    onPressed: () {
-                      Get.toNamed("${AppRouters.user_balance}/withdrawal");
-                    },
-                    child: Text("提现", style: TextStyle(fontSize: 12)),
-                  ),
-                ),
+                // SizedBox(
+                //   height: 24,
+                //   width: 48,
+                //   child: ElevatedButton(
+                //     style: ElevatedButton.styleFrom(
+                //       shape: RoundedRectangleBorder(
+                //         borderRadius: BorderRadiusGeometry.circular(22),
+                //       ),
+                //       backgroundColor: Colors.white.withOpacity(0.5),
+                //       padding: EdgeInsets.zero,
+                //       elevation: 0,
+                //     ),
+                //     onPressed: () {
+                //       Get.toNamed("${AppRouters.user_balance}/withdrawal");
+                //     },
+                //     child: Text("提现", style: TextStyle(fontSize: 12)),
+                //   ),
+                // ),
                 // SizedBox(width: 12),
                 // SizedBox(
                 //   height: 24,

@@ -19,6 +19,12 @@ const routes: RouteRecordRaw[] = [
     component: () => import('../views/preview.vue'),
     meta: { title: '预览' },
   },
+  {
+    path: '/push',
+    name: 'push',
+    component: () => import('../views/push.vue'),
+    meta: { title: '预览' },
+  },
 
   {
     path: '/:pathMatch(.*)*',

@@ -13,22 +13,7 @@ class LiveService extends GetxService {
   }
 
   Future<void> initSdk() async {
-    final isInited = await LiveMessageUtil.isInited();
-    try {
-      if (!isInited) {
-        await LiveMessageUtil.initSdk(
-          appId: AppConfig.aliLiveMessageAppId,
-          appSign: AppConfig.aliLiveMessageAppSign,
-        );
-      }
 
-      _logger.i('直播消息 SDK 初始化成功');
-    } catch (e) {
-      // showError(e, "初始化直播消息 SDK失败");
-      _logger.e('初始化直播消息 SDK失败: $e');
-
-      // rethrow;
-    }
   }
 
   Future<void> login(String userId, String username, String avatar) async {

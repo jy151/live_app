@@ -64,6 +64,22 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   @override
   void onInit() async {
+    final isInited = await LiveMessageUtil.isInited();
+    try {
+      if (!isInited) {
+        await LiveMessageUtil.initSdk(
+          appId: AppConfig.aliLiveMessageAppId,
+          appSign: AppConfig.aliLiveMessageAppSign,
+        );
+      }
+
+      _logger.i('直播消息 SDK 初始化成功');
+    } catch (e) {
+      // showError(e, "初始化直播消息 SDK失败");
+      _logger.e('初始化直播消息 SDK失败: $e');
+
+      // rethrow;
+    }
     await checkPermission();
     await _userService.syncUserInfo();
     state.liveId = Get.arguments['id'] ?? 0;
@@ -208,19 +224,19 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     state.playingError = false;
     update();
     videoController?.dispose();
-    videoController =
-        VideoPlayerController.networkUrl(Uri.parse(state.m3u8 ?? ''))
-          ..addListener(() {
-            final value = videoController!.value;
-
-            if (value.hasError) {
-              state.playingError = true;
-              // 可以在这里做 UI 提示或重试
-              update();
-            }
-          });
+    var url = state.m3u8 ?? '';
+    videoController = VideoPlayerController.networkUrl(Uri.parse(url))
+      ..addListener(() {
+        final value = videoController!.value;
+        if (value.hasError) {
+          state.playingError = true;
+          // 可以在这里做 UI 提示或重试
+          update();
+        }
+      });
     try {
       await videoController?.initialize();
+      videoController?.setLooping(true);
       await videoController?.play();
     } catch (e) {
       state.playingError = true;
@@ -290,7 +306,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
       _logger.w('WebViewController is null, cannot call $method');
       return null;
     }
-
     final js =
         '''
     (async function () {
@@ -415,35 +430,36 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     _logger.i('直播间配置: $config');
     isAnchor.value =
         _userService.user.value.uid?.toString() == state.anchor_id.toString();
-        if(config['live_verification_count'] > 0){
-          var timeMinutes = config['live_verification_time'] / config['live_verification_count'];
-    checkTimer = Timer.periodic(Duration(minutes: timeMinutes), (
-      // checkTimer = Timer.periodic(Duration(seconds: 10), (
-      timer,
-    ) async {
-      if (timeMinutes == 0) {
-        return;
-      }
-      if (liveRoomDetail['live_status'] != 103 &&
-          !state.checking &&
-          !isAnchor.value) {
-        state.checking = true;
-        await showRandomCodeDialog(
-          Get.context!,
-          onConfirm: (bool isSuccess) {
-            if (!isSuccess) {
-              Navigator.pop(Get.context!);
-              Navigator.pop(Get.context!);
-              state.checking = true;
-            } else {
-              Navigator.pop(Get.context!);
-            }
-            state.checking = false;
-          },
-        );
-      }
-    });
+    if (config['live_verification_count'] > 0) {
+      var timeMinutes =
+          config['live_verification_time'] / config['live_verification_count'];
+      checkTimer = Timer.periodic(Duration(minutes: timeMinutes), (
+        // checkTimer = Timer.periodic(Duration(seconds: 10), (
+        timer,
+      ) async {
+        if (timeMinutes == 0) {
+          return;
         }
+        if (liveRoomDetail['live_status'] != 103 &&
+            !state.checking &&
+            !isAnchor.value) {
+          state.checking = true;
+          await showRandomCodeDialog(
+            Get.context!,
+            onConfirm: (bool isSuccess) {
+              if (!isSuccess) {
+                Navigator.pop(Get.context!);
+                Navigator.pop(Get.context!);
+                state.checking = true;
+              } else {
+                Navigator.pop(Get.context!);
+              }
+              state.checking = false;
+            },
+          );
+        }
+      });
+    }
 
     update();
     update(['live_player_status', 'live_player_back', 'live_player_play_mode']);
@@ -526,7 +542,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
         ///礼物消息
         if (messageJson['type'] == 999) {
-      
           //获取礼物
           var giftData = jsonDecode(messageJson['data']);
           _logger.i("收到礼物消息: $giftData");
@@ -669,15 +684,15 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
 
   @override
   void onClose() async {
-       checkTimer?.cancel();
-       
+    checkTimer?.cancel();
+
     if (state.liveId != null && isAnchor.value) {
       await LiveApi.stopRecording(state.liveId!);
     }
     await videoController?.dispose();
     WidgetsBinding.instance.removeObserver(this);
     live?.close();
- 
+
     state.giftTimer?.cancel();
     _subscription?.cancel();
     // 尝试离开频道（如果 WebViewController 还可用）
@@ -692,8 +707,6 @@ class LivePlayController extends GetxController with WidgetsBindingObserver {
     messageController.dispose();
     focusNode.dispose();
     scrollController.dispose();
-
-
 
     try {
       await LiveMessageUtil.leaveGroup(groupId: state.liveId.toString());

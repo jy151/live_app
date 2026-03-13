@@ -132,7 +132,7 @@ class LiveWss {
   void sendMessage(Map message) {
     try {
       channel?.sink.add(jsonEncode(message));
-      _logger.i('发送消息成功: ${jsonEncode(message)}');
+      // _logger.i('发送消息成功: ${jsonEncode(message)}');
     } catch (e) {
       _logger.e('发送消息失败: $e');
     }

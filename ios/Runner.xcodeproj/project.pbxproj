@@ -17,6 +17,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		BD19EC636FD99F3A969C923F /* Pods_RunnerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D20992E6D8C5E92819179264 /* Pods_RunnerTests.framework */; };
 		E4A7C65E2F05040D0023FEAE /* LiveMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4A7C65D2F05040D0023FEAE /* LiveMessage.swift */; };
+		E4E43FDB2F567E6F00FB8172 /* license.crt in Resources */ = {isa = PBXBuildFile; fileRef = E4E43FDA2F567E6F00FB8172 /* license.crt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -67,6 +68,7 @@
 		D20992E6D8C5E92819179264 /* Pods_RunnerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_RunnerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		E4113D2E2F27301C0030B0D0 /* RunnerProfile.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = RunnerProfile.entitlements; sourceTree = "<group>"; };
 		E4A7C65D2F05040D0023FEAE /* LiveMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveMessage.swift; sourceTree = "<group>"; };
+		E4E43FDA2F567E6F00FB8172 /* license.crt */ = {isa = PBXFileReference; lastKnownFileType = text; path = license.crt; sourceTree = "<group>"; };
 		E4EEFA952F28BED300D94EF4 /* Runner.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Runner.entitlements; sourceTree = "<group>"; };
 		F9B7246DEA9F24EE9C20E50C /* Pods_Runner.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Runner.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -119,6 +121,7 @@
 				331C8082294A63A400263BE5 /* RunnerTests */,
 				D2A20D4E40764330CDB1566C /* Pods */,
 				AE2F2DA38626CCE214850BC3 /* Frameworks */,
+				E4E43FDA2F567E6F00FB8172 /* license.crt */,
 			);
 			sourceTree = "<group>";
 		};
@@ -269,6 +272,7 @@
 			files = (
 				97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */,
 				3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */,
+				E4E43FDB2F567E6F00FB8172 /* license.crt in Resources */,
 				97C146FE1CF9000F007C117D /* Assets.xcassets in Resources */,
 				97C146FC1CF9000F007C117D /* Main.storyboard in Resources */,
 			);

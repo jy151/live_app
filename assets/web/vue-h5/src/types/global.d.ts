@@ -25,6 +25,9 @@ declare global {
     switchCamera?: (data: {index:number}) => Promise<void>
     setBeauty?: (data: {whitening:number, smoothnessLevel:number}) => Promise<void>
     closeBeauty?: () => Promise<void>
+    pushLive?: (data: {url:string}) => Promise<void>
+    stopPush?: () => Promise<void>
+    startPreview2?: () => Promise<void>
 
     setBeautyEffect(data: any): void;
 

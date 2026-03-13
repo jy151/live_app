@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:live/page/init.dart';
+import '../page/live/play/view.dart';
 import 'package:flutter/material.dart';
 import 'package:live/page/admin/view.dart';
 import 'package:live/page/setting/view.dart';
@@ -7,7 +8,6 @@ import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
 import 'package:live/page/mall/chat/view.dart';
 import 'package:live/service/app_service.dart';
-import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/user/info/view.dart';
 import 'package:live/page/admin/user/view.dart';
@@ -34,10 +34,10 @@ import 'package:live/page/mall/chat/controller.dart';
 import 'package:live/page/live/lucky_list/view.dart';
 import 'package:live/page/setting/message/view.dart';
 import 'package:live/page/user/member/view_bak.dart';
-import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
+import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/mall/goods/visit/view.dart';
 import 'package:live/page/admin/user/controller.dart';
 import 'package:live/page/admin/goods_list/view.dart';
@@ -174,6 +174,7 @@ import 'package:live/page/user/info/cancel_account/confirm/controller.dart';
 import 'package:live/page/user/balance/consumption_history/controller.dart';
 import 'package:live/page/mall/order/after_sale/detail/return_goods/view.dart';
 import 'package:live/page/mall/order/after_sale/detail/return_goods/controller.dart';
+
 
 class AppPages {
   static List<GetPage> getPages() {

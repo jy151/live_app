@@ -2,6 +2,7 @@ import 'dart:math';
 import 'package:get/get.dart';
 import 'package:hive/hive.dart';
 import 'config/app_config.dart';
+import 'package:logger/logger.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
@@ -14,16 +15,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 
-
-
-WebViewEnvironment? webViewEnvironment; 
+WebViewEnvironment? webViewEnvironment;
 var start = false;
 Future<void> appBootstrap({required String env}) async {
   WidgetsFlutterBinding.ensureInitialized();
   configLoading();
   ///初始化 Hive
   var path = (await getApplicationDocumentsDirectory()).path;
-  Hive.init(path); 
+  Hive.init(path);
   await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   if (!kIsWeb && defaultTargetPlatform == TargetPlatform.windows) {
     final availableVersion = await WebViewEnvironment.getAvailableVersion();
@@ -32,7 +31,7 @@ Future<void> appBootstrap({required String env}) async {
       'Failed to find an installed WebView2 Runtime or non-stable Microsoft Edge installation.',
     );
 
-    webViewEnvironment = await WebViewEnvironment.create( 
+    webViewEnvironment = await WebViewEnvironment.create(
       settings: WebViewEnvironmentSettings(userDataFolder: 'YOUR_CUSTOM_PATH'),
     );
   }
@@ -44,15 +43,15 @@ Future<void> appBootstrap({required String env}) async {
 
 
 
-  var localhostServer = InAppLocalhostServer(
-    port: 9991,
-    directoryIndex: 'index.html',
-    documentRoot: 'assets/web',
-  );
+  // var localhostServer = InAppLocalhostServer(
+  //   port: 9991,
+  //   directoryIndex: 'index.html',
+  //   documentRoot: 'assets/web/vue-h5/dist/',
+  // );
 
 
 
-  await localhostServer.start();
+  // await localhostServer.start();
 
 
   await AppConfig.initialization(env);
@@ -93,5 +92,4 @@ void configLoading() {
     ..maskColor = Colors.black.withOpacity(0.3)
     ..userInteractions = false
     ..dismissOnTap = false;
-
 }

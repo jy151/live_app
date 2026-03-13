@@ -82,7 +82,6 @@ class _MemberViewState extends State<MemberView> {
                                 statusBarHeight -
                                 appBarHeight -
                                 headerCardHeight;
-              
                             return Container(
                               width: Get.width,
                               constraints: BoxConstraints(
@@ -111,9 +110,6 @@ class _MemberViewState extends State<MemberView> {
                                     ),
                                   ),
                                   SizedBox(
-                                    height: minContentHeight > 0
-                                        ? minContentHeight - 12 - 16 - 12
-                                        : null,
                                     child: WaterfallFlow.builder(
                                       padding: EdgeInsets.zero,
                                       shrinkWrap: true,

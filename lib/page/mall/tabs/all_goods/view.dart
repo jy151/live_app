@@ -417,7 +417,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
     );
   }
 
-  Widget _buildGoodsCategory(int index) {
+  Widget _buildGoodsCategory(int index,{bool expanded = false}) {
     return GetBuilder<AllGoodsController>(
       builder: (controller) {
         var selectStatus = {
@@ -469,7 +469,12 @@ class AllGoodsView extends GetView<AllGoodsController> {
                 padding: EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Text(
                   label ?? "",
-                  style: TextStyle(color: status['labelColor']!),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: status['labelColor']!,
+                  fontSize: expanded ? 12 : 14,
+                  
+                  ),
                 ),
               ),
             ],
@@ -505,7 +510,7 @@ class AllGoodsView extends GetView<AllGoodsController> {
             itemCount: controller.state.goodsCategory.length,
             itemBuilder: (context, index) => GestureDetector(
               onTap: () => controller.changeCategory(index),
-              child: _buildGoodsCategory(index),
+              child: _buildGoodsCategory(index,expanded: true),
             ),
           ),
           Center(

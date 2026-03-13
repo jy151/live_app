@@ -36,7 +36,7 @@ class LoginController extends GetxController {
 
       }
     };
-    appService.fluwx.addSubscriber(_wxListen);
+    // appService.fluwx.addSubscriber(_wxListen);
 
     super.onInit();
   }

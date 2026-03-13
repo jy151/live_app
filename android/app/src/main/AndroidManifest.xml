@@ -55,6 +55,13 @@
         android:name="android.support.FILE_PROVIDER_PATHS"
         android:resource="@xml/file_paths" />
 </provider>
+
+        <meta-data
+            android:name="com.aliyun.alivc_license.licensekey"
+            android:value="KPMXhyt0WRowc2XZQ8578b8638b374764ab5b0b5bc93addad"/>  <!-- TODO:请设置您的 LicenseKey值-->
+        <meta-data
+            android:name="com.aliyun.alivc_license.licensefile"
+            android:value="assets/cert/release.crt"/>  <!-- TODO:请设置您的 LicenseFile文件路径-->
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

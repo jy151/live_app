@@ -487,7 +487,7 @@ class LivePlayView extends GetView<LivePlayController> {
                 var sender = jsonDecode(senderJsonStr);
 
                 /// 礼物消息
-                if (type == 999) {
+                if (type == 999) { 
                   var giftData = jsonDecode(data);
                   return Container(
                     margin: EdgeInsets.symmetric(vertical: 2),

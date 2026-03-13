@@ -242,8 +242,7 @@ class LiveListView extends GetView<LiveListController> {
                       radius: 12,
                     ),
                     SizedBox(width: 4),
-                    Text(item['name'] ?? "暂无名称",maxLines: 1,overflow: TextOverflow.ellipsis,),
-                    Spacer(),
+                    Expanded(child: Text(item['name'] ?? "暂无名称",maxLines: 1,overflow: TextOverflow.ellipsis,)),
                     Image.asset(
                       Assets.images.common.hot.path,
                       width: 16,

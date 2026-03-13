@@ -31,7 +31,7 @@ class TabsController extends GetxController {
 
   @override
   void onInit() async {
-    await liveService.initSdk();
+  
     await getVersionApp();
     super.onInit();
   }
@@ -44,9 +44,9 @@ class TabsController extends GetxController {
       var version = res['version'];
       var url = res['download_link'];
       appService.apply.value = res['apply'] == 1;
-      if (version != AppConfig.version) {
-        showUpdateDialog(url);
-      }
+      // if (version != AppConfig.version) {
+      //   showUpdateDialog(url);
+      // }
     }
   }
 
@@ -125,10 +125,10 @@ class TabsController extends GetxController {
     if (index == 2) {
       _checkLogin();
     }
+    // if (index == 3) {
+      // _checkLogin();
+    // }
     if (index == 3) {
-      _checkLogin();
-    }
-    if (index == 4) {
       Get.find<UserController>().init();
     }
     update();
