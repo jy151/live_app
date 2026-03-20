@@ -17,21 +17,6 @@ class LiveService extends GetxService {
   }
 
   Future<void> login(String userId, String username, String avatar) async {
-    // if (await LiveMessageUtil.isLogin()) {
-    //   return;
-    // }
-    try {
-      await LiveMessageUtil.login(
-        appId: AppConfig.aliLiveMessageAppId,
-        appKey: AppConfig.aliLiveMessageAppKey,
-        userId: userId,
-        username: username,
-        avatar: avatar,
-        role: 'user',
-      );
-    } catch (e) {
-      _logger.e('登录失败: $e');
-    }
-    _logger.i('登录成功');
+
   }
 }

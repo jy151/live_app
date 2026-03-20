@@ -19,7 +19,7 @@ class StoreAuthApi {
         "spread_spid": spread,
       },
     );
-  }
+  } 
 
   /// 发送验证码
   static Future verify(String phone, String type, String? key) async {
@@ -52,7 +52,7 @@ class StoreAuthApi {
   static Future loginPassword(String phone, String password) async {
     return await http.post(
       '/api/login',
-      data: {"account": phone, "password": password},
+      data: {"account": phone, "password": password}, 
     );
   }
 
@@ -60,6 +60,14 @@ class StoreAuthApi {
     return await http.post(
       '/api/user/binding',
       data: {"phone": phone, "captcha": code},
+    );
+  }
+
+  /// 微信 APP 登录
+  static Future<void> getWechatOpenId(String code,  String login_type) async {
+    return await http.get(
+      '/api/user/getWechatOpenId',
+      queryParameters: {"code": code,  "login_type": "app"},
     );
   }
 

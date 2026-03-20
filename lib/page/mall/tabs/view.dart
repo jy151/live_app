@@ -9,7 +9,7 @@ import 'package:live/page/mall/tabs/live_list/view.dart';
 import 'package:live/page/mall/tabs/all_goods/view.dart';
 import 'package:live/page/mall/tabs/shopping_cart/view.dart';
 
-///首页导航页面
+///首页导航页面 
 class TabsView extends GetView<TabsController> {
   const TabsView({super.key});
 
@@ -19,10 +19,10 @@ class TabsView extends GetView<TabsController> {
       body: PageView(
         onPageChanged: controller.onPageChanged,
         controller: controller.pageController,
-        children: [
+        children: [  
           HomeView(),
           AllGoodsView(),
-          // LiveListView(),
+          LiveListView(),
           ShoppingCartView(),
           UserView(),
         ],
@@ -64,19 +64,19 @@ class TabsView extends GetView<TabsController> {
                 ),
                 label: "全部商品",
               ),
-              // BottomNavigationBarItem(
-              //   icon: Image.asset(
-              //     Assets.images.tabs.live.path,
-              //     width: 24,
-              //     height: 24,
-              //   ),
-              //   activeIcon: Image.asset(
-              //     Assets.images.tabs.liveSelect.path,
-              //     width: 24,
-              //     height: 24,
-              //   ),
-              //   label: "直播专场",
-              // ),
+              BottomNavigationBarItem(
+                icon: Image.asset(
+                  Assets.images.tabs.live.path,
+                  width: 24,
+                  height: 24,
+                ),
+                activeIcon: Image.asset(
+                  Assets.images.tabs.liveSelect.path,
+                  width: 24,
+                  height: 24,
+                ),
+                label: "直播专场",
+              ),
               BottomNavigationBarItem(
                 icon: Image.asset(
                   Assets.images.tabs.cart.path,

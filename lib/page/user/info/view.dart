@@ -101,6 +101,19 @@ class SettingInfoView extends GetView<SettingInfoController> {
                                     : userService.user.value.storeName,
                               ),
                               _buildInput(
+                                label: "微信授权",
+                                defaultValue:  '暂无微信授权',
+                                suffix: Icon(
+                                  Icons.chevron_right,
+                                  size: 32,
+                                  color: Colors.grey,
+                                ),
+                                readOnly: true,
+                                onTap: () {
+                                  controller.wxAuth();
+                                },
+                              ),
+                              _buildInput(
                                 label: "账号注销",
                                 defaultValue: "注销后无法恢复",
                                 suffix: Icon(

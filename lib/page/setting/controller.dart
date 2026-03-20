@@ -1,10 +1,14 @@
 import 'package:get/get.dart';
+import 'package:fluwx/fluwx.dart';
 import 'package:live/api/store/user.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/app_service.dart';
 import 'package:live/service/auth_service.dart';
 
 class SettingController extends GetxController {
   AuthService authService = Get.find();
+
+
   // Add your controller logic here
   void save() {}
 

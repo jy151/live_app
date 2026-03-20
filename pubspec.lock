@@ -274,7 +274,7 @@ packages:
     source: hosted
     version: "0.3.5+1"
   crypto:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: crypto
       sha256: c8ea0233063ba03258fbcf2ca4d6dadfefe14f02fab57702265467a19f27fadf
@@ -635,6 +635,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "5.2.2"
+  flutter_svg:
+    dependency: "direct main"
+    description:
+      name: flutter_svg
+      sha256: "1ded017b39c8e15c8948ea855070a5ff8ff8b3d5e83f3446e02d6bb12add7ad9"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "2.2.4"
   flutter_test:
     dependency: "direct dev"
     description: flutter
@@ -933,6 +941,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.5"
+  js:
+    dependency: transitive
+    description:
+      name: js
+      sha256: f2c445dce49627136094980615a031419f7f3eb393237e4ecd97ac15dea343f3
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "0.6.7"
   json_annotation:
     dependency: "direct dev"
     description:
@@ -1053,6 +1069,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "2.0.0"
+  mime_type:
+    dependency: transitive
+    description:
+      name: mime_type
+      sha256: d652b613e84dac1af28030a9fba82c0999be05b98163f9e18a0849c6e63838bb
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.0.1"
   mockito:
     dependency: transitive
     description:
@@ -1498,6 +1522,15 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.4.1"
+  super_player:
+    dependency: "direct main"
+    description:
+      path: Flutter
+      ref: HEAD
+      resolved-ref: "2bacbe7d16e0ffff2a8a6b79ac7b2cce1379651a"
+      url: "https://github.com/LiteAVSDK/Player_Flutter"
+    source: git
+    version: "13.1.0"
   synchronized:
     dependency: transitive
     description:
@@ -1514,6 +1547,22 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "3.2.0"
+  tencent_cloud_chat_sdk:
+    dependency: "direct main"
+    description:
+      name: tencent_cloud_chat_sdk
+      sha256: b3e5810b1e77df798fa76d7d4e55dc0ecf51933f784b8bb5254e5e9e2110ed5f
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "8.9.7511+3"
+  tencent_rtc_sdk:
+    dependency: "direct main"
+    description:
+      name: tencent_rtc_sdk
+      sha256: "0c3c26b6d87f5cb093844db8d50b33e0094b5a5fcfdd07754d4e332234dd1cec"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "13.1.1"
   term_glyph:
     dependency: transitive
     description:
@@ -1634,6 +1683,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "4.5.2"
+  vector_graphics:
+    dependency: transitive
+    description:
+      name: vector_graphics
+      sha256: "7076216a10d5c390315fbe536a30f1254c341e7543e6c4c8a815e591307772b1"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "1.1.20"
   vector_graphics_codec:
     dependency: transitive
     description:

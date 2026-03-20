@@ -6,7 +6,7 @@ import 'package:live/api/store/address.dart';
 import 'package:live/config/app_config.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-class AppService extends GetxService {
+class AppService extends GetxService { 
   var apply = false.obs; //是否是审批模式
   static AppService get to => Get.find();
   late Box box;
@@ -14,16 +14,15 @@ class AppService extends GetxService {
   Logger logger = Logger();
 
   Future<AppService> init() async {
- 
     box = await Hive.openBox('app_box');
     box.listenable(keys: ['is_first_use']).addListener(() async {
       if (isFirstUse()) {
-        // await initWxSdk();
+     
         await initCityData();
       }
     });
     if (!isFirstUse()) {
-      await initWxSdk();
+    
       await initCityData();
     }
 
@@ -32,11 +31,9 @@ class AppService extends GetxService {
 
   Future<void> initWxSdk() async {
    fluwx = Fluwx();
-
-    var isInitWxSdk = await fluwx.registerApi(appId: AppConfig.wxAppId,universalLink: "https://home.wangtuomall.com/live/wechat/",
+    var isInitWxSdk = await fluwx.registerApi(appId: AppConfig.wxAppId,universalLink: "https://test.wangtuomall.com/live/wechat/",
     doOnIOS: true,
       doOnAndroid: true
-
     );
     var result = await fluwx.isWeChatInstalled;
     logger.i("是否安装微信${result},是否初始化微信SDK${isInitWxSdk}");

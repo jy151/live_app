@@ -5,13 +5,11 @@ import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/router/app_routers.dart';
-import 'package:live/service/auth_service.dart';
-import 'package:live/service/live_service.dart';
-import 'package:live/service/user_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/page/mall/tabs/live_list/start/view.dart';
 import 'package:live/page/mall/tabs/live_list/start/controller.dart';
+
 
 class LiveListController extends GetxController {
   RefreshController refreshController = RefreshController(initialRefresh: true);
@@ -88,10 +86,10 @@ class LiveListController extends GetxController {
   }
 
   void toLivePlay(item) async {
-    if (item['live_status'] != 101 && item['live_status'] != 103) {
-      EasyLoading.showToast('主播未开播或直播已结束');
-      return;
-    }
+    // if (item['live_status'] != 101 && item['live_status'] != 103) {
+    //   EasyLoading.showToast('主播未开播或直播已结束');
+    //   return;
+    // }
     if (item['is_encryption'] == 1) {
       var password = "";
       var res = await showCustomConfirmDialog<bool>(
@@ -132,6 +130,7 @@ class LiveListController extends GetxController {
         'id': item['id'],
         "channelProfile": "interactive_live",
         'isMic': isMic==1?true:false,
+        'isAnchor': false,
       },
     );
   }

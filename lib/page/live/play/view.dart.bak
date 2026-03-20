@@ -11,7 +11,7 @@ import 'package:live/wigets/errorImage.dart';
 import 'package:live/service/app_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:video_player/video_player.dart';
-import 'package:live/page/live/play/controller.dart';
+import 'package:live/page/live/play/controller.dart.bak';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -259,7 +259,7 @@ class LivePlayView extends GetView<LivePlayController> {
   ///构建直播
   Widget __buildLivePlayerback() {
     return GetBuilder<LivePlayController>(
-      id: 'live_player_webview',
+      id: 'live_player_back',
       builder: (controller) {
         if (controller.urlRequest == null) {
           return SizedBox.shrink();
@@ -487,7 +487,7 @@ class LivePlayView extends GetView<LivePlayController> {
                 var sender = jsonDecode(senderJsonStr);
 
                 /// 礼物消息
-                if (type == 999) {
+                if (type == 999) { 
                   var giftData = jsonDecode(data);
                   return Container(
                     margin: EdgeInsets.symmetric(vertical: 2),

@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 import 'package:live/page/init.dart';
-import '../page/live/play/view.dart';
 import 'package:flutter/material.dart';
 import 'package:live/page/admin/view.dart';
 import 'package:live/page/setting/view.dart';
 import 'package:live/router/app_routers.dart';
 import '../page/mall/order/confirm/view.dart';
+import 'package:live/page/live/play/view.dart';
 import 'package:live/page/mall/chat/view.dart';
 import 'package:live/service/app_service.dart';
 import 'package:live/page/mall/tabs/view.dart';
@@ -505,7 +505,7 @@ class AppPages {
     ),
     GetPage(
       name: AppRouters.live_play,
-      page: () => LivePlayView(),
+      page: () => LivePlayerView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => LivePlayController());
         Get.lazyPut(() => LivePlayGiftController());

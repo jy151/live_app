@@ -19,35 +19,27 @@ class LoginController extends GetxController {
   AppService appService = Get.find();
   UserService userService = Get.find();
 
-
- var _wxListen;
+  var _wxListen;
 
   @override
   void onInit() {
-    _wxListen =  (response) async {
-
+    _wxListen = (response) async {
+      print(response);
       if (response is WeChatAuthResponse) {
         var errStr = response.errStr;
         var errCode = response.errCode;
-        if(errCode == 0){
-
-
+        if (errCode == 0) {
+          
         }
-
       }
     };
-    // appService.fluwx.addSubscriber(_wxListen);
+    appService.fluwx.addSubscriber(_wxListen);
 
     super.onInit();
   }
 
   void wxLogin() async {
-  await  appService.fluwx
-        .authBy(
-        which: NormalAuth(
-          scope: 'snsapi_userinfo',
-        ));
-
+       await appService.fluwx.authBy(which: NormalAuth(scope: 'snsapi_userinfo', state: 'wechat_sdk_demo_test'));
   }
 
   void login() async {
@@ -171,10 +163,6 @@ class LoginController extends GetxController {
     cancelTimer();
     super.onClose();
   }
-
-
-
-
 }
 
 class LoginPageModel {

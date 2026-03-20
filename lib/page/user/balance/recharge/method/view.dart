@@ -1,83 +1,87 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/src/widgets/framework.dart';
+import 'controller.dart';
 import 'package:get/get.dart';
+import 'package:flutter/material.dart';
 import 'package:live/gen/assets.gen.dart';
 import 'package:live/wigets/checkbox.dart';
+import 'package:flutter/src/widgets/framework.dart';
 
-import 'controller.dart';
 
 class RechargeMethodView extends GetView<RechargeMethodController> {
   const RechargeMethodView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      resizeToAvoidBottomInset: false, // 默认就是 true
-      appBar: _buildAppBar(),
-      backgroundColor: Color(0xfff6f6f6),
-      body: SizedBox(
-        width: Get.width,
-        child: Column(
-          children: [
-            SizedBox(height: 63),
-            Text(
-              "￥ 32.00",
-              style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600),
-            ),
-            SizedBox(height: 30),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
+    return GetBuilder<RechargeMethodController>(
+      builder: (context) {
+        return Scaffold(
+          resizeToAvoidBottomInset: false, // 默认就是 true
+          appBar: _buildAppBar(),
+          backgroundColor: Color(0xfff6f6f6),
+          body: SizedBox(
+            width: Get.width,
+            child: Column(
               children: [
-                Text("剩余支付时间：", style: TextStyle(fontSize: 16)),
-                buildTimeOut(),
-              ],
-            ),
-            SizedBox(height: 30),
-            Padding(
-              padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
-              child: Container(
-                padding: EdgeInsets.all(5),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadiusGeometry.circular(10),
+                SizedBox(height: 63),
+                Text(
+                  "￥ ${controller.state.price}",
+                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.w600),
                 ),
-                child: Column(
-                  children: [
-                    _buildMethodItem(iconPath: Assets.images.balance.wechat.path, title: "微信支付", remark: "使用微信快捷支付"),
-                    Divider(),
-                    _buildMethodItem(iconPath: Assets.images.balance.wallet.path, title: "余额支付", remark: "可用余额¥200")
-
+                SizedBox(height: 30),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [ 
+                    Text("剩余支付时间：", style: TextStyle(fontSize: 16)),
+                    buildTimeOut(),
                   ],
                 ),
-              ),
-            ),
-
-            Spacer(),
-            Container(
-              padding: EdgeInsets.symmetric(horizontal: 16),
-              width: Get.width,
-              height: 54,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10), // 圆角大小
+                SizedBox(height: 30),
+                Padding(
+                  padding: EdgeInsetsGeometry.symmetric(horizontal: 16),
+                  child: Container(
+                    padding: EdgeInsets.all(5),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadiusGeometry.circular(10),
+                    ),
+                    child: Column(
+                      children: [
+                        _buildMethodItem(iconPath: Assets.images.balance.wechat.path, title: "微信支付", remark: "使用微信快捷支付"),
+                        // Divider(),
+                        // _buildMethodItem(iconPath: Assets.images.balance.wallet.path, title: "余额支付", remark: "可用余额¥200")
+        
+                      ],
+                    ),
                   ),
-                  backgroundColor: Color.fromRGBO(198, 101, 24, 1),
-                  shadowColor: WidgetStateColor.transparent,
                 ),
-                onPressed: (){
-                  Get.toNamed("${Get.currentRoute}/method");
-                },
-                child: Text(
-                  "确认付款",
-                  style: TextStyle(fontSize: 18, color: Colors.white),
+        
+                Spacer(),
+                Container(
+                  padding: EdgeInsets.symmetric(horizontal: 16),
+                  width: Get.width,
+                  height: 54,
+                  child: ElevatedButton(
+                    style: ElevatedButton.styleFrom(
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10), // 圆角大小
+                      ),
+                      backgroundColor: Color.fromRGBO(198, 101, 24, 1),
+                      shadowColor: WidgetStateColor.transparent,
+                    ),
+                    onPressed: (){
+                     controller.pay();
+                    },
+                    child: Text(
+                      "确认付款",
+                      style: TextStyle(fontSize: 18, color: Colors.white),
+                    ),
+                  ),
                 ),
-              ),
+                SizedBox(height: 32,),
+              ],
             ),
-            SizedBox(height: 32,),
-          ],
-        ),
-      ),
+          ),
+        );
+      }
     );
   }
 
@@ -121,34 +125,24 @@ class RechargeMethodView extends GetView<RechargeMethodController> {
       style: TextStyle(color: Colors.white, fontSize: 12),
       child: Row(
         children: [
-          Container(
-            padding: EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadiusGeometry.circular(2),
-            ),
-            child: Text("22"),
-          ),
+          _buildTimeBox(controller.state.hours),
           Text(" : ", style: TextStyle(color: Colors.black)),
-          Container(
-            padding: EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadiusGeometry.circular(2),
-            ),
-            child: Text("22"),
-          ),
+          _buildTimeBox(controller.state.minutes),
           Text(" : ", style: TextStyle(color: Colors.black)),
-          Container(
-            padding: EdgeInsets.all(2),
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadiusGeometry.circular(2),
-            ),
-            child: Text("22"),
-          ),
+          _buildTimeBox(controller.state.seconds),
         ],
       ),
+    );
+  }
+
+  Widget _buildTimeBox(String value) {
+    return Container(
+            padding: EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              color: Colors.black,
+              borderRadius: BorderRadiusGeometry.circular(2),
+            ),
+      child: Text(value),
     );
   }
 

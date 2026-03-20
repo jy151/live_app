@@ -28,16 +28,6 @@ class LivePreviewController extends GetxController {
     }
 
     state.liveId = Get.arguments['id'];
-
-    //构建参数
-    /**
-     *   appId: '', //阿里云appId
-        appKey: '', //阿里云appKey
-        anchorId: '', //主播id
-        userId: '', //用户id
-        channelId: '', //频道 ID
-        licenseKey:'' //🈚美颜
-     */
     var params = <String, String>{
       "appId": AppConfig.aliLiveConnectAppId, //阿里云appId.
       "appKey": AppConfig.aliLiveConnectAppKey, //阿里云appKey
@@ -93,12 +83,6 @@ class LivePreviewController extends GetxController {
         state.isCountdown = false;
         update(["countdown"]);
         try {
-          ///进入直播页面
-          await LiveApi.startRecording(
-            userService.user.value.uid!,
-            state.liveId,
-            state.liveId,
-          );
           Get.back();
           Get.toNamed(
             AppRouters.live_play,
@@ -110,6 +94,7 @@ class LivePreviewController extends GetxController {
               'smoothnessLevel': state.smoothnessLevel,
               'role':'interactive', 
               'isMic': true,
+              'isAnchor': true,
             },
           );
         } catch (e) {

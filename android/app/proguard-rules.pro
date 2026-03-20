@@ -4,6 +4,7 @@
 
 -keep class com.aliyun.im.interaction.** { *; }
 -keepclassmembers class com.aliyun.im.interaction.** { *; }
+-keep class com.tencent.** { *; }
 
 -keep interface com.aliyun.im.AliVCIMInterface { *; }
 -keep interface com.aliyun.im.AliVCIMGroupInterface { *; }

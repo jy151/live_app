@@ -90,8 +90,14 @@ dependencies:
   scroll_datetime_picker: ^0.2.2
   easy_date_formatter: ^0.0.1
   app_installer: ^1.3.1
-
-
+  tencent_rtc_sdk: ^13.1.1
+  crypto: ^3.0.7
+  tencent_cloud_chat_sdk: ^8.9.7511+3
+  super_player:
+    git:
+      url: https://github.com/LiteAVSDK/Player_Flutter
+      path: Flutter
+  flutter_svg: ^2.2.4
 
 dev_dependencies:
   flutter_test:

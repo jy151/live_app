@@ -31,7 +31,7 @@ class TabsController extends GetxController {
 
   @override
   void onInit() async {
-  
+  await appService.initWxSdk();
     await getVersionApp();
     super.onInit();
   }
@@ -125,10 +125,10 @@ class TabsController extends GetxController {
     if (index == 2) {
       _checkLogin();
     }
-    // if (index == 3) {
-      // _checkLogin();
-    // }
     if (index == 3) {
+      _checkLogin();
+    }
+    if (index == 4) {
       Get.find<UserController>().init();
     }
     update();

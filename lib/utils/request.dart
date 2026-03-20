@@ -102,25 +102,25 @@ class HttpService {
       if (response.data is Map<String, dynamic>) {
         final base = BaseResponse.fromJson(response.data, (data) => data);
         if (base.status == 200) {
-          // 格式化输出请求信息 
-          final requestInfo = StringBuffer();
-          requestInfo.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-          requestInfo.writeln('请求地址: ${AppConfig.baseApi}${response.requestOptions.path}');
-          requestInfo.writeln('请求方法: ${response.requestOptions.method}');
-          requestInfo.writeln('请求 token: ${response.requestOptions.headers['authori-zation']}');
-          requestInfo.writeln('请求参数 Param: ${response.requestOptions.queryParameters}');
-          requestInfo.writeln('请求体: ${response.requestOptions.data}');
-          requestInfo.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
-          requestInfo.writeln('返回结果:');
+          // // 格式化输出请求信息 
+          // final requestInfo = StringBuffer();
+          // requestInfo.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+          // requestInfo.writeln('请求地址: ${AppConfig.baseApi}${response.requestOptions.path}');
+          // requestInfo.writeln('请求方法: ${response.requestOptions.method}');
+          // requestInfo.writeln('请求 token: ${response.requestOptions.headers['authori-zation']}');
+          // requestInfo.writeln('请求参数 Param: ${response.requestOptions.queryParameters}');
+          // requestInfo.writeln('请求体: ${response.requestOptions.data}');
+          // requestInfo.writeln('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+          // requestInfo.writeln('返回结果:');
           
-          _logger.i(requestInfo.toString());
-          // 使用 iJson 方法分段输出 JSON 数据
-          _logger.iJson(response.data, tag: 'Response');
+          // _logger.i(requestInfo.toString());
+          // // 使用 iJson 方法分段输出 JSON 数据
+          // _logger.iJson(response.data, tag: 'Response');
           
           response.data = base.data;
           handler.next(response);
         } else {
-          _logError(response, base.msg);
+          // _logError(response, base.msg);
           _handleBusinessError(handler, response, base);
         }
       } else {
