@@ -74,7 +74,7 @@ class LivePlayCartView extends GetView<LivePlayCartController> {
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: CachedNetworkImage(
-                                      imageUrl: attrInfo['image'] ?? "",
+                                      imageUrl: productInfo['image'] ?? "",
                                       errorWidget: (context, url, error) =>
                                           Errorimage(),
                                       fit: BoxFit.cover,

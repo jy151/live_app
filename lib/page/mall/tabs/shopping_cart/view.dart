@@ -368,7 +368,7 @@ class ShoppingCartView extends GetView<ShoppingCartController> {
                       child: AspectRatio(
                         aspectRatio: 1 / 1,
                         child: CachedNetworkImage(
-                          imageUrl: attrInfo['image'] ?? "",
+                          imageUrl: productInfo['image'] ?? "",
                           errorWidget: (context, url, error) => Errorimage(),
                           fit: BoxFit.cover,
                         ),

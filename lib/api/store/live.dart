@@ -12,10 +12,12 @@ class LiveApi {
     int limit, {
     int? live_status,
     int? class_id,
+    String? keyword,
   }) async {
     return await http.get(
       '/api/live/list',
       queryParameters: {
+        'keyword': keyword,
         'page': page,
         'limit': limit,
         'live_status': live_status,

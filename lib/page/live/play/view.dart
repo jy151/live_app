@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:flutter/material.dart';
@@ -9,7 +10,6 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:live/page/live/play/weigets/voice_chat_view.dart';
 import 'package:tencent_cloud_chat_sdk/enum/message_elem_type.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
-
 
 class LivePlayerView extends StatefulWidget {
   LivePlayerView({Key? key}) : super(key: key);
@@ -83,39 +83,68 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                             !controller.isAnchor.value) {
                           return PlayerView(url: controller.rtmp);
                         }
-                        return VoiceChatView(
-                          streaming_url: controller.streaming_url,
-                          roomId: controller.liveId.toString(),
-                          isAnchor: controller.isAnchor.value,
+                        return Obx(
+                          () => VoiceChatView(
+                            role: controller.isAnchor.value
+                                ? "anchor"
+                                : "audience",
+                            streaming_url: controller.streaming_url,
+                            roomId: controller.liveId.toString(),
+                            isAnchor: controller.isAnchor.value,
+                            isReady: controller.isReady.value,
+                            onRemoteUser: (list) {
+                              controller.remoteUser.value = list;
+                            },
+                            onReady: (isReady) {
+                              controller.isReady.value = isReady;
+                            },
+                          ),
                         );
                       });
                     }
                     return Center(child: CircularProgressIndicator());
                   },
                 ),
+                /// 顶部
                 Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
-                Positioned(bottom: 70, left: 0, child: _messageList()),
-                   Positioned(
-                bottom: 100,
-                left: 0,
-                right: 0,
-                child: GetBuilder<LivePlayController>(
-                  id: 'gift_animation',
-                  builder: (controller) {
-                    // 如果没有正在播放的礼物或 URL 为空，不显示
-                    if (!controller.isPlayingGift.value) {
-                      return const SizedBox.shrink();
+                Positioned(top: 80, left: 16, right: 0, child: _buildBenefit()),
+
+                /// 消息列表
+                Positioned(
+                  bottom: 70,
+                  left: 0,
+                  child: Obx(() {
+                    if (!controller.isReady.value &&
+                        controller.isAnchor.value) {
+                      return SizedBox.shrink();
                     }
-                    return GiftAnimation(
-                      key: UniqueKey(),
-                      url: controller.currentGiftUrl.value!,
-                      onComplete: () {
-                        controller.giftComlete();
-                      },
-                    );
-                  },
+                    return _messageList();
+                  }),
                 ),
-              ),
+      ///热销商品展示
+              Positioned(bottom: 80, right: 16, child: _buildHotGoods()),
+                /// 礼物动画
+                Positioned(
+                  bottom: 100,
+                  left: 0,
+                  right: 0,
+                  child: GetBuilder<LivePlayController>(
+                    id: 'gift_animation',
+                    builder: (controller) {
+                      // 如果没有正在播放的礼物或 URL 为空，不显示
+                      if (!controller.isPlayingGift.value) {
+                        return const SizedBox.shrink();
+                      }
+                      return GiftAnimation(
+                        key: UniqueKey(),
+                        url: controller.currentGiftUrl.value!,
+                        onComplete: () {
+                          controller.giftComlete();
+                        },
+                      );
+                    },
+                  ),
+                ),
 
                 /// 发送信息底部控制栏
                 Positioned(
@@ -123,7 +152,25 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                   left: 0,
                   right: 0,
                   child: Obx(() {
-                    return sending.value ? _buildSend() : _buildBottom();
+                    if (!controller.isReady.value &&
+                        controller.isAnchor.value) {
+                      return SizedBox.shrink();
+                    }
+                    return Obx(() {
+                      return sending.value ? _buildSend() : _buildBottom();
+                    });
+                  }),
+                ),
+
+                ///热销商品展示
+                Positioned(
+                  bottom: 80,
+                  right: 16,
+                  child: Obx(() {
+                    if (controller.isReady.value && controller.isAnchor.value) {
+                      return _buildHotGoods();
+                    }
+                    return SizedBox.shrink();
                   }),
                 ),
               ],
@@ -155,31 +202,51 @@ class _LivePlayerViewState extends State<LivePlayerView> {
             itemCount: controller.messageList.length,
             itemBuilder: (context, index) {
               var message = controller.messageList[index];
+              var nickname = message.nickName.isBlank ?? false
+                  ? "暂无名称: "
+                  : "${message.nickName!} ";
               if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_TEXT) {
                 return Text.rich(
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
                   TextSpan(
                     children: [
                       TextSpan(
-                        text: message.nickName.isBlank ?? false
-                            ? "暂无名称: "
-                            : "${message.nickName!} ",
-                        style: TextStyle(
-                          color: Colors.blue,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        text: nickname,
+                        style: TextStyle(color: Colors.blueAccent),
                       ),
                       TextSpan(
                         text: message.textElem?.text ?? "",
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 12,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyle(color: Colors.white),
                       ),
                     ],
                   ),
                 );
+              }
+              if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_CUSTOM) {
+                try {
+                  var messageData = json.decode(message.customElem?.data ?? '');
+                  if (messageData['type'] == 'gift') {
+                    var data = json.decode(messageData['data']);
+                    return Text.rich(
+                      TextSpan(
+                        style: TextStyle(
+                          color: Colors.blueAccent,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                        children: [
+                          TextSpan(text: nickname),
+                          TextSpan(text: "送出了${data['title']}"),
+                        ],
+                      ),
+                    );
+                  }
+
+           
+
+                } catch (e) {
+                  return SizedBox.shrink();
+                }
               }
               return SizedBox.shrink();
             },
@@ -250,7 +317,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                               () => CachedNetworkImage(
                                 errorWidget: (context, url, error) =>
                                     Errorimage(),
-                                imageUrl: controller.cover_img.value ?? "",
+                                imageUrl: controller.cover_img.value,
                                 fit: BoxFit.cover,
                               ),
                             ),
@@ -277,45 +344,52 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                           ],
                         ),
                       ),
-                      GestureDetector(
-                        onTap: () => controller.followLive(),
-                        child: Container(
-                          padding: EdgeInsets.symmetric(horizontal: 10),
-                          height: 30,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [Color(0xFFFD258C), Color(0xFFFE245A)],
-                              stops: [0.0, 1.0],
-                              transform: GradientRotation(
-                                (159 / 180) * 3.1415926,
-                              ),
-                            ),
-                            borderRadius: BorderRadius.circular(15),
-                          ),
-                          child: Obx(() {
-                            if (controller.is_like.value == 1) {
-                              return Text(
-                                '取消关注',
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
+                      Obx(
+                        () => controller.isAnchor.value
+                            ? SizedBox.shrink()
+                            : GestureDetector(
+                                onTap: () => controller.followLive(),
+                                child: Container(
+                                  padding: EdgeInsets.symmetric(horizontal: 10),
+                                  height: 30,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    gradient: LinearGradient(
+                                      begin: Alignment.topLeft,
+                                      end: Alignment.bottomRight,
+                                      colors: [
+                                        Color(0xFFFD258C),
+                                        Color(0xFFFE245A),
+                                      ],
+                                      stops: [0.0, 1.0],
+                                      transform: GradientRotation(
+                                        (159 / 180) * 3.1415926,
+                                      ),
+                                    ),
+                                    borderRadius: BorderRadius.circular(15),
+                                  ),
+                                  child: Obx(() {
+                                    if (controller.is_like.value == 1) {
+                                      return Text(
+                                        '取消关注',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 12,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      );
+                                    }
+                                    return Text(
+                                      '关注',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 12,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    );
+                                  }),
                                 ),
-                              );
-                            }
-                            return Text(
-                              '关注',
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.bold,
                               ),
-                            );
-                          }),
-                        ),
                       ),
                       SizedBox(width: 4),
                     ],
@@ -324,21 +398,26 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                 Spacer(),
                 Row(
                   children: [
-                    Container(
-                      height: 25,
-                      padding: EdgeInsets.symmetric(horizontal: 10),
-                      decoration: BoxDecoration(
-                        color: Color.fromRGBO(0, 0, 0, 0.36),
-                        borderRadius: BorderRadius.all(Radius.circular(19)),
+                    GestureDetector(
+                      onTap: () {
+                        controller.showUserList();
+                      },
+                      child: Container(
+                        height: 25,
+                        padding: EdgeInsets.symmetric(horizontal: 10),
+                        decoration: BoxDecoration(
+                          color: Color.fromRGBO(0, 0, 0, 0.36),
+                          borderRadius: BorderRadius.all(Radius.circular(19)),
+                        ),
+                        child: Obx(() {
+                          return Center(
+                            child: Text(
+                              '${controller.personNum.value}人',
+                              style: TextStyle(color: Colors.white, fontSize: 12),
+                            ),
+                          );
+                        }),
                       ),
-                      child: Obx(() {
-                        return Center(
-                          child: Text(
-                            '${controller.personNum.value}人',
-                            style: TextStyle(color: Colors.white, fontSize: 12),
-                          ),
-                        );
-                      }),
                     ),
                   ],
                 ),
@@ -488,8 +567,123 @@ class _LivePlayerViewState extends State<LivePlayerView> {
       },
     );
   }
-}
 
+  /// 当前直播间热销商品
+  Widget _buildHotGoods() {
+    return Obx(() {
+      var hotGoods = controller.hotGoods;
+      if (hotGoods.isEmpty) {
+        return SizedBox.shrink();
+      }
+  
+      return Stack(
+        children: [
+          SafeArea(
+            top: false,
+            child: Container(
+              width: 135,
+              clipBehavior: Clip.hardEdge,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                children: [
+                  CachedNetworkImage(
+                    imageUrl: hotGoods['cover_img'] ?? "",
+                    errorWidget: (context, url, error) => Errorimage(),
+                    fit: BoxFit.fitWidth,
+                  ),
+                  SizedBox(height: 10),
+                  Text(
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    hotGoods['name'] ?? "",
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                  ),
+                  SizedBox(height: 10),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
+                    child: GestureDetector(
+                      onTap: () {
+                         controller.toDetail(hotGoods['id']);
+                      },
+                      child: Container(
+                        alignment: Alignment.center,
+                        width: double.infinity,
+                        padding: EdgeInsets.symmetric(
+                          vertical: 6,
+                          horizontal: 5,
+                        ),
+                        decoration: BoxDecoration(
+                          color: Color(0xfffc5b08),
+                          borderRadius: BorderRadius.circular(33),
+                        ),
+                        child: Text(
+                          "${hotGoods['price']}元 抢购",
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 10),
+                ],
+              ),
+            ),
+          ),
+          Positioned(
+            top: 5,
+            right: 5,
+            child: GestureDetector(
+              onTap: () {
+                controller.hotGoods.value = {};
+              },
+              child: Icon(Icons.close, color: Colors.black),
+            ),
+          ),
+        ],
+      );
+    });
+  }
+
+  Widget _buildBenefit() {
+    return SafeArea(
+      child: Row(
+        children: [
+          Obx(() {
+            if (controller.redBag.containsKey("id")) {
+              return GestureDetector(
+                onTap: () => controller.showRebBag(controller.redBag['id'], controller.redBag['title']),
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: Assets.images.live.hongbao.image(width: 38, height: 38),
+                ),
+              );
+            }
+            return SizedBox.shrink();
+          }),
+          SizedBox(width: 16,),
+          Obx(() {
+            if (controller.fudai.containsKey("id")) {
+              return GestureDetector(
+                onTap: () => controller.showLuckBagDialog(controller.fudai['id']),
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 10),
+                  child: Assets.images.live.fudai.image(width: 38, height: 38),
+                ),
+              );
+            }
+            return SizedBox.shrink();
+          }),
+        ],
+      ),
+    );
+  }
+}
 
 class GiftAnimation extends StatefulWidget {
   const GiftAnimation({super.key, this.onComplete, this.url = ""});
@@ -558,5 +752,9 @@ class _GiftAnimationState extends State<GiftAnimation>
       },
     );
   }
-}
 
+
+
+
+
+}

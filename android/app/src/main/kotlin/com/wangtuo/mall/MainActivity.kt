@@ -7,8 +7,7 @@ class MainActivity : FlutterActivity(){
     private  var liveMessage: LiveMessage = LiveMessage();
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
-
-        liveMessage.setup(flutterEngine,context)
+//        liveMessage.setup(flutterEngine,context)
     }
 
 }

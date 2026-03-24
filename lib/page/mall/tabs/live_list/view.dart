@@ -40,7 +40,12 @@ class LiveListView extends GetView<LiveListController> {
               children: [
                 Padding(
                   padding: const EdgeInsets.only(top: 16),
-                  child: SafeArea(child: SearchInput(hintText: "请输入商品名称")),
+                  child: SafeArea(child: SearchInput(hintText: "请输入商品名称",onSubmitted: (value) {
+                    controller.state.keyword = value;
+                    controller.onRefresh();
+                  },),
+           
+                  ),
                 ),
                 const SizedBox(height: 12),
                 GetBuilder<LiveListController>(

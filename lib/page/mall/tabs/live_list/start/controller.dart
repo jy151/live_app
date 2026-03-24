@@ -12,9 +12,11 @@ class LiveListStartController extends GetxController {
     await getLiveAnchorList();
   }
 
-
   Future<void> getLiveAnchorList() async {
-    var list = await LiveApi.getLiveAnchorList(page: state.page, limit: state.limit);
+    var list = await LiveApi.getLiveAnchorList(
+      page: state.page,
+      limit: state.limit,
+    );
     state.liveAnchorList.addAll(list);
     if (list.length < state.limit) {
       refreshController.loadNoData();
@@ -24,8 +26,14 @@ class LiveListStartController extends GetxController {
     update();
   }
 
-  void toPreview(item) { 
-    Get.toNamed(AppRouters.live_preview, arguments: {'id': item['id']});
+  void toPreview(item) {
+    Get.toNamed(
+      AppRouters.live_play,
+      arguments: {
+        'id': item['id'], //测试id
+        'isAnchor': true,
+      },
+    );
   }
 
   void onLoading() async {
@@ -34,9 +42,8 @@ class LiveListStartController extends GetxController {
   }
 }
 
-class LiveListStartState{
+class LiveListStartState {
   var page = 1;
   var limit = 20;
   var liveAnchorList = [];
-
 }

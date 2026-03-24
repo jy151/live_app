@@ -49,6 +49,7 @@ class LiveListController extends GetxController {
         state.limit,
         live_status: state.status,
         class_id: state.liveClassId,
+        keyword: state.keyword,
       );
       if (data == null || data.isEmpty) {
         refreshController.loadNoData();
@@ -155,6 +156,7 @@ class LiveListState {
   List liveList = [];
   int page = 1;
   int limit = 10;
+  String keyword = '';
 
   /// 直播状态
   int status = 100; // 100:全部直播, 101:正在直播, 102:即将开播, 103:直播回放

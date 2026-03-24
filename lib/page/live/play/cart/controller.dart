@@ -94,7 +94,7 @@ class LivePlayCartController extends GetxController {
     }
     Get.toNamed(
       AppRouters.mall_order_confirm,
-      arguments: {"cart_ids": state.cartListIds.join(","), 'new': '0'},
+      arguments: {"cartId": state.cartListIds.join(","), 'new': 0},
     );
   }
 }

@@ -1,11 +1,18 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:get/get.dart';
+import 'package:live/wigets/view.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:live/service/user_service.dart';
 import 'package:live/page/live/play/gift/view.dart';
+import 'package:live/page/live/play/micro/view.dart';
 import 'package:live/page/live/play/goods/view.dart';
+import 'package:live/page/live/play/red_bag/view.dart';
+import 'package:live/page/live/play/lucky_bag/view.dart';
 import 'package:live/page/live/play/gift/controller.dart';
+import 'package:live/page/live/play/micro/controller.dart';
 import 'package:live/page/live/play/goods/controller.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:tencent_cloud_chat_sdk/enum/log_level_enum.dart';
@@ -25,6 +32,7 @@ class LivePlayController extends GetxController {
   var name = "".obs;
   var cover_img = "".obs;
   var is_like = 0.obs;
+  // 是否是主播
   var isAnchor = false.obs;
   var anchor_id = 0.obs;
 
@@ -40,10 +48,11 @@ class LivePlayController extends GetxController {
   /// 在线人数
   var personNum = 0.obs;
 
-  /// 消息列表
+  /// 是否准备好推流
+  var isReady = false.obs;
 
   /// 是否在直播中 上麦用户
-  var isLiveing = true.obs;
+  var isLiveing = false.obs;
   var userService = Get.find<UserService>();
 
   get userId => userService.user.value.uid;
@@ -60,15 +69,22 @@ class LivePlayController extends GetxController {
   /// 礼物队列
   var playingGiftList = [].obs;
 
+  /// 热销商品
+  var hotGoods = {}.obs;
+
+  // 红包
+  var redBag = {}.obs;
+  // 福袋
+  var fudai = {}.obs;
+
+    var remoteUser = [].obs;
+
   @override
   void onInit() async {
     liveId = Get.arguments['id'];
     isAnchor.value = Get.arguments['isAnchor'] ?? false;
     isLiveing.value = Get.arguments['isAnchor'] ?? false;
     update();
-    await initImSdk();
-    await getRoomInfo();
-
     giftTimer = Timer.periodic(Duration(seconds: 1), (timer) {
       if (playingGiftList.isNotEmpty && !isPlayingGift.value) {
         //取第一条进行播放
@@ -79,6 +95,9 @@ class LivePlayController extends GetxController {
         update(['gift_animation']);
       }
     });
+    await initImSdk();
+    await getRoomInfo();
+
     super.onInit();
   }
 
@@ -90,6 +109,9 @@ class LivePlayController extends GetxController {
     anchor_id.value = resp['anchor_id'];
     streaming_url = resp['streaming_url'];
     rtmp = resp['rtmp'];
+    redBag.value = resp['red'].isNotEmpty ? resp['red'] : {};
+    fudai.value = resp['fudai'].isNotEmpty ? resp['fudai'] : {};
+    hotGoods.value = resp['hotGoods'].isNotEmpty ? resp['hotGoods'] : {};
   }
 
   Future<void> initImSdk() async {
@@ -187,19 +209,56 @@ class LivePlayController extends GetxController {
         // 在本地维护的消息中处理被对方撤回的消息
       },
       onRecvNewMessage: (V2TimMessage message) async {
-        messageList.add(message);
-        // 处理文本消息
-        print(
-          "收到消息: ${message.customElem?.desc} ${message.textElem?.text} ${message?.cloudCustomData}",
-        );
-        if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_TEXT) {
-          message.textElem?.text;
-        }
-        // 使用自定义消息
-        if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_CUSTOM) {
-          message.customElem?.data;
-          message.customElem?.desc;
-          message.customElem?.extension;
+        if (message.groupID == liveId.toString()) {
+          messageList.add(message);
+          // 处理文本消息
+          print(
+            "收到消息: ${message.customElem?.desc} ${message.textElem?.text} ${message?.cloudCustomData}",
+          );
+          if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_TEXT) {
+            message.textElem?.text;
+          }
+          // 使用自定义消息
+          if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_CUSTOM) {
+            message.customElem?.data;
+            message.customElem?.desc;
+            message.customElem?.extension;
+            print(
+              "收到消息: ${message.customElem?.desc} ${message.customElem?.data} ",
+            );
+            try {
+              var messageData = json.decode(message.customElem?.data ?? '');
+              if (messageData['type'] == 'gift') {
+                playingGiftList.add(json.decode(messageData['data']));
+              }
+              if (messageData['type'] == 'new_lucky_bag') {
+                var data = messageData['data'];
+                showLuckBagDialog(data['id']);
+                fudai.value = data;
+              }
+              if (messageData['type'] == 'red_bag') {
+                var data = messageData['data'];
+                showRebBag(data['id'], data['title']);
+                redBag.value = data;
+              }
+              if (messageData['type'] == 'hotGoods') {
+                var data = messageData['data'];
+                hotGoods.value = data;
+              }
+              if (messageData['type'] == 'invitationUser' && userId.toString() == messageData['data']) {
+                showConfirmDialog(
+                  context: Get.context!,
+                  title: '申请连麦',
+                  content: '确定要申请连麦吗？',
+                  onConfirm: () {
+                    isLiveing.value = true;
+                  },
+                );
+              }
+            } catch (e) {
+              showError(e, "处理自定义消息失败");
+            }
+          }
         }
       },
     );
@@ -227,6 +286,7 @@ class LivePlayController extends GetxController {
     super.onClose();
   }
 
+  ///显示小黄车
   void showGoods() async {
     await showAppBottomSheet(
       Get.context!,
@@ -247,7 +307,12 @@ class LivePlayController extends GetxController {
       },
     );
     if (data != null) {
-      try {} catch (e) {}
+      try {
+        playingGiftList.add(data);
+        sendCustomMessage(json.encode(data), 'gift');
+      } catch (e) {
+        showError(e, "显示礼物弹窗失败");
+      }
     }
   }
 
@@ -273,17 +338,16 @@ class LivePlayController extends GetxController {
               text: text, // 文本信息
             );
     if (createTextMessageRes.code == 0) {
-      // 文本信息创建成功
-      String? id = createTextMessageRes.data?.id;
       // 发送文本消息
       // 在sendMessage时，若只填写receiver则发个人用户单聊消息
       //                 若只填写groupID则发群组消息
       //                 若填写了receiver与groupID则发群内的个人用户，消息在群聊中显示，只有指定receiver能看见
+      String? id = createTextMessageRes.data?.id;
       V2TimValueCallback<V2TimMessage> sendMessageRes = await TencentImSDKPlugin
           .v2TIMManager
           .getMessageManager()
           .sendMessage(
-            id: id!, // 创建的messageid
+            id: id,
             receiver: anchor_id.value.toString(), // 接收人id
             groupID: liveId.toString(), // 接收群组id
             priority: MessagePriorityEnum.V2TIM_PRIORITY_DEFAULT, // 消息优先级
@@ -294,12 +358,42 @@ class LivePlayController extends GetxController {
             needReadReceipt:
                 false, // 消息是否需要已读回执（只有 Group 消息有效，6.1 及以上版本支持，需要您购买旗舰版或企业版套餐）
             offlinePushInfo: OfflinePushInfo(), // 离线推送时携带的标题和内容
-            cloudCustomData: "", // 消息云端数据，消息附带的额外的数据，存云端，消息的接收者可以访问到
-            localCustomData:
-                "", // 消息本地数据，消息附带的额外的数据，存本地，消息的接收者不可以访问到，App 卸载后数据丢失
           );
       if (sendMessageRes.code == 0) {
         messageList.add(sendMessageRes.data!);
+      } else {
+        showError(sendMessageRes.desc, "发送消息失败");
+      }
+    }
+  }
+
+  /// 发送自定义消息
+  Future<void> sendCustomMessage(String data, String type) async {
+    var message = {};
+    message['type'] = type;
+    message['data'] = data;
+    var createCustomMessageRes = await TencentImSDKPlugin.v2TIMManager
+        .getMessageManager()
+        .createCustomMessage(data: json.encode(message));
+    if (createCustomMessageRes.code == 0) {
+      String? id = createCustomMessageRes.data?.id;
+      V2TimValueCallback<V2TimMessage> sendCustomMessageRes =
+          await TencentImSDKPlugin.v2TIMManager.getMessageManager().sendMessage(
+            id: id,
+            receiver: anchor_id.value.toString(),
+            groupID: liveId.toString(),
+            priority: MessagePriorityEnum.V2TIM_PRIORITY_DEFAULT,
+            onlineUserOnly: false,
+            isExcludedFromUnreadCount: false,
+            isExcludedFromLastMessage: false,
+            needReadReceipt: false,
+            offlinePushInfo: OfflinePushInfo(),
+            cloudCustomData: "",
+          );
+      if (sendCustomMessageRes.code == 0) {
+        messageList.add(sendCustomMessageRes.data!);
+      } else {
+        showError(sendCustomMessageRes.desc, "发送自定义消息失败");
       }
     }
   }
@@ -311,5 +405,55 @@ class LivePlayController extends GetxController {
       isPlayingGift.value = false;
       update(['gift_animation']);
     }
+  }
+
+  showRebBag(id, title) async {
+    await showAppDialog(
+      Get.context!,
+      RedBagView(
+        id: id ?? 0,
+        title: title ?? '',
+        changeStatus: (isSuccess) {
+          if (isSuccess) {
+            redBag.value = {};
+          }
+        },
+      ),
+    );
+  }
+
+  showLuckBagDialog(id) async {
+    /// 如果在直播验证中不自动弹出福袋 和 红包
+
+    await showAppDialog(
+      Get.context!,
+      LuckyBagView(
+        id: id ?? 0,
+        changeStatus: (isSuccess) {
+          if (isSuccess) {
+            fudai.value = {};
+          }
+        },
+      ),
+    );
+  }
+
+  void toDetail(id) {
+    Get.toNamed(AppRouters.mall_goods_detail, arguments: {'id': id});
+  }
+
+  void showUserList() {
+    showAppBottomSheet(
+      Get.context!,
+      LivePlayMicroView(
+        mute: (type, uid) {},
+        invitationUser: (user) {
+          sendCustomMessage(user['Member_Account'], "invitationUser");
+        },
+      ),
+      initController: () async {
+        await Get.find<LivePlayMicroController>().init(liveId);
+      },
+    );
   }
 }
