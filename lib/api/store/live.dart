@@ -147,10 +147,10 @@ class LiveApi {
   }
 
 
-  static Future getUserLive(int liveId,String keyword) async {
+  static Future getUserLive(int liveId,String keyword,int NextTimestamp) async {
     return await http.get(
       '/api/live/getUserLive/$liveId',
-      queryParameters: {'keyword': keyword},
+      queryParameters: {'keyword': keyword, 'nextTimestamp': NextTimestamp},
     );
   }
 
@@ -162,6 +162,12 @@ class LiveApi {
         'liveId': liveId,
         'userId': remoteUserList,
       },
+    );
+  }
+
+  static Future muteUser(var uid, var is_mute, var liveId) async {
+    return await http.get(
+      '/api/live/isMute/$uid/$is_mute/$liveId',
     );
   }
 }

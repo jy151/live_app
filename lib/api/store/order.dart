@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:live/utils/request.dart';
 
 class OrderApi {
@@ -58,7 +59,11 @@ class OrderApi {
 
   /// 支付订单
   static Future payOrder(Map<String, String> data) {
-    return http.post('/api/order/pay', data: data);
+    return http.post('/api/order/pay', data: data,options: Options(
+      headers: {
+        "Form-type":"app"
+      }
+    ));
   }
 
   /// 订单列表

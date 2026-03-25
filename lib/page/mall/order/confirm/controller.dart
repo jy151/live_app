@@ -97,6 +97,7 @@ class OrderConfirmController extends GetxController {
       EasyLoading.dismiss();
     } catch (e) {
       showError(e, '获取订单信息失败');
+  
     }
   }
 
@@ -107,60 +108,59 @@ class OrderConfirmController extends GetxController {
     state.contactsTel = userService.user.value.phone ?? '';
     var position;
     try {
-   
       position = await getCurrentLocation();
       _logger.d("######定位信息${position.latitude},${position.longitude}");
+   
     } catch (e) {
-      EasyLoading.showError("获取定位失败");
+      // EasyLoading.showError("获取定位失败");
+      position = null;
     }
-    //获取门店信息
-    var data = await StoreApi.getStoreDetail(
-      storeId: state.storeId,
-      latitude: position?.latitude,
-      longitude: position?.longitude,
-    );
-    _logger.i(data);
-    state.storeInfo = data['info'];
-    update();
+       //获取门店信息
+      var data = await StoreApi.getStoreDetail(
+        storeId: state.storeId, 
+        latitude: position == null ? 0 : position.latitude,
+        longitude: position == null ? 0 : position.longitude,
+      );
+      _logger.i(data);
+      state.storeInfo = data['info'];
+      update();
   }
 
   Future<Position> getCurrentLocation() async {
     state.isPermissionIng = true;
     update();
-    try{
- bool serviceEnabled;
-  LocationPermission permission;
+    try {
+      bool serviceEnabled;
+      LocationPermission permission;
 
-  // 1. 检查定位服务是否开启
-  serviceEnabled = await Geolocator.isLocationServiceEnabled();
-  if (!serviceEnabled) {
-    throw Exception('定位服务未开启');
-  }
+      // 1. 检查定位服务是否开启
+      serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      if (!serviceEnabled) {
+        // 2. 检查权限
+        permission = await Geolocator.checkPermission();
+        if (permission == LocationPermission.denied) {
+          Get.snackbar('获取定位信息', '因为需要获取门店信息，请允许获取定位权限');
+          permission = await Geolocator.requestPermission();
 
-  // 2. 检查权限
-  permission = await Geolocator.checkPermission();
-  if (permission == LocationPermission.denied) {
-    Get.snackbar('获取定位信息', '因为需要获取门店信息，请允许获取定位权限');
-    permission = await Geolocator.requestPermission();
+          if (permission == LocationPermission.denied) {
+            throw Exception('定位权限被拒绝');
+          }
+        }
 
-    if (permission == LocationPermission.denied) {
-      throw Exception('定位权限被拒绝');
-    }
-  }
+        if (permission == LocationPermission.deniedForever) {
+          throw Exception('定位权限被永久拒绝');
+        }
+      }
 
-  if (permission == LocationPermission.deniedForever) {
-    throw Exception('定位权限被永久拒绝');
-  }
-
-  // 3. 获取当前位置
-  return await Geolocator.getCurrentPosition(
-    desiredAccuracy: LocationAccuracy.high,
-  );
-    }finally{
+       // 3. 获取当前位置
+        return await Geolocator.getCurrentPosition(
+          desiredAccuracy: LocationAccuracy.high,
+        );
+     
+    } finally {
       state.isPermissionIng = false;
     }
- 
-}
+  }
 
   /// 获取订单优惠券
   Future<void> showCoupons() async {
@@ -217,14 +217,14 @@ class OrderConfirmController extends GetxController {
     });
 
     // 设置总价
-    state.totalPrice = data['result']['pay_price'] ?? 0;
+    state.totalPrice = (data['result']['pay_price'] ?? 0).toString();
     // 设置总积分
-    state.totalIntegral = data['result']['pay_integral'] ?? 0;
+    state.totalIntegral = (data['result']['pay_integral'] ?? 0).toString();
     // 设置积分抵扣价格
-    state.integral_price = data['result']['deduction_price'] ?? 0;
+    state.integral_price = (data['result']['deduction_price'] ?? 0).toString();
     // 设置优惠券价格
-    state.coupon_price = data['result']['coupon_price'] ?? 0;
-    state.pay_integral = data['result']['pay_integral'] ?? 0;
+    state.coupon_price = (data['result']['coupon_price'] ?? 0).toString();
+    state.pay_integral = (data['result']['pay_integral'] ?? 0).toString();
     // 设置促销详情
     state.promotions_detail = data['result']['promotions_detail'];
     // 设置积分：如果使用积分则用剩余积分，否则用用户积分
@@ -359,6 +359,7 @@ class OrderConfirmController extends GetxController {
       Get.toNamed(
         AppRouters.mall_order_pay,
         arguments: {
+          "id": data['result']['id'],
           "orderKey": data['result']['key'],
           "orderId": data['result']['order_id'],
         },
@@ -378,7 +379,7 @@ class OrderConfirmState {
   String deliveryType = '1'; // 配送方式
   int shippingType = 1; // 购物方式
   //可用配送方式
-  var isDisplay = []; //
+  var isDisplay = []; 
   var couponId = '0';
   var couponList = [];
   var couponTitle = '';
@@ -390,13 +391,13 @@ class OrderConfirmState {
   var newType = 1;
   //留言
   var remark = "";
-
+ 
   // 订单价格相关
-  var totalPrice = 0; // 总价
-  var totalIntegral = 0; // 总积分
-  var integral_price = 0; // 积分抵扣价格
-  var coupon_price = 0; // 优惠券价格
-  var pay_integral = 0; // 支付积分
+  var totalPrice = "0"; // 总价
+  var totalIntegral = "0"; // 总积分
+  var integral_price = "0"; // 积分抵扣价格
+  var coupon_price = "0"; // 优惠券价格
+  var pay_integral = "0"; // 支付积分
   var promotions_detail = []; // 促销详情
   var integral = 0; // 积分
 

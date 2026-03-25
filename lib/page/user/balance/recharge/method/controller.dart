@@ -31,7 +31,7 @@ class RechargeMethodController extends GetxController {
     var res = await RechargeApi.recharge(
       rechar_id: state.rechar_id,
       price: state.price,
-      from: 'routine',
+      from: 'weixin',
     );
     state.order_id = res['order_id'];
   }

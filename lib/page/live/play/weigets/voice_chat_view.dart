@@ -51,6 +51,7 @@ class _VoiceChatViewState extends State<VoiceChatView> {
   late String taskId;
   late TRTCStreamMixingConfig config;
   late TRTCStreamEncoderParam param;
+  var frontCamera = true;
 
   /// 准备直播
   var isReady;
@@ -95,12 +96,13 @@ class _VoiceChatViewState extends State<VoiceChatView> {
             remoteUser.remove(userId);
             remoteUser = remoteUser.toSet().toList();
           }
-          if (role == "anchor") {
+       
+        });
+           if (isAnchor && role == "anchor") {
             layoutGenerate(config, param);
             trtcCloud.updatePublishMediaStream(taskId, target, param, config);
           }
           widget.onRemoteUser?.call(remoteUser);
-        });
       },
     );
 
@@ -228,9 +230,32 @@ class _VoiceChatViewState extends State<VoiceChatView> {
             ),
           ),
           if (_isCountingDown) _buildCountdownOverlay(),
+
+          // 切换摄像头
+          Positioned(
+            top: 80,
+            right: 20,
+            child: SafeArea(
+              child: TextButton(
+                onPressed: _switchCamera,
+                child: Column(
+                  children: [
+                    Icon(Icons.switch_camera,color: Colors.white,),
+                    Text("切换摄像头",style: TextStyle(color: Colors.white,fontSize: 12),),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
+  }
+
+  /// 切换摄像头
+  void _switchCamera() {
+    frontCamera = !frontCamera;
+    trtcCloud.getDeviceManager().switchCamera(frontCamera);
   }
 
   Widget _buildLayout(BuildContext context, int total) {

@@ -43,17 +43,6 @@ Future<void> appBootstrap({required String env}) async {
 
 
 
-  // var localhostServer = InAppLocalhostServer(
-  //   port: 9991,
-  //   directoryIndex: 'index.html',
-  //   documentRoot: 'assets/web/vue-h5/dist/',
-  // );
-
-
-
-  // await localhostServer.start();
-
-
   await AppConfig.initialization(env);
   await initService();
   //初始化阿里直播互动消息 SDK
@@ -64,7 +53,6 @@ Future<void> initService() async {
   var appService = await Get.putAsync<AppService>(
     () async => AppService().init(),
   );
-
   appService.box.listenable(keys: ['is_first_use']).addListener(() async {
     if (appService.box.containsKey("is_first_use")) {
       await Get.putAsync<AuthService>(() async => AuthService().init());

@@ -45,14 +45,14 @@ class PayView extends GetView<PayController> {
                     ),
                     child: Column(
                       children: [
-                        // _buildMethodItem(
-                        //   iconPath: Assets.images.balance.wechat.path,
-                        //   title: "微信支付",
-                        //   remark: "使用微信快捷支付",
-                        //   select: controller.state.payFun == 'wexin',
-                        //   tap: () => controller.setPayFun('wexin'),
-                        // ),
-                        // Divider(),
+                        _buildMethodItem(
+                          iconPath: Assets.images.balance.wechat.path,
+                          title: "微信支付",
+                          remark: "使用微信快捷支付",
+                          select: controller.state.payFun == 'wexin',
+                          tap: () => controller.setPayFun('wexin'),
+                        ),
+                        Divider(),
                         Builder(
                           builder: (context) {
                             var userService = Get.find<UserService>();

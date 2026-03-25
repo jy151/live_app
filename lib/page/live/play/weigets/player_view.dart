@@ -3,12 +3,40 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:super_player/super_player.dart';
 
-
 enum PlayerStatus { loading, playing, ended, error }
+
+class PlayerViewController {
+  Future<void> Function()? _refreshHandler;
+  Future<void> Function()? _stopHandler;
+
+  void _bind({
+    required Future<void> Function() refreshHandler,
+    required Future<void> Function() stopHandler,
+  }) {
+    _refreshHandler = refreshHandler;
+    _stopHandler = stopHandler;
+  }
+
+  void _unbind() {
+    _refreshHandler = null;
+    _stopHandler = null;
+  }
+
+  Future<void> refresh() async {
+    await _refreshHandler?.call();
+  }
+
+  Future<void> stop() async {
+    await _stopHandler?.call();
+  }
+}
 
 class PlayerView extends StatefulWidget {
   String url;
-  PlayerView({Key? key, required this.url}) : super(key: key);
+  final PlayerViewController? playerController;
+
+  PlayerView({Key? key, required this.url, this.playerController})
+    : super(key: key);
 
   @override
   _PlayerViewState createState() => _PlayerViewState();
@@ -23,10 +51,13 @@ class _PlayerViewState extends State<PlayerView>
   late Animation<double> _pulseAnimation;
   Timer? _loadingTimer;
 
-
   @override
   void initState() {
     super.initState();
+    widget.playerController?._bind(
+      refreshHandler: _refresh,
+      stopHandler: _stop,
+    );
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 1),
@@ -39,10 +70,10 @@ class _PlayerViewState extends State<PlayerView>
         "https://1322268690.trtcube-license.cn/license/v2/1322268690_1/v_cube.license";
     String licenceKey = "bbd27f7d12f6d306b5d9d4ee0ff06b1f";
     SuperPlayerPlugin.setGlobalLicense(licenceURL, licenceKey);
-     FTXLivePlayConfig config = FTXLivePlayConfig();
+    FTXLivePlayConfig config = FTXLivePlayConfig();
     config.connectRetryCount = 1;
     config.connectRetryInterval = 1;
- 
+
     controller = TXLivePlayerController();
 
     controller.setConfig(config);
@@ -63,13 +94,10 @@ class _PlayerViewState extends State<PlayerView>
         setState(() => _status = PlayerStatus.playing);
       } else if (e == TXVodPlayEvent.PLAY_EVT_PLAY_END || e == -8) {
         _cancelLoadingTimeout();
-        setState(() => _status = PlayerStatus.ended );
+        setState(() => _status = PlayerStatus.ended);
       } else if (e == TXVodPlayEvent.PLAY_ERR_NET_DISCONNECT) {
         _cancelLoadingTimeout();
-        setState(() {
-          _status = PlayerStatus.error;
-          _errorMsg = '网络断开，直播流拉取失败';
-        });
+        setState(() => _status = PlayerStatus.ended);
       }
     });
   }
@@ -78,10 +106,7 @@ class _PlayerViewState extends State<PlayerView>
     _loadingTimer?.cancel();
     _loadingTimer = Timer(const Duration(seconds: 5), () {
       if (!mounted || _status != PlayerStatus.loading) return;
-      setState(() {
-        _status = PlayerStatus.error;
-        _errorMsg = '加载超时，请点击刷新重试';
-      });
+      setState(() => _status = PlayerStatus.ended);
     });
   }
 
@@ -92,6 +117,7 @@ class _PlayerViewState extends State<PlayerView>
 
   @override
   void dispose() {
+    widget.playerController?._unbind();
     _cancelLoadingTimeout();
     _pulseController.dispose();
     controller.dispose();
@@ -104,6 +130,15 @@ class _PlayerViewState extends State<PlayerView>
     await controller.stop();
     await controller.startLivePlay(widget.url);
   }
+
+  Future<void> _stop() async {
+    _cancelLoadingTimeout();
+    await controller.stop();
+    if (!mounted) return;
+    setState(() => _status = PlayerStatus.ended);
+  }
+
+ 
 
   @override
   Widget build(BuildContext context) {
@@ -120,14 +155,14 @@ class _PlayerViewState extends State<PlayerView>
             },
           ),
         ),
+        
 
         // ── 加载中 ──────────────────────────────────────────────
         if (_status == PlayerStatus.loading)
           _LoadingOverlay(pulseAnimation: _pulseAnimation),
 
         // ── 播放结束 ────────────────────────────────────────────
-        if (_status == PlayerStatus.ended)
-          _EndedOverlay(onRefresh: _refresh),
+        if (_status == PlayerStatus.ended) _EndedOverlay(onRefresh: _refresh),
 
         // ── 网络错误 ────────────────────────────────────────────
         if (_status == PlayerStatus.error)

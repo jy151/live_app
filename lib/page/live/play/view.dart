@@ -81,7 +81,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                       return Obx(() {
                         if (!controller.isLiveing.value &&
                             !controller.isAnchor.value) {
-                          return PlayerView(url: controller.rtmp);
+                          return PlayerView(url: controller.rtmp,playerController: controller.playerViewController,);
                         }
                         return Obx(
                           () => VoiceChatView(
@@ -93,7 +93,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                             isAnchor: controller.isAnchor.value,
                             isReady: controller.isReady.value,
                             onRemoteUser: (list) {
-                              controller.remoteUser.value = list;
+                              controller.setRemoteUser(list);
                             },
                             onReady: (isReady) {
                               controller.isReady.value = isReady;
@@ -105,8 +105,11 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                     return Center(child: CircularProgressIndicator());
                   },
                 ),
+
                 /// 顶部
                 Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
+                /// 退出连麦按钮
+                Positioned(top: 100, left: 0, right: 0, child: _buildMicro()),
                 Positioned(top: 80, left: 16, right: 0, child: _buildBenefit()),
 
                 /// 消息列表
@@ -121,8 +124,10 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                     return _messageList();
                   }),
                 ),
-      ///热销商品展示
-              Positioned(bottom: 80, right: 16, child: _buildHotGoods()),
+
+                ///热销商品展示
+                Positioned(bottom: 80, right: 16, child: _buildHotGoods()),
+
                 /// 礼物动画
                 Positioned(
                   bottom: 100,
@@ -241,9 +246,6 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                       ),
                     );
                   }
-
-           
-
                 } catch (e) {
                   return SizedBox.shrink();
                 }
@@ -400,7 +402,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        controller.showUserList();
+                     
                       },
                       child: Container(
                         height: 25,
@@ -413,7 +415,10 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                           return Center(
                             child: Text(
                               '${controller.personNum.value}人',
-                              style: TextStyle(color: Colors.white, fontSize: 12),
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 12,
+                              ),
                             ),
                           );
                         }),
@@ -525,7 +530,9 @@ class _LivePlayerViewState extends State<LivePlayerView> {
 
                 // /连麦列表按钮
                 GestureDetector(
-                  onTap: () {},
+                  onTap: () {
+                    controller.showUserList();
+                  },
                   child: GetBuilder<LivePlayController>(
                     builder: (controller) {
                       if (controller.isAnchor.value) {
@@ -548,7 +555,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                     return SizedBox.shrink();
                   }
                   return GestureDetector(
-                    onTap: () {},
+                          onTap: () => controller.toReport(),
                     child: Row(
                       children: [
                         SizedBox(width: 10),
@@ -575,7 +582,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
       if (hotGoods.isEmpty) {
         return SizedBox.shrink();
       }
-  
+
       return Stack(
         children: [
           SafeArea(
@@ -606,7 +613,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: GestureDetector(
                       onTap: () {
-                         controller.toDetail(hotGoods['id']);
+                        controller.toDetail(hotGoods['id']);
                       },
                       child: Container(
                         alignment: Alignment.center,
@@ -657,20 +664,27 @@ class _LivePlayerViewState extends State<LivePlayerView> {
           Obx(() {
             if (controller.redBag.containsKey("id")) {
               return GestureDetector(
-                onTap: () => controller.showRebBag(controller.redBag['id'], controller.redBag['title']),
+                onTap: () => controller.showRebBag(
+                  controller.redBag['id'],
+                  controller.redBag['title'],
+                ),
                 child: Padding(
                   padding: const EdgeInsets.only(right: 10),
-                  child: Assets.images.live.hongbao.image(width: 38, height: 38),
+                  child: Assets.images.live.hongbao.image(
+                    width: 38,
+                    height: 38,
+                  ),
                 ),
               );
             }
             return SizedBox.shrink();
           }),
-          SizedBox(width: 16,),
+          SizedBox(width: 16),
           Obx(() {
             if (controller.fudai.containsKey("id")) {
               return GestureDetector(
-                onTap: () => controller.showLuckBagDialog(controller.fudai['id']),
+                onTap: () =>
+                    controller.showLuckBagDialog(controller.fudai['id']),
                 child: Padding(
                   padding: const EdgeInsets.only(right: 10),
                   child: Assets.images.live.fudai.image(width: 38, height: 38),
@@ -682,6 +696,41 @@ class _LivePlayerViewState extends State<LivePlayerView> {
         ],
       ),
     );
+  }
+
+  Widget _buildMicro() {
+    return Obx(() {
+      if (controller.isLiveing.value && !controller.isAnchor.value) {
+        return GestureDetector(
+          onTap: () {
+            controller.exitMicro();
+          },
+          child: Center(
+            child: SafeArea(
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 16),
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                  decoration: BoxDecoration(
+                    color: Color.fromRGBO(0, 0, 0, 0.36),
+                    borderRadius: BorderRadius.circular(19),
+                  ),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text("点击退出连麦", style: TextStyle(color: Colors.white)),
+                      Icon(Icons.close, color: Colors.white),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      } else {
+        return SizedBox.shrink();
+      }
+    });
   }
 }
 
@@ -752,9 +801,4 @@ class _GiftAnimationState extends State<GiftAnimation>
       },
     );
   }
-
-
-
-
-
 }

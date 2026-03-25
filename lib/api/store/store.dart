@@ -11,8 +11,8 @@ class StoreApi {
   /// 获取门店详情
   static Future getStoreDetail({
     required int storeId,
-    double? latitude,
-    double? longitude,
+    var latitude,
+    var longitude,
   }) async {
     return await http.get(
       '/api/nearby_store',

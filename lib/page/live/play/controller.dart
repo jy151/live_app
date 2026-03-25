@@ -14,6 +14,7 @@ import 'package:live/page/live/play/lucky_bag/view.dart';
 import 'package:live/page/live/play/gift/controller.dart';
 import 'package:live/page/live/play/micro/controller.dart';
 import 'package:live/page/live/play/goods/controller.dart';
+import 'package:live/page/live/play/weigets/player_view.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:tencent_cloud_chat_sdk/enum/log_level_enum.dart';
 import 'package:tencent_cloud_chat_sdk/enum/offlinePushInfo.dart';
@@ -79,8 +80,13 @@ class LivePlayController extends GetxController {
 
     var remoteUser = [].obs;
 
+    late PlayerViewController playerViewController;
+
+
+
   @override
   void onInit() async {
+    playerViewController = PlayerViewController();
     liveId = Get.arguments['id'];
     isAnchor.value = Get.arguments['isAnchor'] ?? false;
     isLiveing.value = Get.arguments['isAnchor'] ?? false;
@@ -252,8 +258,21 @@ class LivePlayController extends GetxController {
                   content: '确定要申请连麦吗？',
                   onConfirm: () {
                     isLiveing.value = true;
+                    Get.back();
                   },
                 );
+              }
+              /// 解除连麦
+              if (messageData['type'] == 'releaseUser' && userId.toString() == messageData['data']) {
+                isLiveing.value = false;
+              }
+              /// 开始直播
+              if (messageData['type']== 'start' && !isAnchor.value) {
+                playerViewController.refresh();
+              }
+              /// 开始直播
+              if (messageData['type']== 'stop' && !isAnchor.value) {
+                playerViewController.stop();
               }
             } catch (e) {
               showError(e, "处理自定义消息失败");
@@ -450,10 +469,28 @@ class LivePlayController extends GetxController {
         invitationUser: (user) {
           sendCustomMessage(user['Member_Account'], "invitationUser");
         },
+        releaseUser: (user) {
+          sendCustomMessage(user['Member_Account'], "releaseUser");
+        },
       ),
       initController: () async {
         await Get.find<LivePlayMicroController>().init(liveId);
+        Get.find<LivePlayMicroController>().setRemoteUser(remoteUser);
       },
     );
+  }
+
+  void setRemoteUser(var list) {
+    remoteUser.value = list;
+    Get.find<LivePlayMicroController>().setRemoteUser(list);
+  }
+
+  void exitMicro() {
+    isLiveing.value = false;
+    EasyLoading.showSuccess("退出连麦成功");
+  }
+
+  void toReport() {
+       Get.toNamed(AppRouters.setting_comments, arguments: "直播间举报");
   }
 }
