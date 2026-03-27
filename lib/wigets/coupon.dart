@@ -81,18 +81,18 @@ class CouponItem extends StatelessWidget {
                               return Text("领取后${coupon["coupon_time"]}天内可用");
                             } else {
                               // 显示有效期区间
-                              final startTime = coupon["start_time"];
+                              // final startTime = coupon["start_time"];
                               final endTime = coupon["end_time"];
-                              String text = "";
-                              if (startTime != null &&
-                                  startTime.toString().isNotEmpty) {
-                                text += "$startTime至";
-                              }
-                              if (endTime != null &&
-                                  endTime.toString().isNotEmpty) {
-                                text += "$endTime";
-                              }
-                              return Text(text);
+                              // String text = "";
+                              // if (startTime != null &&
+                              //     startTime.toString().isNotEmpty) {
+                              //   text += "$startTime至";
+                              // }
+                              // if (endTime != null &&
+                              //     endTime.toString().isNotEmpty) {
+                              //   text += "$endTime";
+                              // }
+                              return Text("${endTime}到期");
                             }
                           },
                         ),

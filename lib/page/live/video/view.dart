@@ -22,22 +22,40 @@ class LiveVideoView extends StatelessWidget {
               children: [
                 Positioned.fill(
                   child: Center(
-                    child: AspectRatio(
+                          child: AspectRatio(
                       aspectRatio: controller.isFullScreen ? 16 / 9 : 9 / 16,
-                      child: TXPlayerVideo(
-                        onRenderViewCreatedListener:
-                            controller.onRenderViewCreated,
-                      ),
-                    ),
-                  ),
+                            child: TXPlayerVideo(
+                              onRenderViewCreatedListener:
+                                  controller.onRenderViewCreated,
+                            ),
+                          ),
+                        ),
                 ),
                 Positioned.fill(child: _buildStatusOverlay(controller)),
                 Positioned(
                   top: MediaQuery.of(context).padding.top + 8,
                   left: 8,
-                  child: IconButton(
-                    onPressed: controller.onBackPressed,
-                    icon: const Icon(Icons.arrow_back, color: Colors.white),
+                  right: 8,
+                  child: Row(
+                    children: [
+                      IconButton(
+                        onPressed: controller.onBackPressed,
+                        icon: const Icon(Icons.arrow_back, color: Colors.white),
+                      ),
+                      const SizedBox(width: 4),
+                       Expanded(
+                        child: Text(
+                          '${Get.arguments['name']}',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
                   ),
                 ),
                 if (controller.videoUrl.isNotEmpty)

@@ -20,8 +20,19 @@ class OrderDetailView extends GetView<OrderDetailController> {
                   children: [
                     _buildOrderStatus(),
                     SizedBox(height: 8),
-                    _buildAddressInfo(),
-                    SizedBox(height: 8),
+                    Builder(
+                      builder: (context) {
+                        if (controller.state.shipping_type == 2) {
+                          return SizedBox.shrink();
+                        }
+                        return Column(
+                          children: [
+                            _buildAddressInfo(),
+                            SizedBox(height: 8),
+                          ],
+                        );
+                      }
+                    ),
                     _buildGoodsList(),
                     SizedBox(height: 8),
                     _buildOrderInfo(),
@@ -272,7 +283,7 @@ class OrderDetailView extends GetView<OrderDetailController> {
                 borderRadius: BorderRadius.circular(8),
                 child: CachedNetworkImage(
                   errorWidget: (context, url, error) => Errorimage(),
-                  imageUrl: attrInfo['image'] ?? '',
+                  imageUrl: productInfo['image'] ?? '',
                   width: 80,
                   height: 80,
                 ),

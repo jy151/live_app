@@ -77,7 +77,7 @@ class AllGoodsCartView extends GetView<AllGoodsCartController> {
                                       borderRadius: BorderRadius.circular(10),
                                     ),
                                     child: CachedNetworkImage(
-                                      imageUrl: attrInfo['image'] ?? "",
+                                      imageUrl: productInfo['image'] ?? "",
                                       errorWidget: (context, url, error) =>
                                           Errorimage(),
                                       fit: BoxFit.cover,
@@ -251,7 +251,7 @@ class AllGoodsCartView extends GetView<AllGoodsCartController> {
                             shadowColor: Colors.transparent,
                             padding: EdgeInsets.symmetric(horizontal: 16),
                           ),
-                          onPressed: () {},
+                          onPressed: () => controller.toPayment(),
                           child: Text("去结算（${controller.state.cartCount}）"),
                         ),
                       ),

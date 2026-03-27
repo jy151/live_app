@@ -32,12 +32,10 @@ class LivePlayMicroController extends GetxController {
     state.list = [];
     await getList();
 
-    update();
   }
 
   /// 禁止重复点击
   void disableClick() {}
-
   Future<void> getList() async {
     try {
       EasyLoading.show(status: "加载中...");
@@ -78,8 +76,8 @@ class LivePlayMicroController extends GetxController {
  
 
   void setRemoteUser(var value) {
-    state.remoteUser = value;
-    update();
+    // state.remoteUser = value;
+    // update();
   }
 }
 

@@ -3,7 +3,10 @@ import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:live/wigets/coupon.dart';
 import 'package:live/gen/assets.gen.dart';
+import 'package:live/router/app_routers.dart';
 import 'package:flutter/src/widgets/framework.dart';
+import 'package:live/page/mall/tabs/shopping_cart/coupons/controller.dart';
+
 
 class OrderCouponView extends GetView<OrderCouponController> {
   @override
@@ -64,7 +67,10 @@ class OrderCouponView extends GetView<OrderCouponController> {
                       backgroundColor: Color.fromRGBO(198, 101, 24, 1),
                       shadowColor: WidgetStateColor.transparent,
                     ),
-                    onPressed: () {},
+                    onPressed: () async {
+                      await Get.toNamed(AppRouters.user_coupon_center);
+                      await Get.find<CouponsController>().init();
+                    },
                     child: Text(
                       "优惠券列表",
                       style: TextStyle(fontSize: 18, color: Colors.white),

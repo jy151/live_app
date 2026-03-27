@@ -7,6 +7,7 @@ import 'package:live/wigets/errorImage.dart';
 import 'package:live/page/live/play/controller.dart';
 import 'package:live/page/live/play/weigets/player_view.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:live/page/live/play/weigets/live_push_view.dart';
 import 'package:live/page/live/play/weigets/voice_chat_view.dart';
 import 'package:tencent_cloud_chat_sdk/enum/message_elem_type.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
@@ -81,25 +82,38 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                       return Obx(() {
                         if (!controller.isLiveing.value &&
                             !controller.isAnchor.value) {
-                          return PlayerView(url: controller.rtmp,playerController: controller.playerViewController,);
+                          return PlayerView(
+                            url: controller.rtmp,
+                            playerController: controller.playerViewController,
+                          );
                         }
-                        return Obx(
-                          () => VoiceChatView(
-                            role: controller.isAnchor.value
-                                ? "anchor"
-                                : "audience",
-                            streaming_url: controller.streaming_url,
-                            roomId: controller.liveId.toString(),
-                            isAnchor: controller.isAnchor.value,
-                            isReady: controller.isReady.value,
-                            onRemoteUser: (list) {
-                              controller.setRemoteUser(list);
-                            },
-                            onReady: (isReady) {
-                              controller.isReady.value = isReady;
-                            },
-                          ),
+                        return LivePushView(
+                          isReady: controller.isReady.value,
+                          role: controller.isAnchor.value
+                              ? "anchor"
+                              : "audience",
+                          url: controller.streaming_url,
+                          onReady: (isReady) {
+                            controller.isReady.value = isReady;
+                          },
                         );
+                        // return Obx(
+                        //   () => VoiceChatView(
+                        //     role: controller.isAnchor.value
+                        //         ? "anchor"
+                        //         : "audience",
+                        //     streaming_url: controller.streaming_url,
+                        //     roomId: controller.liveId.toString(),
+                        //     isAnchor: controller.isAnchor.value,
+                        //     isReady: controller.isReady.value,
+                        //     onRemoteUser: (list) {
+                        //       controller.setRemoteUser(list);
+                        //     },
+                        //     onReady: (isReady) {
+                        //       controller.isReady.value = isReady;
+                        //     },
+                        //   ),
+                        // );
                       });
                     }
                     return Center(child: CircularProgressIndicator());
@@ -108,6 +122,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
 
                 /// 顶部
                 Positioned(top: 0, left: 0, right: 0, child: _buildTop()),
+
                 /// 退出连麦按钮
                 Positioned(top: 100, left: 0, right: 0, child: _buildMicro()),
                 Positioned(top: 80, left: 16, right: 0, child: _buildBenefit()),
@@ -210,20 +225,27 @@ class _LivePlayerViewState extends State<LivePlayerView> {
               var nickname = message.nickName.isBlank ?? false
                   ? "暂无名称: "
                   : "${message.nickName!} ";
+              var userId =  message.sender;
               if (message.elemType == MessageElemType.V2TIM_ELEM_TYPE_TEXT) {
-                return Text.rich(
-                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
-                  TextSpan(
-                    children: [
-                      TextSpan(
-                        text: nickname,
-                        style: TextStyle(color: Colors.blueAccent),
-                      ),
-                      TextSpan(
-                        text: message.textElem?.text ?? "",
-                        style: TextStyle(color: Colors.white),
-                      ),
-                    ],
+                return GestureDetector(
+                  onTap: () {
+                    //禁言
+                    controller.muteUser(userId);
+                  },
+                  child: Text.rich(
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold),
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: nickname,
+                          style: TextStyle(color: Colors.blueAccent),
+                        ),
+                        TextSpan(
+                          text: message.textElem?.text ?? "",
+                          style: TextStyle(color: Colors.white),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               }
@@ -401,9 +423,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                 Row(
                   children: [
                     GestureDetector(
-                      onTap: () {
-                     
-                      },
+                      onTap: () {},
                       child: Container(
                         height: 25,
                         padding: EdgeInsets.symmetric(horizontal: 10),
@@ -539,7 +559,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                         return Row(
                           children: [
                             SizedBox(width: 10),
-                            Assets.images.live.call.image(
+                            Assets.images.live.userList.image(
                               width: 38,
                               height: 38,
                             ),
@@ -551,11 +571,11 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                   ),
                 ),
                 Obx(() {
-                  if (!controller.isAnchor.value) {
+                  if (controller.isAnchor.value) {
                     return SizedBox.shrink();
                   }
                   return GestureDetector(
-                          onTap: () => controller.toReport(),
+                    onTap: () => controller.toReport(),
                     child: Row(
                       children: [
                         SizedBox(width: 10),
@@ -613,7 +633,7 @@ class _LivePlayerViewState extends State<LivePlayerView> {
                     padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: GestureDetector(
                       onTap: () {
-                        controller.toDetail(hotGoods['id']);
+                        controller.toDetail(hotGoods['product_id']);
                       },
                       child: Container(
                         alignment: Alignment.center,

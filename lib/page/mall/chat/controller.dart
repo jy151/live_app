@@ -36,6 +36,7 @@ class ChatController extends GetxController {
   /// 客服 ID
   @override
   void onInit() async {
+     focusNode = FocusNode();
     if (Get.arguments != null) {
       orderId = Get.arguments['orderId'] ?? 0;
       productId = Get.arguments['productId'] ?? 0;
@@ -44,7 +45,7 @@ class ChatController extends GetxController {
       toUid = Get.arguments['to_uid'] ?? 0;
     }
 
-    focusNode = FocusNode();
+   
 
     focusNode.addListener(() {
       if (focusNode.hasFocus) {

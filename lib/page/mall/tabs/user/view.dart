@@ -427,8 +427,8 @@ class UserView extends GetView<UserController> {
                             ],
                           ),
                         ),
-                        GestureDetector(
-                          onTap: ()=>Get.toNamed(AppRouters.user_coupon_center),
+                        GestureDetector( 
+                          onTap: ()=>Get.toNamed(AppRouters.user_coupon),
                           child: Column(
                             children: [
                               Text(

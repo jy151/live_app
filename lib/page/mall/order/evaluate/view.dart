@@ -42,12 +42,13 @@ class OrderEvaluateView extends GetView<OrderEvaluateController> {
               ),
               SizedBox(width: 10),
               Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("商品名称", style: TextStyle(fontWeight: FontWeight.bold)),
-                  Text(
-                    "商品描述",
-                    style: TextStyle(fontSize: 12, color: Color(0xff999999)),
-                  ),
+                  Text("${controller.state.product['store_name']}", style: TextStyle(fontWeight: FontWeight.bold)),
+                    Text(
+                            "${controller.state.product['attrInfo']['suk']}",
+                            style: TextStyle(fontSize:12, color: Color(0xff999999,)),
+                          ),
                 ],
               ),
             ],

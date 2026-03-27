@@ -39,24 +39,24 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                TextField(
-                  style: TextStyle(color: Colors.white),
+                // TextField(
+                //   style: TextStyle(color: Colors.white),
 
-                  onSubmitted: (value) {
-                    controller.state.keyword = value;
-                    controller.getList();
-                  },
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    hintText: '请输入关键词',
-                    hintStyle: TextStyle(color: Colors.white),
-                  ),
-                ),
+                //   onSubmitted: (value) {
+                //     controller.state.keyword = value;
+                //     controller.getList();
+                //   },
+                //   decoration: InputDecoration(
+                //     border: InputBorder.none,
+                //     hintText: '请输入关键词',
+                //     hintStyle: TextStyle(color: Colors.white),
+                //   ),
+                // ),
 
                 Row(
                   children: [
                     Text(
-                      '已申请连线，${controller.state.list.length}人同时在等',
+                      '在线人数 - ${controller.state.list.length}',
                       style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.bold,
@@ -165,42 +165,43 @@ class LivePlayMicroView extends GetView<LivePlayMicroController> {
                                   );
                                 },
                               ),
+
                               SizedBox(width: 10),
-                              //同意上麦
-                              Obx(
-                                () {
-                                  var isInvitation = controller.state.remoteUser
-                                      .contains(item['Member_Account']);
-                                  return GestureDetector(
-                                    onTap: () {
-                                      if (isInvitation) {
-                                        releaseUser.call(item);
-                                        EasyLoading.showSuccess("断开连麦成功");
-                                      } else {
-                                        invitationUser.call(item);
-                                        EasyLoading.showSuccess("邀请上麦成功");
-                                      }
-                                    },
-                                    child: Container(
-                                      width: 66,
-                                      height: 25,
-                                      alignment: Alignment.center,
-                                      decoration: BoxDecoration(
-                                        color: Color(0xFFFE245F),
-                                        borderRadius: BorderRadius.circular(23),
-                                      ),
-                                      child: Text(
-                                        isInvitation ? "断开连麦" : '邀请上麦',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
+                              // //同意上麦
+                              // Obx(
+                              //   () {
+                              //     var isInvitation = controller.state.remoteUser
+                              //         .contains(item['Member_Account']);
+                              //     return GestureDetector(
+                              //       onTap: () {
+                              //         if (isInvitation) {
+                              //           releaseUser.call(item);
+                              //           EasyLoading.showSuccess("断开连麦成功");
+                              //         } else {
+                              //           invitationUser.call(item);
+                              //           EasyLoading.showSuccess("邀请上麦成功");
+                              //         }
+                              //       },
+                              //       child: Container(
+                              //         width: 66,
+                              //         height: 25,
+                              //         alignment: Alignment.center,
+                              //         decoration: BoxDecoration(
+                              //           color: Color(0xFFFE245F),
+                              //           borderRadius: BorderRadius.circular(23),
+                              //         ),
+                              //         child: Text(
+                              //           isInvitation ? "断开连麦" : '邀请上麦',
+                              //           style: TextStyle(
+                              //             color: Colors.white,
+                              //             fontSize: 14,
+                              //             fontWeight: FontWeight.bold,
+                              //           ),
+                              //         ),
+                              //       ),
+                              //     );
+                              //   },
+                              // ),
                             ],
                           ),
                         );

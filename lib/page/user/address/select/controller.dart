@@ -5,29 +5,34 @@ import 'package:live/router/app_routers.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class AddressSelectController extends GetxController {
-  final refreshController = RefreshController(initialRefresh: true);
-  var state = AddressState();
+  final refreshController = RefreshController(initialRefresh: false);
+  final state = AddressState();
+  bool _isRefreshing = false;
 
   @override
   void onInit() {
     super.onInit();
   }
 
-  void init(int id) {
-    onRefresh();
+  Future<void> init(int id) async {
     state.selectId = id;
+    await onRefresh();
     update();
   }
 
   /// 下拉刷新
   Future<void> onRefresh() async {
+    if (_isRefreshing) return;
+    _isRefreshing = true;
     try {
       state.page = 1;
-      state.addressList = [];
+      state.addressList.clear();
       await getAddressList();
       refreshController.refreshCompleted();
     } catch (e) {
       refreshController.refreshFailed();
+    } finally {
+      _isRefreshing = false;
     }
   }
 
@@ -47,11 +52,11 @@ class AddressSelectController extends GetxController {
       } else {
         refreshController.loadComplete();
       }
+       update();
     } catch (e) {
       refreshController.loadFailed();
       showError(e, "获取地址失败");
     }
-    update();
   }
 
   /// 选择地址
@@ -64,7 +69,7 @@ class AddressSelectController extends GetxController {
   void toDetail() async {
     var res = await Get.toNamed("${AppRouters.user_address}/detail");
     if (res) {
-      await onRefresh();
+     await onRefresh();
     }
   }
 }

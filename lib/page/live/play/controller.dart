@@ -1,6 +1,8 @@
+import 'dart:math';
 import 'dart:async';
 import 'dart:convert';
 import 'package:get/get.dart';
+import 'package:flutter/widgets.dart';
 import 'package:live/wigets/view.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
@@ -78,11 +80,17 @@ class LivePlayController extends GetxController {
   // 福袋
   var fudai = {}.obs;
 
-    var remoteUser = [].obs;
+  var mute = false;
 
-    late PlayerViewController playerViewController;
+  var remoteUser = [].obs;
+  var banned_words = [];
 
+  var verifyTimer;
 
+  var checking = false;
+  var live_verification_count = 0;
+
+  late PlayerViewController playerViewController;
 
   @override
   void onInit() async {
@@ -115,10 +123,46 @@ class LivePlayController extends GetxController {
     anchor_id.value = resp['anchor_id'];
     streaming_url = resp['streaming_url'];
     rtmp = resp['rtmp'];
+    banned_words = (resp['banned_words'] ?? "").split(",");
     redBag.value = resp['red'].isNotEmpty ? resp['red'] : {};
     fudai.value = resp['fudai'].isNotEmpty ? resp['fudai'] : {};
     hotGoods.value = resp['hotGoods'].isNotEmpty ? resp['hotGoods'] : {};
+    mute = resp['is_mute'] == 1;
+    var config = await LiveApi.getLiveConfig();
+    if (config['live_status'] == 1 && !isAnchor.value) {
+      live_verification_count = config['live_verification_count'];
+      var live_verification_time = config['live_verification_time'] == 0
+          ? config['live_verification_time']
+          : config['max_live'];
+     var time = randomInt(live_verification_time, config['max_live']);
+      verifyTimer = Timer.periodic(Duration(seconds: time), (timer) async {
+        if (live_verification_count > 0) {
+          live_verification_count--;
+         checking = true;
+          await showRandomCodeDialog(
+            Get.context!,
+            onConfirm: (bool isSuccess) {
+              if (!isSuccess) {
+                Navigator.pop(Get.context!);
+                Navigator.pop(Get.context!);
+                checking = true;
+              } else {
+                Navigator.pop(Get.context!);
+              }
+              checking = false;
+            },
+          );
+        }else{
+          verifyTimer?.cancel();
+        }
+      });
+    }
   }
+
+  int randomInt(int min, int max) {
+  final random = Random();
+  return min + random.nextInt(max - min + 1);
+}
 
   Future<void> initImSdk() async {
     // 1. 从即时通信 IM 控制台获取应用 SDKAppID。
@@ -251,7 +295,8 @@ class LivePlayController extends GetxController {
                 var data = messageData['data'];
                 hotGoods.value = data;
               }
-              if (messageData['type'] == 'invitationUser' && userId.toString() == messageData['data']) {
+              if (messageData['type'] == 'invitationUser' &&
+                  userId.toString() == messageData['data']) {
                 showConfirmDialog(
                   context: Get.context!,
                   title: '申请连麦',
@@ -262,17 +307,32 @@ class LivePlayController extends GetxController {
                   },
                 );
               }
+
               /// 解除连麦
-              if (messageData['type'] == 'releaseUser' && userId.toString() == messageData['data']) {
+              if (messageData['type'] == 'releaseUser' &&
+                  userId.toString() == messageData['data']) {
                 isLiveing.value = false;
               }
+
               /// 开始直播
-              if (messageData['type']== 'start' && !isAnchor.value) {
+              if (messageData['type'] == 'start' && !isAnchor.value) {
                 playerViewController.refresh();
               }
+
               /// 开始直播
-              if (messageData['type']== 'stop' && !isAnchor.value) {
+              if (messageData['type'] == 'stop' && !isAnchor.value) {
                 playerViewController.stop();
+              }
+
+              ///禁言
+              if (messageData['type'] == 'mute') {
+                var uid = messageData['data']['uid'];
+                if (userId.toString() == uid) {
+                  mute = messageData['data']['is_mute'] == '1';
+                  mute
+                      ? EasyLoading.showToast("你已被禁言")
+                      : EasyLoading.showToast("你已被解除禁言");
+                }
               }
             } catch (e) {
               showError(e, "处理自定义消息失败");
@@ -327,6 +387,10 @@ class LivePlayController extends GetxController {
     );
     if (data != null) {
       try {
+        if (mute) {
+          EasyLoading.showToast("你已被禁言");
+          return;
+        }
         playingGiftList.add(data);
         sendCustomMessage(json.encode(data), 'gift');
       } catch (e) {
@@ -350,6 +414,18 @@ class LivePlayController extends GetxController {
 
   /// 发送普通消息
   Future<void> sendMessage(String text) async {
+       if (mute) {
+          EasyLoading.showToast("你已被禁言");
+          return;
+        }
+
+        //敏感词过滤
+        for (var word in banned_words) {
+          if (text.contains(word) && word.isNotEmpty) {
+            EasyLoading.showToast("消息中包含敏感词");
+            return;
+          }
+        }
     V2TimValueCallback<V2TimMsgCreateInfoResult> createTextMessageRes =
         await TencentImSDKPlugin.v2TIMManager
             .getMessageManager()
@@ -427,6 +503,9 @@ class LivePlayController extends GetxController {
   }
 
   showRebBag(id, title) async {
+    if (checking) {
+      return;
+    }
     await showAppDialog(
       Get.context!,
       RedBagView(
@@ -443,7 +522,9 @@ class LivePlayController extends GetxController {
 
   showLuckBagDialog(id) async {
     /// 如果在直播验证中不自动弹出福袋 和 红包
-
+    if (checking) {
+      return;
+    }
     await showAppDialog(
       Get.context!,
       LuckyBagView(
@@ -491,6 +572,18 @@ class LivePlayController extends GetxController {
   }
 
   void toReport() {
-       Get.toNamed(AppRouters.setting_comments, arguments: "直播间举报");
+    Get.toNamed(AppRouters.setting_comments, arguments: "直播间举报");
   }
+
+  void muteUser(String? userId) async {
+    try {
+      showConfirmDialog(context: Get.context!, title: "禁言", content: "确定要禁言Id为${userId}的用户吗？", onConfirm: () async {
+        EasyLoading.show();
+        await LiveApi.muteUser(userId, 1, liveId);
+        EasyLoading.dismiss();
+      });
+    } catch (e) {
+      showError(e, "禁言失败");
+    }
+  } 
 }

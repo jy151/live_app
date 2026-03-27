@@ -8,15 +8,16 @@ import 'package:flutter_easyloading/flutter_easyloading.dart';
 class OrderEvaluateController extends GetxController {
   OrderEvaluateState state = OrderEvaluateState();
   @override
-  void onInit() {
+  void onInit() async {
     state.unique = Get.arguments;
+    await getOrderProduct();
     super.onInit();
   }
 
   Future<void> getOrderProduct() async {
     try {
       var data = await OrderApi.getOrderProduct(state.unique);
-      state.product = data;
+      state.product = data["productInfo"];
       update();
     } catch (e) {
       showError(e, "获取订单商品失败");

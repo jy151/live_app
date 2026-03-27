@@ -22,7 +22,7 @@ class AdminController extends GetxController {
       EasyLoading.show();
       var data = await StoreApi.getStaging(is_manager: state.is_manager);
       state.data = data['statistics'];
-      state.todayPrice = data['todayPrice'] ?? 0;
+      state.todayPrice = (data['todayPrice'] ?? 0).toString();
       logger.i(data);
       update();
       EasyLoading.dismiss();
@@ -100,7 +100,7 @@ class AdminState {
 
   var role = "9";
 
-  var todayPrice = 0;
+  var todayPrice = "0";
 
   var goodsList = [];
 }

@@ -1,13 +1,21 @@
 import 'package:get/get.dart';
 import 'package:live/api/store/cart.dart';
 import 'package:live/utils/app_util.dart';
+import 'package:live/router/app_routers.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:live/service/user_service.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 
 class AllGoodsCartController extends GetxController {
   final state = AllGoodsCartState();
   final UserService userService = Get.find<UserService>();
+  final AuthService authService = Get.find<AuthService>();
   void init() async {
+    if (!authService.isLogin.value) {
+      Get.back();
+      return;
+    }
+
     state.valid = [];
     await getValid();
     await getCartCount();
@@ -34,6 +42,10 @@ class AllGoodsCartController extends GetxController {
   ///一键删除
   void deleteCartIds() async {
     try {
+      if (state.valid.isEmpty) {
+        EasyLoading.showError("购物车为空");
+        return;
+      }
       EasyLoading.show(status: "清空中...");
       await CartApi.delCart(ids: state.valid.map((e) => e['id']).toList());
       await getValid();
@@ -82,6 +94,38 @@ class AllGoodsCartController extends GetxController {
     state.sumPrice = data['sum_price'].toString();
     state.cartListIds = data['ids'] ?? [];
     update();
+  }
+
+
+    void toPayment() async {
+    try {
+      EasyLoading.show(status: "去结算中...");
+
+      /// 获取有效商品
+      var validdata = await CartApi.getCartList(
+        1,
+        9999,
+        storeId: userService.user.value.belongStoreId,
+      );
+      var valid = validdata['valid'] ?? [];
+      var cartList = [];
+      for (var item in valid) {
+        var cart = item['cart'];
+        cartList.addAll(cart);
+      }
+      if (cartList.isEmpty) {
+        EasyLoading.showError("请选择商品");
+        return;
+      }
+      EasyLoading.dismiss();
+
+      Get.toNamed(
+        AppRouters.mall_order_confirm,
+        arguments: {'cartId': cartList.map((e) => e['id']).join(','), 'new': 0},
+      );
+    } catch (e) {
+      showError(e, "去结算失败");
+    }
   }
 }
 

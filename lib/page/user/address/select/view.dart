@@ -63,7 +63,7 @@ class AddressSelectView extends GetView<AddressSelectController> {
     return SmartRefresher(
       onRefresh: controller.onRefresh,
       onLoading: controller.onLoading,
-      enablePullDown: true,
+      enablePullDown: false,
       enablePullUp: true,
       controller: controller.refreshController,
       child: ListView.separated(

@@ -182,7 +182,7 @@ class OrderHistoryView extends GetView<OrderHistoryController> {
                               borderRadius: BorderRadius.circular(6),
                               image: DecorationImage(
                                 image: CachedNetworkImageProvider(
-                                  "${attrInfo['image']}",
+                                  "${productInfo['image']}",
                                 ),
                                 fit: BoxFit.cover,
                               ),

@@ -1013,6 +1013,14 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "1.0.2"
+  live_flutter_plugin:
+    dependency: "direct main"
+    description:
+      name: live_flutter_plugin
+      sha256: "44d04424573477609b50e150208f73b6d54289b74787093f8e21291a0ed1b250"
+      url: "https://pub.flutter-io.cn"
+    source: hosted
+    version: "12.6.1"
   logger:
     dependency: "direct main"
     description:
@@ -1526,11 +1534,11 @@ packages:
     dependency: "direct main"
     description:
       path: Flutter
-      ref: HEAD
-      resolved-ref: "2bacbe7d16e0ffff2a8a6b79ac7b2cce1379651a"
+      ref: "release_pro_v12.6.2"
+      resolved-ref: "91b9b3c9b9987643ee525d39b24000725fecd163"
       url: "https://github.com/LiteAVSDK/Player_Flutter"
     source: git
-    version: "13.1.0"
+    version: "12.6.2"
   synchronized:
     dependency: transitive
     description:
@@ -1555,14 +1563,6 @@ packages:
       url: "https://pub.flutter-io.cn"
     source: hosted
     version: "8.9.7511+3"
-  tencent_rtc_sdk:
-    dependency: "direct main"
-    description:
-      name: tencent_rtc_sdk
-      sha256: "0c3c26b6d87f5cb093844db8d50b33e0094b5a5fcfdd07754d4e332234dd1cec"
-      url: "https://pub.flutter-io.cn"
-    source: hosted
-    version: "13.1.1"
   term_glyph:
     dependency: transitive
     description:

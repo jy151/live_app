@@ -120,7 +120,7 @@ class OrderVerifyController extends GetxController {
       await getOrderInfo();
       var title = state.orderInfo['_status']['_title'];
       if (title == '待评价') {
-        EasyLoading.showSuccess('待评价');
+        EasyLoading.showSuccess('核销完成');
         Get.back();
         state.orderInfo['_status']['_title'] = '核销完成';
         update();

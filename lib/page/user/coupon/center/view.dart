@@ -100,7 +100,7 @@ class CouponCenterView extends GetView<CouponCenterController> {
                             right: 16,
                             top: 16,
                             child: SizedBox(
-                              width: 90,
+                              width: 100,
                               height: 24,
                               child: ElevatedButton(
                                 onPressed: () {
@@ -113,7 +113,7 @@ class CouponCenterView extends GetView<CouponCenterController> {
                                     borderRadius: BorderRadius.circular(23),
                                   ),
                                 ),
-                                child: Text("立即领取"),
+                                child: Text("立即领取",style: TextStyle(color: Colors.white,fontSize: 12),),
                               ),
                             ),
                           ),

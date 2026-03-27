@@ -10,6 +10,7 @@ import 'package:live/page/mall/chat/view.dart';
 import 'package:live/service/app_service.dart';
 import 'package:live/page/mall/tabs/view.dart';
 import 'package:live/page/user/info/view.dart';
+import 'package:live/page/live/video/view.dart';
 import 'package:live/page/admin/user/view.dart';
 import 'package:live/service/live_service.dart';
 import 'package:live/service/auth_service.dart';
@@ -38,6 +39,7 @@ import 'package:live/page/mall/tabs/controller.dart';
 import 'package:live/page/user/bind_phone/view.dart';
 import 'package:live/page/user/info/controller.dart';
 import 'package:live/page/live/play/controller.dart';
+import 'package:live/page/live/video/controller.dart';
 import 'package:live/page/mall/goods/visit/view.dart';
 import 'package:live/page/admin/user/controller.dart';
 import 'package:live/page/admin/goods_list/view.dart';
@@ -225,9 +227,10 @@ class AppPages {
     ),
 
     GetPage(
-      middlewares: [GlobalInterceptor()],
+      middlewares: [GlobalInterceptor(),AuthMiddleware()],
       page: () => MessageView(),
       name: AppRouters.setting_message,
+      
       binding: BindingsBuilder(() {
         Get.lazyPut(() => MessageController());
       }),
@@ -343,6 +346,7 @@ class AppPages {
 
     /// 优惠券中心
     GetPage(
+      middlewares: [AuthMiddleware()],
       name: AppRouters.user_coupon_center,
       page: () => CouponCenterView(),
       binding: BindingsBuilder(() {
@@ -670,6 +674,7 @@ class AppPages {
     GetPage(
       name: AppRouters.mall_sale_points,
       page: () => PointsView(),
+      middlewares: [AuthMiddleware()],
       binding: BindingsBuilder(() {
         Get.lazyPut(() => PointsController());
       }),
@@ -687,6 +692,7 @@ class AppPages {
     GetPage(
       name: AppRouters.mall_sale_todo,
       page: () => TodoView(),
+      middlewares: [AuthMiddleware()],
       binding: BindingsBuilder(() {
         Get.lazyPut(() => TodoController());
       }),
@@ -856,6 +862,7 @@ class AppPages {
       }),
     ),
     GetPage(
+      middlewares: [AuthMiddleware()],
       name: AppRouters.mall_goods_visit,
       page: () => VisitView(),
       binding: BindingsBuilder(() {
@@ -865,11 +872,13 @@ class AppPages {
 
 
     GetPage( 
+      
       name: AppRouters.user_red_bag_list,
       page: () => RedBagListView(),
       binding: BindingsBuilder(() {
         Get.lazyPut(() => RedBagListController());
       }),
+      middlewares: [AuthMiddleware()],
     ),
 
     GetPage( 
@@ -878,6 +887,14 @@ class AppPages {
       middlewares: [AuthMiddleware()],
       binding: BindingsBuilder(() {
         Get.lazyPut(() => ChatController());
+      }),
+    ),
+    GetPage( 
+      name: AppRouters.live_playback,
+      page: () => LiveVideoView(), 
+      middlewares: [AuthMiddleware()],
+      binding: BindingsBuilder(() {
+        Get.lazyPut(() => LiveVideoController());
       }),
     ),
   ];

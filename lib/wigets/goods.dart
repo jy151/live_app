@@ -6,6 +6,7 @@ import 'package:live/gen/assets.gen.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/wigets/errorImage.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/auth_service.dart';
 import 'package:live/wigets/loading_image.dart';
 import 'package:live/page/mall/goods/sku/view.dart';
 import 'package:from_css_color/from_css_color.dart';
@@ -141,9 +142,14 @@ class GoodsItem extends StatelessWidget {
       ],
     );
   }
-
+ 
   void _toCart() async {
+    final AuthService authService = Get.find<AuthService>();
     try {
+      if (!authService.isLogin.value) {
+        Get.toNamed(AppRouters.auth_login);
+        return;
+      }
       var data = await showAppBottomSheet(
         Get.context!,
         SkuView(),

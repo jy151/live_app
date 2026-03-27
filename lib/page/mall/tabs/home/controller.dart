@@ -143,6 +143,10 @@ class HomeController extends GetxController {
 
   void onReceiveCoupon(int index) async {
     try {
+      if (!authService.isLogin.value) {
+        Get.toNamed(AppRouters.auth_login);
+        return;
+      }
       EasyLoading.show(status: "领取中...");
       var item = state.store_coupon[index];
       await CouponsApi.receiveCoupons(item['id']);
@@ -191,8 +195,13 @@ class HomeController extends GetxController {
 
 
     void toLivePlay(item) async {
-    if (item['live_status'] != 101 && item['live_status'] != 103) {
+      if (item['live_status'] != 101 && item['live_status'] != 103) {
       EasyLoading.showToast('主播未开播或直播已结束');
+      return;
+    }
+
+    if (item['live_status'] == 103) {
+      Get.toNamed(AppRouters.live_playback, arguments: {'url': item['url'],'name': item['name']});
       return;
     }
     if (item['is_encryption'] == 1) {
@@ -235,6 +244,7 @@ class HomeController extends GetxController {
         'id': item['id'],
         "channelProfile": "interactive_live",
         'isMic': isMic==1?true:false,
+        'isAnchor': false,
       },
     );
   }

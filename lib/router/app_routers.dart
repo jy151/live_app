@@ -63,8 +63,10 @@ class AppRouters {
 
   ///直播播放
   static final String live_play = '/live/play';
+  ///直播回放
+  static final String live_playback = '/live/playback';
 
-  ///================ 用户模块
+    ///================ 用户模块
   //个人信息
   static final String user_info = '/user/info';
   //绑定手机号

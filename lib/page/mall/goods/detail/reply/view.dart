@@ -187,8 +187,17 @@ class ReplyView extends GetView<ReplyController> {
                                         shrinkWrap: true,
                                         physics: NeverScrollableScrollPhysics(),
                                         itemBuilder: (context, index) {
-                                          return CachedNetworkImage(
+                                          return GestureDetector(
+                                            onTap: () {
+                                              _previewImages(context, pics, index);
+                                            },
+                                            child: ClipRRect(
+                                              borderRadius: BorderRadius.circular(6),
+                                              child: CachedNetworkImage(
                                             imageUrl: pics[index],
+                                                fit: BoxFit.cover,
+                                              ),
+                                            ),
                                           );
                                         },
                                       );
@@ -211,6 +220,22 @@ class ReplyView extends GetView<ReplyController> {
     );
   }
 
+  void _previewImages(BuildContext context, List<dynamic> pics, int initialIndex) {
+    final imageList = pics.map((e) => e.toString()).toList();
+    if (imageList.isEmpty) return;
+
+    showDialog(
+      context: context,
+      barrierColor: Colors.black,
+      builder: (_) {
+        return _ImagePreviewDialog(
+          images: imageList,
+          initialIndex: initialIndex,
+        );
+      },
+    );
+  }
+
   PreferredSizeWidget _buildAppBar() {
     return AppBar(
       backgroundColor: Colors.white,
@@ -219,6 +244,117 @@ class ReplyView extends GetView<ReplyController> {
       title: Text('商品评价', style: TextStyle(color: Colors.black)),
       iconTheme: IconThemeData(color: Colors.black),
       centerTitle: true,
+    );
+  }
+}
+
+class _ImagePreviewDialog extends StatefulWidget {
+  final List<String> images;
+  final int initialIndex;
+
+  const _ImagePreviewDialog({
+    required this.images,
+    required this.initialIndex,
+  });
+
+  @override
+  State<_ImagePreviewDialog> createState() => _ImagePreviewDialogState();
+}
+
+class _ImagePreviewDialogState extends State<_ImagePreviewDialog> {
+  late final PageController _pageController;
+  final TransformationController _transformationController =
+      TransformationController();
+  late int _currentIndex;
+  bool _isZoomed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _currentIndex = widget.initialIndex;
+    _pageController = PageController(initialPage: widget.initialIndex);
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    _transformationController.dispose();
+    super.dispose();
+  }
+
+  void _toggleZoom() {
+    if (_isZoomed) {
+      _transformationController.value = Matrix4.identity();
+      _isZoomed = false;
+    } else {
+      _transformationController.value = Matrix4.identity()..scale(2.5);
+      _isZoomed = true;
+    }
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.black,
+      body: Stack(
+        children: [
+          PageView.builder(
+            controller: _pageController,
+            itemCount: widget.images.length,
+            onPageChanged: (index) {
+              _transformationController.value = Matrix4.identity();
+              _isZoomed = false;
+              setState(() {
+                _currentIndex = index;
+              });
+            },
+            itemBuilder: (context, index) {
+              return GestureDetector(
+                onTap: () => Get.back(),
+                onDoubleTap: _toggleZoom,
+                child: InteractiveViewer(
+                  transformationController: _transformationController,
+                  minScale: 1,
+                  maxScale: 4,
+                  child: Center(
+                    child: CachedNetworkImage(
+                      imageUrl: widget.images[index],
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                ),
+              );
+            },
+          ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 12,
+            left: 12,
+            child: IconButton(
+              onPressed: () => Get.back(),
+              icon: const Icon(Icons.close, color: Colors.white, size: 28),
+            ),
+          ),
+          Positioned(
+            bottom: MediaQuery.of(context).padding.bottom + 24,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                decoration: BoxDecoration(
+                  color: Colors.black54,
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                child: Text(
+                  '${_currentIndex + 1}/${widget.images.length}',
+                  style: const TextStyle(color: Colors.white),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

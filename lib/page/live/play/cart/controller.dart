@@ -36,6 +36,10 @@ class LivePlayCartController extends GetxController {
   ///一键删除
   void deleteCartIds() async {
     try {
+      if (state.valid.isEmpty) {
+        EasyLoading.showError("购物车为空");
+        return;
+      }
       EasyLoading.show(status: "清空中...");
       await CartApi.delCart(ids: state.valid.map((e) => e['id']).toList());
       await getValid();

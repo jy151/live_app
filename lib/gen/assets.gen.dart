@@ -1,8 +1,3 @@
-import 'package:flutter/widgets.dart';
-import 'package:flutter/services.dart';
-import 'package:lottie/lottie.dart' as _lottie;
-import 'package:flutter_svg/flutter_svg.dart' as _svg;
-import 'package:vector_graphics/vector_graphics.dart' as _vg;
 // dart format width=80
 
 /// GENERATED CODE - DO NOT MODIFY BY HAND
@@ -14,8 +9,13 @@ import 'package:vector_graphics/vector_graphics.dart' as _vg;
 // ignore_for_file: type=lint
 // ignore_for_file: deprecated_member_use,directives_ordering,implicit_dynamic_list_literal,unnecessary_import
 
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart' as _svg;
+import 'package:lottie/lottie.dart' as _lottie;
+import 'package:vector_graphics/vector_graphics.dart' as _vg;
 
-class $AssetsFontGen { 
+class $AssetsFontGen {
   const $AssetsFontGen();
 
   /// File path: assets/font/PangMenZhengDaoBiaoTiTi.ttf
@@ -757,6 +757,10 @@ class $AssetsImagesLiveGen {
   AssetGenImage get share =>
       const AssetGenImage('assets/images/live/share.png');
 
+  /// File path: assets/images/live/user_list.png
+  AssetGenImage get userList =>
+      const AssetGenImage('assets/images/live/user_list.png');
+
   /// List of all assets
   List<AssetGenImage> get values => [
     bq,
@@ -790,6 +794,7 @@ class $AssetsImagesLiveGen {
     regBg,
     report,
     share,
+    userList,
   ];
 }
 

@@ -34,6 +34,7 @@ class OrderDetailController extends GetxController {
       } else {
         var data = await OrderApi.getOrderDetail(state.orderId);
         state.orderInfo = data;
+        state.shipping_type = data['shipping_type'];
         buttonVisible();
 
       }
@@ -201,6 +202,8 @@ class OrderDetailState {
   var status = {};
   var split = [];
   var evaluate = 0;
+
+  var shipping_type = 0;
 
   bool get showExpressButton {
     return split.isEmpty &&

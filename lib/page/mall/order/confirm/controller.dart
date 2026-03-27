@@ -82,7 +82,12 @@ class OrderConfirmController extends GetxController {
           isDisplay.contains('3') ||
           isDisplay.contains(3)) {
         //获取定位信息
-        await getStore();
+        try { 
+            await getStore();
+        } catch (e) {
+          EasyLoading.showError("获取定位失败");
+        }
+      
       }
 
       // 商城配送、门店配送
@@ -126,39 +131,43 @@ class OrderConfirmController extends GetxController {
       update();
   }
 
-  Future<Position> getCurrentLocation() async {
+  Future<Position?> getCurrentLocation() async {
     state.isPermissionIng = true;
     update();
     try {
-      bool serviceEnabled;
-      LocationPermission permission;
-
-      // 1. 检查定位服务是否开启
-      serviceEnabled = await Geolocator.isLocationServiceEnabled();
+      final serviceEnabled = await Geolocator.isLocationServiceEnabled();
       if (!serviceEnabled) {
-        // 2. 检查权限
-        permission = await Geolocator.checkPermission();
-        if (permission == LocationPermission.denied) {
-          Get.snackbar('获取定位信息', '因为需要获取门店信息，请允许获取定位权限');
-          permission = await Geolocator.requestPermission();
-
-          if (permission == LocationPermission.denied) {
-            throw Exception('定位权限被拒绝');
-          }
-        }
-
-        if (permission == LocationPermission.deniedForever) {
-          throw Exception('定位权限被永久拒绝');
-        }
+        Get.snackbar('定位未开启', '请先打开系统定位服务');
+        await Geolocator.openLocationSettings();
+        return null;
       }
 
-       // 3. 获取当前位置
-        return await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high,
-        );
+      var permission = await Geolocator.checkPermission();
+      if (permission == LocationPermission.denied) {
+        permission = await Geolocator.requestPermission();
+      }
+
+      if (permission == LocationPermission.denied) {
+        Get.snackbar('定位权限被拒绝', '请允许定位权限后再试');
+        return null;
+      }
+
+      if (permission == LocationPermission.deniedForever) {
+        Get.snackbar('定位权限被永久拒绝', '请到系统设置中手动开启定位权限');
+        await Geolocator.openAppSettings();
+        return null; 
+      }
+
+      return await Geolocator.getCurrentPosition(
+        desiredAccuracy: LocationAccuracy.low,
+    
+      );
+    } catch (e) {
+      throw e;
      
     } finally {
       state.isPermissionIng = false;
+      update();
     }
   }
 

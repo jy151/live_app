@@ -5,25 +5,27 @@ import 'package:flutter/material.dart';
 import 'package:live/api/store/live.dart';
 import 'package:live/utils/app_util.dart';
 import 'package:live/router/app_routers.dart';
+import 'package:live/service/user_service.dart';
 import 'package:pull_to_refresh/src/smart_refresher.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:live/page/mall/tabs/live_list/start/view.dart';
 import 'package:live/page/mall/tabs/live_list/start/controller.dart';
 
-
 class LiveListController extends GetxController {
   RefreshController refreshController = RefreshController(initialRefresh: true);
   LiveListState state = LiveListState();
-
+  UserService userService = Get.find();
   final Logger _logger = Logger();
 
   void onRefresh() async {
     try {
+
       state.page = 1;
       state.liveList.clear();
       await getLiveList();
       await getLiveClassList();
-
+      await userService.syncUserInfo();
       refreshController.refreshCompleted();
     } catch (e) {
       refreshController.refreshFailed();
@@ -91,6 +93,14 @@ class LiveListController extends GetxController {
     //   EasyLoading.showToast('主播未开播或直播已结束');
     //   return;
     // }
+
+    if (item['live_status'] == 103) {
+      Get.toNamed(
+        AppRouters.live_playback,
+        arguments: {'url': item['url'], 'name': item['name']},
+      );
+      return;
+    }
     if (item['is_encryption'] == 1) {
       var password = "";
       var res = await showCustomConfirmDialog<bool>(
@@ -130,7 +140,7 @@ class LiveListController extends GetxController {
       arguments: {
         'id': item['id'],
         "channelProfile": "interactive_live",
-        'isMic': isMic==1?true:false,
+        'isMic': isMic == 1 ? true : false,
         'isAnchor': false,
       },
     );
@@ -141,8 +151,29 @@ class LiveListController extends GetxController {
     Get.toNamed(AppRouters.live_preview);
   }
 
-  void toLiveStart() {
-    showAppBottomSheet(
+  void toLiveStart() async {
+    final cameraStatus = await Permission.camera.request();
+    final micStatus = await Permission.microphone.request();
+
+    if (!Get.context!.mounted) return;
+
+    if (cameraStatus.isDenied || micStatus.isDenied) {
+      Get.snackbar('权限不足', '需要相机和麦克风权限才能开始直播');
+      return;
+    }
+
+    if (cameraStatus.isPermanentlyDenied || micStatus.isPermanentlyDenied) {
+      Get.snackbar(
+        '权限被永久拒绝',
+        '请前往系统设置开启相机和麦克风权限',
+        mainButton: TextButton(
+          onPressed: () => openAppSettings(),
+          child: const Text('去设置', style: TextStyle(color: Colors.white)),
+        ),
+      );
+      return;
+    }
+    await showAppBottomSheet(
       Get.context!,
       LiveListStartView(),
       initController: () async {
@@ -150,6 +181,8 @@ class LiveListController extends GetxController {
       },
     );
   }
+
+  Future<void> _requestPermissionsAndInit() async {}
 }
 
 class LiveListState {
